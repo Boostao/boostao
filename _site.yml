@@ -22,6 +22,8 @@ navbar:
       - text: Twitter
         icon: ion-social-twitter
         href: https://twitter.com/boostao1
+    - text: Fr
+      href: "fr/index.html"
 output: 
   html_document:
     anchor_sections: true
