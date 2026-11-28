@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Boostao — Color Palette & Visual Identity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tao:#11AEED; --tao-pale:#5ED0FA; --tao-deep:#0B82B5; --tao-ink:#0974A3; --tao-hover:#38BFF3; --glow:#7CE3FF;
+  --charcoal:#121110; --vault:#05080F; --lounge:#141517;
+  --cream:#F2EFE9; --sky:#E2F2FD; --blueprint:#092338; --blueprint-head:#081C2B; --crt:#DFEAF3;
+  --slate900:#181A1D; --slate800:#22252A; --slate700:#2E333A; --slate500:#68727D; --slate300:#CBD4DC;
+  --muted-d:#A3ABB3; --muted-l:#434C56;
+  --wood:#9A7150; --wood-d:#78553A; --lamp:#F5DFB0;
+  --font:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --line:rgba(18,17,16,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--sky);color:var(--charcoal);-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+a{color:var(--tao-ink)}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+
+/* ---------- HERO / SECTION-HEADER LANGUAGE ---------- */
+.hero{background:var(--sky);border-bottom:2px solid var(--charcoal);position:relative;overflow:hidden}
+.hero-sky{position:absolute;inset:0;pointer-events:none;opacity:.9}
+.hero-inner{position:relative;padding:34px 0 0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.brand img{width:32px;height:32px;flex:none}
+.brand-sub{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-l);border-left:1px solid var(--line);padding-left:10px;margin-left:2px}
+.topbar-right{font-family:var(--mono);font-size:12px;color:var(--muted-l);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cta{background:var(--tao);border:2px solid var(--charcoal);color:var(--charcoal);font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:6px;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.cta:hover{background:var(--tao-hover)}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--tao-ink);display:flex;align-items:center;gap:10px;margin:34px 0 14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--tao-ink);display:inline-block}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:.98;letter-spacing:-.03em;margin:0 0 18px;font-weight:800;max-width:820px}
+.hero h1 em{font-style:normal;color:var(--tao-ink)}
+.hero-lede{font-size:clamp(17px,2.2vw,21px);line-height:1.45;max-width:680px;margin:0 0 14px;font-weight:500}
+.hero-sub{max-width:640px;color:#2b2f36;margin:0 0 26px;font-size:16px}
+.hero-meta{font-family:var(--mono);font-size:12.5px;color:var(--muted-l);display:flex;gap:8px;flex-wrap:wrap;padding-bottom:30px}
+.hero-meta span+span::before{content:"·";margin-right:8px;color:var(--tao-ink)}
+/* The four header bars — the observation the user made, visualised */
+.four-bars{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--charcoal)}
+.four-bars div{padding:14px 14px 16px;border-right:1.5px solid rgba(18,17,16,.2)}
+.four-bars div:last-child{border-right:0}
+.four-bars b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:500}
+.four-bars span{display:block;font-family:var(--mono);font-size:12px;opacity:.85;margin-top:3px}
+.fb-sky{background:var(--sky)} .fb-dark{background:var(--charcoal);color:var(--cream)} .fb-cream{background:var(--cream)} .fb-bp{background:var(--blueprint);color:#E8FAFF} .fb-tao{background:var(--tao);color:var(--charcoal)}
+@media(max-width:640px){.four-bars{grid-template-columns:1fr 1fr}.four-bars div{border-bottom:1.5px solid rgba(18,17,16,.2)}}
+
+/* ---------- THE FOUR PAIRINGS ---------- */
+.pair-sec{background:var(--charcoal);color:var(--cream);padding:56px 0 60px}
+.pair-sec .sec-eyebrow{color:var(--tao-pale)}
+.pair-sec .sec-head p{color:#C9D3DC}
+.pair-sec .sec-head p b{color:#fff}
+.reg-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.reg-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.reg-grid{grid-template-columns:repeat(4,1fr)}}
+.reg-card{border-radius:12px;overflow:hidden;border:2px solid rgba(242,239,233,.28);display:flex;flex-direction:column}
+.reg-stage{padding:26px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;min-height:218px;justify-content:center}
+.reg-stage svg{width:118px;height:auto;flex:none}
+.reg-feel{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+.reg-stage h3{margin:0;font-size:23px;line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.reg-body{padding:18px 18px 20px;background:#1B1A19;color:#E9E5DC;flex:1;display:flex;flex-direction:column}
+.reg-body p{margin:0 0 12px;font-size:14.5px;line-height:1.55;color:#C9C4BA}
+.reg-body p b{color:#fff}
+.reg-use{font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--tao-pale);margin:0 0 14px}
+.reg-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.reg-chips .sig-chip{border-color:rgba(242,239,233,.4);background:transparent;color:var(--cream);font-size:10.5px;padding:6px 10px;min-height:34px}
+.pair-note{font-size:15px;color:#C9D3DC;max-width:760px;margin-top:20px;line-height:1.6}
+.pair-note b{color:#fff}
+
+/* ---------- PAIRING IN DEPTH: DAYLIGHT (CREAM & BLUE) ---------- */
+.sig-sec{background:var(--cream);padding:56px 0 8px}
+.sig-panel{border:2px solid var(--charcoal);border-radius:12px;overflow:hidden;background:var(--cream)}
+.sig-grid{display:grid;grid-template-columns:1fr}
+@media(min-width:860px){.sig-grid{grid-template-columns:1.05fr .95fr}}
+.sig-copy{padding:28px 24px 30px}
+@media(min-width:860px){.sig-copy{padding:36px 34px 38px}}
+.sig-copy h2{font-size:clamp(30px,4.4vw,44px);line-height:1.02;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
+.sig-copy h2 em{font-style:normal;color:var(--tao-ink)}
+.sig-copy p{margin:0 0 14px;font-size:16.5px;line-height:1.55;color:#2e3238;max-width:520px}
+.sig-copy p b{color:var(--charcoal)}
+.sig-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.sig-chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--charcoal);border-radius:999px;padding:7px 12px;font-family:var(--mono);font-size:11.5px;background:#fff;color:var(--charcoal);min-height:38px}
+.sig-chip i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25);flex:none}
+.sig-demo{background:var(--sky);border-top:2px solid var(--charcoal);padding:26px 22px;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;overflow:hidden}
+@media(min-width:860px){.sig-demo{border-top:0;border-left:2px solid var(--charcoal);padding:32px 28px}}
+.sig-card{background:var(--cream);border:2px solid var(--charcoal);border-radius:10px;padding:20px 20px 22px;position:relative}
+.sig-card .sc-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--tao-ink);display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.sig-card .sc-eyebrow::before{content:"";width:22px;height:2px;background:var(--tao-ink)}
+.sig-card h3{margin:0 0 8px;font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:800;max-width:340px}
+.sig-card p{margin:0 0 16px;font-size:14.5px;color:#34383e;max-width:360px}
+.sig-card .sc-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sig-card img{width:56px;height:56px;flex:none}
+.sc-btn{background:var(--tao);border:2px solid var(--charcoal);color:var(--charcoal);font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:6px;display:inline-flex;align-items:center;min-height:40px}
+.sc-btn:hover{background:var(--tao-hover)}
+.sig-strip{display:flex;border:2px solid var(--charcoal);border-radius:8px;overflow:hidden;font-family:var(--mono);font-size:10px;letter-spacing:.02em}
+.sig-strip div{padding:9px 5px;flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.sig-strip div+div{border-left:1.5px solid var(--charcoal)}
+.sig-note{font-family:var(--mono);font-size:11.5px;color:var(--muted-l);margin:14px 2px 0}
+.sig-note b{color:var(--tao-ink);font-weight:500}
+.detail-stack{display:grid;gap:22px}
+.sig-panel.darkp{background:var(--vault);color:var(--cream)}
+.sig-panel.darkp .sig-copy p{color:#C9D3DC}
+.sig-panel.darkp .sig-copy p b{color:#fff}
+.sig-panel.darkp .sig-copy h2 em{color:var(--glow)}
+.sig-panel.darkp .sig-chip{background:#131A24;color:var(--cream);border-color:rgba(242,239,233,.55)}
+.sig-panel.bpp{background:var(--blueprint);color:#E8FAFF}
+.sig-panel.bpp .sig-copy p{color:#B9D2E2}
+.sig-panel.bpp .sig-copy p b{color:#fff}
+.sig-panel.bpp .sig-copy h2 em{color:var(--glow)}
+.sig-panel.bpp .sig-chip{background:#0E2C44;color:#E8FAFF;border-color:rgba(124,227,255,.55)}
+.sig-panel.sigp{background:var(--tao);color:var(--charcoal)}
+.sig-panel.sigp .sig-copy p{color:#0d2b3a}
+.sig-panel.sigp .sig-copy p b{color:var(--charcoal)}
+.sig-panel.sigp .sig-copy h2 em{color:#06364d}
+.sig-panel.sigp .sig-chip{background:#fff;color:var(--charcoal)}
+
+/* ---------- SECTION SHELL ---------- */
+section{padding:56px 0}
+.sec-head{margin-bottom:26px}
+.sec-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.sec-eyebrow::before{content:"";width:26px;height:2px;background:currentColor}
+.sec-head h2{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.025em;margin:0 0 10px;font-weight:800}
+.sec-head p{margin:0;max-width:680px;font-size:16.5px;color:#2e3238}
+.on-dark .sec-head p{color:#C9D3DC}
+
+.copycss:focus-visible{outline:3px solid var(--tao);outline-offset:2px}
+
+/* ---------- FULL PALETTE ---------- */
+.pal-group{margin-bottom:28px}
+.pal-group h3{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;margin:0 0 12px;color:var(--muted-l);display:flex;align-items:center;gap:10px}
+.pal-group h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.pal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.pal-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1020px){.pal-grid{grid-template-columns:repeat(4,1fr)}}
+.mini{border:1.5px solid var(--charcoal);border-radius:8px;overflow:hidden;background:#fff;text-align:left;padding:0;width:100%;display:block}
+.mini .c{height:64px}
+.mini .m{padding:9px 11px 11px}
+.mini .m b{display:block;font-size:14px}
+.mini .m span{font-family:var(--mono);font-size:12px;color:#3a3f46}
+.mini .m i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted-l);display:block}
+
+
+/* ---------- PROPORTION + PAIRINGS ---------- */
+.prop{display:flex;height:64px;border:2px solid var(--charcoal);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.prop div{display:flex;flex-direction:column;justify-content:flex-end;padding:8px 6px;font-family:var(--mono);font-size:11px;min-width:0;overflow:hidden;white-space:nowrap;line-height:1.4}
+.prop .pc{font-size:13px;font-weight:500}
+.prop .nm{font-size:10px;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
+@media(max-width:900px){.prop .nm{display:none}}
+@media(max-width:640px){.prop div{padding:8px 2px}.prop .pc{font-size:10.5px}}
+.prop-legend{display:grid;grid-template-columns:1fr;gap:10px;font-size:14px}
+@media(min-width:760px){.prop-legend{grid-template-columns:1fr 1fr}}
+.prop-legend .dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.3);vertical-align:-1px;margin-right:4px}
+.prop-note{font-size:13.5px;color:var(--muted-l);margin:12px 0 0;max-width:760px}
+.prop-note b{color:var(--charcoal)}
+.pair-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+@media(min-width:760px){.pair-grid{grid-template-columns:1fr 1fr}}
+.pair{border:1.5px solid var(--charcoal);border-radius:10px;padding:18px}
+.pair .demo{border-radius:6px;padding:16px;margin-bottom:12px}
+.pair .demo b{font-size:20px;display:block;line-height:1.15}
+.pair .demo span{font-family:var(--mono);font-size:12px}
+.pair p{margin:0;font-size:14px;color:#34383e}
+.pair .ratio{font-family:var(--mono);font-size:12px;color:var(--tao-ink);font-weight:500}
+
+
+/* ---------- TYPE ---------- */
+.type-sec{background:#fff;border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)}
+.type-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:820px){.type-grid{grid-template-columns:1.2fr .8fr}}
+.type-big{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0 0 8px}
+.type-abc{font-size:20px;color:#34383e;margin:0}
+.type-card{border:1.5px solid var(--charcoal);border-radius:10px;padding:18px}
+.type-card h3{margin:0 0 6px;font-size:17px}
+.type-card p{margin:0 0 12px;font-size:14px;color:#34383e}
+.type-card code{font-family:var(--mono);font-size:12.5px;background:var(--cream);border:1px solid var(--line);padding:2px 6px;border-radius:4px}
+.spec{font-family:var(--mono);font-size:13px;line-height:2;border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
+.spec b{color:var(--tao-ink);font-weight:500}
+
+/* ---------- CODE ---------- */
+.code-sec{background:var(--blueprint);color:#E8FAFF}
+.code-sec .sec-eyebrow{color:var(--glow)}
+.code-sec .sec-head p{color:#B9D2E2}
+.codebox{background:#050E18;border:1.5px solid rgba(124,227,255,.35);border-radius:10px;overflow:hidden}
+.codebox-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(124,227,255,.25);flex-wrap:wrap}
+.codebox-head span{font-family:var(--mono);font-size:12px;color:var(--glow)}
+.copycss{background:var(--tao);border:2px solid #E8FAFF;color:var(--charcoal);font-weight:700;font-size:13px;padding:8px 14px;border-radius:6px}
+pre{margin:0;padding:18px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.75;color:#D6EEFA}
+pre .k{color:var(--glow)} pre .v{color:#fff} pre .c{color:#7E9AB0}
+
+/* ---------- TAO + FOOTER ---------- */
+.tao-strip{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.tao-strip img{width:92px;height:92px;flex:none}
+.tao-strip p{flex:1;min-width:260px;margin:0;font-size:16px;max-width:720px}
+.tao-variants{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:640px){.tao-variants{grid-template-columns:1fr 1fr}.tao-card.default{grid-column:span 2}}
+@media(min-width:1020px){.tao-variants{grid-template-columns:repeat(5,1fr)}.tao-card.default{grid-column:span 1}}
+.tao-card{border:2px solid var(--charcoal);border-radius:10px;padding:20px 14px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tao-card svg,.tao-card img{width:84px;height:84px;flex:none}
+.tao-card h4{margin:2px 0 0;font-size:16.5px;letter-spacing:-.01em}
+.tao-card p{margin:0;font-size:13px;line-height:1.5}
+.tao-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:4px 10px}
+footer{background:var(--vault);color:var(--muted-d);padding:28px 0 36px;font-family:var(--mono);font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--tao-pale)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--charcoal);color:var(--cream);border:2px solid var(--tao);padding:11px 18px;border-radius:999px;font-family:var(--mono);font-size:13px;z-index:50;transition:transform .25s;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="topbar">
+      <div class="brand">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNNS40IDIuNGMtMS4zOC4wMi0yLjQ4IDEuMTQtMi40OCAyLjUyIDAgMS4xMi43NCAyLjExIDEuODEgMi40MkMzLjM3IDguOTEgMi42MiAxMC45MSAyLjYyIDEyLjk5YzAgNC43MyAzLjgzIDguNTYgOC41NiA4LjU2aDEuNjRjNC43MyAwIDguNTYtMy44MyA4LjU2LTguNTYgMC0yLjA4LS43NS00LjA4LTIuMTEtNS42NSAxLjA3LS4zMSAxLjgxLTEuMyAxLjgxLTIuNDIgMC0xLjM5LTEuMTMtMi41Mi0yLjUyLTIuNTJzLTIuNTIgMS4xMy0yLjUyIDIuNTJjMCAuMDQgMCAuMDkgMCAuMTMtMS4wMi0uNDItMi4xMS0uNjMtMy4yMi0uNjNoLS42NGMtMS4xMSAwLTIuMi4yMS0zLjIyLjYzIDAtLjA0IDAtLjA5IDAtLjEzIDAtMS4zOS0xLjEzLTIuNTItMi41Mi0yLjUyLS4wMSAwLS4wMiAwLS4wMyAweiIgZmlsbD0iIzExYWVlZCIvPgogIDxyZWN0IHg9IjQuOCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIxNCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+Cg==" alt="Tao, the Boostao mascot">
+        Boostao <span class="brand-sub">Tao's Workshop</span>
+      </div>
+      <div class="topbar-right"><span>info@boostao.ca</span><a class="cta" href="https://boostao.ca/" target="_blank" rel="noopener">boostao.ca ↗</a></div>
+    </div>
+
+    <p class="eyebrow">Visual Identity · The Guide</p>
+    <h1>The brand is <em>the range.</em></h1>
+    <p class="hero-lede">Boostao isn't one look. It's Tao, the workshop and the story — expressed across a full range. One palette, four colour pairings, four completely different feelings, every one unmistakably Boostao. <b>Midnight</b> pairs black with blue. <b>Daylight</b> pairs cream with blue. <b>Blueprint</b> is the darker blue. <b>Signal</b> is electric Tao Blue at full voltage. No single pairing is the brand on its own — together, the range is.</p>
+    <p class="hero-sub">Every value below is taken directly from the live site's own CSS variables — not approximated from screenshots. Tap any swatch to copy its hex. No pairing outranks the others — there is no signature pairing. The pairings are how the range shows up; the breadth itself is the identity, and it's how Boostao shows it can meet very different problems without becoming a different company.</p>
+    <div class="hero-meta"><span>Source: boostao.ca · :root variables</span><span>Checked 15 Nov 2026</span><span>Type: Outfit + DM Mono</span><span>Logo: the official Tao mark</span></div>
+  </div>
+  <div class="four-bars" aria-label="The four pairings at a glance">
+    <div class="fb-dark"><b>Pairing 01 · Midnight</b><span>Black + Blue · Vault #05080F</span></div>
+    <div class="fb-cream"><b>Pairing 02 · Daylight</b><span>Cream + Blue · Sunlit #F2EFE9</span></div>
+    <div class="fb-bp"><b>Pairing 03 · Blueprint</b><span>Darker Blue · Blueprint #092338</span></div>
+    <div class="fb-tao"><b>Pairing 04 · Signal</b><span>Electric Blue · Tao #11AEED</span></div>
+  </div>
+</header>
+
+<!-- THE FOUR PAIRINGS -->
+<section class="pair-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-eyebrow">01 · The Four Pairings — The Organizing Idea</p>
+      <h2>One palette, four feelings</h2>
+      <p>Put the four pairings side by side and you can read the range at a glance. <b>Each pairing is a complete way Boostao can look and feel — and all four stand as equals.</b> The colours stay in the same family, yet the message changes completely. No one pairing is the brand; the brand is the range they make together — Tao and the workshop, shown at four different temperatures. Pick the pairing that matches the message, then commit to it fully.</p>
+    </div>
+    <div class="reg-grid">
+
+      <article class="reg-card">
+        <div class="reg-stage" style="background:#05080F;color:#F2EFE9">
+          <svg viewBox="0 0 120 80" role="img" aria-label="Pairing: charcoal black with Tao Blue"><circle cx="46" cy="40" r="30" fill="#121110" stroke="#F2EFE9" stroke-width="2"/><circle cx="76" cy="40" r="30" fill="#11AEED" stroke="#05080F" stroke-width="2"/><circle cx="76" cy="40" r="10" fill="#7CE3FF" opacity=".9"/></svg>
+          <p class="reg-feel">Pairing 01 · Black + Blue</p>
+          <h3>Midnight</h3>
+        </div>
+        <div class="reg-body">
+          <p><b>Dark black &amp; blue.</b> The machine at night — precise, a little mysterious, unmistakably technical. This is the Connect vault: Tao Blue wiring glowing on near-black. It says <b>serious AI capability</b> before a word is read.</p>
+          <p class="reg-use">USE FOR — AI &amp; systems depth · dark heroes · product UI · anything that should feel engineered</p>
+          <div class="reg-chips">
+            <button class="sig-chip" data-sig="#05080F"><i style="background:#05080F"></i>Vault · #05080F</button>
+            <button class="sig-chip" data-sig="#121110"><i style="background:#121110"></i>Charcoal · #121110</button>
+            <button class="sig-chip" data-sig="#11AEED"><i style="background:#11AEED"></i>Tao Blue · #11AEED</button>
+            <button class="sig-chip" data-sig="#7CE3FF"><i style="background:#7CE3FF"></i>Glow · #7CE3FF</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="reg-card">
+        <div class="reg-stage" style="background:#F2EFE9;color:#121110">
+          <svg viewBox="0 0 120 80" role="img" aria-label="Pairing: Sunlit Cream with Tao Blue"><circle cx="46" cy="40" r="30" fill="#F2EFE9" stroke="#121110" stroke-width="2"/><circle cx="76" cy="40" r="30" fill="#11AEED" stroke="#121110" stroke-width="2"/><circle cx="76" cy="40" r="10" fill="#F2EFE9"/></svg>
+          <p class="reg-feel">Pairing 02 · Cream + Blue</p>
+          <h3>Daylight</h3>
+        </div>
+        <div class="reg-body">
+          <p><b>Cream &amp; blue.</b> The warm feel — paper, lamplight, the workbench in daylight. The cream takes the cold edge off the blue, so the technology reads <b>hand-made and human</b>. Broken down in full in the next section — exactly like the other three pairings.</p>
+          <p class="reg-use">USE FOR — default light material · welcome &amp; story · the human side · print &amp; documents</p>
+          <div class="reg-chips">
+            <button class="sig-chip" data-sig="#F2EFE9"><i style="background:#F2EFE9"></i>Cream · #F2EFE9</button>
+            <button class="sig-chip" data-sig="#11AEED"><i style="background:#11AEED"></i>Tao Blue · #11AEED</button>
+            <button class="sig-chip" data-sig="#0974A3"><i style="background:#0974A3"></i>Tao Ink · #0974A3</button>
+            <button class="sig-chip" data-sig="#9A7150"><i style="background:#9A7150"></i>Wood · #9A7150</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="reg-card">
+        <div class="reg-stage" style="background:#092338;color:#E8FAFF">
+          <svg viewBox="0 0 120 80" role="img" aria-label="Pairing: Blueprint darker blue with Glow"><circle cx="46" cy="40" r="30" fill="#092338" stroke="#7CE3FF" stroke-width="2"/><circle cx="76" cy="40" r="30" fill="#0B82B5" stroke="#7CE3FF" stroke-width="2"/><circle cx="76" cy="40" r="10" fill="#7CE3FF"/></svg>
+          <p class="reg-feel">Pairing 03 · Darker Blue</p>
+          <h3>Blueprint</h3>
+        </div>
+        <div class="reg-body">
+          <p><b>The darker blue.</b> The most formal of the four — the Validate blueprint: deep blue, fine linework, everything measured and signed off. It says <b>senior, rigorous, safe pair of hands</b>.</p>
+          <p class="reg-use">USE FOR — proposals &amp; decks · proof &amp; validation · enterprise audiences · formal documents</p>
+          <div class="reg-chips">
+            <button class="sig-chip" data-sig="#092338"><i style="background:#092338"></i>Blueprint · #092338</button>
+            <button class="sig-chip" data-sig="#0B82B5"><i style="background:#0B82B5"></i>Tao Deep · #0B82B5</button>
+            <button class="sig-chip" data-sig="#7CE3FF"><i style="background:#7CE3FF"></i>Glow · #7CE3FF</button>
+            <button class="sig-chip" data-sig="#F2EFE9"><i style="background:#F2EFE9"></i>Cream type · #F2EFE9</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="reg-card">
+        <div class="reg-stage" style="background:#11AEED;color:#121110">
+          <svg viewBox="0 0 120 80" role="img" aria-label="Pairing: electric Tao Blue with Charcoal"><circle cx="46" cy="40" r="30" fill="#11AEED" stroke="#121110" stroke-width="2"/><circle cx="76" cy="40" r="30" fill="#121110" stroke="#121110" stroke-width="2"/><circle cx="76" cy="40" r="10" fill="#11AEED"/></svg>
+          <p class="reg-feel">Pairing 04 · Electric Blue</p>
+          <h3>Signal</h3>
+        </div>
+        <div class="reg-body">
+          <p><b>Electric blue, full voltage.</b> Tao Blue with nothing diluting it — the energy and the punch. Loud, confident, impossible to scroll past. Powerful precisely because the other three pairings keep it rare.</p>
+          <p class="reg-use">USE FOR — launches &amp; announcements · calls to action · social · one bold moment per piece</p>
+          <div class="reg-chips">
+            <button class="sig-chip" data-sig="#11AEED"><i style="background:#11AEED"></i>Tao Blue · #11AEED</button>
+            <button class="sig-chip" data-sig="#38BFF3"><i style="background:#38BFF3"></i>Hover · #38BFF3</button>
+            <button class="sig-chip" data-sig="#5ED0FA"><i style="background:#5ED0FA"></i>Pale · #5ED0FA</button>
+            <button class="sig-chip" data-sig="#121110"><i style="background:#121110"></i>Charcoal · #121110</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="pair-note"><b>How to use the pairings:</b> one pairing per surface — a page, a deck, a document, a post commits to one pairing. The range shows <em>across</em> surfaces, never mixed inside one. Four pairings, one constant: Tao is in every one of them, drawn the same way — blue or black, in the variant that belongs to that pairing. That's what makes four different feelings still read as one brand: not any single pairing, but the range itself.</p>
+  </div>
+</section>
+
+<!-- THE FOUR IN DETAIL -->
+<section class="sig-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-eyebrow" style="color:var(--tao-ink)">02 · The Four in Detail</p>
+      <h2>Each pairing, taken apart</h2>
+      <p>All four pairings get the same treatment: what it's built from, how the colours divide the work, what the text does, and where it belongs. No pairing gets more pages than another — they differ in temperature, not in standing.</p>
+    </div>
+    <div class="detail-stack">
+
+      <!-- MIDNIGHT -->
+      <div class="sig-panel darkp">
+        <div class="sig-grid">
+          <div class="sig-copy">
+            <p class="sec-eyebrow" style="color:var(--glow)">Pairing 01 · Midnight — Black + Blue</p>
+            <h2>Near-black ground, <em>blue at full strength.</em></h2>
+            <p><b>Neon Vault #05080F is the ground</b> — the darkest value in the system — with <b>Charcoal #121110</b> as its structural sibling for panels, outlines, and headers. On a ground this dark, Tao Blue finally reads at full voltage: <b>#11AEED is the signal</b> — wiring, active states, the one action — and <b>Glow #7CE3FF</b> takes over for fine linework and small labels that need to stay crisp.</p>
+            <p>Text runs the other way from the light pairings: <b>Sunlit Cream #F2EFE9 carries the words</b>, never pure white, so the page stays warm even at its coldest. This is the pairing of technical depth — the machine room. Use it when the message is capability: AI systems, product UI, dark heroes, anything that should feel engineered before a word is read. Keep the blue rationed even here — on near-black, a little signal goes a long way.</p>
+            <div class="sig-chips">
+              <button class="sig-chip" data-sig="#05080F"><i style="background:#05080F"></i>Neon Vault · #05080F</button>
+              <button class="sig-chip" data-sig="#121110"><i style="background:#121110"></i>Charcoal · #121110</button>
+              <button class="sig-chip" data-sig="#11AEED"><i style="background:#11AEED"></i>Tao Blue · #11AEED</button>
+              <button class="sig-chip" data-sig="#7CE3FF"><i style="background:#7CE3FF"></i>Glow · #7CE3FF</button>
+            </div>
+          </div>
+          <div class="sig-demo" style="background:#0B1220" aria-label="The Midnight pairing in use">
+            <div class="sig-card" style="background:#05080F;color:#F2EFE9">
+              <p class="sc-eyebrow" style="color:var(--glow)">Pairing 01 · Midnight — in use</p>
+              <h3>Wired straight into your systems.</h3>
+              <p style="color:#C9D3DC">Vault ground, Cream words, Tao Blue doing the signalling — cabling, status, the live connection. Nothing decorative; every blue is a wire or a state.</p>
+              <div class="sc-row">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNNS40IDIuNGMtMS4zOC4wMi0yLjQ4IDEuMTQtMi40OCAyLjUyIDAgMS4xMi43NCAyLjExIDEuODEgMi40MkMzLjM3IDguOTEgMi42MiAxMC45MSAyLjYyIDEyLjk5YzAgNC43MyAzLjgzIDguNTYgOC41NiA4LjU2aDEuNjRjNC43MyAwIDguNTYtMy44MyA4LjU2LTguNTYgMC0yLjA4LS43NS00LjA4LTIuMTEtNS42NSAxLjA3LS4zMSAxLjgxLTEuMyAxLjgxLTIuNDIgMC0xLjM5LTEuMTMtMi41Mi0yLjUyLTIuNTJzLTIuNTIgMS4xMy0yLjUyIDIuNTJjMCAuMDQgMCAuMDkgMCAuMTMtMS4wMi0uNDItMi4xMS0uNjMtMy4yMi0uNjNoLS42NGMtMS4xMSAwLTIuMi4yMS0zLjIyLjYzIDAtLjA0IDAtLjA5IDAtLjEzIDAtMS4zOS0xLjEzLTIuNTItMi41Mi0yLjUyLS4wMSAwLS4wMiAwLS4wMyAweiIgZmlsbD0iIzExYWVlZCIvPgogIDxyZWN0IHg9IjQuOCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIxNCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+Cg==" alt="Tao, the Boostao mascot">
+                <span class="sc-btn">See how it connects</span>
+                <span class="mono" style="font-size:12px;color:var(--glow)">Glow for labels · #7CE3FF</span>
+              </div>
+            </div>
+            <div class="sig-strip" aria-hidden="true">
+              <div style="background:var(--vault);color:#F2EFE9">VAULT GROUND</div>
+              <div style="background:var(--charcoal);color:#F2EFE9">CHARCOAL STRUCTURE</div>
+              <div style="background:var(--tao)">TAO SIGNAL</div>
+              <div style="background:var(--glow)">GLOW LINEWORK</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAYLIGHT -->
+      <div class="sig-panel">
+        <div class="sig-grid">
+          <div class="sig-copy">
+            <p class="sec-eyebrow" style="color:var(--tao-ink)">Pairing 02 · Daylight — Cream + Blue</p>
+            <h2>Light cream &amp; blue — <em>the warm pairing.</em></h2>
+            <p><b>Sunlit Cream #F2EFE9 is the warmth</b> — paper, lamplight, the workshop in daylight — and <b>Daylight Sky #E2F2FD is the air</b> around it, the pale blue that keeps a cream layout from going flat. <b>Charcoal #121110 carries the text</b>, and the Tao blues do the precision work underneath: Tao himself, the panels, the one action.</p>
+            <p>The text rule is strict here: blue <em>words</em> are set in <b>Tao Ink #0974A3</b>, because Tao Blue #11AEED at 2.20 : 1 on cream fails as text — it belongs to shapes, Tao, and buttons with Charcoal text. Wood #9A7150 appears only as material — a bench top, a door — inside its 5% share. Use Daylight for the human side: welcome and story material, the default light documents, print. It's the warmest the brand gets, and it is one pairing of four — not the default the others deviate from.</p>
+            <div class="sig-chips">
+              <button class="sig-chip" data-sig="#F2EFE9"><i style="background:#F2EFE9"></i>Sunlit Cream · #F2EFE9</button>
+              <button class="sig-chip" data-sig="#E2F2FD"><i style="background:#E2F2FD"></i>Daylight Sky · #E2F2FD</button>
+              <button class="sig-chip" data-sig="#11AEED"><i style="background:#11AEED"></i>Tao Blue · #11AEED</button>
+              <button class="sig-chip" data-sig="#0974A3"><i style="background:#0974A3"></i>Tao Ink · #0974A3</button>
+            </div>
+          </div>
+          <div class="sig-demo" aria-label="The Daylight pairing in use">
+            <div class="sig-card">
+              <p class="sc-eyebrow">Pairing 02 · Daylight — in use</p>
+              <h3>One workbench. Every tool the problem actually asks for.</h3>
+              <p>Cream ground, Charcoal words, blue doing the signalling — Tao, the agentic panel, the one action. Warmth from the ground and the wood, never from gradients.</p>
+              <div class="sc-row">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNNS40IDIuNGMtMS4zOC4wMi0yLjQ4IDEuMTQtMi40OCAyLjUyIDAgMS4xMi43NCAyLjExIDEuODEgMi40MkMzLjM3IDguOTEgMi42MiAxMC45MSAyLjYyIDEyLjk5YzAgNC43MyAzLjgzIDguNTYgOC41NiA4LjU2aDEuNjRjNC43MyAwIDguNTYtMy44MyA4LjU2LTguNTYgMC0yLjA4LS43NS00LjA4LTIuMTEtNS42NSAxLjA3LS4zMSAxLjgxLTEuMyAxLjgxLTIuNDIgMC0xLjM5LTEuMTMtMi41Mi0yLjUyLTIuNTJzLTIuNTIgMS4xMy0yLjUyIDIuNTJjMCAuMDQgMCAuMDkgMCAuMTMtMS4wMi0uNDItMi4xMS0uNjMtMy4yMi0uNjNoLS42NGMtMS4xMSAwLTIuMi4yMS0zLjIyLjYzIDAtLjA0IDAtLjA5IDAtLjEzIDAtMS4zOS0xLjEzLTIuNTItMi41Mi0yLjUyLS4wMSAwLS4wMiAwLS4wMyAweiIgZmlsbD0iIzExYWVlZCIvPgogIDxyZWN0IHg9IjQuOCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIxNCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+Cg==" alt="Tao, the Boostao mascot">
+                <span class="sc-btn">Book a briefing</span>
+                <span class="mono" style="font-size:12px;color:var(--tao-ink)">Tao Ink for text · #0974A3</span>
+              </div>
+            </div>
+            <div class="sig-strip" aria-hidden="true">
+              <div style="background:var(--cream)">CREAM GROUND</div>
+              <div style="background:var(--sky)">SKY AIR</div>
+              <div style="background:var(--tao)">TAO SIGNAL</div>
+              <div style="background:var(--wood);color:#fff">WOOD MATERIAL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLUEPRINT -->
+      <div class="sig-panel bpp">
+        <div class="sig-grid">
+          <div class="sig-copy">
+            <p class="sec-eyebrow" style="color:var(--glow)">Pairing 03 · Blueprint — Darker Blue</p>
+            <h2>Deep blue, <em>measured and signed off.</em></h2>
+            <p><b>Blueprint #092338 is the ground</b> — the darker blue, a full step deeper than any Tao Blue — with its header shade <b>#081C2B</b> for bars and framing. Where Midnight is the machine at night, Blueprint is the drawing office: <b>Glow #7CE3FF draws the fine linework</b> — grids, dimensions, inspection marks — and <b>Tao Deep #0B82B5</b> fills the working fields and panels that sit on the deep ground.</p>
+            <p>Type is <b>Sunlit Cream #F2EFE9</b>, warm white on deep blue, never pure white; Tao himself becomes an outline drawing here, dimensioned like everything else under inspection. This is the most formal pairing of the four — the one that says senior, rigorous, safe pair of hands. Use it for proposals and decks, proof and validation material, enterprise audiences, and any document someone signs. Keep the grid honest: linework is structure, not decoration.</p>
+            <div class="sig-chips">
+              <button class="sig-chip" data-sig="#092338"><i style="background:#092338"></i>Blueprint · #092338</button>
+              <button class="sig-chip" data-sig="#0B82B5"><i style="background:#0B82B5"></i>Tao Deep · #0B82B5</button>
+              <button class="sig-chip" data-sig="#7CE3FF"><i style="background:#7CE3FF"></i>Glow · #7CE3FF</button>
+              <button class="sig-chip" data-sig="#F2EFE9"><i style="background:#F2EFE9"></i>Cream type · #F2EFE9</button>
+            </div>
+          </div>
+          <div class="sig-demo" style="background:#061A2C" aria-label="The Blueprint pairing in use">
+            <div class="sig-card" style="background:#092338;color:#E8FAFF">
+              <p class="sc-eyebrow" style="color:var(--glow)">Pairing 03 · Blueprint — in use</p>
+              <h3>Built at the bench. Checked by a human.</h3>
+              <p style="color:#B9D2E2">Blueprint ground, Cream words, Glow linework dimensioning the work. Every claim measured, every output signed off before it ships.</p>
+              <div class="sc-row">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNNS40IDIuNGMtMS4zOC4wMi0yLjQ4IDEuMTQtMi40OCAyLjUyIDAgMS4xMi43NCAyLjExIDEuODEgMi40MkMzLjM3IDguOTEgMi42MiAxMC45MSAyLjYyIDEyLjk5YzAgNC43MyAzLjgzIDguNTYgOC41NiA4LjU2aDEuNjRjNC43MyAwIDguNTYtMy44MyA4LjU2LTguNTYgMC0yLjA4LS43NS00LjA4LTIuMTEtNS42NSAxLjA3LS4zMSAxLjgxLTEuMyAxLjgxLTIuNDIgMC0xLjM5LTEuMTMtMi41Mi0yLjUyLTIuNTJzLTIuNTIgMS4xMy0yLjUyIDIuNTJjMCAuMDQgMCAuMDkgMCAuMTMtMS4wMi0uNDItMi4xMS0uNjMtMy4yMi0uNjNoLS42NGMtMS4xMSAwLTIuMi4yMS0zLjIyLjYzIDAtLjA0IDAtLjA5IDAtLjEzIDAtMS4zOS0xLjEzLTIuNTItMi41Mi0yLjUyLS4wMSAwLS4wMiAwLS4wMyAweiIgZmlsbD0iIzExYWVlZCIvPgogIDxyZWN0IHg9IjQuOCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIxNCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+Cg==" alt="Tao, the Boostao mascot">
+                <span class="sc-btn">Read the validation</span>
+                <span class="mono" style="font-size:12px;color:var(--glow)">Glow linework · #7CE3FF</span>
+              </div>
+            </div>
+            <div class="sig-strip" aria-hidden="true">
+              <div style="background:var(--blueprint);color:#E8FAFF">BLUEPRINT GROUND</div>
+              <div style="background:var(--tao-deep);color:#fff">TAO DEEP FIELDS</div>
+              <div style="background:var(--glow)">GLOW LINEWORK</div>
+              <div style="background:var(--cream)">CREAM TYPE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIGNAL -->
+      <div class="sig-panel sigp">
+        <div class="sig-grid">
+          <div class="sig-copy">
+            <p class="sec-eyebrow" style="color:#06364d">Pairing 04 · Signal — Electric Blue</p>
+            <h2>Tao Blue, <em>with nothing diluting it.</em></h2>
+            <p><b>Tao Blue #11AEED is the ground itself</b> — the only pairing where the signal colour becomes the surface. Everything else steps back into support: <b>Charcoal #121110 carries the text, the outlines, and the button labels</b>, holding the 2px drawing style at full strength so the electric ground stays graphic instead of glaring. <b>Tao Pale #5ED0FA</b> and <b>Tao Hover #38BFF3</b> are the only lighter notes allowed — highlights and hover states, never a second ground.</p>
+            <p>The discipline of Signal is rationing: it works precisely because Midnight, Daylight, and Blueprint keep it rare. One bold moment per piece — a launch banner, an announcement, a call to action, a social card — then back to a quieter pairing. Body copy never lives here; headlines, Tao, and the single action do. Electric blue everywhere is electric nowhere, so spend it where the piece has to land in one glance. <b>And Tao never appears here in his default blue:</b> on a Tao Blue ground a blue Tao disappears, leaving only his white glasses floating. In Signal he switches to his charcoal variant — Charcoal body <b>#121110</b> against the electric ground — so he stays fully visible.</p>
+            <div class="sig-chips">
+              <button class="sig-chip" data-sig="#11AEED"><i style="background:#11AEED"></i>Tao Blue · #11AEED</button>
+              <button class="sig-chip" data-sig="#38BFF3"><i style="background:#38BFF3"></i>Tao Hover · #38BFF3</button>
+              <button class="sig-chip" data-sig="#5ED0FA"><i style="background:#5ED0FA"></i>Tao Pale · #5ED0FA</button>
+              <button class="sig-chip" data-sig="#121110"><i style="background:#121110"></i>Charcoal · #121110</button>
+            </div>
+          </div>
+          <div class="sig-demo" style="background:var(--tao-pale)" aria-label="The Signal pairing in use">
+            <div class="sig-card" style="background:#11AEED">
+              <p class="sc-eyebrow" style="color:#06364d">Pairing 04 · Signal — in use</p>
+              <h3>It's live. Go see what it does.</h3>
+              <p style="color:#0d2b3a">Electric ground, Charcoal words and outlines, one action. The whole surface is the announcement — nothing else competes with it. Tao is shown in his charcoal Signal variant here: the default blue Tao on this blue ground would vanish, leaving only his glasses.</p>
+              <div class="sc-row">
+                <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Tao in his Signal variant — charcoal body with Tao Blue glasses, visible on the electric blue ground" style="width:56px;height:56px;flex:none"><path d="M5.4 2.4c-1.38.02-2.48 1.14-2.48 2.52 0 1.12.74 2.11 1.81 2.42C3.37 8.91 2.62 10.91 2.62 12.99c0 4.73 3.83 8.56 8.56 8.56h1.64c4.73 0 8.56-3.83 8.56-8.56 0-2.08-.75-4.08-2.11-5.65 1.07-.31 1.81-1.3 1.81-2.42 0-1.39-1.13-2.52-2.52-2.52s-2.52 1.13-2.52 2.52c0 .04 0 .09 0 .13-1.02-.42-2.11-.63-3.22-.63h-.64c-1.11 0-2.2.21-3.22.63 0-.04 0-.09 0-.13 0-1.39-1.13-2.52-2.52-2.52-.01 0-.02 0-.03 0z" fill="#121110"/><rect x="4.8" y="9.4" width="5.2" height="7.4" rx="2.6" stroke="#11AEED" stroke-width="2"/><rect x="14" y="9.4" width="5.2" height="7.4" rx="2.6" stroke="#11AEED" stroke-width="2"/></svg>
+                <span class="sc-btn" style="background:var(--charcoal);color:var(--cream)">Try it now</span>
+                <span class="mono" style="font-size:12px;color:#06364d">Signal Tao · Charcoal #121110 on Tao Blue — never blue-on-blue</span>
+              </div>
+            </div>
+            <div class="sig-strip" aria-hidden="true">
+              <div style="background:var(--tao)">TAO GROUND</div>
+              <div style="background:var(--tao-hover)">HOVER STATE</div>
+              <div style="background:var(--tao-pale)">PALE HIGHLIGHT</div>
+              <div style="background:var(--charcoal);color:#F2EFE9">CHARCOAL TYPE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <p class="sig-note">THE RULE OF THUMB — <b>start from the pairing, not from a colour.</b> Decide the context first — technical depth, the human side, formal proof, or the bold moment — then let that pairing's colours follow. All four pairings are equally Boostao; choose by context, not by hierarchy.</p>
+  </div>
+</section>
+
+<!-- FULL PALETTE -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-eyebrow" style="color:var(--tao-ink)">03 · Full Palette</p>
+      <h2>The complete system, as coded on the site</h2>
+      <p>The full system behind the pairings: a six-step Tao Blue scale, a slate ladder for UI, the wider grounds and darks the pairings draw on, and the material tones — wood and lamplight, listed last as secondary colours rather than core palette colours, and used at roughly 5% for the door, the bench, and the table.</p>
+    </div>
+    <div id="paletteGroups"></div>
+  </div>
+</section>
+
+<!-- PROPORTION & PAIRINGS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-eyebrow" style="color:var(--tao-ink)">04 · Proportion &amp; Contrast</p>
+      <h2>How much of each, and what sits on what</h2>
+      <p>A working ratio for new Boostao material — every segment named by its actual palette colour and ranked largest to smallest, so the bar and the palette above are the same list read two ways — and the text-on-background combinations the site itself relies on, across all four pairings. Contrast ratios are calculated live in your browser from the hex values, so they're exact.</p>
+    </div>
+    <div class="prop" aria-label="Recommended colour proportion, ranked largest to smallest: 35% Daylight Sky, 20% Sunlit Cream, 17% Charcoal, 15% Tao Blue, 8% Blueprint, 5% Wood">
+      <div style="background:var(--sky);flex:0 0 35%;border-right:1.5px solid var(--charcoal)"><span class="pc">35%</span><span class="nm">Daylight Sky</span></div>
+      <div style="background:var(--cream);flex:0 0 20%;border-right:1.5px solid var(--charcoal)"><span class="pc">20%</span><span class="nm">Sunlit Cream</span></div>
+      <div style="background:var(--charcoal);color:var(--cream);flex:0 0 17%"><span class="pc">17%</span><span class="nm">Charcoal</span></div>
+      <div style="background:var(--tao);flex:0 0 15%;border-left:1.5px solid var(--charcoal)"><span class="pc">15%</span><span class="nm">Tao Blue</span></div>
+      <div style="background:var(--blueprint);color:#E8FAFF;flex:0 0 8%;border-left:1.5px solid rgba(242,239,233,.35)"><span class="pc">8%</span><span class="nm">Blueprint</span></div>
+      <div style="background:var(--wood);color:#fff;flex:0 0 5%"><span class="pc">5%</span><span class="nm">Wood</span></div>
+    </div>
+    <div class="prop-legend">
+      <div><b>55% light grounds</b> — <i class="dot" style="background:#E2F2FD"></i>Daylight Sky <span class="mono">#E2F2FD</span> · 35%, and <i class="dot" style="background:#F2EFE9"></i>Sunlit Cream <span class="mono">#F2EFE9</span> · 20%. Sky leads the light grounds; cream warms them. The page breathes here.</div>
+      <div><b>17% Charcoal</b> — <i class="dot" style="background:#121110"></i>Charcoal <span class="mono">#121110</span> for text, outlines, and dark pairings. With Blueprint below, it makes up the 25% dark structure.</div>
+      <div><b>15% Tao Blue</b> — <i class="dot" style="background:#11AEED"></i>Tao Blue <span class="mono">#11AEED</span> for Tao, CTAs, and signals — never wallpaper. It outweighs Blueprint (8%), so it sits ahead of Blueprint in the bar.</div>
+      <div><b>8% Blueprint</b> — <i class="dot" style="background:#092338"></i>Blueprint <span class="mono">#092338</span> for the Validate world and deep-blue panels. With Charcoal above, it completes the 25% dark structure.</div>
+      <div style="grid-column:1/-1"><b>5% Wood — a material tone</b> — <i class="dot" style="background:#9A7150"></i>Wood <span class="mono">#9A7150</span>, with Lamp Gold <span class="mono">#F5DFB0</span> as its light. Not a core colour: it is listed in the Full Palette as a secondary material tone. Accents only — a door, a bench top, a pool of light.</div>
+    </div>
+    <p class="prop-note"><b>One list, read two ways:</b> the bar is ranked by share, largest first — Sky 35 / Cream 20 / Charcoal 17 / Tao Blue 15 / Blueprint 8 / Wood 5 — which is why Tao Blue (15%) comes before Blueprint (8%). Grouped by role, the same six colours total Light 55% (Sky 35 + Cream 20), Dark 25% (Charcoal 17 + Blueprint 8), Tao Blue 15%, and Wood 5% — and every colour appears in the palette under the same name, Wood included, at the same 5%, as a secondary material tone rather than a core colour.</p>
+
+    <div class="pair-grid" id="pairGrid"></div>
+  </div>
+</section>
+
+<!-- TYPE -->
+<section class="type-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-eyebrow" style="color:var(--tao-ink)">05 · Typography</p>
+      <h2>Two voices: Outfit speaks, DM Mono labels</h2>
+      <p>The same split you see in every section header — a warm geometric sans for headlines and copy, a mono for numbers, labels, and technical detail.</p>
+    </div>
+    <div class="type-grid">
+      <div>
+        <p class="type-big">One workbench.<br>Every tool.</p>
+        <p class="type-abc">AaBbCcDdEeFfGg — 0123456789 — Québec · Français &amp; English</p>
+        <div class="spec">
+          <div><b>HEADLINE</b> &nbsp;Outfit 700–800 · tight tracking −0.02 to −0.03em</div>
+          <div><b>BODY</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Outfit 400–500 · 16–21px · line-height 1.45–1.55</div>
+          <div><b>LABEL</b> &nbsp;&nbsp;&nbsp;&nbsp;DM Mono · uppercase · letter-spacing 0.06–0.09em</div>
+          <div><b>PATTERN</b> &nbsp;&nbsp;— PAIRING 02 · DAYLIGHT &nbsp;(rule, pairing number, dot, name)</div>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="type-card"><h3>Outfit — the voice</h3><p>Headlines, body copy, partner names, the wordmark feel. Friendly and geometric, serious when set bold and tight.</p><code>font-family: "Outfit", sans-serif</code></div>
+        <div class="type-card"><h3>DM Mono — the instrument</h3><p>Section numbers, pairing labels, spec lines, email, data. It says: measured, technical, inspected — the Blueprint pairing in type form.</p><code>font-family: "DM Mono", monospace</code></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAO -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-eyebrow" style="color:var(--tao-ink)">06 · Tao</p>
+      <h2>Tao is the blue, made into a character</h2>
+    </div>
+    <div class="tao-strip">
+      <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNNS40IDIuNGMtMS4zOC4wMi0yLjQ4IDEuMTQtMi40OCAyLjUyIDAgMS4xMi43NCAyLjExIDEuODEgMi40MkMzLjM3IDguOTEgMi42MiAxMC45MSAyLjYyIDEyLjk5YzAgNC43MyAzLjgzIDguNTYgOC41NiA4LjU2aDEuNjRjNC43MyAwIDguNTYtMy44MyA4LjU2LTguNTYgMC0yLjA4LS43NS00LjA4LTIuMTEtNS42NSAxLjA3LS4zMSAxLjgxLTEuMyAxLjgxLTIuNDIgMC0xLjM5LTEuMTMtMi41Mi0yLjUyLTIuNTJzLTIuNTIgMS4xMy0yLjUyIDIuNTJjMCAuMDQgMCAuMDkgMCAuMTMtMS4wMi0uNDItMi4xMS0uNjMtMy4yMi0uNjNoLS42NGMtMS4xMSAwLTIuMi4yMS0zLjIyLjYzIDAtLjA0IDAtLjA5IDAtLjEzIDAtMS4zOS0xLjEzLTIuNTItMi41Mi0yLjUyLS4wMSAwLS4wMiAwLS4wMyAweiIgZmlsbD0iIzExYWVlZCIvPgogIDxyZWN0IHg9IjQuOCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIxNCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+Cg==" alt="Tao, the Boostao mascot — the official mark">
+      <p><strong>Tao Blue <span class="mono">#11AEED</span> is not an accent colour that happens to match the mascot — the mascot <em>is</em> the colour.</strong> The mark shown here is the official Tao SVG — use this file, never a redraw. <b>Tao Blue is his default colour</b>, and the default is the standard: it's the Tao you reach for first, everywhere. But Tao can wear the pairings too — inside a pairing's surface, he takes that pairing's colours as a <em>variant</em>: same drawing, different fill and glasses, shown below. The variant never replaces the default; it just lets Tao belong to whichever of the four worlds he's standing in. <b>One limit never moves: Tao is always blue or black — a shade of blue, or Charcoal — never cream.</b> Cream is a ground, not a Tao colour, so there is no cream Daylight Tao: in Daylight he stays Tao Blue, standing on the cream ground. Narration is set as plain text with a small “Tao:” byline — editorial, not a speech bubble. Keep the flat, cartoony shading; borrow warmth from wood and lamplight, never from gradients.</p>
+    </div>
+
+    <p class="sec-eyebrow" style="color:var(--tao-ink);margin-top:30px">One Default · Four Variants</p>
+    <p style="margin:0;max-width:680px;font-size:16px">The default comes first and stays the standard. The four variants exist for one situation only: Tao placed inside that pairing's own surface, where the default blue would clash or disappear. Every variant keeps Tao blue or black — Daylight included: there, the cream moves to the ground and Tao stays Tao Blue on top of it.</p>
+    <div class="tao-variants">
+      <div class="tao-card default" style="background:#fff;color:var(--charcoal)">
+        <span class="tao-badge">Default</span>
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNNS40IDIuNGMtMS4zOC4wMi0yLjQ4IDEuMTQtMi40OCAyLjUyIDAgMS4xMi43NCAyLjExIDEuODEgMi40MkMzLjM3IDguOTEgMi42MiAxMC45MSAyLjYyIDEyLjk5YzAgNC43MyAzLjgzIDguNTYgOC41NiA4LjU2aDEuNjRjNC43MyAwIDguNTYtMy44MyA4LjU2LTguNTYgMC0yLjA4LS43NS00LjA4LTIuMTEtNS42NSAxLjA3LS4zMSAxLjgxLTEuMyAxLjgxLTIuNDIgMC0xLjM5LTEuMTMtMi41Mi0yLjUyLTIuNTJzLTIuNTIgMS4xMy0yLjUyIDIuNTJjMCAuMDQgMCAuMDkgMCAuMTMtMS4wMi0uNDItMi4xMS0uNjMtMy4yMi0uNjNoLS42NGMtMS4xMSAwLTIuMi4yMS0zLjIyLjYzIDAtLjA0IDAtLjA5IDAtLjEzIDAtMS4zOS0xLjEzLTIuNTItMi41Mi0yLjUyLS4wMSAwLS4wMiAwLS4wMyAweiIgZmlsbD0iIzExYWVlZCIvPgogIDxyZWN0IHg9IjQuOCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIxNCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+Cg==" alt="Tao in his default colours — Tao Blue body, white glasses">
+        <h4>Tao Blue Tao</h4>
+        <p>Body <span class="mono">#11AEED</span> · glasses <span class="mono">#FFFFFF</span>. The official SVG, exactly as-is. When in doubt, this one — everywhere, by default.</p>
+      </div>
+      <div class="tao-card" style="background:#05080F;color:#F2EFE9">
+        <span class="tao-badge">Variant · Pairing 01</span>
+        <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Tao variant for Midnight — charcoal silhouette outlined in Tao Blue, on the vault ground"><path d="M5.4 2.4c-1.38.02-2.48 1.14-2.48 2.52 0 1.12.74 2.11 1.81 2.42C3.37 8.91 2.62 10.91 2.62 12.99c0 4.73 3.83 8.56 8.56 8.56h1.64c4.73 0 8.56-3.83 8.56-8.56 0-2.08-.75-4.08-2.11-5.65 1.07-.31 1.81-1.3 1.81-2.42 0-1.39-1.13-2.52-2.52-2.52s-2.52 1.13-2.52 2.52c0 .04 0 .09 0 .13-1.02-.42-2.11-.63-3.22-.63h-.64c-1.11 0-2.2.21-3.22.63 0-.04 0-.09 0-.13 0-1.39-1.13-2.52-2.52-2.52-.01 0-.02 0-.03 0z" fill="#121110" stroke="#11AEED" stroke-width="0.7"/><rect x="4.8" y="9.4" width="5.2" height="7.4" rx="2.6" stroke="#11AEED" stroke-width="2"/><rect x="14" y="9.4" width="5.2" height="7.4" rx="2.6" stroke="#11AEED" stroke-width="2"/></svg>
+        <h4>Midnight Tao</h4>
+        <p>Charcoal silhouette <span class="mono">#121110</span>, outlined and glassed in Tao Blue <span class="mono">#11AEED</span> — the neon-outline rendering, for Vault grounds where a solid blue Tao would shout.</p>
+      </div>
+      <div class="tao-card" style="background:#F2EFE9;color:var(--charcoal)">
+        <span class="tao-badge">Variant · Pairing 02</span>
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNNS40IDIuNGMtMS4zOC4wMi0yLjQ4IDEuMTQtMi40OCAyLjUyIDAgMS4xMi43NCAyLjExIDEuODEgMi40MkMzLjM3IDguOTEgMi42MiAxMC45MSAyLjYyIDEyLjk5YzAgNC43MyAzLjgzIDguNTYgOC41NiA4LjU2aDEuNjRjNC43MyAwIDguNTYtMy44MyA4LjU2LTguNTYgMC0yLjA4LS43NS00LjA4LTIuMTEtNS42NSAxLjA3LS4zMSAxLjgxLTEuMyAxLjgxLTIuNDIgMC0xLjM5LTEuMTMtMi41Mi0yLjUyLTIuNTJzLTIuNTIgMS4xMy0yLjUyIDIuNTJjMCAuMDQgMCAuMDkgMCAuMTMtMS4wMi0uNDItMi4xMS0uNjMtMy4yMi0uNjNoLS42NGMtMS4xMSAwLTIuMi4yMS0zLjIyLjYzIDAtLjA0IDAtLjA5IDAtLjEzIDAtMS4zOS0xLjEzLTIuNTItMi41Mi0yLjUyLS4wMSAwLS4wMiAwLS4wMyAweiIgZmlsbD0iIzExYWVlZCIvPgogIDxyZWN0IHg9IjQuOCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIxNCIgeT0iOS40IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjcuNCIgcng9IjIuNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+Cg==" alt="Tao in Daylight — the regular Tao Blue Tao with white glasses and no outline, on a Sunlit Cream ground">
+        <h4>Daylight Tao</h4>
+        <p>Just the regular Tao — Tao Blue body <span class="mono">#11AEED</span> with white glasses <span class="mono">#FFFFFF</span>, no black outline, no recolour — the official SVG exactly as-is, on a Sunlit Cream ground <span class="mono">#F2EFE9</span>. The cream is the ground, never Tao himself.</p>
+      </div>
+      <div class="tao-card" style="background:#092338;color:#E8FAFF">
+        <span class="tao-badge">Variant · Pairing 03</span>
+        <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Tao variant for Blueprint — glow outline drawing with no fill, on the blueprint ground"><path d="M5.4 2.4c-1.38.02-2.48 1.14-2.48 2.52 0 1.12.74 2.11 1.81 2.42C3.37 8.91 2.62 10.91 2.62 12.99c0 4.73 3.83 8.56 8.56 8.56h1.64c4.73 0 8.56-3.83 8.56-8.56 0-2.08-.75-4.08-2.11-5.65 1.07-.31 1.81-1.3 1.81-2.42 0-1.39-1.13-2.52-2.52-2.52s-2.52 1.13-2.52 2.52c0 .04 0 .09 0 .13-1.02-.42-2.11-.63-3.22-.63h-.64c-1.11 0-2.2.21-3.22.63 0-.04 0-.09 0-.13 0-1.39-1.13-2.52-2.52-2.52-.01 0-.02 0-.03 0z" fill="#092338" stroke="#7CE3FF" stroke-width="0.7"/><rect x="4.8" y="9.4" width="5.2" height="7.4" rx="2.6" stroke="#7CE3FF" stroke-width="2"/><rect x="14" y="9.4" width="5.2" height="7.4" rx="2.6" stroke="#7CE3FF" stroke-width="2"/></svg>
+        <h4>Blueprint Tao</h4>
+        <p>No fill — a Glow <span class="mono">#7CE3FF</span> outline drawing on Blueprint <span class="mono">#092338</span>, dimensioned like everything else under inspection. The formal Tao.</p>
+      </div>
+      <div class="tao-card" style="background:#11AEED;color:var(--charcoal)">
+        <span class="tao-badge">Variant · Pairing 04</span>
+        <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Tao variant for Signal — charcoal body with Tao Blue glasses, on the electric blue ground"><path d="M5.4 2.4c-1.38.02-2.48 1.14-2.48 2.52 0 1.12.74 2.11 1.81 2.42C3.37 8.91 2.62 10.91 2.62 12.99c0 4.73 3.83 8.56 8.56 8.56h1.64c4.73 0 8.56-3.83 8.56-8.56 0-2.08-.75-4.08-2.11-5.65 1.07-.31 1.81-1.3 1.81-2.42 0-1.39-1.13-2.52-2.52-2.52s-2.52 1.13-2.52 2.52c0 .04 0 .09 0 .13-1.02-.42-2.11-.63-3.22-.63h-.64c-1.11 0-2.2.21-3.22.63 0-.04 0-.09 0-.13 0-1.39-1.13-2.52-2.52-2.52-.01 0-.02 0-.03 0z" fill="#121110"/><rect x="4.8" y="9.4" width="5.2" height="7.4" rx="2.6" stroke="#11AEED" stroke-width="2"/><rect x="14" y="9.4" width="5.2" height="7.4" rx="2.6" stroke="#11AEED" stroke-width="2"/></svg>
+        <h4>Signal Tao</h4>
+        <p>Charcoal body <span class="mono">#121110</span> with Tao Blue glasses, on the electric ground itself — the poster rendering, for launches and announcements where Tao <em>is</em> the headline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODE -->
+<section class="code-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-eyebrow">07 · Take It With You</p>
+      <h2>The palette as CSS — exactly as boostao.ca defines it</h2>
+      <p>Copy this block into any new Boostao project and you're on-palette from the first line.</p>
+    </div>
+    <div class="codebox">
+      <div class="codebox-head"><span>boostao-palette.css · :root</span><button class="copycss" id="copyCss">Copy CSS variables</button></div>
+<pre id="cssBlock"><span class="c">/* Boostao — Tao's Workshop · source: boostao.ca */</span>
+<span class="k">:root</span> {
+  <span class="c">/* Core four */</span>
+  --daylight-sky: <span class="v">#E2F2FD</span>;  <span class="c">/* light blue — Threshold sky */</span>
+  --sunlit-bg:    <span class="v">#F2EFE9</span>;  <span class="c">/* soft cream — warm ground */</span>
+  --charcoal:     <span class="v">#121110</span>;  <span class="c">/* dark black — ink &amp; structure */</span>
+  --blueprint-bg: <span class="v">#092338</span>;  <span class="c">/* darker blue — Validate */</span>
+
+  <span class="c">/* Tao Blue scale */</span>
+  --tao-blue:      <span class="v">#11AEED</span>; <span class="c">/* Tao himself · primary */</span>
+  --tao-blue-pale: <span class="v">#5ED0FA</span>;
+  --tao-blue-deep: <span class="v">#0B82B5</span>;
+  --tao-blue-ink:  <span class="v">#0974A3</span>; <span class="c">/* blue text on light */</span>
+  --tao-hover:     <span class="v">#38BFF3</span>; <span class="c">/* CTA hover */</span>
+  --blueprint-glow:<span class="v">#7CE3FF</span>; <span class="c">/* linework on dark */</span>
+
+  <span class="c">/* Grounds &amp; darks */</span>
+  --neon-vault:  <span class="v">#05080F</span>;  <span class="c">/* Connect */</span>
+  --lounge-dark: <span class="v">#141517</span>;
+  --crt-light-bg:<span class="v">#DFEAF3</span>;  <span class="c">/* Own &amp; Operate */</span>
+
+  <span class="c">/* Ink */</span>
+  --ink-light: <span class="v">#F2EFE9</span>;  --ink-dark: <span class="v">#121110</span>;
+  --ink-muted-dark: <span class="v">#A3ABB3</span>;  --ink-muted-light: <span class="v">#434C56</span>;
+
+  <span class="c">/* Slate ladder */</span>
+  --slate-900: <span class="v">#181A1D</span>;  --slate-800: <span class="v">#22252A</span>;
+  --slate-700: <span class="v">#2E333A</span>;  --slate-500: <span class="v">#68727D</span>;
+  --slate-300: <span class="v">#CBD4DC</span>;
+
+  <span class="c">/* Material tones (secondary) — ~5% only */</span>
+  --wood-lit: <span class="v">#9A7150</span>;  --wood-shadow: <span class="v">#78553A</span>;
+  --lamp-gold: <span class="v">#F5DFB0</span>;  --cream-deep: <span class="v">#EAE4D8</span>;
+
+  --font: <span class="v">"Outfit", sans-serif</span>;
+  --mono: <span class="v">"DM Mono", monospace</span>;
+}</pre>
+    </div>
+    <p style="font-family:var(--mono);font-size:12px;color:#7E9AB0;margin-top:14px">Tailwind / design tokens: tao DEFAULT #11AEED · ink #0974A3 · deep #0B82B5 · pale #5ED0FA · charcoal #121110 · cream #F2EFE9 · sky #E2F2FD · blueprint #092338 · vault #05080F</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>BOOSTAO — VISUAL IDENTITY · EXTRACTED FROM <a href="https://boostao.ca/" target="_blank" rel="noopener">BOOSTAO.CA</a> · 15 NOV 2026</span>
+    <span>QUÉBEC · FRANÇAIS &amp; ENGLISH · TAO'S WORKSHOP</span>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),timer=null;
+  function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2200);}
+  function copyText(t,msg){
+    function done(){show(msg||('Copied '+t));}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+    function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){show(t);}document.body.removeChild(ta);}
+  }
+  window.__copy=copyText;
+
+  /* ---------- data ---------- */
+  var groups=[
+    {title:'Tao Blue scale — the signal',items:[
+      {n:'Tao Blue',h:'#11AEED',v:'--tao-blue'},{n:'Tao Pale',h:'#5ED0FA',v:'--tao-blue-pale'},{n:'Tao Deep',h:'#0B82B5',v:'--tao-blue-deep'},{n:'Tao Ink',h:'#0974A3',v:'--tao-blue-ink'},{n:'Tao Hover',h:'#38BFF3',v:'CTA hover'},{n:'Blueprint Glow',h:'#7CE3FF',v:'on dark headers'}
+    ]},
+    {title:'Grounds & darks — the wider world',items:[
+      {n:'Daylight Sky',h:'#E2F2FD',v:'light ground'},{n:'Neon Vault',h:'#05080F',v:'darkest ground'},{n:'Sunlit',h:'#F2EFE9',v:'warm ground'},{n:'Blueprint',h:'#092338',v:'deep blue ground'},{n:'CRT Light',h:'#DFEAF3',v:'cool operations ground'},{n:'Lounge Dark',h:'#141517',v:'warm dark ground'}
+    ]},
+    {title:'Slate ladder & muted ink — the UI neutrals',items:[
+      {n:'Slate 900',h:'#181A1D',v:'--slate-900'},{n:'Slate 800',h:'#22252A',v:'--slate-800'},{n:'Slate 700',h:'#2E333A',v:'--slate-700'},{n:'Slate 500',h:'#68727D',v:'--slate-500'},{n:'Slate 300',h:'#CBD4DC',v:'--slate-300'},{n:'Muted on Dark',h:'#A3ABB3',v:'--ink-muted-dark'},{n:'Muted on Light',h:'#434C56',v:'--ink-muted-light'},{n:'Pure White',h:'#FFFFFF',v:'devices only'}
+    ]},
+    {title:'Material tones — secondary · wood & warmth, 5% max',items:[
+      {n:'Wood Lit',h:'#9A7150',v:'--wood-lit'},{n:'Wood Shadow',h:'#78553A',v:'--wood-shadow'},{n:'Lamp Gold',h:'#F5DFB0',v:'lamplight / brass'},{n:'Cream Deep',h:'#EAE4D8',v:'floor / shade'}
+    ]}
+  ];
+  var pairs=[
+    {fg:'#0974A3',bg:'#F2EFE9',label:'Tao Ink on Cream — the Daylight pairing',use:'One of the four pairings, at equal standing with the rest. Cream carries the warmth; Tao Ink carries the blue as readable text, links, and labels. Tao Blue #11AEED joins as shapes, Tao, and the primary action — never as the paragraph colour.'},
+    {fg:'#F2EFE9',bg:'#0B82B5',label:'Cream on Tao Deep — large text only',use:'Daylight, inverted: warm cream type on a working blue field. At 3.75 : 1 it fails AA for body text — reserve it for large headlines, banners, and covers, never paragraphs.'},
+    {fg:'#121110',bg:'#F2EFE9',label:'Charcoal on Cream',use:'Default body text. The workhorse pairing of the whole site.'},
+    {fg:'#121110',bg:'#E2F2FD',label:'Charcoal on Daylight Sky',use:'Daylight headlines and the default page ground.'},
+    {fg:'#F2EFE9',bg:'#092338',label:'Cream on Blueprint',use:'Blueprint pairing type. Warm white on deep blue — never pure white.'},
+    {fg:'#11AEED',bg:'#05080F',label:'Tao Blue on Neon Vault',use:'Signals, cabling, active states on dark. Tao Blue\u2019s home turf.'},
+    {fg:'#11AEED',bg:'#F2EFE9',label:'Tao Blue on Cream — text ✕',use:'Fine for shapes, Tao, and buttons (with Charcoal text). Fails as text — use Tao Ink instead.'}
+  ];
+
+  function lum(hex){var c=hex.replace('#','');var rgb=[0,2,4].map(function(i){var v=parseInt(c.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];}
+  function ratio(a,b){var l1=lum(a),l2=lum(b);var hi=Math.max(l1,l2),lo=Math.min(l1,l2);return ((hi+0.05)/(lo+0.05)).toFixed(2);}
+  function grade(r){r=parseFloat(r);return r>=7?'AAA':r>=4.5?'AA':'Fails AA for text';}
+
+  /* palette groups */
+  var pg=document.getElementById('paletteGroups');
+  groups.forEach(function(g){
+    var wrap=document.createElement('div');wrap.className='pal-group';
+    var h='<h3>'+g.title+'</h3><div class="pal-grid">';
+    g.items.forEach(function(it){h+='<button class="mini" data-hex="'+it.h+'" aria-label="Copy '+it.h+'"><div class="c" style="background:'+it.h+'"></div><div class="m"><b>'+it.n+'</b><span>'+it.h+'</span><i>'+it.v+'</i></div></button>';});
+    h+='</div>';wrap.innerHTML=h;pg.appendChild(wrap);
+  });
+  pg.addEventListener('click',function(e){var b=e.target.closest('.mini');if(b)copyText(b.getAttribute('data-hex'),b.getAttribute('data-hex')+' copied');});
+  document.querySelectorAll('.sig-chip').forEach(function(b){b.addEventListener('click',function(){copyText(b.getAttribute('data-sig'),b.getAttribute('data-sig')+' copied');});});
+
+  /* pairs */
+  var pr=document.getElementById('pairGrid');
+  pairs.forEach(function(p){
+    var r=ratio(p.fg,p.bg);
+    var d=document.createElement('div');d.className='pair';
+    d.innerHTML='<div class="demo" style="background:'+p.bg+';color:'+p.fg+';border:1px solid rgba(18,17,16,.15)"><b>'+p.label+'</b><span>'+p.fg+' on '+p.bg+'</span></div><p>'+p.use+'</p><p class="ratio" style="margin-top:8px">CONTRAST '+r+' : 1 · '+grade(r).toUpperCase()+'</p>';
+    pr.appendChild(d);
+  });
+
+
+  document.getElementById('copyCss').addEventListener('click',function(){
+    var txt=document.getElementById('cssBlock').innerText;
+    copyText(txt,'CSS variables copied — paste them into your project');
+  });
+})();
+</script>
+</body>
+</html>
