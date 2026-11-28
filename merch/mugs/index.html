@@ -30,7 +30,7 @@ header{background:var(--sky);border-bottom:2.5px solid var(--charcoal);padding:2
 .eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--tao-ink);display:flex;align-items:center;gap:10px;margin:24px 0 8px}
 .eyebrow::before{content:"";width:24px;height:2px;background:var(--tao-ink);display:inline-block}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
-.lede{max-width:740px;font-size:16.5px;color:#2b2f36;margin:0 0 20px}
+.lede{max-width:760px;font-size:16.5px;color:#2b2f36;margin:0 0 20px}
 .spec-pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{font-family:var(--mono);font-size:11.5px;background:#fff;border:1.5px solid var(--charcoal);border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:7px}
 .pill b{font-weight:500;color:var(--tao-ink)}
@@ -40,12 +40,14 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
 .fbtn{font-family:var(--font);font-weight:700;font-size:13.5px;padding:8px 15px;border-radius:999px;border:2px solid var(--charcoal);background:#fff;color:var(--charcoal);cursor:pointer}
 .fbtn.active{background:var(--tao)}
 .fbtn:hover:not(.active){background:var(--sky)}
+.overview-links{display:flex;gap:8px;flex-wrap:wrap}
 
 .grid{display:grid;grid-template-columns:1fr;gap:26px;margin-bottom:44px}
 @media(min-width:980px){.grid{grid-template-columns:1fr 1fr}}
 .card{background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .card-head{padding:18px 20px 14px;background:var(--sky);border-bottom:2px solid var(--charcoal);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.card-num{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tao-ink);margin:0 0 4px}
+.card-num{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tao-ink);margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.new-pill{background:var(--charcoal);color:var(--cream);font-size:9.5px;padding:2px 7px;border-radius:999px;letter-spacing:.09em}
 .card h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .card-sub{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .price-tag{text-align:right;flex:none}
@@ -97,8 +99,8 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
       <a class="btn btn-primary" href="https://www.4imprint.ca/product/C141681/Monaco-Ceramic-Mug-16-oz" target="_blank" rel="noopener">Open 4imprint #C141681 ↗</a>
     </div>
     <p class="eyebrow">Boostao Merch · Print-Ready Concepts</p>
-    <h1>Six Mugs for Tao's Workshop.</h1>
-    <p class="lede">Every option is built specifically for the <b>Monaco Ceramic Mug — 16 oz (#C141681)</b> in <b>Matte White / Gloss Sky Blue</b> at <b>48 Qty</b>, respecting 4imprint's exact 9.5&Prime; &times; 2.0&Prime; wrap geometry, max 2-colour spot-ink screen print rules, and zero-font-dependency outlined vector PDFs.</p>
+    <h1>Eleven Mugs for Tao's Workshop.</h1>
+    <p class="lede">Built specifically for the <b>Monaco Ceramic Mug — 16 oz (#C141681)</b> in <b>Matte White / Gloss Sky Blue</b> at <b>48 Qty</b>. Includes the original 6 studio concepts plus <b>5 new graphic-first 2-colour editions (Options 07–11)</b> where <b>Boostao</b> is the only text displayed.</p>
     <div class="spec-pills">
       <span class="pill"><b>SKU</b> #C141681 · Matte White / Gloss Sky Blue</span>
       <span class="pill"><b>QTY</b> 48 pcs ($7.79/ea base)</span>
@@ -112,11 +114,15 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
 <main class="wrap">
   <div class="toolbar">
     <div class="filters">
-      <button class="fbtn active" data-filter="all">All 6 Options</button>
+      <button class="fbtn active" data-filter="graphic">New Graphic-Only 2-Col (5)</button>
+      <button class="fbtn" data-filter="all">All 11 Options</button>
+      <button class="fbtn" data-filter="2">All 2-Colour · $543.28 (9)</button>
       <button class="fbtn" data-filter="1">1-Colour · $438.92 (2)</button>
-      <button class="fbtn" data-filter="2">2-Colour · $543.28 (4)</button>
     </div>
-    <a class="btn secondary" href="./web/all-6-options-overview.webp" target="_blank">View 6-Up Overview ↗</a>
+    <div class="overview-links">
+      <a class="btn secondary" href="./web/graphic-editions-overview.webp" target="_blank">5-Up Graphic Overview ↗</a>
+      <a class="btn secondary" href="./web/all-options-overview.webp" target="_blank">All 11 Overview ↗</a>
+    </div>
   </div>
 
   <div class="grid" id="cards"></div>
@@ -151,7 +157,47 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
 <script>
 const OPTIONS = [
   {
-    num:"01", slug:"01-daylight-classic", name:"Daylight Classic",
+    num:"07", slug:"07-signal-circuit", name:"Signal Circuit", graphic:true,
+    sub:"Graphic Edition · Connect Patch-Bay Matrix & Routed Traces · Brand Only",
+    pairing:"Pairing 01/02 · Connect Circuit", cols:2, total:"$543.28 CAD",
+    desc:"Inspired by Room 02 (Connect): a framed Steckerbrett patch-bay matrix on the back feeds non-overlapping Charcoal and Tao Blue circuit traces smoothly across the spine straight into Tao and the Boostao wordmark on the front. Zero secondary text.",
+    swatches:[["Black (Standard)","#121110"],["Process Blue (Tao Blue)","#0093D9"]],
+    note:"Imprint Location: Wrap (9.5\" x 2.0\", centered opposite handle). 2 spot colours: Black (Standard) for matrix frame, structural traces & Boostao wordmark, and Process Blue (closest match to PMS 2995 C / #11AEED) for Tao & active signal jumpers/traces. Zero overlapping colours. Tao's glasses are knocked out to Matte White ceramic. Vector PDF attached with all fonts outlined."
+  },
+  {
+    num:"08", slug:"08-laurentian-horizon", name:"Laurentian Horizon", graphic:true,
+    sub:"Graphic Edition · Québec Winter Peaks, Pines & Paper Glider · Brand Only",
+    pairing:"Pairing 03 · Québec Studio", cols:2, total:"$543.28 CAD",
+    desc:"Celebrates Boostao's Québec workshop roots purely through flat geometric linework: layered Laurentian peaks, sunlit Sky Blue facets, winter pines, flat clouds, and Nic's soaring paper glider gliding straight toward Tao + Boostao on the front.",
+    swatches:[["Blue (Blueprint Navy)","#092338"],["Imprint Color to Match Trim","#58A6E8"]],
+    note:"Imprint Location: Wrap (9.5\" x 2.0\", centered opposite handle). 2 spot colours: Blue (#041E42 dark navy) for mountain ridges, horizon datum, navy pines & Boostao wordmark, and Imprint Color to Match Trim (Gloss Sky Blue) for Tao, sun, clouds, paper glider & sunlit facets. Tao's glasses knocked out to Matte White ceramic. Vector PDF attached with all fonts outlined."
+  },
+  {
+    num:"09", slug:"09-blueprint-geometry", name:"Blueprint Geometry", graphic:true,
+    sub:"Graphic Edition · Wordless CAD Arcs, Protractor & Vernier Scale · Brand Only",
+    pairing:"Pairing 03 · Pure Blueprint", cols:2, total:"$543.28 CAD",
+    desc:"Dieter Rams meets Room 04 (Validate) with zero extra words: a bold Boostao wordmark inside Sky Blue CAD crop marks on the front, a rhythmic Vernier tick scale on the spine, and a monumental outline Tao framed by concentric drafting arcs on the back.",
+    swatches:[["Blue (Blueprint Navy)","#092338"],["Imprint Color to Match Trim","#58A6E8"]],
+    note:"Imprint Location: Wrap (9.5\" x 2.0\", centered opposite handle). 2 spot colours: Blue (#041E42 dark navy) for outline Tao, Boostao wordmark & major Vernier bars, and Imprint Color to Match Trim (Gloss Sky Blue) for concentric CAD arcs, crop marks & minor ticks. Zero overlapping colours. Vector PDF attached with all fonts outlined."
+  },
+  {
+    num:"10", slug:"10-tao-signal-bands", name:"Tao Signal Bands", graphic:true,
+    sub:"Graphic Edition · Full-Wrap Swiss Signal Ribbon & Optical Tao · Brand Only",
+    pairing:"Pairing 04 · Signal Ribbon", cols:2, total:"$543.28 CAD",
+    desc:"Bold Braun/Swiss industrial ceramics: a segmented full-wrap Tao Blue and Charcoal ribbon anchors Tao + Boostao on the front, twin optical pill rings on the spine, and an oversized Signal Charcoal Tao flanked by blue optical pulse arcs on the back.",
+    swatches:[["Black (Standard)","#121110"],["Process Blue (Tao Blue)","#0093D9"]],
+    note:"Imprint Location: Wrap (9.5\" x 2.0\", centered opposite handle). 2 spot colours: Black (Standard) for Boostao wordmark, back Signal Tao, left spine pill & lower hairline, and Process Blue (closest match to PMS 2995 C / #11AEED) for front Tao, segmented ribbon band, right spine pill & optical arcs. Tao's glasses knocked out to Matte White ceramic. Vector PDF attached with all fonts outlined."
+  },
+  {
+    num:"11", slug:"11-tao-optical-pattern", name:"Tao Optical Pattern", graphic:true,
+    sub:"Graphic Edition · Bespoke Swiss Tao & Pill-Lens Monogram Wrap · Brand Only",
+    pairing:"Pairing 02/04 · Studio Pattern", cols:2, total:"$543.28 CAD",
+    desc:"Turns Tao and his iconic vertical pill glasses into a bespoke 2-colour Swiss geometric pattern wrapping the back and spine — alternating solid blue Tao, outline Charcoal Tao, pill lenses, signal nodes, and '+' registration marks around a clean framed Boostao window.",
+    swatches:[["Black (Standard)","#121110"],["Process Blue (Tao Blue)","#0093D9"]],
+    note:"Imprint Location: Wrap (9.5\" x 2.0\", centered opposite handle). 2 spot colours: Black (Standard) for front frame, Boostao wordmark, outline Tao, pill-lens icons & '+' marks, and Process Blue (closest match to PMS 2995 C / #11AEED) for solid Tao icons & signal nodes. Zero overlapping colours. Vector PDF attached with all fonts outlined."
+  },
+  {
+    num:"01", slug:"01-daylight-classic", name:"Daylight Classic", graphic:false,
     sub:"Flagship Client Gift · Brand Guide Lockup + Workshop Credo",
     pairing:"Pairing 02 · Daylight", cols:2, total:"$543.28 CAD",
     desc:"Clean, timeless, and unmistakably Boostao. Pairs the official Tao Blue knockout mascot and Boostao wordmark on the front with Nic's signature 'One workbench. Every tool.' editorial statement on the back.",
@@ -159,7 +205,7 @@ const OPTIONS = [
     note:"Imprint Location: Wrap (9.5\" x 2.0\", centered opposite handle). 2 spot colours: Black (Standard) for dark text/rules, and Process Blue (closest match to PMS 2995 C / #11AEED) for Tao & blue accents. Tao's glasses are knocked out to show the Matte White mug exterior (no white ink). Vector PDF attached with all fonts outlined."
   },
   {
-    num:"02", slug:"02-tao-minimal", name:"Tao Minimal",
+    num:"02", slug:"02-tao-minimal", name:"Tao Minimal", graphic:false,
     sub:"Ultra-Clean Studio Edition · Oversized Tao + Swiss Colophon",
     pairing:"Pairing 04 · Signal / Minimal", cols:1, total:"$438.92 CAD",
     desc:"Gallery-minimal matte white & charcoal exterior that lets the Gloss Sky Blue interior burst out when you tilt the mug to drink. Saves $104.36 with 1 ink colour and zero registration risk.",
@@ -167,7 +213,7 @@ const OPTIONS = [
     note:"Imprint Location: Wrap (9.5\" x 2.0\", centered opposite handle). 1 spot colour: Black (Standard). Tao's glasses are knocked out to show the Matte White ceramic exterior (no white ink). Vector PDF attached with all fonts outlined."
   },
   {
-    num:"03", slug:"03-validate-blueprint", name:"Validate Blueprint",
+    num:"03", slug:"03-validate-blueprint", name:"Validate Blueprint", graphic:false,
     sub:"CAD Engineering Wrap · Dimensioned Tao + 5-Room Scale + Human Seal",
     pairing:"Pairing 03 · Blueprint", cols:2, total:"$543.28 CAD",
     desc:"Inspired directly by Room 04 (Validate) on Nic's website: Blueprint outline Tao with CAD dimension callouts, a 5-room calibration ruler along the spine, and an architectural title block reading 'Built at the bench. Checked by a human.'",
@@ -175,7 +221,7 @@ const OPTIONS = [
     note:"Imprint Location: Wrap (9.5\" x 2.0\", centered opposite handle). 2 spot colours: Blue (#041E42 dark navy) for outline Tao, frame & dark text, and Imprint Color to Match Trim (Gloss Sky Blue) for CAD dimension lines, ruler ticks & verification seal. Vector PDF attached with all fonts outlined."
   },
   {
-    num:"04", slug:"04-five-rooms-panorama", name:"Five Rooms Panorama",
+    num:"04", slug:"04-five-rooms-panorama", name:"Five Rooms Panorama", graphic:false,
     sub:"Full 9.5\" Illustrated Story · All 5 Website Rooms on a Live Signal Bus",
     pairing:"Full Workshop · Rooms 01–05", cols:2, total:"$543.28 CAD",
     desc:"Celebrates the entire workshop journey Nic built: Québec pines & portal (01), Enigma rotors (02), 90° try-square bench (03), inspection loupe (04), and Sovereign CRT waveform (05) wired straight into Tao.",
@@ -183,7 +229,7 @@ const OPTIONS = [
     note:"Imprint Location: Wrap (9.5\" x 2.0\", centered opposite handle). 2 spot colours: Black (Standard) for architectural icons & dark text, and Process Blue (closest match to PMS 2995 C / #11AEED) for Tao & continuous horizontal signal bus. No overlapping colours. Vector PDF attached with all fonts outlined."
   },
   {
-    num:"05", slug:"05-sky-monochrome", name:"Sky Rim Monochrome",
+    num:"05", slug:"05-sky-monochrome", name:"Sky Rim Monochrome", graphic:false,
     sub:"Tone-on-Tone Ceramic · Matches Gloss Sky Blue Interior Seamlessly",
     pairing:"Pairing 04 · Signal Monochrome", cols:1, total:"$438.92 CAD",
     desc:"Uses 4imprint's free 'Imprint Color to Match Trim' ink so the Swiss-framed Boostao crest and bold '100% yours. Zero lock-in.' typography match the Gloss Sky Blue interior seamlessly. Budget-smart 1-colour print.",
@@ -191,7 +237,7 @@ const OPTIONS = [
     note:"Imprint Location: Wrap (9.5\" x 2.0\", centered opposite handle). 1 spot colour: Imprint Color to Match Trim (matching the Gloss Sky Blue interior glaze). Tao's glasses are knocked out to show Matte White ceramic (no white ink). Vector PDF attached with all fonts outlined."
   },
   {
-    num:"06", slug:"06-workshop-spec", name:"Workshop Spec Sheet",
+    num:"06", slug:"06-workshop-spec", name:"Workshop Spec Sheet", graphic:false,
     sub:"The Actuary's Mug · Live Boostao UI Fuel Card + 0% Black Boxes",
     pairing:"Pairing 01/02 · Telemetry UI", cols:2, total:"$543.28 CAD",
     desc:"Playful, technical, and 100% true to Bruno, François, and Nicolas: pairs a live workshop badge & 'ACTUARIES → ARCHITECTS' lockup on the front with a Boostao UI Fuel Spec table (0% Black Boxes · Actuary Audited) on the back.",
@@ -209,16 +255,21 @@ function showToast(msg){
   tTimer = setTimeout(()=>toast.classList.remove("show"), 2400);
 }
 
-function render(filter="all"){
+function render(filter="graphic"){
   const wrap = document.getElementById("cards");
   wrap.innerHTML = "";
-  OPTIONS.filter(o => filter==="all" || String(o.cols)===filter).forEach(o => {
+  const list = OPTIONS.filter(o => {
+    if (filter === "graphic") return o.graphic;
+    if (filter === "all") return true;
+    return String(o.cols) === filter;
+  });
+  list.forEach(o => {
     const el = document.createElement("article");
     el.className = "card";
     el.innerHTML = `
       <div class="card-head">
         <div>
-          <p class="card-num">OPTION ${o.num} · ${o.pairing}</p>
+          <p class="card-num">OPTION ${o.num} · ${o.pairing}${o.graphic ? ' <span class="new-pill">NEW · BRAND ONLY</span>' : ''}</p>
           <h2>${o.name}</h2>
           <p class="card-sub">${o.sub}</p>
         </div>
@@ -272,7 +323,7 @@ document.querySelectorAll(".fbtn").forEach(b => {
   });
 });
 
-render();
+render("graphic");
 </script>
 </body>
 </html>

@@ -372,6 +372,282 @@ def build_option_06() -> str:
     return svg_wrap(body, "Option 06 — Workshop Spec Sheet (2-Color Wrap)")
 
 
+def build_option_07() -> str:
+    """Option 07 — Signal Circuit: Connect-room orthogonal circuit traces & Steckerbrett matrix. Only text: Boostao."""
+    matrix_cols = [42, 92, 142, 192]
+    matrix_rows = [36, 72, 108]
+    blue_nodes = {(0, 0), (1, 1), (2, 1), (3, 0), (3, 2), (1, 2), (2, 0)}
+    matrix_svg = []
+    # Structural Charcoal connectors ending cleanly at the r=5.5 node ring boundaries (hollow rings stay crisp!)
+    matrix_svg.append(
+        f'<path d="M47.5 72 L76 72 M47.5 108 L76 108 M158 108 L178 108 '
+        f'M42 77.5 L42 102.5 M97.5 36 L128 36" '
+        f'fill="none" stroke="{CHARCOAL}" stroke-width="2.0" stroke-linecap="round"/>'
+    )
+    # Bold Tao Blue routed signal jumpers across the Steckerbrett
+    matrix_svg.append(
+        f'<path d="M42 36 L68 36 L92 60 L92 72 L142 72 L166 48 L192 36 '
+        f'M92 72 L92 108 '
+        f'M142 72 L166 96 L192 108" '
+        f'fill="none" stroke="{TAO_BLUE}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+    for ci, x in enumerate(matrix_cols):
+        for ri, y in enumerate(matrix_rows):
+            if (ci, ri) in blue_nodes:
+                matrix_svg.append(f'<circle cx="{x}" cy="{y}" r="5.5" fill="{TAO_BLUE}"/>')
+            else:
+                matrix_svg.append(f'<circle cx="{x}" cy="{y}" r="5.5" fill="none" stroke="{CHARCOAL}" stroke-width="2.2"/>')
+
+    body = f'''
+  <!-- BACK PANEL (Handle-on-Left / Steckerbrett Modular Patch Matrix) -->
+  <g id="left-matrix">
+    <rect x="20" y="16" width="194" height="112" rx="12" fill="none" stroke="{CHARCOAL}" stroke-width="2.2"/>
+    {''.join(matrix_svg)}
+  </g>
+
+  <!-- SPINE CONDUITS (Opposite Handle / 100% Non-Overlapping Parallel PCB Lanes Flowing into Front) -->
+  <g id="spine-traces" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Upper Charcoal lane (cleanly above blue lane) -->
+    <path d="M294 34 L388 34 L408 50 L432 50" stroke="{CHARCOAL}" stroke-width="2.0"/>
+    <!-- Top Blue live trace -->
+    <path d="M214 36 L268 36 L292 60 L432 60" stroke="{TAO_BLUE}" stroke-width="2.4"/>
+    <!-- Mid Charcoal structural trace (stays cleanly in middle corridor) -->
+    <path d="M214 72 L272 72 L292 84 L384 84 L402 72 L432 72" stroke="{CHARCOAL}" stroke-width="2.2"/>
+    <!-- Lower Blue signal trace (stays cleanly in lower corridor — zero overlap with Charcoal!) -->
+    <path d="M214 108 L354 108 L378 96 L432 96" stroke="{TAO_BLUE}" stroke-width="2.4"/>
+    <!-- Crisp terminal pads along spine -->
+    <circle cx="294" cy="34" r="3.8" fill="{CHARCOAL}" stroke="none"/>
+    <circle cx="268" cy="36" r="4.0" fill="{TAO_BLUE}" stroke="none"/>
+    <circle cx="388" cy="34" r="3.8" fill="none" stroke="{CHARCOAL}" stroke-width="2.0"/>
+    <circle cx="354" cy="108" r="4.0" fill="{TAO_BLUE}" stroke="none"/>
+    <circle cx="384" cy="84" r="3.8" fill="{CHARCOAL}" stroke="none"/>
+  </g>
+
+  <!-- FRONT PANEL (Handle-on-Right / Clean Iconic Tao + Boostao Only) -->
+  <g id="right-panel">
+    {tao_solid(476, 72, 68, TAO_BLUE)}
+    <text x="524" y="84" font-family="Outfit" font-weight="800" font-size="37" letter-spacing="-1.0" fill="{CHARCOAL}">Boostao</text>
+    <line x1="526" y1="99" x2="646" y2="99" stroke="{TAO_BLUE}" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="654" cy="99" r="3.6" fill="{TAO_BLUE}"/>
+  </g>
+'''
+    return svg_wrap(body, "Option 07 — Signal Circuit (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def build_option_08() -> str:
+    """Option 08 — Laurentian Horizon: Québec winter mountains, pines, clouds & paper glider. Only text: Boostao."""
+    body = f'''
+  <!-- CONTINUOUS HORIZON DATUM LINE -->
+  <line x1="20" y1="118" x2="664" y2="118" stroke="{BLUEPRINT}" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- BACK & SPINE PANORAMIC QUÉBEC LAURENTIAN LANDSCAPE (Clean 2-Color Registration Separation) -->
+  <g id="laurentian-landscape" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Crisp winter sun ring in Sky Blue -->
+    <circle cx="256" cy="32" r="12.5" fill="none" stroke="{TRIM_SKY}" stroke-width="2.2"/>
+    <circle cx="256" cy="32" r="4.8" fill="{TRIM_SKY}"/>
+
+    <!-- Flat geometric clear-sky clouds (Sky Blue, cleanly above peaks & trail) -->
+    <path d="M34 32 L76 32 A6 6 0 0 0 76 20 L69 20 A9 9 0 0 0 52 20 L46 20 A6 6 0 0 0 34 32 Z" fill="none" stroke="{TRIM_SKY}" stroke-width="2.0"/>
+    <path d="M312 32 L350 32 A5.5 5.5 0 0 0 350 21 L342 21 A8 8 0 0 0 327 21 L322 21 A5.5 5.5 0 0 0 312 32 Z" fill="none" stroke="{TRIM_SKY}" stroke-width="2.0"/>
+
+    <!-- Soaring paper glider Easter egg (Room 03 window!) flying cleanly toward Tao -->
+    <path d="M388 34 L424 25 L405 46 L400 38 Z M424 25 L400 38" fill="none" stroke="{TRIM_SKY}" stroke-width="2.0"/>
+    <path d="M346 50 Q366 47 381 40" fill="none" stroke="{TRIM_SKY}" stroke-width="1.6" stroke-dasharray="4 4"/>
+
+    <!-- Layered Laurentian mountain peaks (clean valleys for pines, zero blue-over-navy stroke collisions!) -->
+    <!-- Left peak -->
+    <path d="M48 118 L86 52 L118 118" fill="none" stroke="{BLUEPRINT}" stroke-width="2.2"/>
+    <path d="M86 59 L97 112" fill="none" stroke="{TRIM_SKY}" stroke-width="1.9"/>
+
+    <!-- Hero central peak -->
+    <path d="M122 118 L172 30 L226 118" fill="none" stroke="{BLUEPRINT}" stroke-width="2.4"/>
+    <path d="M172 38 L188 112 M182 62 L208 112" fill="none" stroke="{TRIM_SKY}" stroke-width="2.0"/>
+
+    <!-- Spine rolling ridges -->
+    <path d="M236 118 L272 62 L322 118" fill="none" stroke="{BLUEPRINT}" stroke-width="2.2"/>
+    <path d="M272 70 L294 112" fill="none" stroke="{TRIM_SKY}" stroke-width="1.8"/>
+    <path d="M312 106 L348 78 L392 118" fill="none" stroke="{BLUEPRINT}" stroke-width="2.0"/>
+
+    <!-- Minimalist Québec winter pines placed cleanly in open pockets -->
+    <!-- Pine 1 (far left, Navy) -->
+    <path d="M32 118 L32 107 M22 107 L32 90 L42 107 Z M25 94 L32 80 L39 94 Z" fill="none" stroke="{BLUEPRINT}" stroke-width="2.0"/>
+    <!-- Pine 2 (valley between hero & spine peaks, Sky Blue) -->
+    <path d="M231 118 L231 108 M222 108 L231 93 L240 108 Z M224 96 L231 84 L238 96 Z" fill="none" stroke="{TRIM_SKY}" stroke-width="2.0"/>
+    <!-- Pine 3 (small Sky Blue pine under ridge) -->
+    <path d="M348 118 L348 109 M339 109 L348 95 L357 109 Z" fill="none" stroke="{TRIM_SKY}" stroke-width="2.0"/>
+    <!-- Pine 4 (approaching front studio, Navy) -->
+    <path d="M412 118 L412 105 M401 105 L412 86 L423 105 Z M404 91 L412 76 L420 91 Z" fill="none" stroke="{BLUEPRINT}" stroke-width="2.0"/>
+  </g>
+
+  <!-- FRONT PANEL (Handle-on-Right / Clean Sky Tao + Navy Boostao over Horizon) -->
+  <g id="right-panel">
+    {tao_solid(476, 68, 66, TRIM_SKY)}
+    <text x="524" y="80" font-family="Outfit" font-weight="800" font-size="37" letter-spacing="-1.0" fill="{BLUEPRINT}">Boostao</text>
+    <line x1="444" y1="127" x2="664" y2="127" stroke="{TRIM_SKY}" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+'''
+    return svg_wrap(body, "Option 08 — Laurentian Horizon (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def build_option_09() -> str:
+    """Option 09 — Blueprint Geometry: Wordless CAD construction arcs, protractor & Vernier ticks. Only text: Boostao."""
+    # Spine vertical Vernier scale with clean 3pt gaps around major Navy bars (zero blue-over-navy overlap!)
+    vernier = []
+    major_ys = [22 + i * 8.3 for i in range(13) if i % 4 == 0]
+    # Vertical Sky Blue spine segments cleanly interrupted around major Navy bars
+    seg_starts = [16.0] + [y + 3.2 for y in major_ys]
+    seg_ends = [y - 3.2 for y in major_ys] + [128.0]
+    for y0, y1 in zip(seg_starts, seg_ends):
+        if y1 > y0:
+            vernier.append(f'<line x1="342" y1="{y0:.1f}" x2="342" y2="{y1:.1f}" stroke="{TRIM_SKY}" stroke-width="1.5"/>')
+    for i in range(13):
+        y = 22 + i * 8.3
+        if i % 4 == 0:
+            vernier.append(f'<line x1="322" y1="{y:.1f}" x2="362" y2="{y:.1f}" stroke="{BLUEPRINT}" stroke-width="2.0"/>')
+            vernier.append(f'<circle cx="313" cy="{y:.1f}" r="2.6" fill="{TRIM_SKY}"/>')
+        elif i % 2 == 0:
+            vernier.append(f'<line x1="330" y1="{y:.1f}" x2="354" y2="{y:.1f}" stroke="{TRIM_SKY}" stroke-width="1.6"/>')
+        else:
+            vernier.append(f'<line x1="336" y1="{y:.1f}" x2="348" y2="{y:.1f}" stroke="{TRIM_SKY}" stroke-width="1.4"/>')
+
+    body = f'''
+  <!-- BACK PANEL (Handle-on-Left / Monumental CAD-Constructed Outline Tao, Zero Text) -->
+  <g id="left-cad-tao">
+    <path d="M28 28 L28 16 L40 16 M232 28 L232 16 L220 16 M28 116 L28 128 L40 128 M232 116 L232 128 L220 128" fill="none" stroke="{TRIM_SKY}" stroke-width="1.8" stroke-linecap="square"/>
+    <circle cx="130" cy="72" r="54" fill="none" stroke="{TRIM_SKY}" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <path d="M130 10 A62 62 0 0 1 192 72" fill="none" stroke="{TRIM_SKY}" stroke-width="1.8"/>
+    <path d="M68 72 A62 62 0 0 0 130 134" fill="none" stroke="{TRIM_SKY}" stroke-width="1.8"/>
+    <line x1="42" y1="72" x2="62" y2="72" stroke="{TRIM_SKY}" stroke-width="1.5"/>
+    <line x1="198" y1="72" x2="218" y2="72" stroke="{TRIM_SKY}" stroke-width="1.5"/>
+    <line x1="130" y1="15" x2="130" y2="26" stroke="{TRIM_SKY}" stroke-width="1.5"/>
+    <line x1="130" y1="118" x2="130" y2="129" stroke="{TRIM_SKY}" stroke-width="1.5"/>
+    <circle cx="192" cy="72" r="3.4" fill="{BLUEPRINT}"/>
+    <circle cx="68" cy="72" r="3.4" fill="{BLUEPRINT}"/>
+    <circle cx="130" cy="10" r="3.2" fill="{TRIM_SKY}"/>
+    <circle cx="130" cy="134" r="3.2" fill="{TRIM_SKY}"/>
+    {tao_outline(130, 72, 90, BLUEPRINT, body_sw=0.95, glass_sw=1.75)}
+  </g>
+
+  <!-- SPINE (Opposite Handle / Pure Graphic Vernier Calibration Rhythm) -->
+  <g id="spine-vernier">
+    {''.join(vernier)}
+  </g>
+
+  <!-- FRONT PANEL (Handle-on-Right / Framed Architectural Wordmark Only) -->
+  <g id="right-panel">
+    <path d="M446 34 L446 22 L458 22 M662 34 L662 22 L650 22 M446 110 L446 122 L458 122 M662 110 L662 122 L650 122" fill="none" stroke="{TRIM_SKY}" stroke-width="1.8" stroke-linecap="square"/>
+    <line x1="466" y1="36" x2="642" y2="36" stroke="{TRIM_SKY}" stroke-width="1.6"/>
+    <circle cx="466" cy="36" r="3.0" fill="{TRIM_SKY}"/>
+    <circle cx="642" cy="36" r="3.0" fill="{TRIM_SKY}"/>
+    <text x="554" y="86" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="44" letter-spacing="-1.2" fill="{BLUEPRINT}">Boostao</text>
+    <line x1="466" y1="108" x2="548" y2="108" stroke="{TRIM_SKY}" stroke-width="1.6"/>
+    <line x1="560" y1="108" x2="642" y2="108" stroke="{TRIM_SKY}" stroke-width="1.6"/>
+    <line x1="466" y1="103" x2="466" y2="113" stroke="{TRIM_SKY}" stroke-width="1.6"/>
+    <line x1="554" y1="104" x2="554" y2="112" stroke="{BLUEPRINT}" stroke-width="2.0"/>
+    <line x1="642" y1="103" x2="642" y2="113" stroke="{TRIM_SKY}" stroke-width="1.6"/>
+  </g>
+'''
+    return svg_wrap(body, "Option 09 — Blueprint Geometry (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def build_option_10() -> str:
+    """Option 10 — Tao Signal Bands: Full-wrap Swiss graphic bands + optical-bracketed Tao. Only text: Boostao."""
+    # Charcoal (#121110) + Process Blue (#0093D9)
+    # Inspired by Braun / Swiss graphic ceramics & Brand Guide's Four-Bars proportion ribbon!
+    body = f'''
+  <!-- CONTINUOUS FULL-WRAP SWISS SIGNAL BANDS (Lower register, crisp separation between blue & charcoal!) -->
+  <g id="signal-bands">
+    <!-- Bold segmented Tao Blue architectural ribbon -->
+    <rect x="18" y="108" width="212" height="11" rx="5.5" fill="{TAO_BLUE}"/>
+    <rect x="242" y="108" width="128" height="11" rx="5.5" fill="{TAO_BLUE}"/>
+    <rect x="382" y="108" width="44" height="11" rx="5.5" fill="{TAO_BLUE}"/>
+    <rect x="438" y="108" width="228" height="11" rx="5.5" fill="{TAO_BLUE}"/>
+    <!-- Crisp Charcoal structural underline separated cleanly by 5pt white gap -->
+    <rect x="18" y="125" width="648" height="4.2" rx="2.1" fill="{CHARCOAL}"/>
+  </g>
+
+  <!-- BACK PANEL (Handle-on-Left / Iconic Signal Charcoal Tao Flanked by Optical Pill-Arc Echoes) -->
+  <g id="left-optical-tao">
+    <!-- Left & Right concentric optical brackets echoing Tao's pill glasses (Tao Blue) -->
+    <path d="M74 26 A34 34 0 0 0 74 88" fill="none" stroke="{TAO_BLUE}" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M56 18 A44 44 0 0 0 56 96" fill="none" stroke="{TAO_BLUE}" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M186 26 A34 34 0 0 1 186 88" fill="none" stroke="{TAO_BLUE}" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M204 18 A44 44 0 0 1 204 96" fill="none" stroke="{TAO_BLUE}" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Hero Signal Charcoal Tao -->
+    {tao_solid(130, 57, 82, CHARCOAL)}
+  </g>
+
+  <!-- SPINE (Opposite Handle / Minimal Twin Optical Pill Motif Echoing Tao's Glasses) -->
+  <g id="spine-pills">
+    <rect x="319" y="34" width="18" height="46" rx="9" fill="none" stroke="{CHARCOAL}" stroke-width="2.4"/>
+    <rect x="347" y="34" width="18" height="46" rx="9" fill="none" stroke="{TAO_BLUE}" stroke-width="2.4"/>
+  </g>
+
+  <!-- FRONT PANEL (Handle-on-Right / Pure Tao Blue Tao + Bold Charcoal Boostao) -->
+  <g id="right-panel">
+    {tao_solid(476, 58, 62, TAO_BLUE)}
+    <text x="522" y="71" font-family="Outfit" font-weight="800" font-size="38" letter-spacing="-1.0" fill="{CHARCOAL}">Boostao</text>
+  </g>
+'''
+    return svg_wrap(body, "Option 10 — Tao Signal Bands (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def build_option_11() -> str:
+    """Option 11 — Tao Optical Pattern: Bespoke 2-color Swiss icon monogram wrap + framed Boostao window."""
+    # Charcoal (#121110) + Process Blue (#0093D9)
+    # 3 crisp rows x 8 airy columns spanning Back & Spine (x=34..404), alternating official mini Tao,
+    # outline Tao, Tao's pill-lens rings, geometric '+' registration marks, and live signal dots!
+    pattern_svg = []
+    cols = [42, 92, 142, 192, 242, 292, 342, 392]
+    rows = [32, 72, 112]
+    # Deliberate rhythmic Swiss sequence (0=solid blue Tao, 1=charcoal pill pair, 2=outline charcoal Tao, 3=blue signal dot/ring, 4=charcoal plus)
+    grid_codes = [
+        [0, 4, 1, 3, 2, 4, 0, 3],
+        [3, 2, 4, 0, 1, 3, 2, 4],
+        [1, 3, 0, 4, 3, 2, 1, 0],
+    ]
+    for ri, y in enumerate(rows):
+        for ci, x in enumerate(cols):
+            code = grid_codes[ri][ci]
+            if code == 0:
+                pattern_svg.append(tao_solid(x, y, 26, TAO_BLUE))
+            elif code == 1:
+                # Minimal twin pill glasses icon (Charcoal)
+                pattern_svg.append(
+                    f'<rect x="{x-9.5}" y="{y-8.5}" width="7.2" height="17" rx="3.6" fill="none" stroke="{CHARCOAL}" stroke-width="2.0"/>'
+                    f'<rect x="{x+2.3}" y="{y-8.5}" width="7.2" height="17" rx="3.6" fill="none" stroke="{CHARCOAL}" stroke-width="2.0"/>'
+                )
+            elif code == 2:
+                pattern_svg.append(tao_outline(x, y, 26, CHARCOAL, body_sw=1.35, glass_sw=2.0))
+            elif code == 3:
+                # Blue live signal node (ring + dot)
+                pattern_svg.append(
+                    f'<circle cx="{x}" cy="{y}" r="8.5" fill="none" stroke="{TAO_BLUE}" stroke-width="2.0"/>'
+                    f'<circle cx="{x}" cy="{y}" r="3.4" fill="{TAO_BLUE}"/>'
+                )
+            else:
+                # Crisp architectural '+' registration mark (Charcoal)
+                pattern_svg.append(
+                    f'<line x1="{x-7}" y1="{y}" x2="{x+7}" y2="{y}" stroke="{CHARCOAL}" stroke-width="2.2" stroke-linecap="round"/>'
+                    f'<line x1="{x}" y1="{y-7}" x2="{x}" y2="{y+7}" stroke="{CHARCOAL}" stroke-width="2.2" stroke-linecap="round"/>'
+                )
+
+    body = f'''
+  <!-- BACK & SPINE (Handle-on-Left through Spine / Bespoke Boostao Swiss Geometric Pattern) -->
+  <g id="optical-pattern">
+    {''.join(pattern_svg)}
+  </g>
+
+  <!-- FRONT PANEL (Handle-on-Right / Clean Framed Stadium Window with Tao + Boostao Only) -->
+  <g id="right-panel">
+    <rect x="436" y="24" width="228" height="96" rx="18" fill="none" stroke="{CHARCOAL}" stroke-width="2.4"/>
+    {tao_solid(478, 72, 56, TAO_BLUE)}
+    <text x="517" y="83" font-family="Outfit" font-weight="800" font-size="34" letter-spacing="-0.9" fill="{CHARCOAL}">Boostao</text>
+  </g>
+'''
+    return svg_wrap(body, "Option 11 — Tao Optical Pattern (2-Color Graphic Wrap, Brand Text Only)")
+
+
 OPTIONS_META = [
     {
         "num": "01", "slug": "01-daylight-classic", "builder": build_option_01,
@@ -417,7 +693,47 @@ OPTIONS_META = [
         "num": "06", "slug": "06-workshop-spec", "builder": build_option_06,
         "name": "Workshop Spec Sheet",
         "subtitle": "The Actuary's Mug · Live Boostao UI Fuel Card + 0% Black Boxes",
-        "pairing": "Pairing 01/02 · Telemetry UI", "colors_count": 2,
+        "pairing": "Pairing 01/02 · Telemetry UI", "colors_count": 2, "graphic_only": False,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Black (Standard)", "#121110"), ("Process Blue (Tao Blue)", "#0093D9")],
+    },
+    {
+        "num": "07", "slug": "07-signal-circuit", "builder": build_option_07,
+        "name": "Signal Circuit",
+        "subtitle": "Graphic Edition · Connect Patch-Bay Matrix & Routed Traces · Brand Only",
+        "pairing": "Pairing 01/02 · Connect Circuit", "colors_count": 2, "graphic_only": True,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Black (Standard)", "#121110"), ("Process Blue (Tao Blue)", "#0093D9")],
+    },
+    {
+        "num": "08", "slug": "08-laurentian-horizon", "builder": build_option_08,
+        "name": "Laurentian Horizon",
+        "subtitle": "Graphic Edition · Québec Winter Peaks, Pines & Paper Glider · Brand Only",
+        "pairing": "Pairing 03 · Québec Studio", "colors_count": 2, "graphic_only": True,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "09", "slug": "09-blueprint-geometry", "builder": build_option_09,
+        "name": "Blueprint Geometry",
+        "subtitle": "Graphic Edition · Wordless CAD Arcs, Protractor & Vernier Scale · Brand Only",
+        "pairing": "Pairing 03 · Pure Blueprint", "colors_count": 2, "graphic_only": True,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "10", "slug": "10-tao-signal-bands", "builder": build_option_10,
+        "name": "Tao Signal Bands",
+        "subtitle": "Graphic Edition · Full-Wrap Swiss Signal Ribbon & Optical Tao · Brand Only",
+        "pairing": "Pairing 04 · Signal Ribbon", "colors_count": 2, "graphic_only": True,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Black (Standard)", "#121110"), ("Process Blue (Tao Blue)", "#0093D9")],
+    },
+    {
+        "num": "11", "slug": "11-tao-optical-pattern", "builder": build_option_11,
+        "name": "Tao Optical Pattern",
+        "subtitle": "Graphic Edition · Bespoke Swiss Tao & Pill-Lens Monogram Wrap · Brand Only",
+        "pairing": "Pairing 02/04 · Studio Pattern", "colors_count": 2, "graphic_only": True,
         "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
         "swatches": [("Black (Standard)", "#121110"), ("Process Blue (Tao Blue)", "#0093D9")],
     },
@@ -581,8 +897,21 @@ def build_presentation_card(meta: dict, front_img: Image.Image, back_img: Image.
     return card
 
 
-def build_overview_grid(cards_front: list[tuple[dict, Image.Image]]) -> Image.Image:
-    W, H = 2100, 1520
+def build_overview_grid(
+    cards_front: list[tuple[dict, Image.Image]],
+    title: str = "Eleven Print-Ready Mug Concepts",
+    subtitle: str = "Matte White Exterior / Gloss Sky Blue Interior  ·  48 Qty  ·  1-Colour ($438.92) & 2-Colour ($543.28) Wrap Options",
+    cols: int = 4,
+) -> Image.Image:
+    n = len(cards_front)
+    rows = math.ceil(n / cols)
+    PAD_X, PAD_Y, GAP_X, GAP_Y = 56, 34, 28, 28
+    HDR = 154
+    CW = 560 if cols == 4 else 640
+    CH = 580 if cols == 4 else 640
+    W = 2 * PAD_X + cols * CW + (cols - 1) * GAP_X
+    H = HDR + 2 * PAD_Y + rows * CH + (rows - 1) * GAP_Y
+
     BG_SKY = (226, 242, 253)
     CREAM = (242, 239, 233)
     CHARCOAL = (18, 17, 16)
@@ -595,49 +924,52 @@ def build_overview_grid(cards_front: list[tuple[dict, Image.Image]]) -> Image.Im
     f_eye = load_font("DMMono-Medium.ttf", 20)
     f_h1 = load_font("Outfit-ExtraBold.ttf", 48)
     f_sub = load_font("Outfit-Medium.ttf", 22)
-    f_card_t = load_font("Outfit-ExtraBold.ttf", 28)
-    f_mono = load_font("DMMono-Medium.ttf", 16)
-    f_sm = load_font("DMMono-Regular.ttf", 15)
+    f_card_t = load_font("Outfit-ExtraBold.ttf", 26 if cols == 4 else 28)
+    f_mono = load_font("DMMono-Medium.ttf", 15 if cols == 4 else 16)
+    f_sm = load_font("DMMono-Regular.ttf", 14 if cols == 4 else 15)
 
-    HDR = 154
     draw.rectangle([0, 0, W, HDR], fill=BG_SKY)
     draw.line([(0, HDR), (W, HDR)], fill=CHARCOAL, width=3)
     draw.rectangle([56, 34, 88, 38], fill=TAO_INK)
     draw.text((100, 24), "BOOSTAO MERCH  ·  4IMPRINT #C141681 MONACO CERAMIC MUG (16 OZ)", font=f_eye, fill=TAO_INK)
-    draw.text((56, 56), "Six Print-Ready Mug Concepts", font=f_h1, fill=CHARCOAL)
-    draw.text((56, 112), "Matte White Exterior / Gloss Sky Blue Interior  ·  48 Qty  ·  1-Colour ($438.92) & 2-Colour ($543.28) Wrap Options", font=f_sub, fill=MUTED)
-
-    COLS, ROWS = 3, 2
-    PAD_X, PAD_Y, GAP_X, GAP_Y = 56, 34, 30, 30
-    CW = (W - 2 * PAD_X - (COLS - 1) * GAP_X) // COLS
-    CH = (H - HDR - 2 * PAD_Y - (ROWS - 1) * GAP_Y) // ROWS
+    draw.text((56, 56), title, font=f_h1, fill=CHARCOAL)
+    draw.text((56, 112), subtitle, font=f_sub, fill=MUTED)
 
     for idx, (meta, front_im) in enumerate(cards_front):
-        r, c = idx // COLS, idx % COLS
-        x = PAD_X + c * (CW + GAP_X)
+        r, c = idx // cols, idx % cols
+        # Center the last row nicely if it has fewer items than cols
+        row_items = min(cols, n - r * cols)
+        row_offset = ((cols - row_items) * (CW + GAP_X)) // 2
+        x = PAD_X + row_offset + c * (CW + GAP_X)
         y = HDR + PAD_Y + r * (CH + GAP_Y)
         draw.rounded_rectangle([x, y, x + CW, y + CH], radius=16, fill=(255, 255, 255), outline=CHARCOAL, width=3)
-        stage_h = CH - 134
+        stage_h = CH - 130
         draw.rounded_rectangle([x + 12, y + 12, x + CW - 12, y + stage_h], radius=12, fill=STUDIO_BG)
         cropped = front_im.crop((60, 130, 964, 865))
-        scale = min((CW - 40) / cropped.width, (stage_h - 20) / cropped.height)
+        scale = min((CW - 36) / cropped.width, (stage_h - 18) / cropped.height)
         nw, nh = int(cropped.width * scale), int(cropped.height * scale)
         grid.paste(cropped.resize((nw, nh), Image.Resampling.LANCZOS), (x + (CW - nw) // 2, y + 12 + (stage_h - 12 - nh) // 2))
-        draw.rounded_rectangle([x + 24, y + 24, x + 132, y + 54], radius=15, fill=(255, 255, 255), outline=CHARCOAL, width=2)
-        draw.text((x + 38, y + 29), f"OPT {meta['num']}", font=f_mono, fill=CHARCOAL)
-        c_tag = "1-COL · $439" if meta["colors_count"] == 1 else "2-COL · $543"
-        c_bg = (17, 174, 237) if meta["colors_count"] == 1 else CREAM
-        draw.rounded_rectangle([x + CW - 166, y + 24, x + CW - 24, y + 54], radius=15, fill=c_bg, outline=CHARCOAL, width=2)
-        draw.text((x + CW - 152, y + 29), c_tag, font=f_mono, fill=CHARCOAL)
-        by = y + stage_h + 14
-        draw.text((x + 22, by), meta["name"], font=f_card_t, fill=CHARCOAL)
-        draw.text((x + 22, by + 38), meta["pairing"], font=f_mono, fill=TAO_INK)
-        sx, sy = x + 22, by + 68
+        draw.rounded_rectangle([x + 22, y + 22, x + 124, y + 50], radius=14, fill=(255, 255, 255), outline=CHARCOAL, width=2)
+        draw.text((x + 35, y + 27), f"OPT {meta['num']}", font=f_mono, fill=CHARCOAL)
+        if meta.get("graphic_only"):
+            c_tag = "GRAPHIC · 2-COL"
+            c_bg = (17, 174, 237)
+            pill_w = 176
+        else:
+            c_tag = "1-COL · $439" if meta["colors_count"] == 1 else "2-COL · $543"
+            c_bg = (17, 174, 237) if meta["colors_count"] == 1 else CREAM
+            pill_w = 142
+        draw.rounded_rectangle([x + CW - pill_w - 22, y + 22, x + CW - 22, y + 50], radius=14, fill=c_bg, outline=CHARCOAL, width=2)
+        draw.text((x + CW - pill_w - 8, y + 27), c_tag, font=f_mono, fill=CHARCOAL)
+        by = y + stage_h + 12
+        draw.text((x + 20, by), meta["name"], font=f_card_t, fill=CHARCOAL)
+        draw.text((x + 20, by + 35), meta["pairing"], font=f_mono, fill=TAO_INK)
+        sx, sy = x + 20, by + 64
         for sw_name, sw_hex in meta["swatches"]:
             short_name = sw_name.split(" (")[0]
-            draw.ellipse([sx, sy + 2, sx + 16, sy + 18], fill=hex_to_rgb(sw_hex), outline=CHARCOAL, width=1)
-            draw.text((sx + 22, sy), short_name, font=f_sm, fill=MUTED)
-            sx += int(draw.textlength(short_name, font=f_sm)) + 42
+            draw.ellipse([sx, sy + 2, sx + 15, sy + 17], fill=hex_to_rgb(sw_hex), outline=CHARCOAL, width=1)
+            draw.text((sx + 21, sy), short_name, font=f_sm, fill=MUTED)
+            sx += int(draw.textlength(short_name, font=f_sm)) + 36
     return grid
 
 
@@ -708,13 +1040,28 @@ def main() -> None:
         fronts_for_grid.append((meta, front_im))
         print(f"Built: {slug}")
 
-    grid_path = PROOFS_DIR / "all-6-options-overview.png"
-    if args.web_only and grid_path.exists():
-        grid_im = Image.open(grid_path).convert("RGB")
-    else:
-        grid_im = build_overview_grid(fronts_for_grid)
-        grid_im.save(grid_path, optimize=True)
-    save_web_webp(grid_im, WEB_DIR / "all-6-options-overview.webp", max_w=1600, quality=84)
+    # Master overview of all 11 options
+    grid_all_path = PROOFS_DIR / "all-options-overview.png"
+    grid_all = build_overview_grid(
+        fronts_for_grid,
+        title="Eleven Print-Ready Mug Concepts",
+        subtitle="Matte White / Gloss Sky Blue  ·  48 Qty  ·  Original 6 + 5 Graphic-First 2-Colour Editions (Options 07–11)",
+        cols=4,
+    )
+    grid_all.save(grid_all_path, optimize=True)
+    save_web_webp(grid_all, WEB_DIR / "all-options-overview.webp", max_w=1800, quality=84)
+
+    # Dedicated 5-option Graphic Editions overview (Options 07–11, Brand Text Only, 2-Colour)
+    graphic_fronts = [(m, im) for m, im in fronts_for_grid if m.get("graphic_only")]
+    grid_gfx_path = PROOFS_DIR / "graphic-editions-overview.png"
+    grid_gfx = build_overview_grid(
+        graphic_fronts,
+        title="Five Graphic-First 2-Colour Mug Editions",
+        subtitle="Options 07–11  ·  Brand Text ('Boostao') Only  ·  Pure Graphic Design  ·  48 Qty · $543.28 CAD ($11.32/mug)",
+        cols=3,
+    )
+    grid_gfx.save(grid_gfx_path, optimize=True)
+    save_web_webp(grid_gfx, WEB_DIR / "graphic-editions-overview.webp", max_w=1680, quality=84)
     print("Done! Print files in merch/mugs/art/ (gitignored); lightweight web assets in merch/mugs/web/.")
 
 
