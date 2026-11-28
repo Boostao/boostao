@@ -2,3 +2,10 @@
 .Rhistory
 .RData
 .Ruserdata
+
+# Generated merch print & high-res assets (regenerate locally via merch/mugs/scripts/build.py)
+merch/mugs/art/
+merch/mugs/mockups/
+merch/mugs/proofs/
+merch/mugs/.cache/
+
