@@ -72,6 +72,61 @@ TAO_GLASSES_KNOCKOUT = (
     " M16.6 10.4 A1.6 1.6 0 0 1 18.2 12.0 L18.2 14.2 A1.6 1.6 0 0 1 15.0 14.2 L15.0 12.0 A1.6 1.6 0 0 1 16.6 10.4 Z"
 )
 
+# Custom mid-century Parks-Québec geometric moose silhouettes (36x30 viewBox, facing right, hooves at y=29.0)
+MOOSE_STANDING = (
+    "M 5.2 29.0 L 6.3 22.8 L 4.8 18.6 "
+    "C 3.6 16.8 3.6 14.2 5.4 13.0 "
+    "C 8.2 12.2 11.4 11.4 14.8 9.7 "
+    "C 16.8 8.8 18.6 8.8 20.4 9.6 "
+    "L 21.0 8.0 "
+    "C 19.2 7.8 17.0 7.2 15.2 5.4 "
+    "C 14.5 4.7 14.4 3.5 15.2 3.2 "
+    "C 15.9 3.0 16.5 4.2 17.3 4.8 "
+    "C 17.1 3.4 17.4 1.9 18.3 1.7 "
+    "C 19.1 1.6 19.3 3.2 19.6 4.4 "
+    "C 20.1 3.1 20.9 1.9 21.8 2.0 "
+    "C 22.5 2.1 22.3 3.8 22.1 5.0 "
+    "C 22.8 4.2 23.7 3.7 24.4 4.1 "
+    "C 24.7 4.7 23.7 6.0 22.4 7.0 "
+    "L 22.5 9.2 "
+    "L 24.5 9.6 L 28.4 10.6 C 29.8 11.0 30.3 12.1 29.7 13.1 "
+    "C 29.1 14.1 27.6 14.2 25.8 13.6 L 24.0 13.6 "
+    "C 23.8 14.9 23.0 15.6 22.4 15.0 C 22.0 14.6 21.9 14.2 21.5 14.7 "
+    "C 21.2 16.4 20.9 17.8 21.4 19.6 "
+    "L 23.4 29.0 L 21.7 29.0 L 19.6 20.4 "
+    "L 18.7 29.0 L 17.0 29.0 L 17.5 19.6 "
+    "C 14.6 19.5 12.2 19.0 10.0 18.6 "
+    "L 11.2 29.0 L 9.5 29.0 L 8.2 21.4 "
+    "L 6.9 29.0 Z"
+)
+
+MOOSE_LOOKING_UP = (
+    "M 5.2 29.0 L 6.3 22.8 L 4.8 18.6 "
+    "C 3.6 16.8 3.6 14.2 5.4 13.0 "
+    "C 8.2 12.2 11.4 11.4 14.8 9.7 "
+    "C 16.6 8.8 18.2 8.4 19.6 8.5 "
+    "L 19.3 6.9 "
+    "C 17.4 7.3 15.2 7.2 13.2 5.9 "
+    "C 12.3 5.3 12.0 4.2 12.7 3.7 "
+    "C 13.4 3.4 14.2 4.4 15.1 4.8 "
+    "C 14.7 3.4 14.7 1.9 15.6 1.5 "
+    "C 16.4 1.2 16.8 2.8 17.3 4.0 "
+    "C 17.6 2.6 18.2 1.3 19.1 1.2 "
+    "C 19.8 1.2 19.9 2.9 19.9 4.2 "
+    "C 20.5 3.3 21.3 2.6 22.0 2.9 "
+    "C 22.4 3.5 21.6 5.0 20.6 6.2 "
+    "L 21.5 7.8 "
+    "L 23.4 7.2 L 27.1 5.9 C 28.6 5.4 29.7 6.1 29.6 7.3 "
+    "C 29.5 8.5 28.2 9.4 26.3 9.9 L 24.4 10.6 "
+    "C 24.3 11.9 23.5 12.8 22.8 12.3 C 22.3 12.0 22.1 12.2 21.8 13.6 "
+    "C 21.4 15.6 21.0 17.5 21.4 19.6 "
+    "L 23.4 29.0 L 21.7 29.0 L 19.6 20.4 "
+    "L 18.7 29.0 L 17.0 29.0 L 17.5 19.6 "
+    "C 14.6 19.5 12.2 19.0 10.0 18.6 "
+    "L 11.2 29.0 L 9.5 29.0 L 8.2 21.4 "
+    "L 6.9 29.0 Z"
+)
+
 # Blank mug calibrated cylinder parameters (1024x1024 studio photo, handle on right)
 MUG_CX = 431.0
 MUG_R = 287.0
@@ -123,6 +178,32 @@ def tao_outline(cx: float, cy: float, size: float, color: str, body_sw: float = 
         f'<path d="{TAO_BODY}" stroke-width="{body_sw}"/>'
         f'<rect x="4.8" y="9.4" width="5.2" height="7.4" rx="2.6" stroke-width="{glass_sw}"/>'
         f'<rect x="14" y="9.4" width="5.2" height="7.4" rx="2.6" stroke-width="{glass_sw}"/>'
+        f'</g>'
+    )
+
+
+def moose_icon(cx: float, ground_y: float, height: float, color: str, looking_up: bool = False, flip_left: bool = False) -> str:
+    """Place crisp geometric Québec moose grounded cleanly on ground_y, centered horizontally at cx."""
+    path = MOOSE_LOOKING_UP if looking_up else MOOSE_STANDING
+    s = height / 28.0
+    # Path horizontal center is around x=17.0, hooves at y=29.0
+    if flip_left:
+        tx = cx + 17.0 * s
+        ty = ground_y - 29.0 * s
+        return f'<g transform="translate({tx:.2f},{ty:.2f}) scale({-s:.4f},{s:.4f})"><path d="{path}" fill="{color}"/></g>'
+    tx = cx - 17.0 * s
+    ty = ground_y - 29.0 * s
+    return f'<g transform="translate({tx:.2f},{ty:.2f}) scale({s:.4f})"><path d="{path}" fill="{color}"/></g>'
+
+
+def solid_pine(cx: float, ground_y: float, scale: float, color: str) -> str:
+    """Crisp solid geometric spruce/pine tree grounded cleanly on ground_y."""
+    # Base unit: height 37, width 22 centered at x=0, base at y=0
+    return (
+        f'<g transform="translate({cx:.2f},{ground_y:.2f}) scale({scale:.3f})" fill="{color}">'
+        f'<polygon points="0,-37 9,-21 -9,-21"/>'
+        f'<polygon points="0,-25 11,-7 -11,-7"/>'
+        f'<rect x="-1.8" y="-7" width="3.6" height="7"/>'
         f'</g>'
     )
 
@@ -1014,6 +1095,180 @@ def build_option_17() -> str:
     return svg_wrap(body, "Option 17 — Circuit Horizon (2-Color Graphic Wrap, Brand Text Only)")
 
 
+def _alpine_swapped_front_and_ribbon() -> str:
+    """Shared Option 15 swapped ribbon (Thick Match-Trim Sky Blue bar + Thin full-wrap Blueprint Navy bottom line) & Front panel."""
+    return f'''
+  <!-- SWAPPED ALPINE RIBBON (Thick Light Sky Blue bar under Front + Thin Full-Wrap Dark Blueprint Navy bottom line!) -->
+  <g id="alpine-ribbon-swapped">
+    <rect x="440" y="104" width="226" height="11" rx="5.5" fill="{TRIM_SKY}"/>
+    <rect x="18" y="121" width="648" height="4.8" rx="2.4" fill="{BLUEPRINT}"/>
+  </g>
+
+  <!-- FRONT PANEL (Handle-on-Right / Sky Tao + Navy Boostao over Thick Sky Blue Bar & Navy Base) -->
+  <g id="right-panel">
+    {tao_solid(476, 56, 64, TRIM_SKY)}
+    <text x="522" y="69" font-family="Outfit" font-weight="800" font-size="38" letter-spacing="-1.0" fill="{BLUEPRINT}">Boostao</text>
+  </g>
+'''
+
+
+def build_option_18() -> str:
+    """Option 18 — Alpine Band (Sky Ribbon): Option 15 with fatter bar in Sky Blue and thinner full-wrap base in Blueprint Navy."""
+    body = f'''
+  {_alpine_swapped_front_and_ribbon()}
+  <g id="alpine-facets" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="30" r="10.5" fill="{TRIM_SKY}"/>
+    <path d="M388 32 L426 22 L406 44 L401 36 Z M426 22 L401 36" fill="none" stroke="{BLUEPRINT}" stroke-width="2.2"/>
+    <path d="M342 46 Q364 44 381 38" fill="none" stroke="{TRIM_SKY}" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <path d="M34 32 L76 32 A6 6 0 0 0 76 20 L69 20 A9 9 0 0 0 52 20 L46 20 A6 6 0 0 0 34 32 Z" fill="none" stroke="{TRIM_SKY}" stroke-width="2.1"/>
+
+    <path d="M48 115 L84 54 L94 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.4"/>
+    <polygon points="90,64 120,115 100,115" fill="{TRIM_SKY}"/>
+
+    <path d="M124 115 L172 28 L194 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.6"/>
+    <polygon points="180,41 226,115 201,115" fill="{TRIM_SKY}"/>
+
+    <path d="M238 115 L276 58 L292 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.3"/>
+    <polygon points="284,68 322,115 299,115" fill="{TRIM_SKY}"/>
+
+    <path d="M326 115 L356 78 L384 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.1"/>
+
+    {solid_pine(32, 115, 1.0, BLUEPRINT)}
+    {solid_pine(408, 115, 1.0, BLUEPRINT)}
+  </g>
+'''
+    return svg_wrap(body, "Option 18 — Alpine Band · Sky Ribbon (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def build_option_19() -> str:
+    """Option 19 — Alpine · Sun Clearing Moose: Swapped ribbon + subtle Navy moose standing beneath the Sky Blue winter sun."""
+    body = f'''
+  {_alpine_swapped_front_and_ribbon()}
+  <g id="alpine-moose-clearing" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="236" cy="30" r="10.5" fill="{TRIM_SKY}"/>
+    <path d="M388 32 L426 22 L406 44 L401 36 Z M426 22 L401 36" fill="none" stroke="{BLUEPRINT}" stroke-width="2.2"/>
+    <path d="M342 46 Q364 44 381 38" fill="none" stroke="{TRIM_SKY}" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <path d="M34 32 L76 32 A6 6 0 0 0 76 20 L69 20 A9 9 0 0 0 52 20 L46 20 A6 6 0 0 0 34 32 Z" fill="none" stroke="{TRIM_SKY}" stroke-width="2.1"/>
+
+    <!-- Peak 1 & Hero Peak 2 shifted slightly left to open a sunlit clearing at x=216..256 right under the winter sun! -->
+    <path d="M46 115 L78 56 L88 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.4"/>
+    <polygon points="84,66 112,115 93,115" fill="{TRIM_SKY}"/>
+
+    <path d="M116 115 L162 28 L184 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.6"/>
+    <polygon points="170,41 214,115 190,115" fill="{TRIM_SKY}"/>
+
+    <!-- SUNLIT CLEARING EASTER EGG: Subtle Navy moose standing peacefully beneath the Sky Blue winter sun! -->
+    {moose_icon(236, 115, 22.0, BLUEPRINT, looking_up=False)}
+
+    <!-- Spine Peaks -->
+    <path d="M258 115 L292 58 L308 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.3"/>
+    <polygon points="300,68 336,115 314,115" fill="{TRIM_SKY}"/>
+    <path d="M340 115 L366 80 L390 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.1"/>
+
+    {solid_pine(30, 115, 1.0, BLUEPRINT)}
+    {solid_pine(410, 115, 1.0, BLUEPRINT)}
+  </g>
+'''
+    return svg_wrap(body, "Option 19 — Alpine · Sun Clearing Moose (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def build_option_20() -> str:
+    """Option 20 — Alpine · Valley Moose: Swapped ribbon + subtle Navy moose nestled in the outward-facing Back alpine valley."""
+    body = f'''
+  {_alpine_swapped_front_and_ribbon()}
+  <g id="alpine-moose-valley" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="264" cy="30" r="10.5" fill="{TRIM_SKY}"/>
+    <path d="M388 32 L426 22 L406 44 L401 36 Z M426 22 L401 36" fill="none" stroke="{BLUEPRINT}" stroke-width="2.2"/>
+    <path d="M342 46 Q364 44 381 38" fill="none" stroke="{TRIM_SKY}" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <path d="M34 32 L76 32 A6 6 0 0 0 76 20 L69 20 A9 9 0 0 0 52 20 L46 20 A6 6 0 0 0 34 32 Z" fill="none" stroke="{TRIM_SKY}" stroke-width="2.1"/>
+
+    <!-- Left Peak (x=44..106) -->
+    <path d="M44 115 L74 56 L84 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.4"/>
+    <polygon points="80,66 106,115 89,115" fill="{TRIM_SKY}"/>
+
+    <!-- OPEN BACK-PANEL ALPINE MEADOW VALLEY (x=110..146) — Subtle Navy Moose! -->
+    {moose_icon(126, 115, 22.0, BLUEPRINT, looking_up=False)}
+
+    <!-- Hero Peak (x=148..244) soaring right behind the moose! -->
+    <path d="M148 115 L192 28 L214 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.6"/>
+    <polygon points="200,41 244,115 220,115" fill="{TRIM_SKY}"/>
+
+    <!-- Spine Peaks (100% clean, zero overlapping trees!) -->
+    <path d="M254 115 L288 60 L304 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.3"/>
+    <polygon points="296,70 332,115 310,115" fill="{TRIM_SKY}"/>
+    <path d="M336 115 L362 80 L388 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.1"/>
+
+    {solid_pine(28, 115, 1.0, BLUEPRINT)}
+    {solid_pine(410, 115, 1.0, BLUEPRINT)}
+  </g>
+'''
+    return svg_wrap(body, "Option 20 — Alpine · Valley Moose (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def build_option_21() -> str:
+    """Option 21 — Alpine · Moose Watching Glider: Swapped ribbon + Navy moose looking up at Nic's soaring paper plane!"""
+    body = f'''
+  {_alpine_swapped_front_and_ribbon()}
+  <g id="alpine-moose-glider" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="246" cy="30" r="10.5" fill="{TRIM_SKY}"/>
+    <!-- Paper plane gliding gracefully right overhead of the moose toward Tao! -->
+    <path d="M388 30 L426 20 L406 42 L401 34 Z M426 20 L401 34" fill="none" stroke="{BLUEPRINT}" stroke-width="2.2"/>
+    <path d="M336 46 Q360 44 380 37" fill="none" stroke="{TRIM_SKY}" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <path d="M34 32 L76 32 A6 6 0 0 0 76 20 L69 20 A9 9 0 0 0 52 20 L46 20 A6 6 0 0 0 34 32 Z" fill="none" stroke="{TRIM_SKY}" stroke-width="2.1"/>
+
+    <path d="M46 115 L82 54 L92 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.4"/>
+    <polygon points="88,64 118,115 98,115" fill="{TRIM_SKY}"/>
+
+    <path d="M122 115 L168 28 L190 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.6"/>
+    <polygon points="176,41 222,115 197,115" fill="{TRIM_SKY}"/>
+
+    <path d="M234 115 L270 58 L286 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.3"/>
+    <polygon points="278,68 314,115 292,115" fill="{TRIM_SKY}"/>
+
+    <path d="M318 115 L342 82 L364 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.1"/>
+
+    <!-- Storytelling Easter Egg: Québec Moose in a crisp open clearing looking UP at Nic's paper plane! -->
+    {solid_pine(30, 115, 1.0, BLUEPRINT)}
+    {moose_icon(386, 115, 22.5, BLUEPRINT, looking_up=True)}
+    {solid_pine(416, 115, 1.0, BLUEPRINT)}
+  </g>
+'''
+    return svg_wrap(body, "Option 21 — Alpine · Moose Watching Glider (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def build_option_22() -> str:
+    """Option 22 — Alpine · Pine Grove Sky Moose: Swapped ribbon + tone-on-tone Sky Blue moose stepping out of a 2-tree Navy spruce grove."""
+    body = f'''
+  {_alpine_swapped_front_and_ribbon()}
+  <g id="alpine-moose-grove" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="272" cy="30" r="10.5" fill="{TRIM_SKY}"/>
+    <path d="M388 32 L426 22 L406 44 L401 36 Z M426 22 L401 36" fill="none" stroke="{BLUEPRINT}" stroke-width="2.2"/>
+    <path d="M342 46 Q364 44 381 38" fill="none" stroke="{TRIM_SKY}" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <path d="M46 30 L88 30 A6 6 0 0 0 88 18 L81 18 A9 9 0 0 0 64 18 L58 18 A6 6 0 0 0 46 30 Z" fill="none" stroke="{TRIM_SKY}" stroke-width="2.1"/>
+
+    <!-- LEFT SPRUCE GROVE + HIDDEN TONE-ON-TONE SKY BLUE MOOSE (stepping calmly out of the pines!) -->
+    {solid_pine(25, 115, 1.02, BLUEPRINT)}
+    {solid_pine(41, 115, 0.76, BLUEPRINT)}
+    {moose_icon(64, 115, 21.5, TRIM_SKY, looking_up=False)}
+
+    <!-- Layered Laurentian peaks rising right beside the moose's spruce grove -->
+    <path d="M84 115 L116 56 L126 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.4"/>
+    <polygon points="122,66 148,115 131,115" fill="{TRIM_SKY}"/>
+
+    <path d="M152 115 L196 28 L218 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.6"/>
+    <polygon points="204,41 248,115 224,115" fill="{TRIM_SKY}"/>
+
+    <path d="M258 115 L292 58 L308 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.3"/>
+    <polygon points="300,68 336,115 314,115" fill="{TRIM_SKY}"/>
+
+    <path d="M340 115 L366 80 L390 115" fill="none" stroke="{BLUEPRINT}" stroke-width="2.1"/>
+
+    {solid_pine(410, 115, 1.0, BLUEPRINT)}
+  </g>
+'''
+    return svg_wrap(body, "Option 22 — Alpine · Pine Grove Sky Moose (2-Color Graphic Wrap, Brand Text Only)")
+
+
 OPTIONS_META = [
     {
         "num": "01", "slug": "01-daylight-classic", "builder": build_option_01,
@@ -1150,6 +1405,46 @@ OPTIONS_META = [
         "pairing": "Batch 3 · 07 × 10 Mashup", "colors_count": 2, "graphic_only": True, "batch": 3,
         "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
         "swatches": [("Black (Standard)", "#121110"), ("Process Blue (Tao Blue)", "#0093D9")],
+    },
+    {
+        "num": "18", "slug": "18-alpine-swapped", "builder": build_option_18,
+        "name": "Alpine Band · Sky Ribbon",
+        "subtitle": "Option 15 Swapped · Thick Sky Blue Bar + Thin Navy Base · Brand Only",
+        "pairing": "Batch 4 · Alpine Swapped", "colors_count": 2, "graphic_only": True, "batch": 4,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "19", "slug": "19-alpine-moose-clearing", "builder": build_option_19,
+        "name": "Alpine · Sun Clearing Moose",
+        "subtitle": "Swapped Ribbon + Subtle Navy Moose Standing Beneath the Winter Sun · Brand Only",
+        "pairing": "Batch 4 · Moose Easter Egg", "colors_count": 2, "graphic_only": True, "batch": 4,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "20", "slug": "20-alpine-moose-valley", "builder": build_option_20,
+        "name": "Alpine · Valley Moose",
+        "subtitle": "Swapped Ribbon + Subtle Navy Moose Nestled in the Back Alpine Valley · Brand Only",
+        "pairing": "Batch 4 · Moose Easter Egg", "colors_count": 2, "graphic_only": True, "batch": 4,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "21", "slug": "21-alpine-moose-glider", "builder": build_option_21,
+        "name": "Alpine · Moose & Glider",
+        "subtitle": "Swapped Ribbon + Navy Moose Looking Up at Nic's Paper Plane · Brand Only",
+        "pairing": "Batch 4 · Moose Easter Egg", "colors_count": 2, "graphic_only": True, "batch": 4,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "22", "slug": "22-alpine-moose-grove", "builder": build_option_22,
+        "name": "Alpine · Sky Moose Grove",
+        "subtitle": "Swapped Ribbon + Tone-on-Tone Sky Blue Moose in a 2-Tree Spruce Grove · Brand Only",
+        "pairing": "Batch 4 · Moose Easter Egg", "colors_count": 2, "graphic_only": True, "batch": 4,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
     },
 ]
 
@@ -1459,7 +1754,7 @@ def main() -> None:
     grid_all = build_overview_grid(
         fronts_for_grid,
         title=f"{len(fronts_for_grid)} Print-Ready Boostao Mug Concepts",
-        subtitle="Matte White / Gloss Sky Blue  ·  48 Qty  ·  Batch 1 (01–06), Batch 2 Graphic (07–11), Batch 3 Team Mashups (12–17)",
+        subtitle="Matte White / Gloss Sky Blue  ·  48 Qty  ·  Batches 1–4 (Original, Graphic, Mashups & Alpine Moose Editions)",
         cols=4,
     )
     grid_all.save(grid_all_path, optimize=True)
@@ -1488,6 +1783,18 @@ def main() -> None:
     )
     grid_b3.save(grid_b3_path, optimize=True)
     save_web_webp(grid_b3, WEB_DIR / "team-mashups-overview.webp", max_w=1680, quality=84)
+
+    # Dedicated Batch 4 Alpine Ribbon Swap & Moose Easter Eggs overview (Options 18–22)
+    batch4_fronts = [(m, im) for m, im in fronts_for_grid if m.get("batch") == 4]
+    grid_b4_path = PROOFS_DIR / "alpine-moose-overview.png"
+    grid_b4 = build_overview_grid(
+        batch4_fronts,
+        title="Batch 4 · Alpine Swapped Ribbon & Québec Moose Editions (18–22)",
+        subtitle="Option 15 Swapped (Thick Sky Blue Bar + Thin Navy Base)  ·  + 4 Subtle Québec Moose Forest Easter Eggs · 2-Colour",
+        cols=3,
+    )
+    grid_b4.save(grid_b4_path, optimize=True)
+    save_web_webp(grid_b4, WEB_DIR / "alpine-moose-overview.webp", max_w=1680, quality=84)
     print("Done! Print files in merch/mugs/art/ (gitignored); lightweight web assets in merch/mugs/web/.")
 
 
