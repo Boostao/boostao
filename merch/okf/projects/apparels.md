@@ -1,7 +1,7 @@
 ---
 type: Project
 title: Apparels — C'est Beau Corpo 2026
-description: Active apparel project with C'est Beau Corpo 2026, 50-unit MOQ 25+25 colour split tracks, setup distinctions, and full 32-set inventory across Batches 1–2.
+description: Active apparel project with C'est Beau Corpo 2026, 50-unit MOQ tracks, setup distinctions, and full 63-set inventory across Batches 1–4.
 resource: https://boostao.ca/merch/apparels/
 tags: [apparels, cest-beau, active, embroidery, screenprint, moq-50]
 status: stable
@@ -17,7 +17,7 @@ sources:
     author: "team:boostao"
   - id: apparels-manifest
     resource: https://github.com/Boostao/boostao/blob/main/merch/apparels/web/manifest.json
-    title: Generated 32-Set Apparel Manifest (merch/apparels/web/manifest.json)
+    title: Generated 63-Set Apparel Manifest (merch/apparels/web/manifest.json)
     author: "human:bruno"
 x-boostao-project-status: "active"
 x-boostao-owner: "team:boostao"
@@ -30,7 +30,7 @@ Generated catalog metadata: [`merch/apparels/web/manifest.json`](../../apparels/
 
 # Supplier & Quote Links
 
-- **Status:** **Active** (`39` sets across Batches 1–3; Batch 3 = Nic's finalized 7-piece colleagues proposal in [`nic-brief.html`](../../apparels/nic-brief.html))
+- **Status:** **Active** (`63` sets across Batches 1–4; Batch 4 = Team Convergence `40`–`63` on stocked `Bleu Marin` crewnecks & `Noir` oversized tees; Batch 3 = Nic's finalized 7-piece colleagues proposal in [`nic-brief.html`](../../apparels/nic-brief.html))
 - **Supplier:** **C'est Beau Corpo 2026** — 100% GOTS-certified organic cotton, knitted/cut/sewn in Canada, decorated locally in Québec[^cestbeau-catalog-2026]
 - **Catalog PDF:** <https://cdn.shopify.com/s/files/1/0496/9637/4939/files/CATALOGUE-cestbeau-corpo-2026.pdf>
 - **FAQ:** <https://cestbeau.co/pages/faq>[^cestbeau-faq]
@@ -57,7 +57,7 @@ Batches 1–2 are structured around two `50`-unit MOQ tracks (contributors are w
 
 ---
 
-# Complete 32-Set Inventory (Batches 1–2)
+# Complete 63-Set Inventory (Batches 1–4)
 
 ## Batch 1 · Core Collection Polished (`01`–`08` · [`batch1_fixed.py`](../../apparels/scripts/batch1_fixed.py))
 
@@ -130,11 +130,59 @@ Dedicated colleagues brief: [`merch/apparels/nic-brief.html`](../../apparels/nic
 | `38` | `38-blanc-midnight-window-front` | Blanc Midnight Window Front | Front-Hero Tee | `50× Blanc` (Stocked) | Sérigraphie · 2 Col | Front-Only 2-Ink Blanc |
 | `39` | `39-blueprint-clean-crewneck` | Blueprint Clean Crewneck | Clean Crewneck | `50× Bleu Marin` (Stocked) | Broderie · 3 Col | Front-Only Embroidery |
 
+## Batch 4 · Team Convergence (`40`–`63`)
+
+Built directly from Bruno, Nic, and François's Teams feedback: clean executive-casual **`Bleu Marin` Heavyweight Crewnecks** (`40`–`45`), bold **`Noir` Oversized 190 GSM Tees** across `THINK. BUILD. LAUNCH.` typography (`46`–`51`), Laurentian & Alpine zero-city-label editions (`52`–`57`), and bold statement/geometric graphics (`58`–`63`). Overview sheet: [`batch4-overview.webp`](../../apparels/web/batch4-overview.webp).
+
+### Track 1 · Bleu Marin Crewnecks (`40`–`45` · [`batch4_navy_crewnecks.py`](../../apparels/scripts/batch4_navy_crewnecks.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `40` | `40-navy-studio-center-tao` | Navy Studio Center Tao | `minimal` | `50× Bleu Marin` | Broderie · 3 Threads | 50× Bleu Marin Setup |
+| `41` | `41-navy-double-bar-tao` | Navy Double Bar Tao | `minimal` | `50× Bleu Marin` | Broderie · 4 Threads | 50× Bleu Marin Setup |
+| `42` | `42-navy-center-wordmark-tao` | Navy Center Wordmark Tao | `minimal` | `50× Bleu Marin` | Broderie · 3 Threads | 50× Bleu Marin Setup |
+| `43` | `43-navy-pocket-tao-tbl-neck` | Navy Pocket Tao & TBL Neck | `tbl` | `50× Bleu Marin` | Broderie · 3 Threads | 50× Bleu Marin Setup |
+| `44` | `44-navy-stacked-chest-clean` | Navy Stacked Chest Clean | `minimal` | `50× Bleu Marin` | Broderie · 3 Threads | Front-Only Embroidery |
+| `45` | `45-navy-left-crest-outline-tao` | Navy Left Crest Outline Tao | `minimal` | `50× Bleu Marin` | Broderie · 4 Threads | 50× Bleu Marin Setup |
+
+### Track 2 · Noir THINK. BUILD. LAUNCH. Tees (`46`–`51` · [`batch4_noir_tbl.py`](../../apparels/scripts/batch4_noir_tbl.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `46` | `46-noir-tbl-pure-type` | Noir TBL Pure Type | `tbl` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Pure |
+| `47` | `47-noir-tbl-tao-hero` | Noir TBL + Raw Tao | `tbl` | `50× Noir` | Sérigraphie · 3 Col | Noir 3-Ink Crisp |
+| `48` | `48-noir-tbl-glider-arc` | Noir TBL Glider Arc | `tbl` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Dynamic |
+| `49` | `49-noir-tbl-horizontal-band` | Noir TBL Shoulder Band | `tbl` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Editorial |
+| `50` | `50-noir-tbl-five-icons` | Noir Five Icons × TBL | `tbl` | `50× Noir` | Sérigraphie · 2 Col | 3-Partner Synthesis |
+| `51` | `51-noir-tbl-front-hero` | Noir TBL Front Hero | `tbl` | `50× Noir` | Sérigraphie · 2 Col | Front-Only 2-Ink |
+
+### Track 3 · Noir Laurentian & Alpine Tees (`52`–`57` · [`batch4_noir_laurentian.py`](../../apparels/scripts/batch4_noir_laurentian.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `52` | `52-noir-laurentian-33-clean` | Noir Laurentian Editorial | `alpine` | `50× Noir` | Sérigraphie · 3 Col | Noir Stocked · 3-Ink |
+| `53` | `53-noir-laurentian-tbl-back` | Noir Alpine Manifesto | `alpine` | `50× Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `54` | `54-noir-alpine-sun-arch` | Noir Alpine Sun Arch | `alpine` | `50× Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `55` | `55-noir-winter-sun-peak` | Noir Winter Sun Peak | `alpine` | `50× Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `56` | `56-noir-alpine-hatched-back` | Noir Hatched Alpine | `alpine` | `50× Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `57` | `57-noir-laurentian-chest-hero` | Noir Laurentian Chest Hero | `alpine` | `50× Noir` | Sérigraphie · 3 Col | Front-Hero + Back-Neck Tao |
+
+### Track 4 · Noir Bold Statement & Geometric Tees (`58`–`63` · [`batch4_noir_bold.py`](../../apparels/scripts/batch4_noir_bold.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `58` | `58-noir-gros-boostao-front` | Gros BOOSTAO Front | `glider` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
+| `59` | `59-noir-gros-boostao-back` | Gros BOOSTAO Back | `glider` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
+| `60` | `60-noir-five-icons-noir` | Five Icons Noir | `architectural` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
+| `61` | `61-noir-giant-tao-back` | Monumental Raw Tao | `minimal` | `50× Noir` | Sérigraphie · 3 Col | Noir 3-Ink Setup |
+| `62` | `62-noir-offset-boostao-glider` | Offset Boostao Glider | `glider` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
+| `63` | `63-noir-glider-tbl-back` | Origami Glider · TBL | `glider` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
+
 ---
 
 # Related Concepts
 
-- [Apparel Artwork Factory Reference](../reference/artwork-factory.md) — Modular Python architecture, `primitives.py` API, and `OPTIONS` schema behind all 32 sets.
+- [Apparel Artwork Factory Reference](../reference/artwork-factory.md) — Modular Python architecture, `primitives.py` API, and `OPTIONS` schema behind all 63 sets.
 - [Build, New Batches & QA Playbook](../howto/build-and-qa.md) — How to iterate with `--only`, add Batch 3+ modules, and run QA checks.
 - [Brand Identity, Invariants & Creative Preferences](../concepts/brand-and-preferences.md) — Hard technical/asset invariants vs. Bruno's Batches 1–2 taste notes vs. Nic's creative freedom.
 
@@ -142,4 +190,4 @@ Dedicated colleagues brief: [`merch/apparels/nic-brief.html`](../../apparels/nic
 
 [^cestbeau-catalog-2026]: C'est Beau Corpo 2026 wholesale/corporate catalog PDF.
 [^cestbeau-faq]: C'est Beau Corpo FAQ (`cestbeau.co/pages/faq`).
-[^apparels-manifest]: Auto-generated 32-set apparel manifest (`merch/apparels/web/manifest.json`).
+[^apparels-manifest]: Auto-generated 63-set apparel manifest (`merch/apparels/web/manifest.json`).

@@ -1,16 +1,18 @@
 {
-  "generated_at": "2026-11-29T19:00:02Z",
-  "count": 39,
+  "generated_at": "2026-11-29T20:52:27Z",
+  "count": 63,
   "batches": [
     1,
     2,
-    3
+    3,
+    4
   ],
   "categories": [
     "minimal",
     "alpine",
     "architectural",
-    "glider"
+    "glider",
+    "tbl"
   ],
   "options": [
     {
@@ -2257,6 +2259,1270 @@
       ],
       "desc": "Ultra-clean executive-casual Blueprint Blue (Bleu Marin) heavyweight crewneck featuring ONLY crisp embroidered Tao + Boostao + flush Tao Blue & Glow bars on the left chest, with a 100% clean unprinted back.",
       "quote": "Projet Boostao — 50× Crewneck Ouaté (Bleu Marin, en stock) · Option 39 (Blueprint Clean Crewneck).\nDécoration: Broderie poitrine gauche 3 fils (Crème #F2EFE9, Bleu Tao #11AEED, Glow #7CE3FF) — dos vierge.\n• Poitrine gauche (3.55\" × 1.20\"): Lockup Tao + Boostao + double barre alignée.\nFichier PDF vectoriel: 39-blueprint-clean-crewneck-front.pdf."
+    },
+    {
+      "num": "40",
+      "slug": "40-navy-studio-center-tao",
+      "name": "Navy Studio Center Tao",
+      "sub": "Centered Tao + Boostao & single bar + standalone Tao back neck",
+      "batch": 4,
+      "category": "minimal",
+      "vibe": "blueprint",
+      "track": "crew",
+      "track_label": "Heavyweight Crewneck",
+      "blank_label": "Heavyweight Crewneck (50 Bleu Marin · Stocked)",
+      "split": "50 Bleu Marin",
+      "method": "embroidery",
+      "method_label": "Broderie · 3 Threads",
+      "setup_badge": "50× Bleu Marin Setup",
+      "setup_same": true,
+      "hero_side": "front",
+      "front_spec": "Center Chest · 8.40\" × 2.35\"",
+      "back_spec": "Back Neck · 1.50\" × 1.50\"",
+      "front": {
+        "w_in": 8.4,
+        "h_in": 2.35,
+        "zone": "center_chest"
+      },
+      "back": {
+        "w_in": 1.5,
+        "h_in": 1.5,
+        "zone": "back_neck"
+      },
+      "colors": [
+        {
+          "key": "marin",
+          "label": "Bleu Marin",
+          "hex": "#11223E",
+          "swatch": "#11223E",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ],
+        [
+          "Crisp White",
+          "#FFFFFF"
+        ]
+      ],
+      "desc": "Evolution of Nic's favourite Option 22 tailored exclusively to C'est Beau's stocked Bleu Marin heavyweight crewneck: crisp 8.4\" centered Tao + Boostao embroidery in Sunlit Cream and electric Tao Blue (with Crisp White glasses) over ONE optically flush underline bar, finished with a standalone 1.5\" Tao at the back neck.",
+      "quote": "Projet Boostao — 50× Crewneck Ouaté (Bleu Marin, en stock) · Option 40 (Navy Studio Center Tao).\nDécoration: Broderie 3 fils (Crème #F2EFE9, Bleu Tao #11AEED, Blanc #FFFFFF).\n• Poitrine centre (8.40\" × 2.35\"): Lockup Tao + Boostao sur une seule barre Bleu Tao alignée.\n• Nuque dos (1.50\" × 1.50\", 1.4\" sous le col): Logo Tao seul (Bleu Tao + lunettes Blanc).\nFichiers PDF vectoriels (polices vectorisées): 40-navy-studio-center-tao-front.pdf & 40-navy-studio-center-tao-back.pdf."
+    },
+    {
+      "num": "41",
+      "slug": "41-navy-double-bar-tao",
+      "name": "Navy Double Bar Tao",
+      "sub": "Left-chest Boostao + paired Tao Blue & Glow bars + Tao neck",
+      "batch": 4,
+      "category": "minimal",
+      "vibe": "blueprint",
+      "track": "crew",
+      "track_label": "Heavyweight Crewneck",
+      "blank_label": "Heavyweight Crewneck (50 Bleu Marin · Stocked)",
+      "split": "50 Bleu Marin",
+      "method": "embroidery",
+      "method_label": "Broderie · 4 Threads",
+      "setup_badge": "50× Bleu Marin Setup",
+      "setup_same": true,
+      "hero_side": "front",
+      "front_spec": "Left Chest · 3.50\" × 1.15\"",
+      "back_spec": "Back Neck · 1.50\" × 1.50\"",
+      "front": {
+        "w_in": 3.5,
+        "h_in": 1.15,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 1.5,
+        "h_in": 1.5,
+        "zone": "back_neck"
+      },
+      "colors": [
+        {
+          "key": "marin",
+          "label": "Bleu Marin",
+          "hex": "#11223E",
+          "swatch": "#11223E",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ],
+        [
+          "Sky Glow",
+          "#7CE3FF"
+        ],
+        [
+          "Crisp White",
+          "#FFFFFF"
+        ]
+      ],
+      "desc": "Evolution of Option 13 refined for Bleu Marin: clean 3.5\" left-chest Boostao typography in Sunlit Cream over mathematically flush paired Tao Blue and Sky Glow bars (no front icon), balanced by a standalone 1.5\" embroidered Tao mark below the back collar.",
+      "quote": "Projet Boostao — 50× Crewneck Ouaté (Bleu Marin, en stock) · Option 41 (Navy Double Bar Tao).\nDécoration: Broderie 4 fils (Crème #F2EFE9, Bleu Tao #11AEED, Bleu Ciel #7CE3FF, Blanc #FFFFFF).\n• Poitrine gauche (3.50\" × 1.15\"): Boostao (Crème) + double barre alignée (Bleu Tao + Bleu Ciel).\n• Nuque dos (1.50\" × 1.50\", 1.4\" sous le col): Logo Tao seul (Bleu Tao + lunettes Blanc).\nFichiers PDF vectoriels (polices vectorisées): 41-navy-double-bar-tao-front.pdf & 41-navy-double-bar-tao-back.pdf."
+    },
+    {
+      "num": "42",
+      "slug": "42-navy-center-wordmark-tao",
+      "name": "Navy Center Wordmark Tao",
+      "sub": "Bold centered Boostao + single flush bar + standalone Tao neck",
+      "batch": 4,
+      "category": "minimal",
+      "vibe": "blueprint",
+      "track": "crew",
+      "track_label": "Heavyweight Crewneck",
+      "blank_label": "Heavyweight Crewneck (50 Bleu Marin · Stocked)",
+      "split": "50 Bleu Marin",
+      "method": "embroidery",
+      "method_label": "Broderie · 3 Threads",
+      "setup_badge": "50× Bleu Marin Setup",
+      "setup_same": true,
+      "hero_side": "front",
+      "front_spec": "Center Chest · 7.20\" × 2.15\"",
+      "back_spec": "Back Neck · 1.55\" × 1.55\"",
+      "front": {
+        "w_in": 7.2,
+        "h_in": 2.15,
+        "zone": "center_chest"
+      },
+      "back": {
+        "w_in": 1.55,
+        "h_in": 1.55,
+        "zone": "back_neck"
+      },
+      "colors": [
+        {
+          "key": "marin",
+          "label": "Bleu Marin",
+          "hex": "#11223E",
+          "swatch": "#11223E",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ],
+        [
+          "Crisp White",
+          "#FFFFFF"
+        ]
+      ],
+      "desc": "Ultra-clean executive crewneck separating wordmark and mascot with gallery-grade restraint: bold 7.2\" centered Sunlit Cream Boostao embroidery anchored by ONE flush Tao Blue bar across the chest (zero front icon), signed off by a 1.55\" standalone Tao at the back neck.",
+      "quote": "Projet Boostao — 50× Crewneck Ouaté (Bleu Marin, en stock) · Option 42 (Navy Center Wordmark Tao).\nDécoration: Broderie 3 fils (Crème #F2EFE9, Bleu Tao #11AEED, Blanc #FFFFFF).\n• Poitrine centre (7.20\" × 2.15\"): Mot-symbole Boostao centré (Crème) + barre simple Bleu Tao alignée.\n• Nuque dos (1.55\" × 1.55\", 1.4\" sous le col): Logo Tao seul (Bleu Tao + lunettes Blanc).\nFichiers PDF vectoriels (polices vectorisées): 42-navy-center-wordmark-tao-front.pdf & 42-navy-center-wordmark-tao-back.pdf."
+    },
+    {
+      "num": "43",
+      "slug": "43-navy-pocket-tao-tbl-neck",
+      "name": "Navy Pocket Tao & TBL Neck",
+      "sub": "Standalone Tao left chest + micro THINK. BUILD. LAUNCH. neck",
+      "batch": 4,
+      "category": "tbl",
+      "vibe": "blueprint",
+      "track": "crew",
+      "track_label": "Heavyweight Crewneck",
+      "blank_label": "Heavyweight Crewneck (50 Bleu Marin · Stocked)",
+      "split": "50 Bleu Marin",
+      "method": "embroidery",
+      "method_label": "Broderie · 3 Threads",
+      "setup_badge": "50× Bleu Marin Setup",
+      "setup_same": true,
+      "hero_side": "front",
+      "front_spec": "Left Chest · 1.65\" × 1.65\"",
+      "back_spec": "Back Neck · 3.90\" × 0.60\"",
+      "front": {
+        "w_in": 1.65,
+        "h_in": 1.65,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 3.9,
+        "h_in": 0.6,
+        "zone": "back_neck"
+      },
+      "colors": [
+        {
+          "key": "marin",
+          "label": "Bleu Marin",
+          "hex": "#11223E",
+          "swatch": "#11223E",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Tao Blue",
+          "#11AEED"
+        ],
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Crisp White",
+          "#FFFFFF"
+        ]
+      ],
+      "desc": "Quiet luxury with subtle team manifesto energy: a standalone 1.65\" satin-stitched Tao (Tao Blue + Crisp White glasses) anchors the left chest, answered below the back collar by a crisp 3.9\" micro line reading THINK. BUILD. LAUNCH. in Sunlit Cream with LAUNCH. highlighted in electric Tao Blue.",
+      "quote": "Projet Boostao — 50× Crewneck Ouaté (Bleu Marin, en stock) · Option 43 (Navy Pocket Tao & TBL Neck).\nDécoration: Broderie 3 fils (Bleu Tao #11AEED, Crème #F2EFE9, Blanc #FFFFFF).\n• Poitrine gauche (1.65\" × 1.65\"): Logo Tao seul (Bleu Tao + lunettes Blanc).\n• Nuque dos (3.90\" × 0.60\", 1.4\" sous le col): Micro-signature THINK. BUILD. (Crème) LAUNCH. (Bleu Tao).\nFichiers PDF vectoriels (polices vectorisées): 43-navy-pocket-tao-tbl-neck-front.pdf & 43-navy-pocket-tao-tbl-neck-back.pdf."
+    },
+    {
+      "num": "44",
+      "slug": "44-navy-stacked-chest-clean",
+      "name": "Navy Stacked Chest Clean",
+      "sub": "Compact Tao-over-Boostao chest stack — 100% clean blank back",
+      "batch": 4,
+      "category": "minimal",
+      "vibe": "blueprint",
+      "track": "crew",
+      "track_label": "Heavyweight Crewneck",
+      "blank_label": "Heavyweight Crewneck (50 Bleu Marin · Stocked)",
+      "split": "50 Bleu Marin",
+      "method": "embroidery",
+      "method_label": "Broderie · 3 Threads",
+      "setup_badge": "Front-Only Embroidery",
+      "setup_same": true,
+      "hero_side": "front",
+      "front_spec": "Center Chest · 4.80\" × 3.30\"",
+      "back_spec": "None (Clean Unprinted Back)",
+      "front": {
+        "w_in": 4.8,
+        "h_in": 3.3,
+        "zone": "center_chest"
+      },
+      "back": null,
+      "colors": [
+        {
+          "key": "marin",
+          "label": "Bleu Marin",
+          "hex": "#11223E",
+          "swatch": "#11223E",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Tao Blue",
+          "#11AEED"
+        ],
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Crisp White",
+          "#FFFFFF"
+        ]
+      ],
+      "desc": "Tailored, single-hit front embroidery on stocked Bleu Marin with a 100% clean unprinted back: a poised 1.7\" official Tao mark sits centered directly over a compact 4.8\" Sunlit Cream Boostao wordmark and single optically flush Tao Blue bar.",
+      "quote": "Projet Boostao — 50× Crewneck Ouaté (Bleu Marin, en stock) · Option 44 (Navy Stacked Chest Clean).\nDécoration: Broderie poitrine 3 fils seulement (Bleu Tao #11AEED, Crème #F2EFE9, Blanc #FFFFFF) — dos vierge.\n• Poitrine centre (4.80\" × 3.30\"): Empilement vertical centré — Tao (1.7\") au-dessus de Boostao + barre alignée.\nFichier PDF vectoriel (polices vectorisées): 44-navy-stacked-chest-clean-front.pdf."
+    },
+    {
+      "num": "45",
+      "slug": "45-navy-left-crest-outline-tao",
+      "name": "Navy Left Crest Outline Tao",
+      "sub": "Executive left-chest lockup + architectural Glow Tao outline neck",
+      "batch": 4,
+      "category": "minimal",
+      "vibe": "blueprint",
+      "track": "crew",
+      "track_label": "Heavyweight Crewneck",
+      "blank_label": "Heavyweight Crewneck (50 Bleu Marin · Stocked)",
+      "split": "50 Bleu Marin",
+      "method": "embroidery",
+      "method_label": "Broderie · 4 Threads",
+      "setup_badge": "50× Bleu Marin Setup",
+      "setup_same": true,
+      "hero_side": "front",
+      "front_spec": "Left Chest · 3.70\" × 1.15\"",
+      "back_spec": "Back Neck · 1.50\" × 1.50\"",
+      "front": {
+        "w_in": 3.7,
+        "h_in": 1.15,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 1.5,
+        "h_in": 1.5,
+        "zone": "back_neck"
+      },
+      "colors": [
+        {
+          "key": "marin",
+          "label": "Bleu Marin",
+          "hex": "#11223E",
+          "swatch": "#11223E",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ],
+        [
+          "Sky Glow",
+          "#7CE3FF"
+        ],
+        [
+          "Crisp White",
+          "#FFFFFF"
+        ]
+      ],
+      "desc": "Executive-casual left-chest lockup (3.7\" Tao + Boostao over ONE crisp flush Tao Blue bar) paired with an architectural 1.5\" Sky Glow (#7CE3FF) blueprint outline Tao stitched delicately onto the Bleu Marin back yoke.",
+      "quote": "Projet Boostao — 50× Crewneck Ouaté (Bleu Marin, en stock) · Option 45 (Navy Left Crest Outline Tao).\nDécoration: Broderie 4 fils (Crème #F2EFE9, Bleu Tao #11AEED, Bleu Ciel #7CE3FF, Blanc #FFFFFF).\n• Poitrine gauche (3.70\" × 1.15\"): Lockup Tao + Boostao + barre simple Bleu Tao alignée.\n• Nuque dos (1.50\" × 1.50\", 1.4\" sous le col): Logo Tao contour architectural (Bleu Ciel #7CE3FF).\nFichiers PDF vectoriels (polices vectorisées): 45-navy-left-crest-outline-tao-front.pdf & 45-navy-left-crest-outline-tao-back.pdf."
+    },
+    {
+      "num": "46",
+      "slug": "46-noir-tbl-pure-type",
+      "name": "Noir TBL Pure Type",
+      "sub": "Left-chest Tao + Boostao + bar · Pure monumental THINK. / BUILD. / LAUNCH. back",
+      "batch": 4,
+      "category": "tbl",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir 2-Ink Pure",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 3.60\" × 1.15\"",
+      "back_spec": "Full Back · 10.20\" × 9.20\"",
+      "front": {
+        "w_in": 3.6,
+        "h_in": 1.15,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.2,
+        "h_in": 9.2,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#161719",
+          "swatch": "#161719",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Radical Swiss typographic confidence on stocked Noir: crisp Tao + Boostao + flush bar on the left chest, paired with a pure monumental THINK. / BUILD. / LAUNCH. back anchored by a single optically flush Tao Blue datum bar — zero redundant Boostao on the back.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 46 (Noir TBL Pure Type).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (3.60\" × 1.15\"): Lockup Tao + Boostao + barre alignée Bleu Tao.\n• Dos complet (10.20\" × 9.20\"): Typographie monumentale empilée THINK. / BUILD. / LAUNCH. + barre de base Bleu Tao.\nFichiers PDF vectoriels: 46-noir-tbl-pure-type-front.pdf & 46-noir-tbl-pure-type-back.pdf."
+    },
+    {
+      "num": "47",
+      "slug": "47-noir-tbl-tao-hero",
+      "name": "Noir TBL + Raw Tao",
+      "sub": "Left-chest Boostao + bar · Stacked THINK. / BUILD. / LAUNCH. with raw Tao alongside",
+      "batch": 4,
+      "category": "tbl",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 3 Col",
+      "setup_badge": "Noir 3-Ink Crisp",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 3.40\" × 1.05\"",
+      "back_spec": "Full Back · 10.40\" × 9.60\"",
+      "front": {
+        "w_in": 3.4,
+        "h_in": 1.05,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.4,
+        "h_in": 9.6,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#161719",
+          "swatch": "#161719",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ],
+        [
+          "Crisp White",
+          "#FFFFFF"
+        ]
+      ],
+      "desc": "Direct answer to Nic's suggestion: clean Boostao + flush bar on the left chest, then on the back pure stacked THINK. / BUILD. / LAUNCH. paired neatly with a raw electric Tao (crisp white glasses) anchored flush beside LAUNCH. — zero redundant back wordmark.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 47 (Noir TBL + Raw Tao).\nDécoration: Sérigraphie 3 couleurs (Crème #F2EFE9, Bleu Tao #11AEED, Blanc #FFFFFF).\n• Poitrine gauche (3.40\" × 1.05\"): Mot-symbole Boostao + barre alignée Bleu Tao.\n• Dos complet (10.40\" × 9.60\"): THINK. / BUILD. / LAUNCH. empilé + Tao brut (Bleu Tao + lunettes blanches) aligné à côté de LAUNCH.\nFichiers PDF vectoriels: 47-noir-tbl-tao-hero-front.pdf & 47-noir-tbl-tao-hero-back.pdf."
+    },
+    {
+      "num": "48",
+      "slug": "48-noir-tbl-glider-arc",
+      "name": "Noir TBL Glider Arc",
+      "sub": "Left-chest Tao + Boostao · Stacked THINK. / BUILD. / LAUNCH. + soaring glider takeoff",
+      "batch": 4,
+      "category": "tbl",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir 2-Ink Dynamic",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 3.50\" × 0.95\"",
+      "back_spec": "Full Back · 10.60\" × 10.20\"",
+      "front": {
+        "w_in": 3.5,
+        "h_in": 0.95,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.6,
+        "h_in": 10.2,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#161719",
+          "swatch": "#161719",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Kinetic 2-ink manifesto on stocked Noir: clean Tao + Boostao on the left chest, with stacked THINK. / BUILD. / LAUNCH. on the back launching a single zero-bleed origami paper plane upward-right along a crisp arc-length-uniform dotted trajectory.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 48 (Noir TBL Glider Arc).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (3.50\" × 0.95\"): Lockup épuré Tao + Boostao.\n• Dos complet (10.60\" × 10.20\"): THINK. / BUILD. / LAUNCH. + trajectoire pointillée + avion en papier origami sans bavure.\nFichiers PDF vectoriels: 48-noir-tbl-glider-arc-front.pdf & 48-noir-tbl-glider-arc-back.pdf."
+    },
+    {
+      "num": "49",
+      "slug": "49-noir-tbl-horizontal-band",
+      "name": "Noir TBL Shoulder Band",
+      "sub": "Raw Tao left chest · Sleek horizontal THINK · BUILD · LAUNCH band + centered Tao back",
+      "batch": 4,
+      "category": "tbl",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir 2-Ink Editorial",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 1.65\" × 1.65\"",
+      "back_spec": "Full Back · 10.80\" × 5.40\"",
+      "front": {
+        "w_in": 1.65,
+        "h_in": 1.65,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.8,
+        "h_in": 5.4,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#161719",
+          "swatch": "#161719",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Understated high-fashion shoulder-blade geometry on stocked Noir: standalone raw Tao on the left chest and a sleek wide horizontal THINK · BUILD · LAUNCH editorial band framed between razor-crisp Tao Blue rules above a centered 1.4\" Tao.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 49 (Noir TBL Shoulder Band).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (1.65\" × 1.65\"): Icône Tao seule (Bleu Tao + lunettes Crème).\n• Haut du dos (10.80\" × 5.40\"): Bande horizontale THINK · BUILD · LAUNCH encadrée de filets Bleu Tao + petit Tao centré.\nFichiers PDF vectoriels: 49-noir-tbl-horizontal-band-front.pdf & 49-noir-tbl-horizontal-band-back.pdf."
+    },
+    {
+      "num": "50",
+      "slug": "50-noir-tbl-five-icons",
+      "name": "Noir Five Icons × TBL",
+      "sub": "3-partner synthesis · 5 minimal room icons above bold THINK. / BUILD. / LAUNCH.",
+      "batch": 4,
+      "category": "tbl",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "3-Partner Synthesis",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 3.50\" × 1.15\"",
+      "back_spec": "Full Back · 10.60\" × 8.80\"",
+      "front": {
+        "w_in": 3.5,
+        "h_in": 1.15,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.6,
+        "h_in": 8.8,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#161719",
+          "swatch": "#161719",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "The ultimate 3-partner synthesis on stocked Noir: left-chest Tao + Boostao up front, and on the back Bruno's favorite 5 minimal Workshop room icons (Study, Lounge, Connect, Validate, Launch) cleanly above François & Nic's bold THINK. / BUILD. / LAUNCH. manifesto.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 50 (Noir Five Icons × TBL).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (3.50\" × 1.15\"): Lockup Tao + Boostao + barre alignée Bleu Tao.\n• Dos complet (10.60\" × 8.80\"): Rangée des 5 icônes minimalistes + filet Bleu Tao + THINK. / BUILD. / LAUNCH.\nFichiers PDF vectoriels: 50-noir-tbl-five-icons-front.pdf & 50-noir-tbl-five-icons-back.pdf."
+    },
+    {
+      "num": "51",
+      "slug": "51-noir-tbl-front-hero",
+      "name": "Noir TBL Front Hero",
+      "sub": "Front-only chest lockup: THINK. / BUILD. / LAUNCH. + raw Tao & Boostao rule",
+      "batch": 4,
+      "category": "tbl",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Front-Only 2-Ink",
+      "setup_same": true,
+      "hero_side": "front",
+      "front_spec": "Center Chest · 9.60\" × 7.20\"",
+      "back_spec": "None (Clean Unprinted Back)",
+      "front": {
+        "w_in": 9.6,
+        "h_in": 7.2,
+        "zone": "center_chest"
+      },
+      "back": null,
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#161719",
+          "swatch": "#161719",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Crisp front-hero statement tee on stocked Noir with a 100% clean unprinted back: architectural center-chest lockup pairing stacked THINK. / BUILD. / LAUNCH. beside raw electric Tao, grounded cleanly by a flush Tao Blue datum bar and bridged Boostao rule.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 51 (Noir TBL Front Hero).\nDécoration: Sérigraphie 2 couleurs devant seulement (Crème #F2EFE9 + Bleu Tao #11AEED) — dos vierge.\n• Poitrine centrée (9.60\" × 7.20\"): THINK. / BUILD. / LAUNCH. empilé + Tao brut + barre Bleu Tao et filet Boostao aligné.\nFichier PDF vectoriel: 51-noir-tbl-front-hero-front.pdf."
+    },
+    {
+      "num": "52",
+      "slug": "52-noir-laurentian-33-clean",
+      "name": "Noir Laurentian Editorial",
+      "sub": "Option 33 refined on Noir — crisp BOOSTAO, peaks, cloud & glider with zero city text",
+      "batch": 4,
+      "category": "alpine",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 3 Col",
+      "setup_badge": "Noir Stocked · 3-Ink",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 1.65\" × 1.65\"",
+      "back_spec": "Full Back · 10.60\" × 11.40\"",
+      "front": {
+        "w_in": 1.65,
+        "h_in": 1.65,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.6,
+        "h_in": 11.4,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ],
+        [
+          "Daylight Sky",
+          "#E2F2FD"
+        ]
+      ],
+      "desc": "Nic's #1 favourite Option 33 layout refined strictly to team feedback: all extraneous city/coordinate fine print stripped completely. Raw Tao sits quietly on the left chest, while the full Noir back opens into crisp BOOSTAO typography, concentric Daylight Sky and Tao Blue sun, subtle sky cloud, single soaring glider arc, analytically occluded peaks with snow facets, sparse 2+2 spruces, subtle valley moose, and flush base bars.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 52 (Noir Laurentian Editorial).\nDécoration: Sérigraphie 3 couleurs (Crème #F2EFE9, Bleu Tao #11AEED, Ciel Daylight #E2F2FD).\n• Poitrine gauche (1.65\" × 1.65\"): Icône Tao seule (Bleu Tao + lunettes Crème).\n• Dos complet (10.60\" × 11.40\"): BOOSTAO + soleil & nuage subtil + avion en papier + chaîne alpine + orignal + barres alignées.\nFichiers PDF vectoriels: 52-noir-laurentian-33-clean-front.pdf & 52-noir-laurentian-33-clean-back.pdf."
+    },
+    {
+      "num": "53",
+      "slug": "53-noir-laurentian-tbl-back",
+      "name": "Noir Alpine Manifesto",
+      "sub": "Left-chest Tao + Boostao + frameless alpine peaks over bold THINK. BUILD. LAUNCH.",
+      "batch": 4,
+      "category": "alpine",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir Stocked · 2-Ink",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 3.60\" × 1.22\"",
+      "back_spec": "Full Back · 10.40\" × 10.80\"",
+      "front": {
+        "w_in": 3.6,
+        "h_in": 1.22,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.4,
+        "h_in": 10.8,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Zero redundant wordmarks: an optically flush Tao + Boostao lockup anchors the front left chest, letting the full Noir back dedicate itself to the frameless Laurentian alpine scene (winter sun, soaring glider arc, sparse spruces, subtle valley moose) stacked directly over monumental THINK. BUILD. LAUNCH. typography.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 53 (Noir Alpine Manifesto).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (3.60\" × 1.22\"): Lockup Tao + Boostao + double barre alignée.\n• Dos complet (10.40\" × 10.80\"): Scène alpine sans cadre (sommets, soleil, avion, épinettes, orignal) + THINK. BUILD. LAUNCH.\nFichiers PDF vectoriels: 53-noir-laurentian-tbl-back-front.pdf & 53-noir-laurentian-tbl-back-back.pdf."
+    },
+    {
+      "num": "54",
+      "slug": "54-noir-alpine-sun-arch",
+      "name": "Noir Alpine Sun Arch",
+      "sub": "Bruno's 15 × 16 × 20 sweet spot — open Cream arch, eclipsed winter sun, glider & Boostao",
+      "batch": 4,
+      "category": "alpine",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir Stocked · 2-Ink",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 1.65\" × 1.65\"",
+      "back_spec": "Full Back · 9.80\" × 10.60\"",
+      "front": {
+        "w_in": 1.65,
+        "h_in": 1.65,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 9.8,
+        "h_in": 10.6,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Synthesizes Bruno's favourite zone between Options 15, 16 and 20 onto stocked Noir cotton. A raw Tao icon anchors the left chest while the back pairs an open Cream architectural arch portal with an eclipsed Tao Blue winter sun behind analytically occluded peaks, 2 sparse spruces, a valley moose watching a soaring glider, and bold Boostao below.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 54 (Noir Alpine Sun Arch).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (1.65\" × 1.65\"): Icône Tao seule.\n• Dos complet (9.80\" × 10.60\"): Arche architecturale Crème + soleil d'hiver Bleu Tao derrière sommets + 2 épinettes + orignal + avion + Boostao.\nFichiers PDF vectoriels: 54-noir-alpine-sun-arch-front.pdf & 54-noir-alpine-sun-arch-back.pdf."
+    },
+    {
+      "num": "55",
+      "slug": "55-noir-winter-sun-peak",
+      "name": "Noir Winter Sun Peak",
+      "sub": "Option 20 elevated on Noir tee — oversized winter sun behind single peak + raw Tao",
+      "batch": 4,
+      "category": "alpine",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir Stocked · 2-Ink",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 3.40\" × 0.95\"",
+      "back_spec": "Full Back · 9.80\" × 9.20\"",
+      "front": {
+        "w_in": 3.4,
+        "h_in": 0.95,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 9.8,
+        "h_in": 9.2,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Elevates Option 20's iconic eclipsed winter sun onto the Noir Oversized Tee with zero redundant text: Boostao + flush Tao Blue bar sits cleanly on the left chest, while the back features an oversized Tao Blue sun halo clipped with razor clearance behind one bold Cream peak, 1+1 flanking pines, valley moose, arc-free glider, and raw Tao beneath.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 55 (Noir Winter Sun Peak).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (3.40\" × 0.95\"): Boostao Crème + barre alignée Bleu Tao.\n• Dos complet (9.80\" × 9.20\"): Grand soleil Bleu Tao derrière sommet Crème + 2 épinettes + orignal + avion + Tao brut.\nFichiers PDF vectoriels: 55-noir-winter-sun-peak-front.pdf & 55-noir-winter-sun-peak-back.pdf."
+    },
+    {
+      "num": "56",
+      "slug": "56-noir-alpine-hatched-back",
+      "name": "Noir Hatched Alpine",
+      "sub": "Mug 27 45° architectural hatching crossover on Noir tee + winter sun, glider & Boostao",
+      "batch": 4,
+      "category": "alpine",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir Stocked · 2-Ink",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 1.65\" × 1.65\"",
+      "back_spec": "Full Back · 10.40\" × 9.60\"",
+      "front": {
+        "w_in": 1.65,
+        "h_in": 1.65,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.4,
+        "h_in": 9.6,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Brings Nic & François's favourite Mug Option 27 architectural engraving style onto the Noir Oversized Tee. Crisp Cream mountain outlines and inner crest ridges enclose mathematically clipped 45° parallel Tao Blue hatch lines on every sunlit right flank, paired with a winter sun, soaring glider, sparse flanking spruces, subtle moose, and Boostao.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 56 (Noir Hatched Alpine).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (1.65\" × 1.65\"): Icône Tao seule.\n• Dos complet (10.40\" × 9.60\"): Sommets Crème avec hachures architecturales 45° Bleu Tao + soleil + avion + épinettes + orignal + Boostao.\nFichiers PDF vectoriels: 56-noir-alpine-hatched-back-front.pdf & 56-noir-alpine-hatched-back-back.pdf."
+    },
+    {
+      "num": "57",
+      "slug": "57-noir-laurentian-chest-hero",
+      "name": "Noir Laurentian Chest Hero",
+      "sub": "Front-hero low-profile Laurentian ridgeline over flush Boostao + crisp back-neck Tao",
+      "batch": 4,
+      "category": "alpine",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 3 Col",
+      "setup_badge": "Front-Hero + Back-Neck Tao",
+      "setup_same": true,
+      "hero_side": "front",
+      "front_spec": "Center Chest · 9.60\" × 5.80\"",
+      "back_spec": "Back Neck · 1.45\" × 1.45\"",
+      "front": {
+        "w_in": 9.6,
+        "h_in": 5.8,
+        "zone": "center_chest"
+      },
+      "back": {
+        "w_in": 1.45,
+        "h_in": 1.45,
+        "zone": "back_neck"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ],
+        [
+          "Pure White (Tao)",
+          "#FFFFFF"
+        ]
+      ],
+      "desc": "Front-forward Laurentian statement on stocked Noir: a sleek low-profile 3-peak ridgeline with Tao Blue winter sun, snow facets, sparse 1+1 spruces, and a sunlit valley moose locked 100% optically flush across bold Boostao on center chest — finished with a crisp standalone Tao mark (Tao Blue + Pure White glasses, per François) on the back neck.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 57 (Noir Laurentian Chest Hero).\nDécoration: Sérigraphie 3 couleurs (Crème #F2EFE9, Bleu Tao #11AEED, Blanc Pur #FFFFFF pour lunettes Tao nuque).\n• Poitrine centre (9.60\" × 5.80\"): Crête laurentienne basse (sommets, soleil, orignal, 2 épinettes) alignée sur Boostao.\n• Nuque dos (1.45\" × 1.45\"): Icône Tao seule (Bleu Tao #11AEED + lunettes Blanc Pur #FFFFFF).\nFichiers PDF vectoriels: 57-noir-laurentian-chest-hero-front.pdf & 57-noir-laurentian-chest-hero-back.pdf."
+    },
+    {
+      "num": "58",
+      "slug": "58-noir-gros-boostao-front",
+      "name": "Gros BOOSTAO Front",
+      "sub": "Monumental uppercase BOOSTAO + flush Tao Blue bar front, standalone Tao back neck",
+      "batch": 4,
+      "category": "glider",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir 2-Ink Setup",
+      "setup_same": true,
+      "hero_side": "front",
+      "front_spec": "Center Chest · 10.60\" × 3.20\"",
+      "back_spec": "Back Neck · 1.50\" × 1.50\"",
+      "front": {
+        "w_in": 10.6,
+        "h_in": 3.2,
+        "zone": "center_chest"
+      },
+      "back": {
+        "w_in": 1.5,
+        "h_in": 1.5,
+        "zone": "back_neck"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Pure Swiss streetwear authority on stocked Noir: monumental uppercase BOOSTAO in warm Sunlit Cream with razor-tight Outfit ExtraBold tracking, grounded by ONE optically flush thick Tao Blue bar across the chest and a standalone Tao mark at the back neck.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 58 (Gros BOOSTAO Front).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine centrée (10.60\" × 3.20\"): Grand BOOSTAO majuscule Crème + barre Bleu Tao alignée au pixel.\n• Nuque dos (1.50\" × 1.50\"): Icône Tao seule (Bleu Tao + lunettes Crème).\nFichiers PDF vectoriels: 58-noir-gros-boostao-front-front.pdf & 58-noir-gros-boostao-front-back.pdf."
+    },
+    {
+      "num": "59",
+      "slug": "59-noir-gros-boostao-back",
+      "name": "Gros BOOSTAO Back",
+      "sub": "Raw Tao left chest + massive shoulder-blade BOOSTAO, flush bar & soaring glider",
+      "batch": 4,
+      "category": "glider",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir 2-Ink Setup",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 1.65\" × 1.65\"",
+      "back_spec": "Full Back · 11.00\" × 4.60\"",
+      "front": {
+        "w_in": 1.65,
+        "h_in": 1.65,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 11.0,
+        "h_in": 4.6,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Clean raw Tao left-chest hit up front; across the upper shoulder blades on the back, a massive uppercase BOOSTAO in Sunlit Cream anchored by an optically flush Tao Blue ribbon bar with a zero-bleed origami paper plane lifting cleanly off the top-right corner above the O.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 59 (Gros BOOSTAO Back).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (1.65\" × 1.65\"): Icône Tao seule (Bleu Tao + lunettes Crème).\n• Haut du dos (11.00\" × 4.60\"): Grand BOOSTAO majuscule Crème + barre Bleu Tao alignée + avion en papier au-dessus du O.\nFichiers PDF vectoriels: 59-noir-gros-boostao-back-front.pdf & 59-noir-gros-boostao-back-back.pdf."
+    },
+    {
+      "num": "60",
+      "slug": "60-noir-five-icons-noir",
+      "name": "Five Icons Noir",
+      "sub": "Option 27 elevated on Noir: 5 room icons in corner brackets + Boostao & flush bar",
+      "batch": 4,
+      "category": "architectural",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir 2-Ink Setup",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 1.65\" × 1.65\"",
+      "back_spec": "Full Back · 10.60\" × 7.60\"",
+      "front": {
+        "w_in": 1.65,
+        "h_in": 1.65,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.6,
+        "h_in": 7.6,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Bruno's Batch 2 favorite elevated onto high-contrast stocked Noir: raw Tao left-chest mark and a gallery-framed horizontal row of Boostao's five minimal Workshop room icons (Study, Lounge, Connect, Validate, Launch) inside Swiss corner brackets above bold Boostao + flush Tao Blue bar.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 60 (Five Icons Noir).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (1.65\" × 1.65\"): Icône Tao seule (Bleu Tao + lunettes Crème).\n• Dos (10.60\" × 7.60\"): Rangée horizontale des 5 icônes d'atelier encadrées par coins architecturaux + Boostao & barre Bleu Tao.\nFichiers PDF vectoriels: 60-noir-five-icons-noir-front.pdf & 60-noir-five-icons-noir-back.pdf."
+    },
+    {
+      "num": "61",
+      "slug": "61-noir-giant-tao-back",
+      "name": "Monumental Raw Tao",
+      "sub": "Boostao + bar left chest, giant 6.6\" electric Tao (White glasses) + Cream bar back",
+      "batch": 4,
+      "category": "minimal",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 3 Col",
+      "setup_badge": "Noir 3-Ink Setup",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 3.50\" × 1.15\"",
+      "back_spec": "Full Back · 8.80\" × 9.40\"",
+      "front": {
+        "w_in": 3.5,
+        "h_in": 1.15,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 8.8,
+        "h_in": 9.4,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Tao Blue",
+          "#11AEED"
+        ],
+        [
+          "Crisp White",
+          "#FFFFFF"
+        ],
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ]
+      ],
+      "desc": "Pure mascot monumentality on stocked Noir: restrained Boostao + flush Tao Blue bar on the left chest, paired with a giant 6.6\" raw electric Tao (Tao Blue + crisp White glasses) floating cleanly with gallery whitespace above one razor-crisp Sunlit Cream architectural bar.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 61 (Monumental Raw Tao).\nDécoration: Sérigraphie 3 couleurs (Bleu Tao #11AEED, Blanc Pur #FFFFFF, Crème #F2EFE9).\n• Poitrine gauche (3.50\" × 1.15\"): Mot-symbole Boostao Crème + barre Bleu Tao alignée.\n• Dos (8.80\" × 9.40\"): Grand Tao brut 6.6\" (Bleu Tao + lunettes blanches) au-dessus d'une barre Crème centrée.\nFichiers PDF vectoriels: 61-noir-giant-tao-back-front.pdf & 61-noir-giant-tao-back-back.pdf."
+    },
+    {
+      "num": "62",
+      "slug": "62-noir-offset-boostao-glider",
+      "name": "Offset Boostao Glider",
+      "sub": "Oversized Cream Boostao + sharp Tao Blue offset shadow & glider front, Tao back neck",
+      "batch": 4,
+      "category": "glider",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir 2-Ink Setup",
+      "setup_same": true,
+      "hero_side": "front",
+      "front_spec": "Center Chest · 10.40\" × 4.80\"",
+      "back_spec": "Back Neck · 1.45\" × 1.45\"",
+      "front": {
+        "w_in": 10.4,
+        "h_in": 4.8,
+        "zone": "center_chest"
+      },
+      "back": {
+        "w_in": 1.45,
+        "h_in": 1.45,
+        "zone": "back_neck"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Bold front-hero streetwear statement on stocked Noir: oversized Sunlit Cream Boostao casting a razor-sharp architectural Tao Blue offset shadow, crowned by a zero-bleed origami glider arcing cleanly over the lowercase 'ao', finished with standalone Tao at the back neck.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 62 (Offset Boostao Glider).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine centrée (10.40\" × 4.80\"): Grand Boostao Crème avec ombre décalée Bleu Tao + avion en papier au-dessus du 'ao'.\n• Nuque dos (1.45\" × 1.45\"): Icône Tao seule (Bleu Tao + lunettes Crème).\nFichiers PDF vectoriels: 62-noir-offset-boostao-glider-front.pdf & 62-noir-offset-boostao-glider-back.pdf."
+    },
+    {
+      "num": "63",
+      "slug": "63-noir-glider-tbl-back",
+      "name": "Origami Glider · TBL",
+      "sub": "Tao + Boostao left chest + sculptural origami glider & THINK. BUILD. LAUNCH. back",
+      "batch": 4,
+      "category": "glider",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir 2-Ink Setup",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 3.50\" × 1.15\"",
+      "back_spec": "Full Back · 10.20\" × 10.00\"",
+      "front": {
+        "w_in": 3.5,
+        "h_in": 1.15,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.2,
+        "h_in": 10.0,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Clean Tao + Boostao left-chest lockup up front; on the back, a large sculptural zero-bleed origami paper plane in Sunlit Cream with a Tao Blue inner fold banking upward along a single bold sweeping flight arc directly above bold centered THINK. BUILD. LAUNCH.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 63 (Origami Glider · TBL).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (3.50\" × 1.15\"): Lockup Tao + Boostao + barre Bleu Tao alignée.\n• Dos complet (10.20\" × 10.00\"): Grand avion origami sculptural + trajectoire ascendante + THINK. BUILD. LAUNCH.\nFichiers PDF vectoriels: 63-noir-glider-tbl-back-front.pdf & 63-noir-glider-tbl-back-back.pdf."
     }
   ]
 }

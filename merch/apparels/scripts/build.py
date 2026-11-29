@@ -78,6 +78,10 @@ BATCH_MODULES = [
     "batch2_glider_studio",
     "batch2_architectural_graphic",
     "batch3_nic_capsule",
+    "batch4_navy_crewnecks",
+    "batch4_noir_tbl",
+    "batch4_noir_laurentian",
+    "batch4_noir_bold",
 ]
 
 # Per-blank studio flat-lay placement calibration (1024x1024 studio images)
@@ -718,7 +722,10 @@ def make_overview_grid(title: str, subtitle: str, items: list[tuple[dict, Image.
         draw.text((x + 20, y + 12), f"OPTION {opt['num']} · {opt['method_label'].upper()}", font=f_num, fill=TAO_INK)
         draw.text((x + 20, y + 34), opt["name"], font=f_nm, fill=CHARCOAL)
         badge_bg = TAO_BLUE if opt["setup_same"] else CREAM
-        draw_pill(draw, x + card_w - 255, y + 16, opt["setup_badge"], pil_font("DMMono-Medium.ttf", 14), badge_bg, CHARCOAL, CHARCOAL, 12, 6)
+        f_badge = pil_font("DMMono-Medium.ttf", 14)
+        bb = draw.textbbox((0, 0), opt["setup_badge"], font=f_badge)
+        pill_w = (bb[2] - bb[0]) + 24
+        draw_pill(draw, x + card_w - 16 - pill_w, y + 16, opt["setup_badge"], f_badge, badge_bg, CHARCOAL, CHARCOAL, 12, 6)
         # Re-stroke outer card border on top so border is guaranteed crisp & unbroken
         draw.rounded_rectangle([x, y, x + card_w, y + card_h], radius=16, fill=None, outline=CHARCOAL, width=3)
 
@@ -1174,6 +1181,33 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
                 cols=2,
                 max_w=1600,
             )
+
+        if batch4_items:
+            save_overview(
+                "batch4-overview",
+                f"Batch 4 · Team Convergence ({len(batch4_items)} Concepts · Options 40–63)",
+                "Bleu Marin Heavyweight Crewnecks (40–45) & Noir Oversized 190 GSM Tees (46–63) · Think. Build. Launch.",
+                batch4_items,
+                cols=4 if len(batch4_items) > 8 else 2,
+                max_w=1800,
+            )
+            b4_tracks = [
+                (range(40, 46), "batch4-crewnecks-overview", "Batch 4 · Bleu Marin Crewnecks (40–45)", "Clean, restrained executive-casual embroidery on Heavyweight Ouaté"),
+                (range(46, 52), "batch4-tbl-overview", "Batch 4 · Noir THINK. BUILD. LAUNCH. Tees (46–51)", "Editorial & studio typography on Oversized 190 GSM Noir"),
+                (range(52, 58), "batch4-laurentian-overview", "Batch 4 · Noir Laurentian & Alpine Tees (52–57)", "Zero-city-label Québec alpine, moose & winter sky editions on Noir"),
+                (range(58, 64), "batch4-bold-overview", "Batch 4 · Noir Bold Statement Tees (58–63)", "Monumental Tao, 5-room icons & sculptural gliders on Noir"),
+            ]
+            for num_range, stem, title, sub in b4_tracks:
+                track_items = [x for x in batch4_items if int(x[0]["num"]) in num_range]
+                if track_items:
+                    save_overview(
+                        stem,
+                        f"{title} ({len(track_items)} Concepts)",
+                        sub,
+                        track_items,
+                        cols=2,
+                        max_w=1600,
+                    )
 
     print("✓ Done! All vector PDFs, studio mockups, proof cards, manifest.json, and WebP previews built.")
 
