@@ -1269,6 +1269,902 @@ def build_option_22() -> str:
     return svg_wrap(body, "Option 22 — Alpine · Pine Grove Sky Moose (2-Color Graphic Wrap, Brand Text Only)")
 
 
+# ---------------------------------------------------------------------------
+# Batch 5 — Option 19 ("Alpine · Sun Clearing Moose") Mountain & Tree Derivatives
+# ---------------------------------------------------------------------------
+
+def _opt19_locked_shell() -> str:
+    """Exact locked Option 19 elements: Front Tao+Boostao+swapped ribbon, cloud, winter sun, clearing moose, paper plane."""
+    return f'''
+  {_alpine_swapped_front_and_ribbon()}
+  <g id="opt19-locked-sky-and-moose" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Exact Option 19 Winter Sun above sunlit clearing -->
+    <circle cx="236" cy="30" r="10.5" fill="{TRIM_SKY}"/>
+    <!-- Exact Option 19 Paper Plane + Dashed Contrail (inner fold cleanly inset 2pt from tip for zero stroke bleed) -->
+    <path d="M388 32 L426 22 L406 44 L401 36 Z" fill="none" stroke="{BLUEPRINT}" stroke-width="2.2"/>
+    <line x1="422.5" y1="23.8" x2="401" y2="36" stroke="{BLUEPRINT}" stroke-width="1.9"/>
+    <path d="M342 46 Q364 44 381 38" fill="none" stroke="{TRIM_SKY}" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <!-- Exact Option 19 Clear-Sky Cloud -->
+    <path d="M34 32 L76 32 A6 6 0 0 0 76 20 L69 20 A9 9 0 0 0 52 20 L46 20 A6 6 0 0 0 34 32 Z" fill="none" stroke="{TRIM_SKY}" stroke-width="2.1"/>
+    <!-- Exact Option 19 Clearing Moose beneath the Winter Sun -->
+    {moose_icon(236, 115, 22.0, BLUEPRINT, looking_up=False)}
+  </g>
+'''
+
+
+def _eval_polyline_y(pts: list[tuple[float, float]], x: float) -> float | None:
+    """Evaluate piecewise-linear terrain y(x) (smaller y = higher peak). Returns None outside span."""
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x0 <= x <= x1 and x1 > x0:
+            t = (x - x0) / (x1 - x0)
+            return y0 + t * (y1 - y0)
+    return None
+
+
+def _point_to_polyline_dist(px: float, py: float, pts: list[tuple[float, float]]) -> float:
+    """Minimum Euclidean distance from point (px, py) to a polyline."""
+    best = 1e9
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        dx, dy = x1 - x0, y1 - y0
+        l2 = dx * dx + dy * dy
+        if l2 == 0:
+            d = math.hypot(px - x0, py - y0)
+        else:
+            t = max(0.0, min(1.0, ((px - x0) * dx + (py - y0) * dy) / l2))
+            d = math.hypot(px - (x0 + t * dx), py - (y0 + t * dy))
+        if d < best:
+            best = d
+    return best
+
+
+def _clip_bg_polyline(
+    bg_pts: list[tuple[float, float]],
+    fg_polylines: list[list[tuple[float, float]]],
+    gap: float = 4.2,
+    min_len: float = 3.0,
+) -> list[list[tuple[float, float]]]:
+    """Analytically sample and clip a background mountain polyline so it stays strictly above foreground ridges
+    with at least `gap` pt of matte-white ceramic separation (zero crossing strokes!)."""
+    visible_paths: list[list[tuple[float, float]]] = []
+    cur: list[tuple[float, float]] = []
+
+    def is_visible(px: float, py: float) -> bool:
+        for fg in fg_polylines:
+            fg_y = _eval_polyline_y(fg, px)
+            if fg_y is not None and py >= fg_y:
+                return False
+            if _point_to_polyline_dist(px, py, fg) < gap:
+                return False
+        return True
+
+    for (x0, y0), (x1, y1) in zip(bg_pts, bg_pts[1:]):
+        seg_len = math.hypot(x1 - x0, y1 - y0)
+        steps = max(2, int(seg_len * 3))
+        for i in range(steps + 1):
+            t = i / steps
+            px = x0 + t * (x1 - x0)
+            py = y0 + t * (y1 - y0)
+            if is_visible(px, py):
+                if not cur or math.hypot(px - cur[-1][0], py - cur[-1][1]) > 0.35:
+                    cur.append((px, py))
+            else:
+                if len(cur) >= 2:
+                    visible_paths.append(cur)
+                cur = []
+    if len(cur) >= 2:
+        visible_paths.append(cur)
+
+    # Simplify collinear points along each segment and filter tiny stubs
+    cleaned: list[list[tuple[float, float]]] = []
+    for path in visible_paths:
+        total = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(path, path[1:]))
+        if total < min_len:
+            continue
+        simp = [path[0]]
+        for p in path[1:-1]:
+            a = simp[-1]
+            # Keep vertices where direction bends meaningfully
+            dx1, dy1 = p[0] - a[0], p[1] - a[1]
+            nxt = path[path.index(p) + 1]
+            dx2, dy2 = nxt[0] - p[0], nxt[1] - p[1]
+            cross = abs(dx1 * dy2 - dy1 * dx2)
+            if cross > 0.08:
+                simp.append(p)
+        simp.append(path[-1])
+        cleaned.append(simp)
+    return cleaned
+
+
+def _svg_polyline_path(pts: list[tuple[float, float]], color: str, sw: float) -> str:
+    d = " ".join(f"{'M' if i == 0 else 'L'}{x:.2f} {y:.2f}" for i, (x, y) in enumerate(pts))
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}"/>'
+
+
+def _scandi_spruce_3tier(cx: float, ground_y: float, height: float, width: float, color: str) -> str:
+    """Crisp 3-tier Scandinavian spruce with airy negative-space gaps between tiers."""
+    trunk_h = height * 0.16
+    trunk_w = max(2.4, width * 0.17)
+    crown_h = height - trunk_h
+    y_bot = ground_y - trunk_h
+    # Three crisp non-overlapping stacked triangles with 1.8pt air gap between tiers
+    t3_top = y_bot - crown_h * 0.42
+    t2_bot = t3_top - 1.6
+    t2_top = y_bot - crown_h * 0.72
+    t1_bot = t2_top - 1.6
+    t1_top = ground_y - height
+    hw3 = width * 0.50
+    hw2 = width * 0.39
+    hw1 = width * 0.27
+    return (
+        f'<g fill="{color}">'
+        f'<polygon points="{cx:.2f},{t1_top:.2f} {cx+hw1:.2f},{t1_bot:.2f} {cx-hw1:.2f},{t1_bot:.2f}"/>'
+        f'<polygon points="{cx:.2f},{t2_top:.2f} {cx+hw2:.2f},{t2_bot:.2f} {cx-hw2:.2f},{t2_bot:.2f}"/>'
+        f'<polygon points="{cx:.2f},{t3_top:.2f} {cx+hw3:.2f},{y_bot:.2f} {cx-hw3:.2f},{y_bot:.2f}"/>'
+        f'<rect x="{cx - trunk_w/2:.2f}" y="{y_bot:.2f}" width="{trunk_w:.2f}" height="{trunk_h:.2f}"/>'
+        f'</g>'
+    )
+
+
+def build_option_23() -> str:
+    """Option 23 — Alpine 19 · Layered Ridge: Analytically occluded foreground Navy ridge in front of taller Sky Blue back ridge + 3-tier Scandinavian spruce clusters."""
+    # Back panel ridges (x=48..214, cleanly clear of moose clearing x=216..256)
+    fg_back = [(48.0, 115.0), (77.0, 64.0), (108.0, 100.0), (148.0, 46.0), (196.0, 115.0)]
+    bg_back = [(62.0, 115.0), (98.0, 48.0), (126.0, 84.0), (168.0, 27.0), (214.0, 115.0)]
+
+    # Spine panel ridges (x=258..392, cleanly clear of moose clearing and paper plane)
+    fg_spine_1 = [(258.0, 115.0), (288.0, 64.0), (324.0, 115.0)]
+    fg_spine_2 = [(334.0, 115.0), (358.0, 84.0), (382.0, 115.0)]
+    bg_spine = [(274.0, 115.0), (306.0, 52.0), (336.0, 92.0), (366.0, 74.0), (392.0, 115.0)]
+
+    vis_bg_back = _clip_bg_polyline(bg_back, [fg_back], gap=4.2)
+    vis_bg_spine = _clip_bg_polyline(bg_spine, [fg_spine_1, fg_spine_2], gap=4.2)
+
+    ridges_svg = []
+    # Draw visible occluded taller Sky Blue back ridges
+    for seg in vis_bg_back:
+        ridges_svg.append(_svg_polyline_path(seg, TRIM_SKY, 2.3))
+    for seg in vis_bg_spine:
+        ridges_svg.append(_svg_polyline_path(seg, TRIM_SKY, 2.2))
+
+    # Crisp Sky Blue secondary ridge lines anchored cleanly to the back-range summits (analytically clipped above Navy ridges!)
+    bg_ridge_hero = _clip_bg_polyline([(168.0, 27.0), (202.0, 115.0)], [fg_back], gap=4.2)
+    bg_ridge_spine = _clip_bg_polyline([(306.0, 52.0), (327.0, 102.0)], [fg_spine_1, fg_spine_2], gap=4.2)
+    for seg in bg_ridge_hero:
+        ridges_svg.append(_svg_polyline_path(seg, TRIM_SKY, 1.85))
+    for seg in bg_ridge_spine:
+        ridges_svg.append(_svg_polyline_path(seg, TRIM_SKY, 1.75))
+
+    # Foreground Navy ridges + subtle internal Navy shadow crease
+    ridges_svg.append(_svg_polyline_path(fg_back, BLUEPRINT, 2.5))
+    ridges_svg.append(f'<path d="M77.0 64.0 L85.0 114.0 M148.0 46.0 L161.0 114.0" fill="none" stroke="{BLUEPRINT}" stroke-width="1.9"/>')
+    ridges_svg.append(_svg_polyline_path(fg_spine_1, BLUEPRINT, 2.3))
+    ridges_svg.append(f'<path d="M288.0 64.0 L297.0 114.0" fill="none" stroke="{BLUEPRINT}" stroke-width="1.8"/>')
+    ridges_svg.append(_svg_polyline_path(fg_spine_2, BLUEPRINT, 2.1))
+
+    # Varied 3-tier Scandinavian spruce clusters at left & spine edges (clean ceramic gaps!)
+    trees_svg = [
+        _scandi_spruce_3tier(25.0, 115.0, 38.0, 15.0, BLUEPRINT),
+        _scandi_spruce_3tier(39.0, 115.0, 25.0, 10.5, TRIM_SKY),
+        _scandi_spruce_3tier(402.0, 115.0, 25.0, 10.5, TRIM_SKY),
+        _scandi_spruce_3tier(416.0, 115.0, 38.0, 15.0, BLUEPRINT),
+    ]
+
+    body = f'''
+  {_opt19_locked_shell()}
+  <g id="opt23-layered-ridge" stroke-linecap="round" stroke-linejoin="round">
+    {''.join(ridges_svg)}
+    {''.join(trees_svg)}
+  </g>
+'''
+    return svg_wrap(body, "Option 23 — Alpine 19 · Layered Ridge (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def _snowcap_peak(
+    xL: float, xA: float, yA: float, xM: float, xR: float,
+    y_base: float = 115.0, snow_frac: float = 0.34, gutter: float = 2.8,
+    include_sky_flank: bool = True,
+) -> str:
+    """Mid-century Sépaq peak: solid BLUEPRINT shadow body + solid TRIM_SKY sunlit flank separated by
+    a crisp Matte White ridge gutter, topped with a true negative-space (Matte White) jagged snowcap."""
+    h = y_base - yA
+    # Snowline y along left slope, ridge, and right slope
+    y_s = yA + h * snow_frac
+    t_s = snow_frac
+    x_sl = xA + (xL - xA) * t_s
+    x_sm = xA + (xM - xA) * t_s
+    x_sr = xA + (xR - xA) * t_s
+
+    # Perpendicular offset along ridge vector (xA, yA) -> (xM, y_base) for crisp 2.8pt white gutter
+    rdx, rdy = xM - xA, y_base - yA
+    rlen = math.hypot(rdx, rdy)
+    # Unit normal pointing right of ridge
+    nx, ny = rdy / rlen, -rdx / rlen
+    g_half = gutter * 0.55
+
+    # Jagged snowline teeth across left shadow face (x_sl -> x_sm_left)
+    x_sm_l = x_sm - nx * g_half
+    y_sm_l = y_s - ny * g_half
+    # 2 crisp alpine zig-zags on the Navy face
+    lx1 = x_sl + (x_sm_l - x_sl) * 0.36
+    ly1 = y_s + h * 0.075
+    lx2 = x_sl + (x_sm_l - x_sl) * 0.68
+    ly2 = y_s - h * 0.035
+
+    xM_l = xM - nx * g_half
+    navy_pts = [
+        (xL, y_base),
+        (x_sl, y_s),
+        (lx1, ly1),
+        (lx2, ly2),
+        (x_sm_l, y_sm_l),
+        (xM_l, y_base),
+    ]
+    navy_poly = " ".join(f"{x:.2f},{y:.2f}" for x, y in navy_pts)
+
+    parts = [f'<polygon points="{navy_poly}" fill="{BLUEPRINT}"/>']
+
+    # Outlined Matte White snowcap chevron (stops 2.4pt above Sky Blue flank right edge so zero 2-colour overlap!)
+    cap_r_t = max(0.10, t_s - (2.6 / h)) if include_sky_flank else t_s
+    x_cap_r = xA + (xR - xA) * cap_r_t
+    y_cap_r = yA + h * cap_r_t
+    parts.append(
+        f'<path d="M{x_sl:.2f} {y_s:.2f} L{xA:.2f} {yA:.2f} L{x_cap_r:.2f} {y_cap_r:.2f}" '
+        f'fill="none" stroke="{BLUEPRINT}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+    if include_sky_flank:
+        x_sm_r = x_sm + nx * g_half
+        y_sm_r = y_s + ny * g_half
+        xM_r = xM + nx * g_half
+        # Single crisp snowline jag across sunlit Sky Blue flank
+        rx1 = x_sm_r + (x_sr - x_sm_r) * 0.48
+        ry1 = y_s + h * 0.065
+        sky_pts = [
+            (x_sm_r, y_sm_r),
+            (rx1, ry1),
+            (x_sr, y_s),
+            (xR, y_base),
+            (xM_r, y_base),
+        ]
+        sky_poly = " ".join(f"{x:.2f},{y:.2f}" for x, y in sky_pts)
+        parts.append(f'<polygon points="{sky_poly}" fill="{TRIM_SKY}"/>')
+    else:
+        # Full-width solid Navy base with 3-tooth jagged snowcap for smaller shoulder peak
+        x_mid1 = x_sl + (x_sr - x_sl) * 0.28
+        x_mid2 = x_sl + (x_sr - x_sl) * 0.54
+        x_mid3 = x_sl + (x_sr - x_sl) * 0.78
+        full_pts = [
+            (xL, y_base),
+            (x_sl, y_s),
+            (x_mid1, y_s + h * 0.09),
+            (x_mid2, y_s - h * 0.04),
+            (x_mid3, y_s + h * 0.08),
+            (x_sr, y_s),
+            (xR, y_base),
+        ]
+        full_poly = " ".join(f"{x:.2f},{y:.2f}" for x, y in full_pts)
+        parts = [
+            f'<polygon points="{full_poly}" fill="{BLUEPRINT}"/>',
+            f'<path d="M{x_sl:.2f} {y_s:.2f} L{xA:.2f} {yA:.2f} L{x_sr:.2f} {y_s:.2f}" '
+            f'fill="none" stroke="{BLUEPRINT}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
+        ]
+    return "".join(parts)
+
+
+def _stacked_chevron_pine(cx: float, ground_y: float, height: float, width: float, color: str, tiers: int = 3) -> str:
+    """Minimalist geometric stacked-chevron pine (crisp open ^ chevrons + vertical stem)."""
+    sw = 2.3 if height >= 32 else 2.0
+    stem_top = ground_y - height * 0.36
+    lines = [f'<line x1="{cx:.2f}" y1="{ground_y:.2f}" x2="{cx:.2f}" y2="{stem_top:.2f}" stroke="{color}" stroke-width="{sw}"/>']
+    # Chevrons spaced evenly up the tree
+    top_y = ground_y - height
+    bot_y = ground_y - height * 0.24
+    span = bot_y - top_y
+    for i in range(tiers):
+        frac = i / max(1, tiers - 1) if tiers > 1 else 0.0
+        apex_y = top_y + frac * span * 0.70
+        chevh = span * 0.32
+        hw = width * (0.28 + 0.22 * frac)
+        lines.append(
+            f'<path d="M{cx-hw:.2f} {apex_y+chevh:.2f} L{cx:.2f} {apex_y:.2f} L{cx+hw:.2f} {apex_y+chevh:.2f}" '
+            f'fill="none" stroke="{color}" stroke-width="{sw}"/>'
+        )
+    return "".join(lines)
+
+
+def build_option_24() -> str:
+    """Option 24 — Alpine 19 · Snowcap Peaks: Mid-century Sépaq solid peaks with Matte White jagged snowcaps & Sky Blue sunlit flanks + stacked-chevron pines."""
+    peaks = [
+        _snowcap_peak(46, 78, 56, 86, 112, snow_frac=0.35, gutter=2.8, include_sky_flank=True),
+        _snowcap_peak(116, 162, 28, 180, 214, snow_frac=0.33, gutter=3.0, include_sky_flank=True),
+        _snowcap_peak(258, 292, 58, 304, 336, snow_frac=0.35, gutter=2.8, include_sky_flank=True),
+        _snowcap_peak(340, 366, 80, 370, 390, snow_frac=0.38, gutter=2.6, include_sky_flank=False),
+    ]
+    trees = [
+        _stacked_chevron_pine(29.5, 115.0, 37.0, 19.0, BLUEPRINT, tiers=3),
+        _stacked_chevron_pine(410.5, 115.0, 37.0, 19.0, BLUEPRINT, tiers=3),
+    ]
+    body = f'''
+  {_opt19_locked_shell()}
+  <g id="opt24-snowcap-peaks" stroke-linecap="round" stroke-linejoin="round">
+    {''.join(peaks)}
+    {''.join(trees)}
+  </g>
+'''
+    return svg_wrap(body, "Option 24 — Alpine 19 · Snowcap Peaks (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def _topo_peak_contours(
+    xL: float, xA: float, yA: float, xR: float,
+    rings: int, y_base: float = 115.0,
+) -> str:
+    """Architectural concentric elevation contour curves inside a peak, strictly alternating BLUEPRINT & TRIM_SKY."""
+    parts = []
+    # Smooth quadratic-crested contour curve so peaks read as topographic relief lines
+    for i in range(rings):
+        frac = i / float(rings)
+        # Shrink inward monotonically toward base-center (xM_base) while lowering summit
+        # Slight rightward contour shift gives realistic topographic slope asymmetry!
+        x_center = xA + (xR - xL) * 0.04 * frac
+        l_x = xL + (x_center - xL) * (frac * 0.84)
+        r_x = xR - (xR - x_center) * (frac * 0.84)
+        apex_y = yA + (y_base - yA) * (frac * 0.78)
+        apex_x = xA + (x_center - xA) * (frac * 0.65)
+        # Smooth architectural crest control points (gentle rounded summit, clean sweeping flanks)
+        c1x = l_x + (apex_x - l_x) * 0.62
+        c1y = y_base - (y_base - apex_y) * 0.56
+        c2x = apex_x - (apex_x - l_x) * 0.16
+        c2y = apex_y
+        c3x = apex_x + (r_x - apex_x) * 0.18
+        c3y = apex_y
+        c4x = r_x - (r_x - apex_x) * 0.58
+        c4y = y_base - (y_base - apex_y) * 0.52
+        color = BLUEPRINT if i % 2 == 0 else TRIM_SKY
+        sw = 2.3 if i == 0 else (1.9 if color == TRIM_SKY else 1.8)
+        parts.append(
+            f'<path d="M{l_x:.2f} {y_base:.2f} C{c1x:.2f} {c1y:.2f}, {c2x:.2f} {c2y:.2f}, {apex_x:.2f} {apex_y:.2f} '
+            f'C{c3x:.2f} {c3y:.2f}, {c4x:.2f} {c4y:.2f}, {r_x:.2f} {y_base:.2f}" '
+            f'fill="none" stroke="{color}" stroke-width="{sw}"/>'
+        )
+    return "".join(parts)
+
+
+def _needle_tick_evergreen(cx: float, ground_y: float, height: float, width: float, color: str, pairs: int = 5) -> str:
+    """Minimalist architectural CAD needle-tick evergreen: vertical spine + crisp angled symmetrical tick branches."""
+    sw = 2.0 if height >= 32 else 1.8
+    top_y = ground_y - height
+    parts = [f'<line x1="{cx:.2f}" y1="{ground_y:.2f}" x2="{cx:.2f}" y2="{top_y:.2f}" stroke="{color}" stroke-width="{sw}"/>']
+    # Symmetrical needle ticks fanning upward/outward cleanly along the trunk
+    y_start = top_y + height * 0.14
+    y_end = ground_y - height * 0.24
+    for i in range(pairs):
+        t = i / max(1, pairs - 1)
+        ty = y_start + t * (y_end - y_start)
+        arm = width * (0.18 + 0.32 * t)
+        dy = arm * 0.62
+        parts.append(
+            f'<path d="M{cx-arm:.2f} {ty+dy:.2f} L{cx:.2f} {ty:.2f} L{cx+arm:.2f} {ty+dy:.2f}" '
+            f'fill="none" stroke="{color}" stroke-width="{sw - 0.15:.2f}"/>'
+        )
+    return "".join(parts)
+
+
+def build_option_25() -> str:
+    """Option 25 — Alpine 19 · Topographic Contours: Architectural concentric elevation contour peaks + needle-tick evergreens."""
+    peaks = [
+        _topo_peak_contours(46, 78, 56, 112, rings=4),
+        _topo_peak_contours(116, 162, 28, 214, rings=6),
+        _topo_peak_contours(258, 292, 58, 336, rings=4),
+        _topo_peak_contours(340, 366, 80, 390, rings=3),
+    ]
+    trees = [
+        _needle_tick_evergreen(24.0, 115.0, 38.0, 10.6, BLUEPRINT, pairs=5),
+        _needle_tick_evergreen(37.5, 115.0, 26.0, 8.4, TRIM_SKY, pairs=4),
+        _needle_tick_evergreen(401.5, 115.0, 26.0, 8.4, TRIM_SKY, pairs=4),
+        _needle_tick_evergreen(415.5, 115.0, 38.0, 10.6, BLUEPRINT, pairs=5),
+    ]
+    body = f'''
+  {_opt19_locked_shell()}
+  <g id="opt25-topo-contours" stroke-linecap="round" stroke-linejoin="round">
+    {''.join(peaks)}
+    {''.join(trees)}
+  </g>
+'''
+    return svg_wrap(body, "Option 25 — Alpine 19 · Topographic Contours (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def _solid_facet_peak(
+    xL: float, xA: float, yA: float, xM: float, xR: float,
+    y_base: float = 115.0, gutter: float = 2.8, bend: tuple[float, float] | None = None,
+) -> str:
+    """Swiss/brutalist solid-mass faceted peak: solid BLUEPRINT shadow face + solid TRIM_SKY sunlit face
+    separated by an exact parallel Matte White ceramic ridge gutter (zero outline strokes!)."""
+    if bend is None:
+        ridge = [(xA, yA), (xM, y_base)]
+    else:
+        ridge = [(xA, yA), bend, (xM, y_base)]
+
+    # Compute left/right offset ridge polylines by half-gutter
+    g = gutter * 0.5
+    left_ridge = []
+    right_ridge = []
+    for idx, (rx, ry) in enumerate(ridge):
+        if idx == 0:
+            dx, dy = ridge[1][0] - rx, ridge[1][1] - ry
+        elif idx == len(ridge) - 1:
+            dx, dy = rx - ridge[-2][0], ry - ridge[-2][1]
+        else:
+            dx1, dy1 = rx - ridge[idx - 1][0], ry - ridge[idx - 1][1]
+            dx2, dy2 = ridge[idx + 1][0] - rx, ridge[idx + 1][1] - ry
+            l1, l2 = math.hypot(dx1, dy1), math.hypot(dx2, dy2)
+            dx, dy = dx1 / l1 + dx2 / l2, dy1 / l1 + dy2 / l2
+        ln = math.hypot(dx, dy)
+        nx, ny = dy / ln, -dx / ln  # right-hand normal
+        # Clamp apex & base cleanly onto exact outer slopes / baseline
+        if idx == 0:
+            # Left face keeps exact apex; right face shifts right along right slope so apex stays razor sharp!
+            left_ridge.append((rx - g * 0.35, ry))
+            # Project right face top onto right slope (xA,yA)->(xR,y_base)
+            s_dx, s_dy = xR - xA, y_base - yA
+            t_r = (gutter * 1.15) / max(1.0, abs(s_dx))
+            right_ridge.append((xA + s_dx * t_r, yA + s_dy * t_r))
+        elif idx == len(ridge) - 1:
+            # Shift purely horizontally along y=y_base
+            hx = g * ln / max(1e-6, dy)
+            left_ridge.append((rx - hx, y_base))
+            right_ridge.append((rx + hx, y_base))
+        else:
+            left_ridge.append((rx - nx * g, ry - ny * g))
+            right_ridge.append((rx + nx * g, ry + ny * g))
+
+    navy_pts = [(xL, y_base)] + left_ridge
+    sky_pts = right_ridge + [(xR, y_base)]
+    p_navy = " ".join(f"{x:.2f},{y:.2f}" for x, y in navy_pts)
+    p_sky = " ".join(f"{x:.2f},{y:.2f}" for x, y in sky_pts)
+    return f'<polygon points="{p_navy}" fill="{BLUEPRINT}"/><polygon points="{p_sky}" fill="{TRIM_SKY}"/>'
+
+
+def _monolith_spruce(cx: float, ground_y: float, height: float, width: float, color: str) -> str:
+    """Brutalist solid geometric Swiss spruce (crisp monolithic spire + bold rectangular trunk)."""
+    trunk_h = height * 0.17
+    trunk_w = max(2.6, width * 0.24)
+    y_bot = ground_y - trunk_h
+    hw = width * 0.5
+    return (
+        f'<g fill="{color}">'
+        f'<polygon points="{cx:.2f},{ground_y-height:.2f} {cx+hw:.2f},{y_bot:.2f} {cx-hw:.2f},{y_bot:.2f}"/>'
+        f'<rect x="{cx - trunk_w/2:.2f}" y="{y_bot:.2f}" width="{trunk_w:.2f}" height="{trunk_h:.2f}"/>'
+        f'</g>'
+    )
+
+
+def build_option_26() -> str:
+    """Option 26 — Alpine 19 · Solid Facet Blocks: Brutalist zero-outline solid Navy/Sky peaks with crisp 2.8pt Matte White ridge gutters + monolithic spruces."""
+    peaks = [
+        _solid_facet_peak(46, 78, 56, 86, 112, gutter=2.8),
+        _solid_facet_peak(116, 162, 28, 182, 214, gutter=3.0, bend=(169.0, 72.0)),
+        _solid_facet_peak(258, 292, 58, 304, 336, gutter=2.8),
+        _solid_facet_peak(340, 366, 80, 370, 390, gutter=2.6),
+    ]
+    trees = [
+        _monolith_spruce(24.5, 115.0, 38.0, 12.5, BLUEPRINT),
+        _monolith_spruce(38.0, 115.0, 26.0, 9.5, TRIM_SKY),
+        _monolith_spruce(402.0, 115.0, 26.0, 9.5, TRIM_SKY),
+        _monolith_spruce(416.0, 115.0, 38.0, 12.5, BLUEPRINT),
+    ]
+    body = f'''
+  {_opt19_locked_shell()}
+  <g id="opt26-solid-facets">
+    {''.join(peaks)}
+    {''.join(trees)}
+  </g>
+'''
+    return svg_wrap(body, "Option 26 — Alpine 19 · Solid Facet Blocks (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def _hatch_right_slope_45(
+    xA: float, yA: float, xM: float, xR: float,
+    y_base: float = 115.0, spacing: float = 5.4, inset: float = 3.4, sw: float = 1.75,
+) -> str:
+    """Generate mathematically clipped 45° parallel TRIM_SKY engraving hatch lines inside sunlit triangle
+    (xA,yA)-(xM,y_base)-(xR,y_base), inset cleanly away from all BLUEPRINT outlines (zero 2-colour overlap!)."""
+    # Triangle edges:
+    # Left edge (ridge): P0=(xA,yA) -> P1=(xM,y_base)
+    # Right edge (outer flank): P0=(xA,yA) -> P2=(xR,y_base)
+    # Bottom edge: y = y_base - 1.8
+    # Half-plane constraints (inward normal dot (x - p) >= inset):
+    def edge_halfplane(p0: tuple[float, float], p1: tuple[float, float], p_in: tuple[float, float], margin: float):
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        ln = math.hypot(dx, dy)
+        nx, ny = -dy / ln, dx / ln
+        if nx * (p_in[0] - p0[0]) + ny * (p_in[1] - p0[1]) < 0:
+            nx, ny = -nx, -ny
+        # Constraint: nx*x + ny*y >= nx*p0[0] + ny*p0[1] + margin
+        rhs = nx * p0[0] + ny * p0[1] + margin
+        return (nx, ny, rhs)
+
+    cx_in = (xA + xM + xR) / 3.0
+    cy_in = (yA + y_base + y_base) / 3.0
+    planes = [
+        edge_halfplane((xA, yA), (xM, y_base), (cx_in, cy_in), inset),
+        edge_halfplane((xA, yA), (xR, y_base), (cx_in, cy_in), inset),
+        edge_halfplane((xM, y_base), (xR, y_base), (cx_in, cy_in), 2.0),
+    ]
+
+    # Parallel 45° lines: x + y = c  =>  x = c - t, y = t  (direction (-1, 1), normal (1/sqrt2, 1/sqrt2))
+    # Spacing perpendicular to line is delta_c / sqrt(2) = spacing => delta_c = spacing * sqrt(2)
+    dc = spacing * math.sqrt(2.0)
+    c_min = xA + yA
+    c_max = xR + y_base
+    # Align c grid globally across all peaks so hatching aligns harmoniously across the entire mug!
+    c_start = math.ceil(c_min / dc) * dc
+
+    lines = []
+    c = c_start
+    while c <= c_max:
+        # Parameterize line as (c - t, t) for t in [-1000, 1000]
+        t_lo, t_hi = -1e6, 1e6
+        for nx, ny, rhs in planes:
+            # nx*(c - t) + ny*t >= rhs  =>  (ny - nx)*t >= rhs - nx*c
+            a = ny - nx
+            b = rhs - nx * c
+            if abs(a) < 1e-9:
+                if b > 0:
+                    t_lo, t_hi = 1.0, -1.0
+                    break
+            elif a > 0:
+                t_lo = max(t_lo, b / a)
+            else:
+                t_hi = min(t_hi, b / a)
+        if t_hi > t_lo:
+            x0, y0 = c - t_lo, t_lo
+            x1, y1 = c - t_hi, t_hi
+            if math.hypot(x1 - x0, y1 - y0) >= 3.2:
+                lines.append(
+                    f'<line x1="{x0:.2f}" y1="{y0:.2f}" x2="{x1:.2f}" y2="{y1:.2f}" '
+                    f'stroke="{TRIM_SKY}" stroke-width="{sw}"/>'
+                )
+        c += dc
+    return "".join(lines)
+
+
+def _feathered_spruce(cx: float, ground_y: float, height: float, width: float, color: str, tiers: int = 5) -> str:
+    """Delicate linocut/engraving spruce with gracefully drooping curved feathered boughs."""
+    sw = 1.85 if height >= 32 else 1.65
+    top_y = ground_y - height
+    parts = [f'<line x1="{cx:.2f}" y1="{ground_y:.2f}" x2="{cx:.2f}" y2="{top_y:.2f}" stroke="{color}" stroke-width="{sw}"/>']
+    y_first = top_y + height * 0.14
+    y_last = ground_y - height * 0.25
+    scale_d = height / 38.0
+    for i in range(tiers):
+        t = i / max(1, tiers - 1)
+        by = y_first + t * (y_last - y_first)
+        hw = width * (0.22 + 0.28 * t)
+        droop = (1.8 + 2.4 * t) * scale_d
+        # Graceful sweeping downward-curved boughs on both sides of trunk
+        parts.append(
+            f'<path d="M{cx:.2f} {by:.2f} Q{cx - hw*0.55:.2f} {by + droop*0.85:.2f} {cx - hw:.2f} {by + droop:.2f} '
+            f'M{cx:.2f} {by:.2f} Q{cx + hw*0.55:.2f} {by + droop*0.85:.2f} {cx + hw:.2f} {by + droop:.2f}" '
+            f'fill="none" stroke="{color}" stroke-width="{sw}"/>'
+        )
+    return "".join(parts)
+
+
+def build_option_27() -> str:
+    """Option 27 — Alpine 19 · Architectural Hatching: Crisp Navy outlines with 45° parallel TRIM_SKY engraved slope hatching + feathered spruce boughs."""
+    peak_specs = [
+        (46, 78, 56, 82, 112, 2.3),
+        (116, 162, 28, 170, 214, 2.5),
+        (258, 292, 58, 298, 336, 2.3),
+        (340, 366, 80, 368, 390, 2.1),
+    ]
+    peaks_svg = []
+    for xL, xA, yA, xM, xR, sw in peak_specs:
+        # Crisp Navy outer peak silhouette + inner ridge line
+        peaks_svg.append(
+            f'<path d="M{xL} 115 L{xA} {yA} L{xR} 115 M{xA} {yA} L{xM} 115" '
+            f'fill="none" stroke="{BLUEPRINT}" stroke-width="{sw}"/>'
+        )
+        # Mathematically clipped 45° TRIM_SKY hatching inside sunlit right slope
+        peaks_svg.append(_hatch_right_slope_45(xA, yA, xM, xR, spacing=5.2, inset=4.1, sw=1.75))
+
+    trees = [
+        _feathered_spruce(24.0, 115.0, 38.0, 11.0, BLUEPRINT, tiers=5),
+        _feathered_spruce(37.5, 115.0, 25.0, 8.6, TRIM_SKY, tiers=4),
+        _feathered_spruce(401.5, 115.0, 25.0, 8.6, TRIM_SKY, tiers=4),
+        _feathered_spruce(415.5, 115.0, 38.0, 11.0, BLUEPRINT, tiers=5),
+    ]
+    body = f'''
+  {_opt19_locked_shell()}
+  <g id="opt27-hatched-peaks" stroke-linecap="round" stroke-linejoin="round">
+    {''.join(peaks_svg)}
+    {''.join(trees)}
+  </g>
+'''
+    return svg_wrap(body, "Option 27 — Alpine 19 · Architectural Hatching (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def _charlevoix_dome(
+    xL: float, xA: float, yA: float, xM: float, xR: float,
+    y_base: float = 115.0, sw: float = 2.4, include_crescent: bool = True,
+) -> str:
+    """Gentle Québec / Charlevoix rounded mountain dome with a sweeping solid TRIM_SKY sunlit crescent band."""
+    h = y_base - yA
+    # Smooth Navy dome silhouette from left base over rounded crown down to inner shadow ridge xM
+    dome_navy = (
+        f'M{xL:.2f} {y_base:.2f} '
+        f'C{xL + (xA - xL)*0.22:.2f} {y_base - h*0.56:.2f}, {xA - (xA - xL)*0.48:.2f} {yA:.2f}, {xA:.2f} {yA:.2f} '
+        f'C{xA + (xM - xA)*0.55:.2f} {yA:.2f}, {xM - (xM - xA)*0.12:.2f} {y_base - h*0.52:.2f}, {xM:.2f} {y_base:.2f}'
+    )
+    parts = [f'<path d="{dome_navy}" fill="none" stroke="{BLUEPRINT}" stroke-width="{sw}"/>']
+
+    if include_crescent:
+        # Sweeping solid TRIM_SKY sunlit crescent hugging the right slope with crisp 3.5pt Matte White separation gap!
+        cx0 = xA + (xR - xA) * 0.22
+        cy0 = yA + h * 0.06
+        inner_base = xM + 4.2
+        crescent_d = (
+            f'M{cx0:.2f} {cy0:.2f} '
+            f'C{xA + (xR - xA)*0.68:.2f} {yA + h*0.14:.2f}, {xR - (xR - xA)*0.14:.2f} {y_base - h*0.44:.2f}, {xR:.2f} {y_base:.2f} '
+            f'L{inner_base:.2f} {y_base:.2f} '
+            f'C{inner_base - (inner_base - cx0)*0.08:.2f} {y_base - h*0.48:.2f}, {cx0 + (inner_base - cx0)*0.46:.2f} {cy0 + h*0.16:.2f}, {cx0:.2f} {cy0:.2f} Z'
+        )
+        parts.append(f'<path d="{crescent_d}" fill="{TRIM_SKY}"/>')
+    else:
+        # Gentle complete low Charlevoix rolling hill outline + slim sunlit crescent arc inside
+        full_hill = (
+            f'M{xL:.2f} {y_base:.2f} '
+            f'C{xL + (xA - xL)*0.30:.2f} {yA + h*0.22:.2f}, {xA - (xA - xL)*0.42:.2f} {yA:.2f}, {xA:.2f} {yA:.2f} '
+            f'C{xA + (xR - xA)*0.42:.2f} {yA:.2f}, {xR - (xR - xA)*0.30:.2f} {yA + h*0.22:.2f}, {xR:.2f} {y_base:.2f}'
+        )
+        cx0 = xA + 4.5
+        cy0 = yA + 5.5
+        crescent_in = (
+            f'M{cx0:.2f} {cy0:.2f} '
+            f'C{xA + (xR - xA)*0.52:.2f} {yA + 6.5:.2f}, {xR - 7.0:.2f} {y_base - h*0.35:.2f}, {xR - 4.8:.2f} {y_base:.2f} '
+            f'L{xR - 11.5:.2f} {y_base:.2f} '
+            f'C{xR - 12.5:.2f} {y_base - h*0.40:.2f}, {cx0 + 5.5:.2f} {cy0 + 5.5:.2f}, {cx0:.2f} {cy0:.2f} Z'
+        )
+        parts = [
+            f'<path d="{full_hill}" fill="none" stroke="{BLUEPRINT}" stroke-width="{sw}"/>',
+            f'<path d="{crescent_in}" fill="{TRIM_SKY}"/>',
+        ]
+    return "".join(parts)
+
+
+def _rounded_evergreen(cx: float, ground_y: float, height: float, width: float, color: str) -> str:
+    """Soft Charlevoix 2-tier rounded-crown solid evergreen (graceful scalloped boughs + crisp trunk)."""
+    trunk_h = height * 0.17
+    trunk_w = max(2.6, width * 0.20)
+    y_bot = ground_y - trunk_h
+    ch = height - trunk_h
+    top_y = ground_y - height
+    hw_top = width * 0.36
+    hw_bot = width * 0.50
+    y_mid = top_y + ch * 0.48
+    # Upper rounded bell tier
+    d_top = (
+        f'M{cx:.2f} {top_y:.2f} '
+        f'C{cx + hw_top*0.65:.2f} {top_y + ch*0.14:.2f}, {cx + hw_top:.2f} {y_mid - ch*0.12:.2f}, {cx + hw_top*0.92:.2f} {y_mid:.2f} '
+        f'Q{cx + hw_top*0.75:.2f} {y_mid + 2.2:.2f} {cx:.2f} {y_mid + 2.0:.2f} '
+        f'Q{cx - hw_top*0.75:.2f} {y_mid + 2.2:.2f} {cx - hw_top*0.92:.2f} {y_mid:.2f} '
+        f'C{cx - hw_top:.2f} {y_mid - ch*0.12:.2f}, {cx - hw_top*0.65:.2f} {top_y + ch*0.14:.2f}, {cx:.2f} {top_y:.2f} Z'
+    )
+    # Lower fuller rounded bell tier
+    y_ltop = top_y + ch * 0.34
+    d_bot = (
+        f'M{cx:.2f} {y_ltop:.2f} '
+        f'C{cx + hw_bot*0.65:.2f} {y_ltop + ch*0.20:.2f}, {cx + hw_bot:.2f} {y_bot - ch*0.16:.2f}, {cx + hw_bot*0.92:.2f} {y_bot - 1.5:.2f} '
+        f'Q{cx + hw_bot*0.80:.2f} {y_bot:.2f} {cx:.2f} {y_bot:.2f} '
+        f'Q{cx - hw_bot*0.80:.2f} {y_bot:.2f} {cx - hw_bot*0.92:.2f} {y_bot - 1.5:.2f} '
+        f'C{cx - hw_bot:.2f} {y_bot - ch*0.16:.2f}, {cx - hw_bot*0.65:.2f} {y_ltop + ch*0.20:.2f}, {cx:.2f} {y_ltop:.2f} Z'
+    )
+    return (
+        f'<g fill="{color}">'
+        f'<path d="{d_top}"/>'
+        f'<path d="{d_bot}"/>'
+        f'<rect x="{cx - trunk_w/2:.2f}" y="{y_bot - 1.0:.2f}" width="{trunk_w:.2f}" height="{trunk_h + 1.0:.2f}"/>'
+        f'</g>'
+    )
+
+
+def _slender_birch(cx: float, ground_y: float, height: float, crown_w: float) -> str:
+    """Slender Québec paper birch: graceful tapered TRIM_SKY leaf-crown cleanly separated above a delicate BLUEPRINT trunk with subtle bark notches."""
+    crown_h = height * 0.54
+    crown_top = ground_y - height
+    crown_bot = crown_top + crown_h
+    trunk_top = crown_bot + 3.6  # crisp >=1.8pt ink-to-ink ceramic separation between Sky crown & Navy trunk!
+    hw = crown_w * 0.5
+    # Tapered organic birch-leaf crown silhouette (softly pointed apex, fuller lower belly)
+    crown_d = (
+        f'M{cx:.2f} {crown_top:.2f} '
+        f'C{cx + hw*0.72:.2f} {crown_top + crown_h*0.24:.2f}, {cx + hw:.2f} {crown_top + crown_h*0.62:.2f}, {cx + hw*0.78:.2f} {crown_bot - crown_h*0.12:.2f} '
+        f'C{cx + hw*0.52:.2f} {crown_bot + 0.6:.2f}, {cx - hw*0.52:.2f} {crown_bot + 0.6:.2f}, {cx - hw*0.78:.2f} {crown_bot - crown_h*0.12:.2f} '
+        f'C{cx - hw:.2f} {crown_top + crown_h*0.62:.2f}, {cx - hw*0.72:.2f} {crown_top + crown_h*0.24:.2f}, {cx:.2f} {crown_top:.2f} Z'
+    )
+    # Subtle single-sided asymmetric birch bark ticks (clean, botanical — never cross-arm!)
+    ty1 = trunk_top + (ground_y - trunk_top) * 0.34
+    ty2 = trunk_top + (ground_y - trunk_top) * 0.68
+    return (
+        f'<g stroke-linecap="round" stroke-linejoin="round">'
+        f'<path d="{crown_d}" fill="none" stroke="{TRIM_SKY}" stroke-width="2.0"/>'
+        f'<line x1="{cx:.2f}" y1="{trunk_top:.2f}" x2="{cx:.2f}" y2="{ground_y:.2f}" stroke="{BLUEPRINT}" stroke-width="2.1"/>'
+        f'<line x1="{cx:.2f}" y1="{ty1:.2f}" x2="{cx+2.2:.2f}" y2="{ty1-1.6:.2f}" stroke="{BLUEPRINT}" stroke-width="1.6"/>'
+        f'<line x1="{cx-2.1:.2f}" y1="{ty2:.2f}" x2="{cx:.2f}" y2="{ty2:.2f}" stroke="{BLUEPRINT}" stroke-width="1.6"/>'
+        f'</g>'
+    )
+
+
+def build_option_28() -> str:
+    """Option 28 — Alpine 19 · Charlevoix Hills: Rolling Québec rounded mountain domes + sunlit crescents + mixed boreal evergreen & birch grove."""
+    domes = [
+        _charlevoix_dome(48, 79, 58, 88, 112, sw=2.4, include_crescent=True),
+        _charlevoix_dome(116, 162, 32, 182, 214, sw=2.6, include_crescent=True),
+        _charlevoix_dome(258, 292, 60, 306, 336, sw=2.3, include_crescent=True),
+        _charlevoix_dome(340, 364, 82, 371, 390, sw=2.1, include_crescent=True),
+    ]
+    trees = [
+        _rounded_evergreen(24.0, 115.0, 36.0, 14.5, BLUEPRINT),
+        _slender_birch(38.5, 115.0, 33.0, 10.6),
+        _slender_birch(400.5, 115.0, 33.0, 10.6),
+        _rounded_evergreen(415.5, 115.0, 36.0, 14.5, BLUEPRINT),
+    ]
+    body = f'''
+  {_opt19_locked_shell()}
+  <g id="opt28-charlevoix-domes" stroke-linecap="round" stroke-linejoin="round">
+    {''.join(domes)}
+    {''.join(trees)}
+  </g>
+'''
+    return svg_wrap(body, "Option 28 — Alpine 19 · Charlevoix Hills (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def _terrace_peak(
+    xL: float, xA: float, yA: float, xM: float, xR: float,
+    y_base: float = 115.0, sw: float = 2.4, bar_h: float = 4.6, pitch: float = 8.4,
+) -> str:
+    """Modernist Bauhaus peak: crisp Navy outline + horizontal pill-ended TRIM_SKY terrace bars stepping down the sunlit flank."""
+    parts = [
+        f'<path d="M{xL:.2f} {y_base:.2f} L{xA:.2f} {yA:.2f} L{xM:.2f} {y_base:.2f}" '
+        f'fill="none" stroke="{BLUEPRINT}" stroke-width="{sw}"/>'
+    ]
+    # Global horizontal bar grid anchored at y_base so terrace rows align across ALL 4 peaks!
+    k = 0
+    while True:
+        y_bot = y_base - k * pitch
+        y_top = y_bot - bar_h
+        y_mid = (y_top + y_bot) * 0.5
+        if y_top < yA + 5.0:
+            break
+        # Interpolate ridge x at y_top (strictest clearance) and outer right slope x at y_mid
+        t_l = (y_top - yA) / (y_base - yA)
+        t_r = (y_mid - yA) / (y_base - yA)
+        x_start = xA + (xM - xA) * t_l + 4.4  # crisp 4.4pt Matte White ceramic gap from Navy ridge!
+        x_end = xA + (xR - xA) * t_r
+        if x_end - x_start >= bar_h + 2.8:
+            parts.append(
+                f'<rect x="{x_start:.2f}" y="{y_top:.2f}" width="{x_end - x_start:.2f}" '
+                f'height="{bar_h:.2f}" rx="{bar_h/2:.2f}" fill="{TRIM_SKY}"/>'
+            )
+        k += 1
+    return "".join(parts)
+
+
+def _bauhaus_bar_spruce(cx: float, ground_y: float, bars: int, max_w: float, color: str, bar_h: float = 3.8, pitch: float = 6.6) -> str:
+    """Minimalist Bauhaus horizontal-bar spruce echoing the ribbon & terrace rhythm."""
+    trunk_h = 6.5
+    trunk_w = 3.2
+    parts = [f'<rect x="{cx - trunk_w/2:.2f}" y="{ground_y - trunk_h:.2f}" width="{trunk_w:.2f}" height="{trunk_h:.2f}" rx="1.2" fill="{color}"/>']
+    y_first_bot = ground_y - trunk_h - 2.2
+    for i in range(bars):
+        # Bottom bar widest (i=0), top bar narrowest (i=bars-1)
+        frac = i / max(1, bars - 1)
+        w = max_w * (1.0 - 0.68 * frac)
+        y_top = y_first_bot - bar_h - i * pitch
+        parts.append(
+            f'<rect x="{cx - w/2:.2f}" y="{y_top:.2f}" width="{w:.2f}" height="{bar_h:.2f}" rx="{bar_h/2:.2f}" fill="{color}"/>'
+        )
+    return "".join(parts)
+
+
+def build_option_29() -> str:
+    """Option 29 — Alpine 19 · Stepped Terraces: Bauhaus peaks with horizontal TRIM_SKY pill terraces echoing the front ribbon + horizontal-bar spruces."""
+    peaks = [
+        _terrace_peak(46, 78, 56, 86, 112, sw=2.4),
+        _terrace_peak(116, 162, 28, 178, 214, sw=2.6),
+        _terrace_peak(258, 292, 58, 304, 336, sw=2.3),
+        _terrace_peak(340, 366, 80, 363, 392, sw=2.1),
+    ]
+    trees = [
+        _bauhaus_bar_spruce(29.5, 115.0, bars=5, max_w=19.0, color=BLUEPRINT),
+        _bauhaus_bar_spruce(410.5, 115.0, bars=5, max_w=19.0, color=BLUEPRINT),
+    ]
+    body = f'''
+  {_opt19_locked_shell()}
+  <g id="opt29-stepped-terraces" stroke-linecap="round" stroke-linejoin="round">
+    {''.join(peaks)}
+    {''.join(trees)}
+  </g>
+'''
+    return svg_wrap(body, "Option 29 — Alpine 19 · Stepped Terraces (2-Color Graphic Wrap, Brand Text Only)")
+
+
+def _boreal_spruce(cx: float, ground_y: float, height: float, width: float, color: str) -> str:
+    """Sleek solid 3-tier boreal timberline spruce silhouette grounded cleanly on ground_y."""
+    trunk_h = height * 0.14
+    trunk_w = max(2.2, width * 0.20)
+    y_bot = ground_y - trunk_h
+    ch = height - trunk_h
+    hw3 = width * 0.50
+    hw2 = width * 0.40
+    hw1 = width * 0.28
+    y3_top = y_bot - ch * 0.48
+    y2_bot = y_bot - ch * 0.34
+    y2_top = y_bot - ch * 0.78
+    y1_bot = y_bot - ch * 0.64
+    y1_top = ground_y - height
+    return (
+        f'<g fill="{color}">'
+        f'<polygon points="{cx:.2f},{y1_top:.2f} {cx+hw1:.2f},{y1_bot:.2f} {cx-hw1:.2f},{y1_bot:.2f}"/>'
+        f'<polygon points="{cx:.2f},{y2_top:.2f} {cx+hw2:.2f},{y2_bot:.2f} {cx-hw2:.2f},{y2_bot:.2f}"/>'
+        f'<polygon points="{cx:.2f},{y3_top:.2f} {cx+hw3:.2f},{y_bot:.2f} {cx-hw3:.2f},{y_bot:.2f}"/>'
+        f'<rect x="{cx - trunk_w/2:.2f}" y="{y_bot:.2f}" width="{trunk_w:.2f}" height="{trunk_h:.2f}"/>'
+        f'</g>'
+    )
+
+
+def build_option_30() -> str:
+    """Option 30 — Alpine 19 · Boreal Timberline: Analytically occluded interlocking sharp alpine peaks framed by a lush two-tone boreal timberline forest."""
+    # Foreground & occluded sharp alpine peaks (100% grounded at y=115, analytically clipped — ZERO crossing lines or ink overlap!)
+    # Back range: Peak 1 grounded at (63,115)->(88,52)->(96,115) matching Peaks 2 & 3 (left slope + inner ridge, NO outer-right Navy line under Sky facet!)
+    hero_fg = [(114.0, 115.0), (162.0, 28.0), (184.0, 115.0)]
+    peak1_navy = [(63.0, 115.0), (88.0, 52.0), (96.0, 115.0)]
+
+    # Spine range: Peak 3 in front; Peak 4 occluded cleanly behind Peak 3's right slope and grounded all the way down to (371, 115)!
+    spine3_fg = [(258.0, 115.0), (292.0, 58.0), (308.0, 115.0)]
+    spine3_r_occluder = [(258.0, 115.0), (292.0, 58.0), (336.0, 115.0)]
+    spine4_bg = [(322.0, 115.0), (352.0, 76.0), (371.0, 115.0)]
+    spine4_vis = _clip_bg_polyline(spine4_bg, [spine3_r_occluder], gap=4.2)
+
+    peaks_svg = []
+    # Peak 1 Navy silhouette (left slope + ridge) + analytically clipped Sky Blue sunlit facet (parallel 3.9pt ceramic gap from Hero Peak 2!)
+    peaks_svg.append(_svg_polyline_path(peak1_navy, BLUEPRINT, 2.3))
+    peaks_svg.append(f'<polygon points="94.5,64.0 116.8,99.0 108.0,115.0 100.5,115.0" fill="{TRIM_SKY}"/>')
+
+    # Foreground Hero Peak 2 (bold Navy slope + separated Sky Blue sunlit facet)
+    peaks_svg.append(_svg_polyline_path(hero_fg, BLUEPRINT, 2.6))
+    peaks_svg.append(f'<polygon points="170.0,41.0 214.0,115.0 190.0,115.0" fill="{TRIM_SKY}"/>')
+
+    # Foreground Spine Peak 3 + Sky Blue sunlit facet
+    peaks_svg.append(_svg_polyline_path(spine3_fg, BLUEPRINT, 2.3))
+    peaks_svg.append(f'<polygon points="300.0,68.0 336.0,115.0 314.0,115.0" fill="{TRIM_SKY}"/>')
+
+    # Occluded Spine Peak 4 cleanly emerging behind Peak 3 and grounded cleanly at (371, 115)
+    for seg in spine4_vis:
+        peaks_svg.append(_svg_polyline_path(seg, BLUEPRINT, 2.1))
+
+    # Rich two-tone boreal timberline framing left & spine edges (strictly >=2pt ceramic-safe separation everywhere!)
+    trees = [
+        _boreal_spruce(22.5, 115.0, 37.0, 9.6, BLUEPRINT),
+        _boreal_spruce(33.2, 115.0, 27.0, 8.2, TRIM_SKY),
+        _boreal_spruce(44.0, 115.0, 32.0, 9.0, BLUEPRINT),
+        _boreal_spruce(54.5, 115.0, 20.0, 7.6, TRIM_SKY),
+        _boreal_spruce(379.5, 115.0, 20.0, 7.6, TRIM_SKY),
+        _boreal_spruce(390.0, 115.0, 31.0, 9.0, BLUEPRINT),
+        _boreal_spruce(401.0, 115.0, 25.5, 8.2, TRIM_SKY),
+        _boreal_spruce(412.5, 115.0, 37.0, 9.6, BLUEPRINT),
+    ]
+
+    body = f'''
+  {_opt19_locked_shell()}
+  <g id="opt30-boreal-timberline" stroke-linecap="round" stroke-linejoin="round">
+    {''.join(peaks_svg)}
+    {''.join(trees)}
+  </g>
+'''
+    return svg_wrap(body, "Option 30 — Alpine 19 · Boreal Timberline (2-Color Graphic Wrap, Brand Text Only)")
+
+
 OPTIONS_META = [
     {
         "num": "01", "slug": "01-daylight-classic", "builder": build_option_01,
@@ -1443,6 +2339,70 @@ OPTIONS_META = [
         "name": "Alpine · Sky Moose Grove",
         "subtitle": "Swapped Ribbon + Tone-on-Tone Sky Blue Moose in a 2-Tree Spruce Grove · Brand Only",
         "pairing": "Batch 4 · Moose Easter Egg", "colors_count": 2, "graphic_only": True, "batch": 4,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "23", "slug": "23-opt19-layered-ridge", "builder": build_option_23,
+        "name": "Alpine 19 · Layered Ridge",
+        "subtitle": "Option 19 Derivative · Occluded Navy Ridge + Taller Sky Back Range & 3-Tier Spruces",
+        "pairing": "Batch 5 · Opt 19 Derivative", "colors_count": 2, "graphic_only": True, "batch": 5,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "24", "slug": "24-opt19-snowcap-peaks", "builder": build_option_24,
+        "name": "Alpine 19 · Snowcap Peaks",
+        "subtitle": "Option 19 Derivative · Sépaq Solid Peaks, White Ceramic Snowcaps & Chevron Pines",
+        "pairing": "Batch 5 · Opt 19 Derivative", "colors_count": 2, "graphic_only": True, "batch": 5,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "25", "slug": "25-opt19-topo-contours", "builder": build_option_25,
+        "name": "Alpine 19 · Topographic Contours",
+        "subtitle": "Option 19 Derivative · Concentric Elevation Ridge Curves & Architectural Needle Pines",
+        "pairing": "Batch 5 · Opt 19 Derivative", "colors_count": 2, "graphic_only": True, "batch": 5,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "26", "slug": "26-opt19-solid-facets", "builder": build_option_26,
+        "name": "Alpine 19 · Solid Facet Blocks",
+        "subtitle": "Option 19 Derivative · Zero-Outline Swiss Solid Facets, Crisp White Gutters & Spires",
+        "pairing": "Batch 5 · Opt 19 Derivative", "colors_count": 2, "graphic_only": True, "batch": 5,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "27", "slug": "27-opt19-hatched-peaks", "builder": build_option_27,
+        "name": "Alpine 19 · Architectural Hatching",
+        "subtitle": "Option 19 Derivative · Engraved 45° Sky Blue Slope Hatching & Feathered Spruce Boughs",
+        "pairing": "Batch 5 · Opt 19 Derivative", "colors_count": 2, "graphic_only": True, "batch": 5,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "28", "slug": "28-opt19-charlevoix-domes", "builder": build_option_28,
+        "name": "Alpine 19 · Charlevoix Hills",
+        "subtitle": "Option 19 Derivative · Rolling Rounded Domes, Sunlit Crescents & Mixed Birch Grove",
+        "pairing": "Batch 5 · Opt 19 Derivative", "colors_count": 2, "graphic_only": True, "batch": 5,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "29", "slug": "29-opt19-stepped-terraces", "builder": build_option_29,
+        "name": "Alpine 19 · Stepped Terraces",
+        "subtitle": "Option 19 Derivative · Bauhaus Horizontal Sky Terrace Bars & Horizontal-Bar Spruces",
+        "pairing": "Batch 5 · Opt 19 Derivative", "colors_count": 2, "graphic_only": True, "batch": 5,
+        "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
+        "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
+    },
+    {
+        "num": "30", "slug": "30-opt19-boreal-timberline", "builder": build_option_30,
+        "name": "Alpine 19 · Boreal Timberline",
+        "subtitle": "Option 19 Derivative · Occluded Interlocking Peaks & Rich Two-Tone Boreal Forest",
+        "pairing": "Batch 5 · Opt 19 Derivative", "colors_count": 2, "graphic_only": True, "batch": 5,
         "cost_total": "$543.28 CAD", "cost_unit": "$11.32 / mug all-in",
         "swatches": [("Blue (Blueprint Navy)", "#092338"), ("Match Trim (Sky Blue)", "#58A6E8")],
     },
@@ -1682,6 +2642,89 @@ def build_overview_grid(
     return grid
 
 
+def build_opt19_derivatives_grid(
+    cards_batch5: list[tuple[dict, Image.Image, Image.Image]],
+    title: str = "Batch 5 · Eight Option 19 Mountain & Tree Derivatives (23–30)",
+    subtitle: str = "Locked Option 19 Placement (Sun, Cloud, Moose, Glider, Front Lockup & Swapped Ribbon)  ·  Back View + Full 9.5\" Flat Wrap",
+    cols: int = 4,
+) -> Image.Image:
+    """Dedicated 8-up contact sheet showing 3D Back View (Handle Left) + full flat-wrap strip on every card."""
+    n = len(cards_batch5)
+    rows = math.ceil(n / cols)
+    PAD_X, PAD_Y, GAP_X, GAP_Y = 56, 34, 28, 28
+    HDR = 154
+    CW = 560
+    STAGE_H = 420
+    FLAT_W = CW - 28
+    FLAT_H = int(round(FLAT_W * (144.0 / 684.0)))  # Exact 9.5:2.0 aspect ratio (~112 px)
+    CH = STAGE_H + FLAT_H + 132
+    W = 2 * PAD_X + cols * CW + (cols - 1) * GAP_X
+    H = HDR + 2 * PAD_Y + rows * CH + (rows - 1) * GAP_Y
+
+    BG_SKY = (226, 242, 253)
+    CREAM = (242, 239, 233)
+    CHARCOAL = (18, 17, 16)
+    TAO_INK = (9, 116, 163)
+    MUTED = (67, 76, 86)
+    STUDIO_BG = (236, 241, 247)
+
+    grid = Image.new("RGB", (W, H), CREAM)
+    draw = ImageDraw.Draw(grid)
+    f_eye = load_font("DMMono-Medium.ttf", 20)
+    f_h1 = load_font("Outfit-ExtraBold.ttf", 48)
+    f_sub = load_font("Outfit-Medium.ttf", 22)
+    f_card_t = load_font("Outfit-ExtraBold.ttf", 24)
+    f_mono = load_font("DMMono-Medium.ttf", 14)
+    f_sm = load_font("DMMono-Regular.ttf", 13)
+
+    draw.rectangle([0, 0, W, HDR], fill=BG_SKY)
+    draw.line([(0, HDR), (W, HDR)], fill=CHARCOAL, width=3)
+    draw.rectangle([56, 34, 88, 38], fill=TAO_INK)
+    draw.text((100, 24), "BOOSTAO MERCH  ·  4IMPRINT #C141681 MONACO CERAMIC MUG (16 OZ)", font=f_eye, fill=TAO_INK)
+    draw.text((56, 56), title, font=f_h1, fill=CHARCOAL)
+    draw.text((56, 112), subtitle, font=f_sub, fill=MUTED)
+
+    for idx, (meta, back_im, flat_im) in enumerate(cards_batch5):
+        r, c = idx // cols, idx % cols
+        row_items = min(cols, n - r * cols)
+        row_offset = ((cols - row_items) * (CW + GAP_X)) // 2
+        x = PAD_X + row_offset + c * (CW + GAP_X)
+        y = HDR + PAD_Y + r * (CH + GAP_Y)
+
+        draw.rounded_rectangle([x, y, x + CW, y + CH], radius=16, fill=(255, 255, 255), outline=CHARCOAL, width=3)
+        draw.rounded_rectangle([x + 12, y + 12, x + CW - 12, y + STAGE_H], radius=12, fill=STUDIO_BG)
+
+        # Back view 3D mug (showcases mountains, trees, cloud, winter sun & moose!)
+        cropped = back_im.crop((60, 130, 964, 865))
+        scale = min((CW - 36) / cropped.width, (STAGE_H - 22) / cropped.height)
+        nw, nh = int(cropped.width * scale), int(cropped.height * scale)
+        grid.paste(cropped.resize((nw, nh), Image.Resampling.LANCZOS), (x + (CW - nw) // 2, y + 12 + (STAGE_H - 12 - nh) // 2))
+
+        draw.rounded_rectangle([x + 22, y + 22, x + 122, y + 48], radius=13, fill=(255, 255, 255), outline=CHARCOAL, width=2)
+        draw.text((x + 34, y + 27), f"OPT {meta['num']}", font=f_mono, fill=CHARCOAL)
+        pill_w = 174
+        draw.rounded_rectangle([x + CW - pill_w - 22, y + 22, x + CW - 22, y + 48], radius=13, fill=(17, 174, 237), outline=CHARCOAL, width=2)
+        draw.text((x + CW - pill_w - 10, y + 27), "OPT 19 · BACK VIEW", font=f_mono, fill=CHARCOAL)
+
+        # Full flat-wrap strip directly underneath the 3D mug
+        fy = y + STAGE_H + 10
+        fx = x + 14
+        draw.rectangle([fx - 1, fy - 1, fx + FLAT_W + 1, fy + FLAT_H + 1], fill=(255, 255, 255), outline=(190, 202, 214), width=2)
+        flat_res = flat_im.resize((FLAT_W, FLAT_H), Image.Resampling.LANCZOS)
+        grid.paste(flat_res, (fx, fy), flat_res)
+
+        by = fy + FLAT_H + 12
+        draw.text((x + 20, by), meta["name"], font=f_card_t, fill=CHARCOAL)
+        draw.text((x + 20, by + 32), meta["pairing"], font=f_mono, fill=TAO_INK)
+        sx, sy = x + 20, by + 58
+        for sw_name, sw_hex in meta["swatches"]:
+            short_name = sw_name.split(" (")[0]
+            draw.ellipse([sx, sy + 2, sx + 14, sy + 16], fill=hex_to_rgb(sw_hex), outline=CHARCOAL, width=1)
+            draw.text((sx + 20, sy), short_name, font=f_sm, fill=MUTED)
+            sx += int(draw.textlength(short_name, font=f_sm)) + 34
+    return grid
+
+
 def save_web_webp(im: Image.Image, dest: Path, max_w: int, quality: int = 84) -> None:
     if im.width > max_w:
         nh = int(im.height * (max_w / im.width))
@@ -1692,7 +2735,9 @@ def save_web_webp(im: Image.Image, dest: Path, max_w: int, quality: int = 84) ->
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Boostao mug print files, mockups, and web previews.")
     parser.add_argument("--web-only", action="store_true", help="Only refresh lightweight merch/mugs/web/*.webp from existing renders if available.")
+    parser.add_argument("--only", type=str, default="", help="Comma-separated option numbers to rebuild (e.g. 23,24,25); others load existing renders for overviews.")
     args = parser.parse_args()
+    only_nums = {s.strip().zfill(2) for s in args.only.split(",") if s.strip()} if args.only else set()
 
     ensure_fonts()
     for d in (ART_DIR, MOCKUPS_DIR, PROOFS_DIR, WEB_DIR, FLAT_DIR):
@@ -1702,6 +2747,7 @@ def main() -> None:
     env["FONTCONFIG_FILE"] = str(FONTS_CONF)
     blank_rgb = np.array(Image.open(BLANK_MUG).convert("RGB"))
     fronts_for_grid = []
+    batch5_cards = []
 
     for meta in OPTIONS_META:
         slug = meta["slug"]
@@ -1709,21 +2755,23 @@ def main() -> None:
         raw_pdf = CACHE_DIR / f"{slug}_raw.pdf"
         out_pdf = ART_DIR / f"{slug}.pdf"
         flat_png = FLAT_DIR / f"{slug}.png"
+        front_path = MOCKUPS_DIR / f"{slug}-front.png"
+        back_path = MOCKUPS_DIR / f"{slug}-back.png"
+        card_path = PROOFS_DIR / f"{slug}-proof-card.png"
+
+        rebuild_this = (not only_nums) or (meta["num"] in only_nums) or (not (flat_png.exists() and front_path.exists() and back_path.exists() and card_path.exists()))
 
         # 1) Generate print-ready vector SVG + outlined PDF + 300DPI PNG
-        if not (args.web_only and flat_png.exists()):
+        if rebuild_this and not (args.web_only and flat_png.exists()):
             svg_path.write_text(meta["builder"](), encoding="utf-8")
             subprocess.run(["rsvg-convert", "-d", "300", "-p", "300", "-f", "png", "-o", str(flat_png), str(svg_path)], env=env, check=True)
             subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(raw_pdf), str(svg_path)], env=env, check=True)
             subprocess.run(["gs", "-q", "-o", str(out_pdf), "-sDEVICE=pdfwrite", "-dNoOutputFonts", str(raw_pdf)], env=env, check=True)
 
         flat_im = Image.open(flat_png).convert("RGBA")
-        front_path = MOCKUPS_DIR / f"{slug}-front.png"
-        back_path = MOCKUPS_DIR / f"{slug}-back.png"
-        card_path = PROOFS_DIR / f"{slug}-proof-card.png"
 
         # 2) Render 3D cylindrical studio mockups & full proof plate
-        if args.web_only and front_path.exists() and back_path.exists() and card_path.exists():
+        if (not rebuild_this or args.web_only) and front_path.exists() and back_path.exists() and card_path.exists():
             front_im = Image.open(front_path).convert("RGB")
             back_im = Image.open(back_path).convert("RGB")
             card_im = Image.open(card_path).convert("RGB")
@@ -1737,24 +2785,29 @@ def main() -> None:
             card_im.save(card_path, optimize=True)
 
         # 3) Export lightweight WebP previews for boostao.ca/merch/mugs/
-        save_web_webp(front_im.crop((52, 120, 972, 870)), WEB_DIR / f"{slug}-front.webp", max_w=860, quality=84)
-        save_web_webp(back_im.crop((52, 120, 972, 870)), WEB_DIR / f"{slug}-back.webp", max_w=860, quality=84)
-        save_web_webp(card_im, WEB_DIR / f"{slug}-proof.webp", max_w=1440, quality=84)
+        if rebuild_this or args.web_only or not (WEB_DIR / f"{slug}-proof.webp").exists():
+            save_web_webp(front_im.crop((52, 120, 972, 870)), WEB_DIR / f"{slug}-front.webp", max_w=860, quality=84)
+            save_web_webp(back_im.crop((52, 120, 972, 870)), WEB_DIR / f"{slug}-back.webp", max_w=860, quality=84)
+            save_web_webp(card_im, WEB_DIR / f"{slug}-proof.webp", max_w=1440, quality=84)
 
-        # Flat wrap preview on crisp white strip
-        flat_bg = Image.new("RGB", flat_im.size, (255, 255, 255))
-        flat_bg.paste(flat_im, (0, 0), flat_im)
-        save_web_webp(flat_bg, WEB_DIR / f"{slug}-flat.webp", max_w=1425, quality=88)
+            # Flat wrap preview on crisp white strip
+            flat_bg = Image.new("RGB", flat_im.size, (255, 255, 255))
+            flat_bg.paste(flat_im, (0, 0), flat_im)
+            save_web_webp(flat_bg, WEB_DIR / f"{slug}-flat.webp", max_w=1425, quality=88)
 
-        fronts_for_grid.append((meta, front_im))
-        print(f"Built: {slug}")
+        # Use Back View in master grid for Batch 5 derivatives so each mountain/tree style is immediately visible
+        fronts_for_grid.append((meta, back_im if meta.get("batch") == 5 else front_im))
+        if meta.get("batch") == 5:
+            batch5_cards.append((meta, back_im, flat_im))
+        if rebuild_this:
+            print(f"Built: {slug}")
 
     # Master overview of all options
     grid_all_path = PROOFS_DIR / "all-options-overview.png"
     grid_all = build_overview_grid(
         fronts_for_grid,
         title=f"{len(fronts_for_grid)} Print-Ready Boostao Mug Concepts",
-        subtitle="Matte White / Gloss Sky Blue  ·  48 Qty  ·  Batches 1–4 (Original, Graphic, Mashups & Alpine Moose Editions)",
+        subtitle="Matte White / Gloss Sky Blue  ·  48 Qty  ·  Batches 1–5 (Original, Graphic, Mashups, Moose & Opt 19 Derivatives)",
         cols=4,
     )
     grid_all.save(grid_all_path, optimize=True)
@@ -1795,6 +2848,17 @@ def main() -> None:
     )
     grid_b4.save(grid_b4_path, optimize=True)
     save_web_webp(grid_b4, WEB_DIR / "alpine-moose-overview.webp", max_w=1680, quality=84)
+
+    # Dedicated Batch 5 Option 19 Mountain & Tree Derivatives 8-up overview (Options 23–30)
+    grid_b5_path = PROOFS_DIR / "opt19-derivatives-overview.png"
+    grid_b5 = build_opt19_derivatives_grid(
+        batch5_cards,
+        title="Batch 5 · Eight Option 19 Mountain & Tree Derivatives (23–30)",
+        subtitle="Locked Option 19 Placement (Sun, Cloud, Moose, Glider, Front Lockup & Swapped Ribbon)  ·  Back View + Full 9.5\" Flat Wrap",
+        cols=4,
+    )
+    grid_b5.save(grid_b5_path, optimize=True)
+    save_web_webp(grid_b5, WEB_DIR / "opt19-derivatives-overview.webp", max_w=1800, quality=85)
     print("Done! Print files in merch/mugs/art/ (gitignored); lightweight web assets in merch/mugs/web/.")
 
 

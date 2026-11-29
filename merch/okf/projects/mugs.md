@@ -1,11 +1,12 @@
 ---
 type: Project
 title: Coffee Mugs — 4imprint #C141681
-description: Ordered 16 oz ceramic mug project (4imprint Canada #C141681), wrap imprint constraints, spot ink mappings, CAD pricing, and 22-option inventory across Batches 1–4.
+description: Ordered 16 oz ceramic mug project (4imprint Canada #C141681), wrap imprint constraints, spot ink mappings, CAD pricing, and 30-option inventory across Batches 1–5.
 resource: https://boostao.ca/merch/mugs/
 tags: [mugs, 4imprint, ordered, ceramic, wrap-print]
 status: stable
 generated: { by: "okf-author/antigravity", at: "2026-11-29T15:10:00Z" }
+updated: "2026-11-29T19:11:30Z"
 sources:
   - id: 4imprint-c141681
     resource: https://www.4imprint.ca/product/C141681/Monaco-Ceramic-Mug-16-oz
@@ -57,7 +58,7 @@ Matched directly in [`merch/mugs/scripts/build.py`](../../mugs/scripts/build.py)
 
 ---
 
-# Complete 22-Option Inventory (Batches 1–4)
+# Complete 30-Option Inventory (Batches 1–5)
 
 - **Batch 1 (`01`–`06`) — Original Studio Concepts:**
   - `01 Daylight Classic`
@@ -86,12 +87,22 @@ Matched directly in [`merch/mugs/scripts/build.py`](../../mugs/scripts/build.py)
   - `20 Alpine · Valley Moose`
   - `21 Alpine · Moose & Glider`
   - `22 Alpine · Sky Moose Grove`
+- **Batch 5 (`23`–`30`) — Option 19 Mountain & Tree Style Derivatives:**
+  - 8 distinct mountain & evergreen art-style treatments locked to Option 19's exact placement shell (cloud, winter sun, moose in clearing, glider + contrail, Tao + `Boostao` front lockup, thick Match-Trim Sky Blue bar & full-wrap Blueprint Navy baseline; 2-colour wrap `$543.28 CAD`, `0` overlapping ink pixels):
+  - `23 Alpine 19 · Layered Ridge` (`23-opt19-layered-ridge`)
+  - `24 Alpine 19 · Snowcap Peaks` (`24-opt19-snowcap-peaks`)
+  - `25 Alpine 19 · Topographic Contours` (`25-opt19-topo-contours`)
+  - `26 Alpine 19 · Solid Facet Blocks` (`26-opt19-solid-facets`)
+  - `27 Alpine 19 · Architectural Hatching` (`27-opt19-hatched-peaks`)
+  - `28 Alpine 19 · Charlevoix Hills` (`28-opt19-charlevoix-domes`)
+  - `29 Alpine 19 · Stepped Terraces` (`29-opt19-stepped-terraces`)
+  - `30 Alpine 19 · Boreal Timberline` (`30-opt19-boreal-timberline`)
 
 ---
 
 # Related Concepts
 
-- [Brand Identity, Invariants & Creative Preferences](../concepts/brand-and-preferences.md) — Tao integrity and Bruno's optional taste notes reflected in Batches 2–4.
+- [Brand Identity, Invariants & Creative Preferences](../concepts/brand-and-preferences.md) — Tao integrity and Bruno's optional taste notes reflected in Batches 2–5.
 - [Build, New Batches & QA Playbook](../howto/build-and-qa.md) — Exact rebuild commands (`python3 merch/mugs/scripts/build.py` and `--web-only`).
 - [Apparels — C'est Beau Corpo 2026](apparels.md) — Active follow-on merch project carrying forward motifs (like Laurentian Alpine and the glider) onto garments.
 
