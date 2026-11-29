@@ -1,10 +1,16 @@
 # Boostao Merch — AI Agent Entrypoint
 
-Before editing anything under `merch/`, **read [`merch/README.md`](./README.md) in full** — it is the single source of truth for both projects (`mugs/` ordered via 4imprint `#C141681`, `apparels/` active via C'est Beau Corpo 2026), exact brand hexes, `primitives.py` API, and workflows.
+Before editing anything under `merch/`, **start at [`merch/okf/index.md`](./okf/index.md)** — our vendor-neutral **Open Knowledge Format (OKF v0.3)** knowledge bundle containing supplier specs, brand invariants, `primitives.py` reference, and build/QA playbooks.
 
-## 5 Non-Negotiable Rules
-1. **Strict brand-only text:** `"Boostao"` (Outfit ExtraBold) is the ONLY text allowed on new merch designs — or pure zero-text graphics. Zero taglines, coordinates, room labels, or `"TAO'S WORKSHOP"`.
-2. **Protect Tao & brand palette:** Never redraw Tao (import `tao_filled`/`tao_outline` from `merch/apparels/scripts/primitives.py`); never render Tao's body in cream/white; zero gradients; commit to one official pairing (`Midnight`, `Daylight`, `Blueprint`, or `Signal`).
-3. **Use verified geometry primitives:** Build apparel art exclusively on `merch/apparels/scripts/primitives.py` (`paper_plane_{outline,solid}`, `alpine_scene`, `boostao_lockup`, `boostao_wordmark_bar`, `moose_svg`, `room_icon`) — never hand-code ad-hoc planes, peaks, or guessed underline widths.
-4. **Run all QA gates before committing:** Rebuild via `python3 merch/apparels/scripts/build.py`, visually inspect `merch/apparels/proofs/primitives-qa.png` and every affected proof card, and verify **0 embedded fonts** (`pdffonts`) + **0 non-Boostao `<text>` nodes** across all generated art.
-5. **Respect Git & privacy hygiene:** Never commit `.gitignore`d heavy outputs (`art/`, `mockups/`, `proofs/`, `.cache/`); keep `<meta name="robots" content="noindex, nofollow">` on all `merch/**/*.html` pages; never link `merch/` from the public site.
+## Hard Technical & Brand-Asset Invariants (Applies to Everyone)
+
+1. **Protect Tao mark geometry & body colour:** Never redraw Tao — source from [`assets/brand/tao.svg`](../assets/brand/tao.svg) or import `tao_filled()` / `tao_outline()` from [`merch/apparels/scripts/primitives.py`](./apparels/scripts/primitives.py). Never render Tao's solid body in Cream or White (always Tao Blue `#11AEED` or Charcoal `#121110`); keep pill glasses crisp White or `evenodd` knockout.
+2. **Manufacturable flat spot-colour artwork:** Zero gradients (flat spot inks / satin threads only) and respect supplier imprint/embroidery limits ([mugs](./okf/projects/mugs.md), [apparels](./okf/projects/apparels.md)).
+3. **Zero geometric artefacts & verified primitives:** Reuse [`primitives.py`](./apparels/scripts/primitives.py) when using Tao, paper planes, alpine peaks, moose, pines, or optically calibrated underline bars — never introduce plane inner-fold bleed, nose poke-through, or crossing mountain slopes.
+4. **Run mandatory technical QA gates:** Rebuild via `python3 merch/apparels/scripts/build.py` (or `merch/mugs/scripts/build.py`), visually inspect `merch/apparels/proofs/primitives-qa.png` and every affected proof card, and verify **0 embedded fonts** across all supplier PDFs via `pdffonts`.
+5. **Respect Git & unlisted privacy hygiene:** Never commit `.gitignore`d heavy outputs (`art/`, `mockups/`, `proofs/`, `.cache/`); retain `<meta name="robots" content="noindex, nofollow">` on every `merch/**/*.html` page; never link `merch/` from public `boostao.ca` navigation or sitemap.
+
+## Creative Freedom vs. Bruno's Optional Taste Notes
+
+- **Bruno's Batches 1–2 preferences** (e.g., `"Boostao"`-only text, Pocket Crest, Laurentian Alpine & Québec moose, paper plane, single brand pairing per garment) are documented as **optional reference** in [`merch/okf/concepts/brand-and-preferences.md`](./okf/concepts/brand-and-preferences.md). Keep them when editing Bruno's Batches 1–2 (`01`–`32`), **not** as hard rules for teammates.
+- **Nic and other teammates are free to explore** their own preferences for copy/taglines, typography, motifs, styles, or additional C'est Beau Corpo 2026 blanks/colours in new batch modules (e.g., `merch/apparels/scripts/batch3_nic_*.py`) — and can optionally save their own taste profile in `merch/okf/concepts/preferences-<name>.md`.
