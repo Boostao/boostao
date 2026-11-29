@@ -176,7 +176,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
       <div class="obox">
         <h3>Regenerate Outlined Vector PDFs Locally</h3>
         <ul>
-          <li><b>Single source of truth:</b> Run <code>python3 merch/apparels/scripts/build.py</code> to regenerate all outlined, zero-font vector PDFs, SVGs, mockups &amp; <code>web/manifest.js</code> for all 32 sets (<code>merch/apparels/art/</code> is gitignored to keep the repo light).</li>
+          <li><b>Single source of truth:</b> Run <code>python3 merch/apparels/scripts/build.py</code> to regenerate all outlined, zero-font vector PDFs, SVGs, mockups &amp; <code>web/manifest.js</code> for all 39 sets (<code>merch/apparels/art/</code> is gitignored to keep the repo light).</li>
           <li><b>Exact artwork files:</b> Attach <code>&lt;slug&gt;-front.pdf</code> and <code>&lt;slug&gt;-back.pdf</code> (or <code>-light</code>/<code>-dark</code> variants for 1-ink swap options) when submitting via <a href="https://cestbeau.co/pages/soumission-merch" target="_blank" rel="noopener">cestbeau.co/pages/soumission-merch</a>.</li>
           <li><b>GOTS Organic &amp; Local:</b> 100% GOTS-certified organic cotton, knitted/cut/sewn in Canada &amp; decorated locally in Québec.</li>
         </ul>
@@ -187,7 +187,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
 
 <div class="toast" id="toast"></div>
 
-<script src="./web/manifest.js"></script>
+<script src="./web/manifest.js?v=39"></script>
 <script>
 const MANIFEST = window.BOOSTAO_APPAREL_MANIFEST || { options: [] };
 const OPTIONS = Array.isArray(MANIFEST.options) ? MANIFEST.options : [];
@@ -302,7 +302,7 @@ function renderCards(){
   if (!list.length) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "No apparel sets match this filter yet. Run build.py to populate Batch 2 in web/manifest.js.";
+    empty.textContent = "No apparel sets match this filter yet.";
     wrap.appendChild(empty);
     return;
   }

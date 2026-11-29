@@ -37,9 +37,10 @@ primitives.py  ──▶  batch1_fixed.py + batch2_*.py (+ batch3_*)  ──▶ 
 | [`merch/apparels/scripts/primitives.py`](../../apparels/scripts/primitives.py)[^primitives-py] | Brand constants, font management, calibrated Outfit-ExtraBold measurement, Tao marks, zero-bleed paper planes, exact-occlusion alpine range, moose, pines, 5-room icons, corner brackets. |
 | [`merch/apparels/scripts/batch1_fixed.py`](../../apparels/scripts/batch1_fixed.py) | Batch 1 Polished builders + `OPTIONS` list (`01`–`08`). |
 | [`merch/apparels/scripts/batch2_minimal_crests.py`](../../apparels/scripts/batch2_minimal_crests.py), [`batch2_alpine_quebec.py`](../../apparels/scripts/batch2_alpine_quebec.py), [`batch2_glider_studio.py`](../../apparels/scripts/batch2_glider_studio.py), [`batch2_architectural_graphic.py`](../../apparels/scripts/batch2_architectural_graphic.py) | Batch 2 themed modules, each exporting an `OPTIONS` list (`09`–`32`). |
-| [`merch/apparels/scripts/build.py`](../../apparels/scripts/build.py)[^build-py] | Dynamically imports modules in `BATCH_MODULES`, renders SVGs → 0-font PDFs + PNGs, composites onto `blanks/*.jpg` with fold shading & embroidery stitch relief, renders presentation plates + `primitives-qa.png`, writes `web/manifest.json` & `web/manifest.js`. |
-| `merch/apparels/scripts/blanks/*.jpg` | 8 studio flat-lays (`{tee_naturel,tee_charbon,crew_navy,crew_noir}_{front,back}.jpg`) calibrated in `BLANK_GEOM` (`left_chest`, `center_chest`, `back_neck`, `full_back`). |
-| [`merch/apparels/web/manifest.json`](../../apparels/web/manifest.json) & [`manifest.js`](../../apparels/web/manifest.js) | Auto-generated catalog metadata loaded by [`merch/apparels/index.html`](../../apparels/index.html) (`window.BOOSTAO_APPAREL_MANIFEST`). **Never edit by hand** — always regenerate via `build.py`. |
+| [`merch/apparels/scripts/batch3_nic_capsule.py`](../../apparels/scripts/batch3_nic_capsule.py) | Batch 3 — Nic's finalized 7-piece capsule (`33`–`39`) using single-colourway (`len(colors) == 1`) and front-only (`"back": None`) options. |
+| [`merch/apparels/scripts/build.py`](../../apparels/scripts/build.py)[^build-py] | Dynamically imports modules in `BATCH_MODULES`, renders SVGs → 0-font PDFs + PNGs, supports both 25+25 dual-colourway and 50-unit single-colourway (`len(colors) == 1`) / front-only (`"back": None`) options, composites onto `blanks/*.jpg` with fold shading & embroidery stitch relief, renders presentation plates + `primitives-qa.png`, writes `web/manifest.json` & `web/manifest.js`. |
+| `merch/apparels/scripts/blanks/*.jpg` | 14 studio flat-lays (7 pairs: `{tee_naturel,tee_charbon,tee_noir,tee_blanc,tee_signal,crew_navy,crew_noir}_{front,back}.jpg`) calibrated in `BLANK_GEOM` (`left_chest`, `center_chest`, `back_neck`, `full_back`). |
+| [`merch/apparels/web/manifest.json`](../../apparels/web/manifest.json) & [`manifest.js`](../../apparels/web/manifest.js) | Auto-generated catalog metadata loaded by [`merch/apparels/index.html`](../../apparels/index.html) and [`nic-brief.html`](../../apparels/nic-brief.html) (`window.BOOSTAO_APPAREL_MANIFEST`). **Never edit by hand** — always regenerate via `build.py` and bump `?v=<count>` on the `<script src="./web/manifest.js?v=...">` tag when adding a batch. |
 
 ---
 
@@ -108,11 +109,11 @@ Each batch module exports an `OPTIONS` list of dictionaries with these fields[^b
 | `setup_badge` | `str` | `"100% Identical Setup"` or `"Same Screens · 1-Ink Swap"`. |
 | `setup_same` | `bool` | `True` → 1 PDF pair (`-front`, `-back`); `False` → `-light` and `-dark` PDF pairs. |
 | `hero_side` | `str` | `"front"` or `"back"` (primary side featured in Duo showcase). |
-| `colors` | `list` | `TEE_COLORS` or `CREW_COLORS` (blank colour definitions). |
+| `colors` | `list` | `TEE_COLORS`, `CREW_COLORS`, or a 1-element single-colourway list (e.g., `50× Noir`, `Blanc`, `Bleu Signal`, or `Bleu Marin` using `tee_noir`, `tee_blanc`, `tee_signal`, or `crew_navy` blanks). |
 | `swatches` | `list[tuple[str, str]]` | Ink/thread swatch tuples `(label, hex)`. |
 | `desc` | `str` | Card body description for team review. |
 | `quote` | `str` | Ready-to-copy French quote brief for C'est Beau (`custom@cestbeau.co`). |
-| `builder` | `callable` | `art_NN_slug(variant: str) -> dict` returning `{"front": (w_in, h_in, zone, svg), "back": (w_in, h_in, zone, svg)}` where `zone` is `"left_chest"`, `"center_chest"`, `"back_neck"`, or `"full_back"`. |
+| `builder` | `callable` | `art_NN_slug(variant: str) -> dict` returning `{"front": (w_in, h_in, zone, svg), "back": (w_in, h_in, zone, svg) | None}` where `zone` is `"left_chest"`, `"center_chest"`, `"back_neck"`, or `"full_back"` (`"back": None` produces a front-only piece with a clean unprinted back blank). |
 
 ---
 

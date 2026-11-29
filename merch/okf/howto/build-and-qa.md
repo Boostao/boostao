@@ -104,8 +104,9 @@ OPTIONS = [
 ]
 ```
 
-3. **Register the module stem** in `BATCH_MODULES` inside [`merch/apparels/scripts/build.py`](../../apparels/scripts/build.py). `load_all_options()` auto-discovers every listed module, validates slug uniqueness, and sorts by `(int(num), slug)`.
+3. **Register the module stem** in `BATCH_MODULES` inside [`merch/apparels/scripts/build.py`](../../apparels/scripts/build.py). `load_all_options()` auto-discovers every listed module, validates slug uniqueness, and sorts by `(int(num), slug)`. `build.py` supports all 7 blank pairs (`tee_naturel`, `tee_charbon`, `tee_noir`, `tee_blanc`, `tee_signal`, `crew_navy`, `crew_noir`), 50-unit single-colourway options (`len(colors) == 1`), and front-only pieces (`"back": None` for a clean unprinted back).
 4. **Iterate and rebuild:** Run `python3 merch/apparels/scripts/build.py --only 33` while refining, then run a full `python3 merch/apparels/scripts/build.py` to refresh [`web/manifest.json`](../../apparels/web/manifest.json), [`web/manifest.js`](../../apparels/web/manifest.js), and overview sheets. [`merch/apparels/index.html`](../../apparels/index.html) renders dynamically from `web/manifest.js` (no HTML edits needed unless adding a brand-new batch/category filter button).
+5. **Bump cache-buster on `manifest.js`:** Whenever adding a batch, bump `?v=<count>` on `<script src="./web/manifest.js?v=...">` in [`merch/apparels/index.html`](../../apparels/index.html) (and [`nic-brief.html`](../../apparels/nic-brief.html) if applicable) so browsers with a cached `manifest.js` load the new sets immediately.
 
 ---
 
