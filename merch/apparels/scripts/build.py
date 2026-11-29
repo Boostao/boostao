@@ -82,6 +82,7 @@ BATCH_MODULES = [
     "batch4_noir_tbl",
     "batch4_noir_laurentian",
     "batch4_noir_bold",
+    "batch5_nic_iterations",
 ]
 
 # Per-blank studio flat-lay placement calibration (1024x1024 studio images)
