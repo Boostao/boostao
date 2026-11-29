@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Boostao — Apparel Merch Concepts (C'est Beau Corpo 2026)</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#E2F2FD; --cream:#F2EFE9; --charcoal:#121110; --tao:#11AEED;
+  --tao-hover:#38BFF3; --tao-ink:#0974A3; --blueprint:#092338;
+  --muted:#434C56; --studio:#ECF1F7; --line:rgba(18,17,16,.16);
+  --font:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--cream);color:var(--charcoal);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--tao-ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+header{background:var(--sky);border-bottom:2.5px solid var(--charcoal);padding:24px 0 32px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.025em;color:var(--charcoal);text-decoration:none}
+.brand img{width:32px;height:32px}
+.brand-sub{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-left:1.5px solid var(--line);padding-left:10px}
+.top-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--tao-ink);display:flex;align-items:center;gap:10px;margin:24px 0 8px}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--tao-ink);display:inline-block}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
+.lede{max-width:820px;font-size:16.5px;color:#2b2f36;margin:0 0 20px}
+.spec-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-family:var(--mono);font-size:11.5px;background:#fff;border:1.5px solid var(--charcoal);border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:7px}
+.pill b{font-weight:500;color:var(--tao-ink)}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 22px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{font-family:var(--font);font-weight:700;font-size:13.5px;padding:8px 15px;border-radius:999px;border:2px solid var(--charcoal);background:#fff;color:var(--charcoal);cursor:pointer}
+.fbtn.active{background:var(--tao)}
+.fbtn:hover:not(.active){background:var(--sky)}
+.overview-links{display:flex;gap:8px;flex-wrap:wrap}
+
+.grid{display:grid;grid-template-columns:1fr;gap:26px;margin-bottom:44px}
+@media(min-width:980px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card-head{padding:18px 20px 14px;background:var(--sky);border-bottom:2px solid var(--charcoal);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card-num{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tao-ink);margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag-pill{background:var(--charcoal);color:var(--cream);font-size:9.5px;padding:2px 8px;border-radius:999px;letter-spacing:.08em}
+.tag-pill.same{background:var(--tao);color:var(--charcoal);border:1px solid var(--charcoal)}
+.tag-pill.crew{background:var(--blueprint);color:#E8FAFF}
+.card h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.card-sub{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.meta-tag{text-align:right;flex:none}
+.method-badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;padding:4px 10px;border-radius:999px;border:1.5px solid var(--charcoal);background:var(--cream);white-space:nowrap}
+.method-badge.emb{background:var(--tao)}
+.split-val{display:block;font-family:var(--mono);font-weight:500;font-size:11.5px;margin-top:6px;color:var(--charcoal);white-space:nowrap}
+
+.view-tabs{display:flex;gap:6px;padding:10px 14px;background:#fff;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.vtab{font-family:var(--mono);font-size:10.5px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--charcoal);background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.vtab i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(0,0,0,.3);display:inline-block}
+.vtab.active{background:var(--charcoal);color:var(--cream)}
+.vtab.active i{border-color:rgba(255,255,255,.5)}
+
+.stage{background:var(--studio);position:relative;border-bottom:2px solid var(--charcoal)}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:contain;background:var(--studio)}
+.stage.is-single img{background:#E3EAF2}
+
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card-body p{margin:0;font-size:14.5px;color:#2b2f36}
+.spec-line{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--cream);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;display:flex;flex-wrap:wrap;gap:10px 16px}
+.spec-line b{color:var(--charcoal);font-weight:500}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--charcoal);background:var(--cream)}
+.swatch i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.btn{font-family:var(--font);font-weight:700;font-size:12.5px;padding:8px 13px;border-radius:8px;border:2px solid var(--charcoal);background:var(--cream);color:var(--charcoal);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--tao)}
+.btn:hover{background:var(--tao-hover)}
+.btn.secondary:hover{background:#fff}
+
+.order-box{background:var(--blueprint);color:#E8FAFF;border:2.5px solid var(--charcoal);border-radius:16px;padding:26px 28px;margin-bottom:54px}
+.order-box .eyebrow{color:#7CE3FF;margin-top:0}
+.order-box .eyebrow::before{background:#7CE3FF}
+.order-box h2{margin:0 0 12px;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.order-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+@media(min-width:800px){.order-grid{grid-template-columns:1fr 1fr}}
+.obox{background:#050E18;border:1.5px solid rgba(124,227,255,.35);border-radius:12px;padding:16px 18px}
+.obox h3{margin:0 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7CE3FF}
+.obox ul{margin:0;padding-left:18px;font-size:14px;color:#D6EEFA}
+.obox li{margin-bottom:6px}
+.obox code{font-family:var(--mono);font-size:12.5px;background:rgba(124,227,255,.12);padding:2px 6px;border-radius:4px;color:#fff}
+.obox a{color:#7CE3FF}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--charcoal);color:var(--cream);border:2px solid var(--tao);padding:10px 18px;border-radius:999px;font-family:var(--mono);font-size:12.5px;z-index:50;transition:transform .2s}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="../">
+        <img src="../../assets/brand/tao.svg" alt="Tao">
+        Boostao <span class="brand-sub">Merch Lookbook · Apparels</span>
+      </a>
+      <div class="top-links">
+        <a class="btn secondary" href="../mugs/">Mugs Lookbook (22)</a>
+        <a class="btn secondary" href="https://cdn.shopify.com/s/files/1/0496/9637/4939/files/CATALOGUE-cestbeau-corpo-2026.pdf" target="_blank" rel="noopener">C'est Beau Catalog ↗</a>
+        <a class="btn btn-primary" href="https://cestbeau.co/pages/soumission-merch" target="_blank" rel="noopener">Request Quote ↗</a>
+      </div>
+    </div>
+    <p class="eyebrow">Boostao Merch · Batch 1 Apparel Collection · C'est Beau Corpo 2026</p>
+    <h1>Eight Tops for the 5 à 9 Workshop.</h1>
+    <p class="lede">Designed around C'est Beau's local GOTS organic cotton blanks for a <b>50-unit 25+25 split</b>: four concepts for the <b>Oversized 190 GSM Tee (25 Naturel + 25 Gris Charbon)</b> and four for the <b>Heavyweight Crewneck (25 Bleu Marin + 25 Noir)</b>. Switch between Duo, Front/Back on both colours, Proof Sheet, and Flat Vector Spec on any card.</p>
+    <div class="spec-pills">
+      <span class="pill"><b>SUPPLIER</b> C'est Beau · Local QC / CA</span>
+      <span class="pill"><b>MOQ</b> 50 units (25 + 25 colour split)</span>
+      <span class="pill"><b>TEES</b> Oversized 190 GSM · Naturel + Gris Charbon</span>
+      <span class="pill"><b>CREWS</b> Heavyweight Ouaté · Bleu Marin + Noir</span>
+      <span class="pill"><b>PRINT / STITCH ART</b> Generated via build.py</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <div class="filters">
+      <button class="fbtn active" data-filter="all">All 8 Concepts</button>
+      <button class="fbtn" data-filter="tee">Oversized Tees · 25+25 (4)</button>
+      <button class="fbtn" data-filter="crew">Crewnecks · 25+25 (4)</button>
+      <button class="fbtn" data-filter="same">100% Identical Setup (6)</button>
+      <button class="fbtn" data-filter="embroidery">Broderie (4)</button>
+      <button class="fbtn" data-filter="screenprint">Sérigraphie (4)</button>
+    </div>
+    <div class="overview-links">
+      <a class="btn secondary" href="./web/oversized-tees-overview.webp" target="_blank">Tees 4-Up ↗</a>
+      <a class="btn secondary" href="./web/crewnecks-overview.webp" target="_blank">Crews 4-Up ↗</a>
+      <a class="btn secondary" href="./web/all-apparel-overview.webp" target="_blank">All 8 Overview ↗</a>
+    </div>
+  </div>
+
+  <div class="grid" id="cards"></div>
+
+  <section class="order-box">
+    <p class="eyebrow">C'est Beau Corpo 2026 · Production &amp; Quote Cheat Sheet</p>
+    <h2>How to quote, split colours &amp; export final vector PDFs</h2>
+    <div class="order-grid">
+      <div class="obox">
+        <h3>Smart 25+25 Split Tips for C'est Beau</h3>
+        <ul>
+          <li><b>Confirm the 25+25 colour split:</b> Projects start at <code>50 unités</code> (<code>custom@cestbeau.co</code>). Options marked <b>100% Identical Setup</b> use the exact same thread/ink colours across both garments — zero changeover needed!</li>
+          <li><b>1-Ink Swap for Light + Dark Tees (Options 02 &amp; 03):</b> Uses the exact same screens for both 25 Naturel and 25 Gris Charbon; only the dark structural ink swaps to Sunlit Cream on Gris Charbon (usually a small screen wash-up fee).</li>
+          <li><b>Both blanks support Embroidery (Broderie):</b> Per catalog p. 29, <i>T-shirt épais</i> (190 GSM Oversized) and <i>Ouatés</i> (Crewnecks) both take satin embroidery cleanly without puckering.</li>
+        </ul>
+      </div>
+      <div class="obox">
+        <h3>Regenerate Outlined Vector PDFs Locally</h3>
+        <ul>
+          <li><b>Single source of truth:</b> Run <code>python3 merch/apparels/scripts/build.py</code> to regenerate all 20 outlined, zero-font vector PDFs &amp; SVGs in <code>merch/apparels/art/</code> (gitignored to keep the repo light).</li>
+          <li><b>Exact artwork files:</b> Attach <code>&lt;slug&gt;-front.pdf</code> and <code>&lt;slug&gt;-back.pdf</code> (or <code>-light</code>/<code>-dark</code> variants for 1-ink swap options) when submitting via <a href="https://cestbeau.co/pages/soumission-merch" target="_blank" rel="noopener">cestbeau.co/pages/soumission-merch</a>.</li>
+          <li><b>GOTS Organic &amp; Local:</b> 100% GOTS-certified organic cotton, knitted/cut/sewn in Canada &amp; decorated locally in Québec.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const OPTIONS = [
+  {
+    num:"01", slug:"01-tao-pocket-crest", name:"Tao Pocket Crest",
+    sub:"Quiet luxury Tao embroidery + clean back-neck Boostao bar",
+    track:"tee", trackLabel:"Oversized 190 GSM Tee", split:"25 Naturel + 25 Charbon",
+    method:"embroidery", methodLabel:"Broderie · 2 Threads",
+    setupSame:true, setupLabel:"100% Identical Setup",
+    frontSpec:'Left Chest · 1.75" × 1.75"', backSpec:'Back Neck · 2.90" × 0.72"',
+    desc:"Pure '5 à 9' quiet luxury — the tee you reach for on weekends. A crisp 1.75\" satin-stitched Tao icon in electric Tao Blue + white glasses on the left chest, balanced by a subtle embroidered Boostao + thick bar below the back collar. Runs with the exact same 2 threads on both Naturel and Gris Charbon.",
+    colors:[
+      {key:"naturel", label:"Naturel", hex:"#ECE5D5"},
+      {key:"charbon", label:"Charbon", hex:"#3B3E41"}
+    ],
+    swatches:[["Tao Blue Thread","#11AEED"],["Crisp White Thread","#FFFFFF"]],
+    quote:"Projet Boostao — 50× T-Shirt Oversized 190 GSM (25 Naturel + 25 Gris Charbon) · Option 01 (Tao Pocket Crest).\nDécoration: Broderie identique sur les 2 couleurs (aucun changement de fil).\n• Poitrine gauche (1.75\" × 1.75\"): Logo Tao (Bleu Tao #11AEED + lunettes Blanc #FFFFFF).\n• Nuque dos (2.90\" × 0.72\", 1.4\" sous le col): Boostao + barre épaisse (Bleu Tao #11AEED).\nFichiers vectoriels PDF (polices vectorisées): 01-tao-pocket-crest-front.pdf & 01-tao-pocket-crest-back.pdf."
+  },
+  {
+    num:"02", slug:"02-laurentian-workshop", name:"Laurentian Workshop",
+    sub:"Alpine peaks, paper plane & moose editorial back + thick-bar chest",
+    track:"tee", trackLabel:"Oversized 190 GSM Tee", split:"25 Naturel + 25 Charbon",
+    method:"screenprint", methodLabel:"Sérigraphie · 2 Col",
+    setupSame:false, setupLabel:"Same Screens · 1-Ink Swap",
+    frontSpec:'Left Chest · 3.70" × 1.15"', backSpec:'Full Back · 10.20" × 11.20"',
+    desc:"Brings the fan-favourite mug story (faceted Laurentian peaks, winter sun, Nic's soaring paper plane, and the subtle Québec moose Easter egg) onto a heavyweight boxy tee. Compact thick-bar Tao + Boostao lockup on the left chest; framed architectural alpine graphic on the back. Same screens across both colours — just swap Blueprint Navy ink (Naturel) for Sunlit Cream ink (Gris Charbon).",
+    colors:[
+      {key:"naturel", label:"Naturel", hex:"#ECE5D5"},
+      {key:"charbon", label:"Charbon", hex:"#3B3E41"}
+    ],
+    swatches:[["Tao Blue (Both)","#11AEED"],["Blueprint Navy (Naturel)","#092338"],["Sunlit Cream (Charbon)","#F2EFE9"]],
+    quote:"Projet Boostao — 50× T-Shirt Oversized 190 GSM (25 Naturel + 25 Gris Charbon) · Option 02 (Laurentian Workshop).\nDécoration: Sérigraphie 2 couleurs — mêmes écrans pour les 50 unités (1 changement d'encre: Bleu Marin #092338 sur Naturel → Crème #F2EFE9 sur Gris Charbon; Bleu Tao #11AEED identique sur les deux).\n• Poitrine gauche (3.70\" × 1.15\"): Lockup Tao + Boostao + ruban.\n• Dos complet (10.20\" × 11.20\"): Cadre Laurentien (sommets, avion en papier, orignal, Boostao).\nFichiers PDF vectoriels: 02-laurentian-workshop-{front,back}-{light,dark}.pdf."
+  },
+  {
+    num:"03", slug:"03-five-rooms-blueprint", name:"Five Rooms Blueprint",
+    sub:"Swiss architectural 5-room poster back + minimal index chest",
+    track:"tee", trackLabel:"Oversized 190 GSM Tee", split:"25 Naturel + 25 Charbon",
+    method:"screenprint", methodLabel:"Sérigraphie · 2 Col",
+    setupSame:false, setupLabel:"Same Screens · 1-Ink Swap",
+    frontSpec:'Left Chest · 3.50" × 1.00"', backSpec:'Full Back · 10.20" × 11.40"',
+    desc:"Translates Nic's 5-room Boostao website (Study · Lounge · Connect · Validate · Launch) into a crisp Swiss architectural poster on the back, paired with a clean 01—05 workshop index on the left chest. Geeky-chic studio aesthetic that sparks conversation at conferences and cafés.",
+    colors:[
+      {key:"naturel", label:"Naturel", hex:"#ECE5D5"},
+      {key:"charbon", label:"Charbon", hex:"#3B3E41"}
+    ],
+    swatches:[["Tao Blue (Both)","#11AEED"],["Charcoal (Naturel)","#121110"],["Sunlit Cream (Charbon)","#F2EFE9"]],
+    quote:"Projet Boostao — 50× T-Shirt Oversized 190 GSM (25 Naturel + 25 Gris Charbon) · Option 03 (Five Rooms Blueprint).\nDécoration: Sérigraphie 2 couleurs — mêmes écrans pour les 50 unités (1 changement d'encre: Charbon #121110 sur Naturel → Crème #F2EFE9 sur Gris Charbon; Bleu Tao #11AEED identique).\n• Poitrine gauche (3.50\" × 1.00\"): Tao + Boostao + index 01–05.\n• Dos complet (10.20\" × 11.40\"): Grille architecturale des 5 pièces.\nFichiers PDF vectoriels: 03-five-rooms-blueprint-{front,back}-{light,dark}.pdf."
+  },
+  {
+    num:"04", slug:"04-signal-monolith", name:"Signal Monolith",
+    sub:"Brand-only chest monolith & paper plane — zero ink swap",
+    track:"tee", trackLabel:"Oversized 190 GSM Tee", split:"25 Naturel + 25 Charbon",
+    method:"screenprint", methodLabel:"Sérigraphie · 2 Col",
+    setupSame:true, setupLabel:"100% Identical Setup",
+    frontSpec:'Center Chest · 8.80" × 2.70"', backSpec:'Back Neck · 2.80" × 0.85"',
+    desc:"Zero extra copy — pure Boostao typography, architectural framed Tao mark, thick signal bar with white speed-ticks, and a soaring paper plane. Engineered specifically so the exact same 2 inks (Tao Blue + Crisp White) pop cleanly on BOTH Naturel and Gris Charbon with zero ink swap.",
+    colors:[
+      {key:"naturel", label:"Naturel", hex:"#ECE5D5"},
+      {key:"charbon", label:"Charbon", hex:"#3B3E41"}
+    ],
+    swatches:[["Tao Blue Ink","#11AEED"],["Crisp White Ink","#FFFFFF"]],
+    quote:"Projet Boostao — 50× T-Shirt Oversized 190 GSM (25 Naturel + 25 Gris Charbon) · Option 04 (Signal Monolith).\nDécoration: Sérigraphie 2 couleurs — 100% identique sur les 2 couleurs (Bleu Tao #11AEED + Blanc #FFFFFF, aucun changement d'encre).\n• Poitrine centre (8.80\" × 2.70\"): Cadre Tao + Boostao + barre signal + avion en papier.\n• Nuque dos (2.80\" × 0.85\"): Double barre + avion en papier.\nFichiers PDF vectoriels: 04-signal-monolith-front.pdf & 04-signal-monolith-back.pdf."
+  },
+  {
+    num:"05", slug:"05-workshop-crest", name:"Workshop Crest",
+    sub:"Flagship left-chest embroidered lockup + subtle back-neck paper plane",
+    track:"crew", trackLabel:"Heavyweight Crewneck", split:"25 Bleu Marin + 25 Noir",
+    method:"embroidery", methodLabel:"Broderie · 3 Threads",
+    setupSame:true, setupLabel:"100% Identical Setup",
+    frontSpec:'Left Chest · 3.90" × 1.25"', backSpec:'Back Neck · 1.90" × 0.90"',
+    desc:"The flagship client-meeting & 5-à-9 crewneck. Translates Nic's favourite thick-underline Boostao lockup into crisp left-chest satin embroidery (Tao Blue + Sunlit Cream + Sky Glow), finished with a tiny embroidered paper plane gliding below the back collar. 100% identical thread setup on Bleu Marin and Noir.",
+    colors:[
+      {key:"navy", label:"Bleu Marin", hex:"#11223E"},
+      {key:"noir", label:"Noir", hex:"#18191C"}
+    ],
+    swatches:[["Tao Blue Thread","#11AEED"],["Sunlit Cream Thread","#F2EFE9"],["Sky Glow Thread","#7CE3FF"]],
+    quote:"Projet Boostao — 50× Crewneck Ouaté (25 Bleu Marin + 25 Noir) · Option 05 (Workshop Crest).\nDécoration: Broderie 3 fils 100% identique sur les 2 couleurs (Bleu Tao #11AEED, Crème #F2EFE9, Bleu Ciel #7CE3FF).\n• Poitrine gauche (3.90\" × 1.25\"): Tao + Boostao + barre épaisse + ligne fine.\n• Nuque dos (1.90\" × 0.90\"): Petit avion en papier + traînée pointillée.\nFichiers PDF vectoriels: 05-workshop-crest-front.pdf & 05-workshop-crest-back.pdf."
+  },
+  {
+    num:"06", slug:"06-midnight-alpine-emblem", name:"Midnight Alpine Emblem",
+    sub:"Minimal Tao chest + frameless Alpine, paper plane & moose back emblem",
+    track:"crew", trackLabel:"Heavyweight Crewneck", split:"25 Bleu Marin + 25 Noir",
+    method:"embroidery", methodLabel:"Broderie / Sérigraphie",
+    setupSame:true, setupLabel:"100% Identical Setup",
+    frontSpec:'Left Chest · 1.80" × 1.80"', backSpec:'Full Back · 10.20" × 8.60"',
+    desc:"Minimalist standalone Tao chest mark up front; frameless Midnight Alpine emblem on the back featuring faceted peaks, soaring paper plane, subtle Québec moose in the dark valley clearing, thick Tao Blue ribbon, and bold brand-only Boostao typography. Works identically in 2-colour embroidery or sérigraphie on both dark crewnecks.",
+    colors:[
+      {key:"navy", label:"Bleu Marin", hex:"#11223E"},
+      {key:"noir", label:"Noir", hex:"#18191C"}
+    ],
+    swatches:[["Tao Blue","#11AEED"],["Sunlit Cream","#F2EFE9"]],
+    quote:"Projet Boostao — 50× Crewneck Ouaté (25 Bleu Marin + 25 Noir) · Option 06 (Midnight Alpine Emblem).\nDécoration: Broderie (ou Sérigraphie) 2 couleurs 100% identique sur les 2 couleurs (Bleu Tao #11AEED + Crème #F2EFE9).\n• Poitrine gauche (1.80\" × 1.80\"): Logo Tao seul.\n• Dos (10.20\" × 8.60\"): Emblème alpin sans cadre (montagnes, avion en papier, orignal, ruban, Boostao).\nFichiers PDF vectoriels: 06-midnight-alpine-emblem-front.pdf & 06-midnight-alpine-emblem-back.pdf."
+  },
+  {
+    num:"07", slug:"07-connect-circuit-blueprint", name:"Connect Circuit Blueprint",
+    sub:"Schematic Tao chest + symmetrical AI signal circuit architectural back",
+    track:"crew", trackLabel:"Heavyweight Crewneck", split:"25 Bleu Marin + 25 Noir",
+    method:"screenprint", methodLabel:"Sérigraphie · 2 Col",
+    setupSame:true, setupLabel:"100% Identical Setup",
+    frontSpec:'Left Chest · 3.70" × 1.05"', backSpec:'Full Back · 10.20" × 10.20"',
+    desc:"Pure Blueprint + Midnight AI engineering presence. Schematic Tao pin-node lockup on the left chest and a bold, symmetrical chamfered PCB processor core radiating 45° signal traces on the back in electric Tao Blue and Glow Ice. Zero copy beyond Boostao; 100% identical 2-colour screen setup on Bleu Marin and Noir.",
+    colors:[
+      {key:"navy", label:"Bleu Marin", hex:"#11223E"},
+      {key:"noir", label:"Noir", hex:"#18191C"}
+    ],
+    swatches:[["Tao Blue Ink","#11AEED"],["Glow Ice Ink","#E8FAFF"]],
+    quote:"Projet Boostao — 50× Crewneck Ouaté (25 Bleu Marin + 25 Noir) · Option 07 (Connect Circuit Blueprint).\nDécoration: Sérigraphie 2 couleurs 100% identique sur les 2 couleurs (Bleu Tao #11AEED + Blanc Glacé #E8FAFF).\n• Poitrine gauche (3.70\" × 1.05\"): Tao schématique + Boostao.\n• Dos complet (10.20\" × 10.20\"): Circuit processeur Tao symétrique + Boostao.\nFichiers PDF vectoriels: 07-connect-circuit-blueprint-front.pdf & 07-connect-circuit-blueprint-back.pdf."
+  },
+  {
+    num:"08", slug:"08-daylight-studio-bold", name:"Daylight Studio Bold",
+    sub:"Contemporary center-chest Boostao + soaring glider & back-neck spec",
+    track:"crew", trackLabel:"Heavyweight Crewneck", split:"25 Bleu Marin + 25 Noir",
+    method:"embroidery", methodLabel:"Broderie / Sérigraphie",
+    setupSame:true, setupLabel:"100% Identical Setup",
+    frontSpec:'Center Chest · 9.20" × 3.10"', backSpec:'Back Neck · 4.10" × 0.65"',
+    desc:"Clean contemporary Montreal studio crewneck (think FARO / Kitsuné): confident center-chest Tao + Boostao hero lockup with a soaring paper plane arcing over the wordmark and the signature thick Tao Blue bar below — super visible on video calls and under an open coat. Crisp micro-spec below the back collar.",
+    colors:[
+      {key:"navy", label:"Bleu Marin", hex:"#11223E"},
+      {key:"noir", label:"Noir", hex:"#18191C"}
+    ],
+    swatches:[["Tao Blue","#11AEED"],["Sunlit Cream","#F2EFE9"]],
+    quote:"Projet Boostao — 50× Crewneck Ouaté (25 Bleu Marin + 25 Noir) · Option 08 (Daylight Studio Bold).\nDécoration: Broderie (ou Sérigraphie) 2 couleurs 100% identique sur les 2 couleurs (Bleu Tao #11AEED + Crème #F2EFE9).\n• Poitrine centre (9.20\" × 3.10\"): Tao + Boostao + avion en papier + ruban.\n• Nuque dos (4.10\" × 0.65\"): TAO'S WORKSHOP · QC.\nFichiers PDF vectoriels: 08-daylight-studio-bold-front.pdf & 08-daylight-studio-bold-back.pdf."
+  }
+];
+
+const toast = document.getElementById("toast");
+let tTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(tTimer);
+  tTimer = setTimeout(()=>toast.classList.remove("show"), 2600);
+}
+
+function render(filter="all"){
+  const wrap = document.getElementById("cards");
+  wrap.innerHTML = "";
+  const list = OPTIONS.filter(o => {
+    if (filter === "tee") return o.track === "tee";
+    if (filter === "crew") return o.track === "crew";
+    if (filter === "same") return o.setupSame;
+    if (filter === "embroidery") return o.method === "embroidery";
+    if (filter === "screenprint") return o.method === "screenprint";
+    return true;
+  });
+
+  list.forEach(o => {
+    const [c1, c2] = o.colors;
+    const trackBadge = o.track === "crew"
+      ? `<span class="tag-pill crew">CREWNECK</span>`
+      : `<span class="tag-pill">OVERSIZED TEE</span>`;
+    const setupBadge = o.setupSame
+      ? `<span class="tag-pill same">100% SAME SETUP</span>`
+      : `<span class="tag-pill">1-INK SWAP</span>`;
+
+    const el = document.createElement("article");
+    el.className = "card";
+    el.innerHTML = `
+      <div class="card-head">
+        <div>
+          <p class="card-num">OPTION ${o.num} ${trackBadge} ${setupBadge}</p>
+          <h2>${o.name}</h2>
+          <p class="card-sub">${o.sub}</p>
+        </div>
+        <div class="meta-tag">
+          <span class="method-badge ${o.method==='embroidery'?'emb':''}">${o.methodLabel}</span>
+          <span class="split-val">${o.split}</span>
+        </div>
+      </div>
+      <div class="view-tabs">
+        <button class="vtab active" data-src="./web/${o.slug}-duo.webp" data-single="0">25+25 Duo</button>
+        <button class="vtab" data-src="./web/${o.slug}-${c1.key}-front.webp" data-single="1"><i style="background:${c1.hex}"></i>${c1.label} F</button>
+        <button class="vtab" data-src="./web/${o.slug}-${c1.key}-back.webp" data-single="1"><i style="background:${c1.hex}"></i>${c1.label} B</button>
+        <button class="vtab" data-src="./web/${o.slug}-${c2.key}-front.webp" data-single="1"><i style="background:${c2.hex}"></i>${c2.label} F</button>
+        <button class="vtab" data-src="./web/${o.slug}-${c2.key}-back.webp" data-single="1"><i style="background:${c2.hex}"></i>${c2.label} B</button>
+        <button class="vtab" data-src="./web/${o.slug}-proof-card.webp" data-single="0">Proof Sheet</button>
+        <button class="vtab" data-src="./web/${o.slug}-flat.webp" data-single="0">Flat Art</button>
+      </div>
+      <div class="stage">
+        <img src="./web/${o.slug}-duo.webp" alt="${o.name} apparel mockup" loading="lazy">
+      </div>
+      <div class="card-body">
+        <p>${o.desc}</p>
+        <div class="spec-line">
+          <span><b>FRONT</b> ${o.frontSpec}</span>
+          <span><b>BACK</b> ${o.backSpec}</span>
+        </div>
+        <div class="swatches">
+          ${o.swatches.map(([n,h])=>`<span class="swatch"><i style="background:${h}"></i>${n}</span>`).join("")}
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary copy-quote" type="button">Copy C'est Beau Quote Brief</button>
+          <a class="btn secondary" href="./web/${o.slug}-proof-card.webp" target="_blank">Open Full Proof ↗</a>
+          <a class="btn secondary" href="./web/${o.slug}-flat.webp" target="_blank">Flat Spec ↗</a>
+        </div>
+      </div>
+    `;
+    const stage = el.querySelector(".stage");
+    const img = stage.querySelector("img");
+    el.querySelectorAll(".vtab").forEach(b => {
+      b.addEventListener("click", () => {
+        el.querySelectorAll(".vtab").forEach(x=>x.classList.remove("active"));
+        b.classList.add("active");
+        img.src = b.dataset.src;
+        stage.classList.toggle("is-single", b.dataset.single === "1");
+      });
+    });
+    el.querySelector(".copy-quote").addEventListener("click", () => {
+      navigator.clipboard?.writeText(o.quote).then(()=>showToast("Copied C'est Beau quote brief for Option " + o.num));
+    });
+    wrap.appendChild(el);
+  });
+}
+
+document.querySelectorAll(".fbtn").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    render(b.dataset.filter);
+  });
+});
+
+render("all");
+</script>
+</body>
+</html>
