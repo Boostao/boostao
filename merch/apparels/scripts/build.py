@@ -77,6 +77,7 @@ BATCH_MODULES = [
     "batch2_alpine_quebec",
     "batch2_glider_studio",
     "batch2_architectural_graphic",
+    "batch3_nic_capsule",
 ]
 
 # Per-blank studio flat-lay placement calibration (1024x1024 studio images)
@@ -97,6 +98,22 @@ BLANK_GEOM = {
         "back_neck": (506, 224),
         "full_back": (506, 286),
     },
+    "tee_blanc_front": {
+        "file": "tee_blanc_front.jpg",
+        "is_dark": False,
+        "px_per_in": 25.0,
+        "center_x": 506,
+        "left_chest": (602, 344),
+        "center_chest": (506, 352),
+    },
+    "tee_blanc_back": {
+        "file": "tee_blanc_back.jpg",
+        "is_dark": False,
+        "px_per_in": 25.0,
+        "center_x": 506,
+        "back_neck": (506, 224),
+        "full_back": (506, 286),
+    },
     "tee_charbon_front": {
         "file": "tee_charbon_front.jpg",
         "is_dark": True,
@@ -107,6 +124,38 @@ BLANK_GEOM = {
     },
     "tee_charbon_back": {
         "file": "tee_charbon_back.jpg",
+        "is_dark": True,
+        "px_per_in": 25.0,
+        "center_x": 516,
+        "back_neck": (516, 232),
+        "full_back": (516, 294),
+    },
+    "tee_noir_front": {
+        "file": "tee_noir_front.jpg",
+        "is_dark": True,
+        "px_per_in": 25.0,
+        "center_x": 516,
+        "left_chest": (612, 352),
+        "center_chest": (516, 358),
+    },
+    "tee_noir_back": {
+        "file": "tee_noir_back.jpg",
+        "is_dark": True,
+        "px_per_in": 25.0,
+        "center_x": 516,
+        "back_neck": (516, 232),
+        "full_back": (516, 294),
+    },
+    "tee_navy_front": {
+        "file": "tee_navy_front.jpg",
+        "is_dark": True,
+        "px_per_in": 25.0,
+        "center_x": 516,
+        "left_chest": (612, 352),
+        "center_chest": (516, 358),
+    },
+    "tee_navy_back": {
+        "file": "tee_navy_back.jpg",
         "is_dark": True,
         "px_per_in": 25.0,
         "center_x": 516,
@@ -144,6 +193,38 @@ BLANK_GEOM = {
         "center_x": 512,
         "back_neck": (512, 208),
         "full_back": (512, 272),
+    },
+    "tee_signal_front": {
+        "file": "tee_signal_front.jpg",
+        "is_dark": False,
+        "px_per_in": 25.0,
+        "center_x": 506,
+        "left_chest": (602, 344),
+        "center_chest": (506, 352),
+    },
+    "tee_signal_back": {
+        "file": "tee_signal_back.jpg",
+        "is_dark": False,
+        "px_per_in": 25.0,
+        "center_x": 506,
+        "back_neck": (506, 224),
+        "full_back": (506, 286),
+    },
+    "crew_signal_front": {
+        "file": "crew_signal_front.jpg",
+        "is_dark": False,
+        "px_per_in": 22.8,
+        "center_x": 514,
+        "left_chest": (602, 350),
+        "center_chest": (514, 360),
+    },
+    "crew_signal_back": {
+        "file": "crew_signal_back.jpg",
+        "is_dark": False,
+        "px_per_in": 22.8,
+        "center_x": 514,
+        "back_neck": (514, 238),
+        "full_back": (514, 292),
     },
 }
 
@@ -325,7 +406,7 @@ def draw_pill(
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     w = tw + pad_x * 2
     h = th + pad_y * 2
-    draw.rounded_rectangle([x, y, x + w, y + h], radius=h // 2, fill=bg, outline=border, width=2)
+    draw.rounded_rectangle([x, y, x + w, y + h], radius=max(1, (h - 2) // 2), fill=bg, outline=border, width=2)
     draw.text((x + pad_x, y + pad_y - 2), text, font=font, fill=fg)
     return w
 
@@ -336,12 +417,18 @@ def make_duo_showcase(opt: dict, renders: dict[str, Image.Image], variant_art: d
     canvas = Image.new("RGB", (W, H), "#ECF1F7")
     draw = ImageDraw.Draw(canvas)
 
-    c1, c2 = opt["colors"][0], opt["colors"][1]
+    single_col = (len(opt["colors"]) == 1)
+    c1 = opt["colors"][0]
+    c2 = opt["colors"][1] if not single_col else c1
     hero = opt["hero_side"]
     other = "back" if hero == "front" else "front"
 
-    im1 = renders[f"{c1['key']}_{hero}"].resize((760, 760), Image.LANCZOS)
-    im2 = renders[f"{c2['key']}_{hero}"].resize((760, 760), Image.LANCZOS)
+    if single_col:
+        im1 = renders[f"{c1['key']}_front"].resize((760, 760), Image.LANCZOS)
+        im2 = renders[f"{c1['key']}_back"].resize((760, 760), Image.LANCZOS)
+    else:
+        im1 = renders[f"{c1['key']}_{hero}"].resize((760, 760), Image.LANCZOS)
+        im2 = renders[f"{c2['key']}_{hero}"].resize((760, 760), Image.LANCZOS)
     bg1 = "#{:02x}{:02x}{:02x}".format(*im1.getpixel((12, 12)))
     bg2 = "#{:02x}{:02x}{:02x}".format(*im2.getpixel((12, 12)))
     draw.rectangle([0, 0, 800, H], fill=bg1)
@@ -353,44 +440,50 @@ def make_duo_showcase(opt: dict, renders: dict[str, Image.Image], variant_art: d
     f_mono = pil_font("DMMono-Medium.ttf", 19)
     f_mono_sm = pil_font("DMMono-Regular.ttf", 15)
 
-    side_lbl = "FRONT VIEW" if hero == "front" else "BACK VIEW"
-    draw_pill(draw, 44, 38, f"25× {c1['label'].upper()} · {side_lbl}", f_mono, "#FFFFFF", CHARCOAL, CHARCOAL, 18, 9)
-    draw_pill(draw, 828, 38, f"25× {c2['label'].upper()} · {side_lbl}", f_mono, "#FFFFFF", CHARCOAL, CHARCOAL, 18, 9)
-
-    # Secondary side inset lifted cleanly ABOVE the bottom pill bar (34px+ air gap for 3-4 swatches)
-    ins_w, ins_h = 232, 232
-    ins_x, ins_y = (W - ins_w) // 2, H - 108 - ins_h
-    inset_src = renders[f"{c1['key']}_{other}"]
-    other_zone = variant_art[c1["variant"]][other]["zone"]
-    other_geom = BLANK_GEOM[c1[f"{other}_blank"]]
-    ax, ay = other_geom[other_zone]
-    if other_zone in ("back_neck", "left_chest"):
-        half = 175
-        cy_crop = ay + 36
-        cx_crop = max(half, min(1024 - half, ax))
-    elif other_zone == "center_chest":
-        half = 240
-        cy_crop = ay + 64
-        cx_crop = ax
+    if single_col:
+        draw_pill(draw, 44, 38, f"50× {c1['label'].upper()} · FRONT VIEW", f_mono, "#FFFFFF", CHARCOAL, CHARCOAL, 18, 9)
+        back_lbl = "BACK VIEW (CLEAN)" if variant_art[c1["variant"]].get("back") is None else "BACK VIEW"
+        draw_pill(draw, 828, 38, f"50× {c1['label'].upper()} · {back_lbl}", f_mono, "#FFFFFF", CHARCOAL, CHARCOAL, 18, 9)
     else:
-        half = 330
-        cy_crop = ay + 160
-        cx_crop = ax
-    cy_crop = max(half, min(1024 - half, cy_crop))
-    crop_box = (int(cx_crop - half), int(cy_crop - half), int(cx_crop + half), int(cy_crop + half))
-    inset_im = inset_src.crop(crop_box).resize((ins_w - 8, ins_h - 8), Image.LANCZOS)
+        side_lbl = "FRONT VIEW" if hero == "front" else "BACK VIEW"
+        draw_pill(draw, 44, 38, f"25× {c1['label'].upper()} · {side_lbl}", f_mono, "#FFFFFF", CHARCOAL, CHARCOAL, 18, 9)
+        draw_pill(draw, 828, 38, f"25× {c2['label'].upper()} · {side_lbl}", f_mono, "#FFFFFF", CHARCOAL, CHARCOAL, 18, 9)
 
-    draw.rounded_rectangle([ins_x - 4, ins_y - 4, ins_x + ins_w + 4, ins_y + ins_h + 4], radius=20, fill="#FFFFFF", outline=CHARCOAL, width=3)
-    mask = Image.new("L", (ins_w - 8, ins_h - 8), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, ins_w - 9, ins_h - 9], radius=14, fill=255)
-    canvas.paste(inset_im, (ins_x + 4, ins_y + 4), mask)
+    # Secondary side inset (only for 2-colorway options when the other side has artwork)
+    if not single_col and variant_art[c1["variant"]].get(other) is not None:
+        ins_w, ins_h = 232, 232
+        ins_x, ins_y = (W - ins_w) // 2, H - 108 - ins_h
+        inset_src = renders[f"{c1['key']}_{other}"]
+        other_zone = variant_art[c1["variant"]][other]["zone"]
+        other_geom = BLANK_GEOM[c1[f"{other}_blank"]]
+        ax, ay = other_geom[other_zone]
+        if other_zone in ("back_neck", "left_chest"):
+            half = 175
+            cy_crop = ay + 36
+            cx_crop = max(half, min(1024 - half, ax))
+        elif other_zone == "center_chest":
+            half = 240
+            cy_crop = ay + 64
+            cx_crop = ax
+        else:
+            half = 330
+            cy_crop = ay + 160
+            cx_crop = ax
+        cy_crop = max(half, min(1024 - half, cy_crop))
+        crop_box = (int(cx_crop - half), int(cy_crop - half), int(cx_crop + half), int(cy_crop + half))
+        inset_im = inset_src.crop(crop_box).resize((ins_w - 8, ins_h - 8), Image.LANCZOS)
 
-    other_lbl = "FRONT DETAIL" if other == "front" else "BACK DETAIL"
-    bw = draw.textbbox((0, 0), other_lbl, font=f_mono_sm)
-    tw = bw[2] - bw[0]
-    lx = ins_x + (ins_w - tw - 24) // 2
-    draw.rounded_rectangle([lx, ins_y - 16, lx + tw + 24, ins_y + 14], radius=15, fill=CHARCOAL)
-    draw.text((lx + 12, ins_y - 12), other_lbl, font=f_mono_sm, fill=CREAM)
+        draw.rounded_rectangle([ins_x - 4, ins_y - 4, ins_x + ins_w + 4, ins_y + ins_h + 4], radius=20, fill="#FFFFFF", outline=CHARCOAL, width=3)
+        mask = Image.new("L", (ins_w - 8, ins_h - 8), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, ins_w - 9, ins_h - 9], radius=14, fill=255)
+        canvas.paste(inset_im, (ins_x + 4, ins_y + 4), mask)
+
+        other_lbl = "FRONT DETAIL" if other == "front" else "BACK DETAIL"
+        bw = draw.textbbox((0, 0), other_lbl, font=f_mono_sm)
+        tw = bw[2] - bw[0]
+        lx = ins_x + (ins_w - tw - 24) // 2
+        draw.rounded_rectangle([lx, ins_y - 16, lx + tw + 24, ins_y + 14], radius=15, fill=CHARCOAL)
+        draw.text((lx + 12, ins_y - 12), other_lbl, font=f_mono_sm, fill=CREAM)
 
     badge_bg = TAO_BLUE if opt["setup_same"] else CREAM
     draw_pill(draw, 44, H - 72, f"{opt['method_label'].upper()} · {opt['setup_badge'].upper()}", f_mono_sm, badge_bg, CHARCOAL, CHARCOAL, 16, 8)
@@ -409,6 +502,8 @@ def make_duo_showcase(opt: dict, renders: dict[str, Image.Image], variant_art: d
 
 
 def _art_panel_bg(opt: dict, is_dark_only: bool, default_light: str) -> str:
+    if opt["colors"][0]["variant"] == "signal":
+        return TAO_BLUE
     if is_dark_only:
         return "#13263E"
     if opt["setup_same"]:
@@ -420,7 +515,7 @@ def _art_panel_bg(opt: dict, is_dark_only: bool, default_light: str) -> str:
 def make_flat_spec_sheet(opt: dict, art_meta: dict) -> Image.Image:
     """1600x1100 clean vector artwork spec sheet with physical inch callouts."""
     W, H = 1600, 1100
-    is_dark_only = (opt["track"] == "crew")
+    is_dark_only = (opt["colors"][0]["variant"] == "dark")
     bg = "#0C1A2B" if is_dark_only else "#F4F2EC"
     fg = "#E8FAFF" if is_dark_only else CHARCOAL
     card_border = "#2E5475" if is_dark_only else "#CBD4DC"
@@ -442,6 +537,12 @@ def make_flat_spec_sheet(opt: dict, art_meta: dict) -> Image.Image:
     ]
     for title, info, px, py, pw, ph in panels:
         draw.rounded_rectangle([px, py, px + pw, py + ph], radius=16, fill=panel_bg, outline=card_border, width=2)
+        if info is None:
+            spec_txt = f"{title} · NONE (CLEAN UNPRINTED BACK)"
+            draw.text((px + 24, py + 22), spec_txt, font=f_mono, fill=TAO_PALE if is_dark_only else TAO_INK)
+            draw.line([(px + 24, py + 54), (px + pw - 24, py + 54)], fill=card_border, width=2)
+            draw.text((px + 170, py + ph // 2), "CLEAN UNPRINTED BACK", font=f_mono, fill=TAO_PALE if is_dark_only else TAO_INK)
+            continue
         zone_label = info["zone"].replace("_", " ").upper()
         spec_txt = f"{title} · {zone_label} · {info['w_in']:.2f}\" W × {info['h_in']:.2f}\" H"
         draw.text((px + 24, py + 22), spec_txt, font=f_mono, fill=TAO_PALE if is_dark_only else TAO_INK)
@@ -479,28 +580,46 @@ def make_proof_card(opt: dict, renders: dict[str, Image.Image], art_meta: dict) 
     draw.text((54, 52), opt["name"], font=f_h1, fill=CHARCOAL)
     draw.text((54, 120), f"{opt['blank_label']}  —  {opt['sub']}", font=f_sub, fill="#2B2F36")
 
+    single_col = (len(opt["colors"]) == 1)
     badge_box = [1370, 32, 1866, 144]
     draw.rounded_rectangle(badge_box, radius=14, fill="#FFFFFF", outline=CHARCOAL, width=3)
     draw.text((1396, 48), opt["method_label"].upper(), font=f_eyebrow, fill=TAO_INK)
     draw.text((1396, 78), opt["setup_badge"], font=pil_font("Outfit-ExtraBold.ttf", 28), fill=CHARCOAL)
-    draw.text((1396, 112), "50 UNITS (25 + 25 SPLIT) · GOTS ORGANIC", font=f_mono_sm, fill="#434C56")
+    units_sub = "50 UNITS (SINGLE COLOUR) · GOTS ORGANIC" if single_col else "50 UNITS (25 + 25 SPLIT) · GOTS ORGANIC"
+    draw.text((1396, 112), units_sub, font=f_mono_sm, fill="#434C56")
 
-    c1, c2 = opt["colors"][0], opt["colors"][1]
-    tiles = [
-        (f"25× {c1['label'].upper()} · FRONT", renders[f"{c1['key']}_front"], 54, 206),
-        (f"25× {c1['label'].upper()} · BACK", renders[f"{c1['key']}_back"], 658, 206),
-        (f"25× {c2['label'].upper()} · FRONT", renders[f"{c2['key']}_front"], 54, 756),
-        (f"25× {c2['label'].upper()} · BACK", renders[f"{c2['key']}_back"], 658, 756),
-    ]
-    tw, th = 582, 526
-    for label, im, tx, ty in tiles:
-        corner_rgb = im.getpixel((12, 12))
-        tile_bg = "#{:02x}{:02x}{:02x}".format(*corner_rgb)
-        draw.rounded_rectangle([tx, ty, tx + tw, ty + th], radius=16, fill=tile_bg, outline=CHARCOAL, width=3)
-        im_r = im.resize((480, 480), Image.LANCZOS)
-        canvas.paste(im_r, (tx + (tw - 480) // 2, ty + 40))
-        draw.rounded_rectangle([tx + 16, ty + 14, tx + 324, ty + 48], radius=17, fill="#FFFFFF", outline=CHARCOAL, width=2)
-        draw.text((tx + 32, ty + 20), label, font=f_mono_sm, fill=CHARCOAL)
+    c1 = opt["colors"][0]
+    if single_col:
+        tw, th = 582, 1076
+        tiles = [
+            (f"50× {c1['label'].upper()} · FRONT", renders[f"{c1['key']}_front"], 54, 206),
+            (f"50× {c1['label'].upper()} · BACK", renders[f"{c1['key']}_back"], 658, 206),
+        ]
+        for label, im, tx, ty in tiles:
+            corner_rgb = im.getpixel((12, 12))
+            tile_bg = "#{:02x}{:02x}{:02x}".format(*corner_rgb)
+            draw.rounded_rectangle([tx, ty, tx + tw, ty + th], radius=16, fill=tile_bg, outline=CHARCOAL, width=3)
+            im_r = im.resize((556, 556), Image.LANCZOS)
+            canvas.paste(im_r, (tx + (tw - 556) // 2, ty + (th - 556) // 2 + 18))
+            draw.rounded_rectangle([tx + 16, ty + 14, tx + 356, ty + 48], radius=17, fill="#FFFFFF", outline=CHARCOAL, width=2)
+            draw.text((tx + 32, ty + 20), label, font=f_mono_sm, fill=CHARCOAL)
+    else:
+        c2 = opt["colors"][1]
+        tiles = [
+            (f"25× {c1['label'].upper()} · FRONT", renders[f"{c1['key']}_front"], 54, 206),
+            (f"25× {c1['label'].upper()} · BACK", renders[f"{c1['key']}_back"], 658, 206),
+            (f"25× {c2['label'].upper()} · FRONT", renders[f"{c2['key']}_front"], 54, 756),
+            (f"25× {c2['label'].upper()} · BACK", renders[f"{c2['key']}_back"], 658, 756),
+        ]
+        tw, th = 582, 526
+        for label, im, tx, ty in tiles:
+            corner_rgb = im.getpixel((12, 12))
+            tile_bg = "#{:02x}{:02x}{:02x}".format(*corner_rgb)
+            draw.rounded_rectangle([tx, ty, tx + tw, ty + th], radius=16, fill=tile_bg, outline=CHARCOAL, width=3)
+            im_r = im.resize((480, 480), Image.LANCZOS)
+            canvas.paste(im_r, (tx + (tw - 480) // 2, ty + 40))
+            draw.rounded_rectangle([tx + 16, ty + 14, tx + 324, ty + 48], radius=17, fill="#FFFFFF", outline=CHARCOAL, width=2)
+            draw.text((tx + 32, ty + 20), label, font=f_mono_sm, fill=CHARCOAL)
 
     rx, ry, rw, rh = 1272, 206, 594, 1076
     draw.rounded_rectangle([rx, ry, rx + rw, ry + rh], radius=16, fill="#FFFFFF", outline=CHARCOAL, width=3)
@@ -509,47 +628,58 @@ def make_proof_card(opt: dict, renders: dict[str, Image.Image], art_meta: dict) 
     draw.rectangle([rx + 3, ry + 42, rx + rw - 3, ry + 64], fill=BLUEPRINT)
     draw.text((rx + 24, ry + 20), "PRODUCTION ART & THREAD / INK SPEC", font=f_mono, fill=GLOW)
 
-    is_dark_only = (opt["track"] == "crew")
-    preview_bg = "#0C1A2B" if is_dark_only else ("#DCE4EE" if opt["setup_same"] else "#F6F5F0")
+    is_signal_primary = (opt["colors"][0]["variant"] == "signal")
+    is_dark_only = (opt["colors"][0]["variant"] == "dark") and not is_signal_primary
+    preview_bg = TAO_BLUE if is_signal_primary else ("#0C1A2B" if is_dark_only else ("#DCE4EE" if opt["setup_same"] else "#F6F5F0"))
+    spec_lbl_col = CHARCOAL if is_signal_primary else (GLOW if is_dark_only else TAO_INK)
 
     draw.rounded_rectangle([rx + 24, ry + 86, rx + rw - 24, ry + 326], radius=12, fill=preview_bg, outline="#CBD4DC", width=2)
     f_info = art_meta["front"]
     draw.text((rx + 38, ry + 96), f"FRONT ({f_info['zone'].replace('_', ' ').upper()}) · {f_info['w_in']:.2f}\" × {f_info['h_in']:.2f}\"",
-              font=f_mono_sm, fill=GLOW if is_dark_only else TAO_INK)
+              font=f_mono_sm, fill=spec_lbl_col)
     f_im = Image.open(f_info["png"]).convert("RGBA")
     s1 = min((rw - 96) / f_im.width, 182 / f_im.height)
     f_im_r = f_im.resize((max(1, int(f_im.width * s1)), max(1, int(f_im.height * s1))), Image.LANCZOS)
     canvas.paste(f_im_r, (rx + (rw - f_im_r.width) // 2, ry + 128 + (182 - f_im_r.height) // 2), f_im_r)
 
     draw.rounded_rectangle([rx + 24, ry + 346, rx + rw - 24, ry + 786], radius=12, fill=preview_bg, outline="#CBD4DC", width=2)
-    b_info = art_meta["back"]
-    draw.text((rx + 38, ry + 356), f"BACK ({b_info['zone'].replace('_', ' ').upper()}) · {b_info['w_in']:.2f}\" × {b_info['h_in']:.2f}\"",
-              font=f_mono_sm, fill=GLOW if is_dark_only else TAO_INK)
-    b_im = Image.open(b_info["png"]).convert("RGBA")
-    s2 = min((rw - 96) / b_im.width, 384 / b_im.height)
-    b_im_r = b_im.resize((max(1, int(b_im.width * s2)), max(1, int(b_im.height * s2))), Image.LANCZOS)
-    canvas.paste(b_im_r, (rx + (rw - b_im_r.width) // 2, ry + 388 + (384 - b_im_r.height) // 2), b_im_r)
+    b_info = art_meta.get("back")
+    if b_info is None:
+        draw.text((rx + 38, ry + 356), "BACK · NONE (CLEAN UNPRINTED BACK)", font=f_mono_sm, fill=spec_lbl_col)
+        draw.text((rx + 148, ry + 556), "NO BACK DECORATION", font=f_mono, fill=spec_lbl_col)
+    else:
+        draw.text((rx + 38, ry + 356), f"BACK ({b_info['zone'].replace('_', ' ').upper()}) · {b_info['w_in']:.2f}\" × {b_info['h_in']:.2f}\"",
+                  font=f_mono_sm, fill=spec_lbl_col)
+        b_im = Image.open(b_info["png"]).convert("RGBA")
+        s2 = min((rw - 96) / b_im.width, 384 / b_im.height)
+        b_im_r = b_im.resize((max(1, int(b_im.width * s2)), max(1, int(b_im.height * s2))), Image.LANCZOS)
+        canvas.paste(b_im_r, (rx + (rw - b_im_r.width) // 2, ry + 388 + (384 - b_im_r.height) // 2), b_im_r)
 
-    sy = ry + 812
+    sy = ry + (798 if len(opt["swatches"]) >= 4 else 812)
+    sw_step = 29 if len(opt["swatches"]) >= 4 else 34
+    note_step = 23 if len(opt["swatches"]) >= 4 else 26
     draw.text((rx + 28, sy), "DECORATION SWATCHES", font=f_mono, fill=TAO_INK)
-    sy += 32
+    sy += 28 if len(opt["swatches"]) >= 4 else 32
     for sw_name, sw_hex in opt["swatches"]:
-        draw.ellipse([rx + 28, sy, rx + 52, sy + 24], fill=sw_hex, outline=CHARCOAL, width=2)
-        draw.text((rx + 64, sy + 2), f"{sw_name}  ({sw_hex})", font=f_mono_sm, fill=CHARCOAL)
-        sy += 34
+        draw.ellipse([rx + 28, sy, rx + 50, sy + 22], fill=sw_hex, outline=CHARCOAL, width=2)
+        draw.text((rx + 62, sy + 1), f"{sw_name}  ({sw_hex})", font=f_mono_sm, fill=CHARCOAL)
+        sy += sw_step
 
-    sy += 12
+    sy += 8 if len(opt["swatches"]) >= 4 else 12
     draw.line([(rx + 28, sy), (rx + rw - 28, sy)], fill="#CBD4DC", width=2)
-    sy += 18
+    sy += 12 if len(opt["swatches"]) >= 4 else 18
+    split_note = f"50× {c1['label']}" if single_col else f"25× {c1['label']} + 25× {c2['label']}"
+    files_note = f"{opt['slug']}-front.pdf" if b_info is None else f"{opt['slug']}-{{front,back}}.pdf"
     note_lines = [
         "SUPPLIER: C'est Beau (custom@cestbeau.co)",
-        f"SPLIT:    25× {c1['label']} + 25× {c2['label']}",
+        f"SPLIT:    {split_note}",
         f"SETUP:    {opt['setup_badge']}",
-        f"FILES:    {opt['slug']}-{{front,back}}.pdf",
+        f"FILES:    {files_note}",
     ]
+    f_note = pil_font("DMMono-Regular.ttf", 14) if len(opt["slug"]) > 28 else f_mono_sm
     for ln in note_lines:
-        draw.text((rx + 28, sy), ln, font=f_mono_sm, fill="#2B2F36")
-        sy += 26
+        draw.text((rx + 28, sy), ln, font=f_note if ln.startswith("FILES:") else f_mono_sm, fill="#2B2F36")
+        sy += note_step
 
     return canvas
 
@@ -806,11 +936,22 @@ def write_manifest(all_options: list[dict]) -> Path:
         primary_var = opt["colors"][0]["variant"]
         built = opt["builder"](primary_var)
         fw, fh, fz, _ = built["front"]
-        bw, bh, bz, _ = built["back"]
+        back_built = built.get("back")
+        if back_built is not None:
+            bw, bh, bz, _ = back_built
+            back_spec = _fmt_spec(bz, bw, bh)
+            back_obj = {"w_in": round(bw, 2), "h_in": round(bh, 2), "zone": bz}
+        else:
+            back_spec = "None (Clean Unprinted Back)"
+            back_obj = None
 
-        c1, c2 = opt["colors"][0], opt["colors"][1]
+        c1 = opt["colors"][0]
         track_label = "Heavyweight Crewneck" if opt["track"] == "crew" else "Oversized 190 GSM Tee"
-        split_label = f"25 {c1['label']} + 25 {c2['label']}"
+        if len(opt["colors"]) == 1:
+            split_label = f"50 {c1['label']}"
+        else:
+            c2 = opt["colors"][1]
+            split_label = f"25 {c1['label']} + 25 {c2['label']}"
         batch_num = int(opt.get("batch", 1))
         cat = opt.get("category", "minimal")
         batches.add(batch_num)
@@ -824,6 +965,7 @@ def write_manifest(all_options: list[dict]) -> Path:
             "sub": opt["sub"],
             "batch": batch_num,
             "category": cat,
+            "vibe": opt.get("vibe", ""),
             "track": opt["track"],
             "track_label": track_label,
             "blank_label": opt["blank_label"],
@@ -834,9 +976,9 @@ def write_manifest(all_options: list[dict]) -> Path:
             "setup_same": bool(opt["setup_same"]),
             "hero_side": opt["hero_side"],
             "front_spec": _fmt_spec(fz, fw, fh),
-            "back_spec": _fmt_spec(bz, bw, bh),
+            "back_spec": back_spec,
             "front": {"w_in": round(fw, 2), "h_in": round(fh, 2), "zone": fz},
-            "back": {"w_in": round(bw, 2), "h_in": round(bh, 2), "zone": bz},
+            "back": back_obj,
             "colors": [
                 {
                     "key": c["key"],
@@ -905,7 +1047,11 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
             suffix = "" if opt["setup_same"] else f"-{var}"
             variant_art[var] = {}
             for side in ("front", "back"):
-                w_in, h_in, zone, svg_str = built[side]
+                side_data = built.get(side)
+                if side_data is None:
+                    variant_art[var][side] = None
+                    continue
+                w_in, h_in, zone, svg_str = side_data
                 svg_path = ART_DIR / f"{slug}-{side}{suffix}.svg"
                 pdf_path = ART_DIR / f"{slug}-{side}{suffix}.pdf"
                 png_path = RASTER_DIR / f"{slug}-{side}{suffix}.png"
@@ -923,9 +1069,12 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
             for side in ("front", "back"):
                 info = variant_art[var][side]
                 blank_key = col[f"{side}_blank"]
-                im = composite_on_garment(
-                    blank_key, info["png"], info["w_in"], info["h_in"], info["zone"], opt["method"]
-                )
+                if info is None:
+                    im = Image.open(BLANKS_DIR / BLANK_GEOM[blank_key]["file"]).convert("RGB")
+                else:
+                    im = composite_on_garment(
+                        blank_key, info["png"], info["w_in"], info["h_in"], info["zone"], opt["method"]
+                    )
                 key = f"{col['key']}_{side}"
                 renders[key] = im
                 im.save(MOCKUPS_DIR / f"{slug}-{col['key']}-{side}.png")
@@ -954,6 +1103,8 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
         crew_items = [x for x in duo_items if x[0]["track"] == "crew"]
         batch1_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 1]
         batch2_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 2]
+        batch3_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 3]
+        batch4_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 4]
         all_cols = min(4, 4 if len(duo_items) > 10 else 2)
         track_cols = min(4, 4 if max(len(tee_items), len(crew_items)) > 8 else 2)
 
@@ -1013,6 +1164,16 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
                         cat_items,
                         cols=2 if len(cat_items) <= 6 else 4,
                     )
+
+        if batch3_items:
+            save_overview(
+                "batch3-overview",
+                f"Nic Finalized Capsule ({len(batch3_items)} Concepts · Options 33–39)",
+                "7 focused streetwear & executive-casual propositions on Noir, Blanc, Bleu Marin & Bleu Signal",
+                batch3_items,
+                cols=2,
+                max_w=1600,
+            )
 
     print("✓ Done! All vector PDFs, studio mockups, proof cards, manifest.json, and WebP previews built.")
 

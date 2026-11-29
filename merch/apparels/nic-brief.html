@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Boostao Merch — Nic's Proposal Brief (7 Finalized Concepts)</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#E2F2FD; --cream:#F2EFE9; --charcoal:#121110; --tao:#11AEED;
+  --tao-ink:#0974A3; --blueprint:#092338; --muted:#434C56;
+  --studio:#ECF1F7; --line:rgba(18,17,16,.16);
+  --font:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--cream);color:var(--charcoal);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--tao-ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+header{background:var(--sky);border-bottom:2.5px solid var(--charcoal);padding:24px 0 34px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.025em;color:var(--charcoal);text-decoration:none}
+.brand img{width:32px;height:32px}
+.brand-sub{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-left:1.5px solid var(--line);padding-left:10px}
+.top-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--tao-ink);display:flex;align-items:center;gap:10px;margin:22px 0 8px}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--tao-ink);display:inline-block}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
+.lede{max-width:860px;font-size:16.5px;color:#2b2f36;margin:0 0 20px}
+.spec-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-family:var(--mono);font-size:11.5px;background:#fff;border:1.5px solid var(--charcoal);border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:7px}
+.pill b{font-weight:500;color:var(--tao-ink)}
+
+.btn{font-family:var(--font);font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;border:2px solid var(--charcoal);background:#fff;color:var(--charcoal);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .08s ease,background .12s ease}
+.btn:hover{background:var(--sky);transform:translateY(-1px)}
+.btn-primary{background:var(--tao);color:var(--charcoal)}
+.btn-primary:hover{background:#38BFF3}
+
+.guide-band{display:grid;grid-template-columns:1fr;gap:16px;margin:28px 0 14px}
+@media(min-width:860px){.guide-band{grid-template-columns:1.25fr 1fr}}
+.gbox{background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;padding:20px 22px}
+.gbox.dark{background:var(--blueprint);color:var(--cream)}
+.gbox h2{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.gbox p,.gbox li{font-size:14px;margin:0 0 6px}
+.gbox ul{margin:8px 0 0;padding-left:18px}
+.gbox.dark p,.gbox.dark li{color:#D5E7F5}
+.gbox.dark strong{color:#7CE3FF}
+
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:34px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--charcoal)}
+.sec-head h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.sec-head span{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+
+.grid{display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:28px}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card-head{padding:16px 20px 14px;background:var(--sky);border-bottom:2px solid var(--charcoal);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card-num{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tao-ink);margin:0 0 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{font-size:9.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--charcoal);background:#fff;color:var(--charcoal);font-weight:600}
+.tag.stocked{background:var(--tao)}
+.tag.warn{background:#FFF2CC;border-color:#8A6D1B;color:#5A4407}
+.tag.crew{background:var(--blueprint);color:#E8FAFF;border-color:var(--blueprint)}
+.card h3{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.card-sub{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.meta-right{text-align:right;flex:none}
+.method-pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--charcoal);background:var(--cream);white-space:nowrap}
+.method-pill.emb{background:var(--tao)}
+.split-lbl{display:block;font-family:var(--mono);font-size:11.5px;margin-top:6px;color:var(--charcoal);white-space:nowrap}
+
+.stage{background:var(--studio);border-bottom:2px solid var(--charcoal);cursor:zoom-in}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:contain;background:var(--studio)}
+.card-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card-body p{margin:0;font-size:14.5px;color:#2b2f36}
+.spec-line{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--cream);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.spec-line b{color:var(--charcoal);font-weight:500}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--charcoal);background:var(--cream)}
+.swatch i{width:12px;height:12px;border-radius:50%;border:1.2px solid var(--charcoal);display:inline-block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+.overview-card{background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;overflow:hidden;margin:34px 0 48px}
+.overview-card .oh{padding:16px 22px;background:var(--sky);border-bottom:2px solid var(--charcoal);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.overview-card img{display:block;width:100%;height:auto}
+
+.lightbox{position:fixed;inset:0;background:rgba(9,35,56,.88);display:none;align-items:center;justify-content:center;padding:24px;z-index:999}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;border-radius:12px;border:2.5px solid var(--cream);background:#fff}
+.lightbox-close{position:fixed;top:18px;right:22px;font-family:var(--mono);font-size:13px;padding:8px 14px;border-radius:999px;border:2px solid var(--cream);background:var(--charcoal);color:var(--cream);cursor:pointer}
+
+footer{border-top:2px solid var(--charcoal);padding:20px 0 34px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./index.html">
+        <img src="../../assets/brand/tao.svg" alt="Boostao Tao">
+        <span>Boostao</span>
+        <span class="brand-sub">Nic's Merch Proposal · Colleagues Brief</span>
+      </a>
+      <div class="top-links">
+        <a class="btn" href="./index.html">← Full Catalog (39)</a>
+        <a class="btn" href="./web/batch3-overview.webp" target="_blank" rel="noopener">7-Piece Sheet ↗</a>
+        <a class="btn btn-primary" href="https://cestbeau.co/pages/soumission-merch" target="_blank" rel="noopener">C'est Beau Quote ↗</a>
+      </div>
+    </div>
+    <p class="eyebrow">C'est Beau Corpo 2026 · Focused 7-Piece Shortlist · By Nic</p>
+    <h1>7 Focused Apparel Propositions for the Team Vote.</h1>
+    <p class="lede">Built around high-contrast streetwear craft and Boostao's serious-yet-creative voice: <b>Noir</b>, <b>Blanc</b>, and <b>Bleu Marin</b> stocked C'est Beau organic cotton blanks (plus one electric <b>Bleu Signal</b> wildcard), zero beige shirts, raw Tao marks, and clean front/back roles.</p>
+    <div class="spec-pills">
+      <span class="pill"><b>SUPPLIER</b> C'est Beau Corpo 2026 · Local QC / CA</span>
+      <span class="pill"><b>MOQ</b> 50 units per selected design</span>
+      <span class="pill"><b>STOCKED BLANKS</b> Noir &amp; Blanc Tees · Bleu Marin Crewneck</span>
+      <span class="pill"><b>PRINT ART</b> Vector PDFs · 0 Embedded Fonts</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="guide-band">
+    <div class="gbox">
+      <h2>How to Vote (Recommended Order Structure)</h2>
+      <p>Since C'est Beau's minimum is <b>50 units per design</b>, the cleanest way to pick our drop is to choose <b>1 piece per lane</b> (or 1 Tee + 1 Crewneck):</p>
+      <ul>
+        <li><b>Lane A — Back-Hero Tee (subtle front, bold back):</b> Pick between <b>#33</b> (Laurentian Alpine), <b>#34</b> (Cream Stacked Monument), or <b>#35</b> (Signal Giant Black Tao).</li>
+        <li><b>Lane B — Front-Hero Tee (clean blank back):</b> Pick between <b>#36</b> (Cream Offset Boostao), <b>#37</b> (Cream Sun &amp; Spruces 2-ink knockout), or <b>#38</b> (Blanc Midnight Window).</li>
+        <li><b>Lane C — Everyday Crewneck:</b> <b>#39</b> (Blueprint Clean Crewneck — front-only left-chest embroidery, blank back).</li>
+      </ul>
+    </div>
+    <div class="gbox dark">
+      <h2>Quick Supplier &amp; Color Notes</h2>
+      <ul>
+        <li><strong>6 of 7 are 100% off-the-shelf stocked blanks</strong> on C'est Beau's Oversized 190 GSM Tee (<code>Noir</code>, <code>Blanc</code>) &amp; Heavyweight Crewneck (<code>Bleu Marin</code>).</li>
+        <li><strong>#35 (Bleu Signal)</strong> is our high-voltage 1-ink wildcard — confirm with C'est Beau whether electric blue (<code>Bleuet</code> / custom dye) is available at 50 units.</li>
+        <li><strong>#33 bonus check:</strong> Shown on stocked <code>Noir</code>; worth asking C'est Beau if <code>Bleu Marin</code> (Blueprint Blue) is available on an alternate tee cut.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>01 · Back-Hero Tees</h2>
+    <span>Pro-Casual Left-Chest Front + Bold Statement Back (Options 33–35)</span>
+  </div>
+  <div class="grid" id="lane-back"></div>
+
+  <div class="sec-head">
+    <h2>02 · Front-Hero Tees</h2>
+    <span>Prominent Center-Chest Print + Clean Unprinted Back (Options 36–38)</span>
+  </div>
+  <div class="grid" id="lane-front"></div>
+
+  <div class="sec-head">
+    <h2>03 · Clean Executive-Casual Crewneck</h2>
+    <span>Front-Only Left-Chest Embroidery + Clean Unprinted Back (Option 39)</span>
+  </div>
+  <div class="grid" id="lane-crew"></div>
+
+  <section class="overview-card">
+    <div class="oh">
+      <strong>All 7 Propositions — At-a-Glance Contact Sheet</strong>
+      <a class="btn" href="./web/batch3-overview.webp" target="_blank" rel="noopener">Open Full-Res Sheet ↗</a>
+    </div>
+    <img src="./web/batch3-overview.webp" alt="Nic's 7 Finalized Apparel Propositions Overview">
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" onclick="closeLb()">
+  <button class="lightbox-close" type="button">Close (ESC)</button>
+  <img id="lb-img" src="" alt="Proof Card Zoom">
+</div>
+
+<footer>
+  <div class="wrap">
+    Boostao Internal Merch Proposal (Unlisted · noindex, nofollow) · Ready-to-print 0-font PDFs in <code>merch/apparels/art/33–39-*.pdf</code>
+  </div>
+</footer>
+
+<script src="./web/manifest.js"></script>
+<script>
+const opts = (window.BOOSTAO_APPAREL_MANIFEST && window.BOOSTAO_APPAREL_MANIFEST.options || [])
+  .filter(o => Number(o.batch) === 3);
+
+function openLb(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLb() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+function copyQuote(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = '✓ Quote Copied';
+    setTimeout(() => { btn.textContent = prev; }, 1600);
+  });
+}
+
+function renderCard(o) {
+  const isSignal = o.num === '35';
+  const isCrew = o.track === 'crew';
+  const stockTag = isSignal
+    ? '<span class="tag warn">Confirm Dye w/ C\'est Beau</span>'
+    : '<span class="tag stocked">Stocked Blank</span>';
+  const trackTag = isCrew ? '<span class="tag crew">Crewneck</span>' : '';
+  const swatches = (o.swatches || []).map(([n, h]) =>
+    `<span class="swatch"><i style="background:${h}"></i>${n}</span>`
+  ).join('');
+  const duo = `./web/${o.slug}-duo.webp`;
+  const proof = `./web/${o.slug}-proof-card.webp`;
+  const flat = `./web/${o.slug}-flat.webp`;
+  const el = document.createElement('article');
+  el.className = 'card';
+  el.innerHTML = `
+    <div class="card-head">
+      <div>
+        <div class="card-num">OPTION ${o.num} ${stockTag} ${trackTag}</div>
+        <h3>${o.name}</h3>
+        <div class="card-sub">${o.sub}</div>
+      </div>
+      <div class="meta-right">
+        <span class="method-pill ${o.method === 'embroidery' ? 'emb' : ''}">${o.method_label}</span>
+        <span class="split-lbl">${o.split}</span>
+      </div>
+    </div>
+    <div class="stage" title="Click to zoom proof card" onclick="openLb('${proof}')">
+      <img src="${duo}" alt="Option ${o.num} — ${o.name}" loading="lazy">
+    </div>
+    <div class="card-body">
+      <p>${o.desc}</p>
+      <div class="spec-line">
+        <span><b>FRONT</b> ${o.front_spec}</span>
+        <span><b>BACK</b> ${o.back_spec}</span>
+      </div>
+      <div class="swatches">${swatches}</div>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" onclick="openLb('${proof}')">Zoom Proof Card</button>
+        <a class="btn" href="${flat}" target="_blank" rel="noopener">Vector Spec ↗</a>
+        <button class="btn" type="button">Copy FR Quote</button>
+      </div>
+    </div>
+  `;
+  const copyBtn = el.querySelector('.actions button:last-child');
+  copyBtn.addEventListener('click', () => copyQuote(copyBtn, o.quote));
+  return el;
+}
+
+const laneBack = document.getElementById('lane-back');
+const laneFront = document.getElementById('lane-front');
+const laneCrew = document.getElementById('lane-crew');
+
+opts.forEach(o => {
+  if (o.track === 'crew') laneCrew.appendChild(renderCard(o));
+  else if (o.hero_side === 'front') laneFront.appendChild(renderCard(o));
+  else laneBack.appendChild(renderCard(o));
+});
+</script>
+</body>
+</html>

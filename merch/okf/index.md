@@ -15,6 +15,7 @@ This [Open Knowledge Format (OKF v0.3)](https://okf.md/spec/) bundle is the sing
 # Concepts & Brand
 
 * [Brand Identity, Invariants & Creative Preferences](concepts/brand-and-preferences.md) - Official Boostao visual identity, hard technical and brand-asset invariants, Bruno's optional Batches 1–2 taste notes, and Nic's open creative sandbox.
+* [Nic's Creative Direction & Brand-Range Preferences (Batch 3+)](concepts/preferences-nic.md) - Nic's taste profile expanding Options 27, 22, and 15/16/20 across Blueprint, Signal, Daylight, Midnight, and cross-pairing blends.
 
 # Projects
 

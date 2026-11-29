@@ -30,7 +30,7 @@ Generated catalog metadata: [`merch/apparels/web/manifest.json`](../../apparels/
 
 # Supplier & Quote Links
 
-- **Status:** **Active** (`32` sets across Batches 1–2; open for Batch 3+ exploration by Nic and team)
+- **Status:** **Active** (`39` sets across Batches 1–3; Batch 3 = Nic's finalized 7-piece colleagues proposal in [`nic-brief.html`](../../apparels/nic-brief.html))
 - **Supplier:** **C'est Beau Corpo 2026** — 100% GOTS-certified organic cotton, knitted/cut/sewn in Canada, decorated locally in Québec[^cestbeau-catalog-2026]
 - **Catalog PDF:** <https://cdn.shopify.com/s/files/1/0496/9637/4939/files/CATALOGUE-cestbeau-corpo-2026.pdf>
 - **FAQ:** <https://cestbeau.co/pages/faq>[^cestbeau-faq]
@@ -115,6 +115,20 @@ Batches 1–2 are structured around two `50`-unit MOQ tracks (contributors are w
 | `30` | `30-blueprint-compass-crew` | Blueprint Compass | Crew | Sérigraphie · 2 Col | 100% Identical Setup |
 | `31` | `31-monogram-frame-tee` | Monogram Frame | Tee | Sérigraphie · 2 Col | Same Screens · 1-Ink Swap |
 | `32` | `32-bauhaus-signal-crew` | Bauhaus Signal | Crew | Sérigraphie · 2 Col | 100% Identical Setup |
+
+## Batch 3 · Nic's Finalized Capsule (`33`–`39` · [`batch3_nic_capsule.py`](../../apparels/scripts/batch3_nic_capsule.py))
+
+Dedicated colleagues brief: [`merch/apparels/nic-brief.html`](../../apparels/nic-brief.html) & [`merch/apparels/NIC-PROPOSAL-BRIEF.md`](../../apparels/NIC-PROPOSAL-BRIEF.md). Focused 7-piece capsule on stocked `Noir`, `Blanc`, and `Bleu Marin` blanks plus 1 `Bleu Signal` wildcard:
+
+| # | Slug | Name | Lane | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `33` | `33-laurentian-editorial-tee` | Laurentian Editorial | Back-Hero Tee | `50× Noir` (Stocked) | Sérigraphie · 3 Col | Noir Stocked Setup |
+| `34` | `34-cream-stacked-monument-tee` | Cream Stacked Monument | Back-Hero Tee | `50× Noir` (Stocked) | Sérigraphie · 2 Col | Noir 2-Ink Setup |
+| `35` | `35-signal-giant-black-tao-tee` | Signal Giant Black Tao | Back-Hero Tee | `50× Bleu Signal` (Confirm Dye) | Sérigraphie · 1 Col | 1-Ink Pure Signal |
+| `36` | `36-cream-offset-boostao-front` | Cream Offset Boostao Front | Front-Hero Tee | `50× Noir` (Stocked) | Sérigraphie · 2 Col | Front-Only 2-Ink |
+| `37` | `37-cream-sun-spruces-front` | Cream Sun & Spruces Front | Front-Hero Tee | `50× Noir` (Stocked) | Sérigraphie · 2 Col | Front-Only 2-Ink Knockout |
+| `38` | `38-blanc-midnight-window-front` | Blanc Midnight Window Front | Front-Hero Tee | `50× Blanc` (Stocked) | Sérigraphie · 2 Col | Front-Only 2-Ink Blanc |
+| `39` | `39-blueprint-clean-crewneck` | Blueprint Clean Crewneck | Clean Crewneck | `50× Bleu Marin` (Stocked) | Broderie · 3 Col | Front-Only Embroidery |
 
 ---
 
