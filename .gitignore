@@ -12,4 +12,9 @@ merch/apparels/art/
 merch/apparels/mockups/
 merch/apparels/proofs/
 merch/apparels/.cache/
+merch/headwears/art/
+merch/headwears/mockups/
+merch/headwears/proofs/
+merch/headwears/.cache/
+__pycache__/
 
