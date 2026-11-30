@@ -5,7 +5,7 @@ Boostao Apparel Batch 5 — Nic's Noir Streetwear Trio (Options 64–66).
 Three locked-in high-contrast Oversized 190 GSM Tees on stocked Noir (50× Noir,
 pure 2-ink Sunlit Cream #F2EFE9 + Tao Blue #11AEED, zero gradients, zero tiny details):
   • 64 — Noir TBL Centered + Glider   (46 × 48 blend: center-aligned big THINK./BUILD./LAUNCH. + compact glider)
-  • 65 — Noir Cropped Arch Window     (54 sun-arch outdoor scene in a tall vertical arch window + big bold vertical BOOSTAO)
+  • 65 — Noir Cropped Arch Window     (54 sun-arch signature, clean pines, 1-fold glider & flush vertical Boostao)
   • 66 — Noir Cropped Tao Window      (Giant cropped official Tao staring from a bold Cream poster window + heavy flush BOOSTAO)
 """
 from __future__ import annotations
@@ -18,6 +18,7 @@ from primitives import (
     SWATCH_NOIR,
     TAO_BLUE,
     boostao_lockup,
+    measure_wordmark,
     moose_svg,
     paper_plane_outline,
     pil_font,
@@ -53,6 +54,53 @@ _OPTICAL_RSB = {
     "H": 0.0620,
     "O": 0.0320,
 }
+
+
+def _intersect(
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    p3: tuple[float, float],
+    p4: tuple[float, float],
+) -> tuple[float, float]:
+    x1, y1 = p1
+    x2, y2 = p2
+    x3, y3 = p3
+    x4, y4 = p4
+    denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+    px = ((x1 * y2 - y1 * x2) * (x3 - x4) - (x1 - x2) * (x3 * y4 - y3 * x4)) / denom
+    py = ((x1 * y2 - y1 * x2) * (y3 - y4) - (y1 - y2) * (x3 * y4 - y3 * x4)) / denom
+    return (px, py)
+
+
+def _offset(
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    dist: float,
+    side: int = 1,
+) -> tuple[tuple[float, float], tuple[float, float]]:
+    dx = p2[0] - p1[0]
+    dy = p2[1] - p1[1]
+    length = math.hypot(dx, dy)
+    nx = (-dy / length) * dist * side
+    ny = (dx / length) * dist * side
+    return ((p1[0] + nx, p1[1] + ny), (p2[0] + nx, p2[1] + ny))
+
+
+def _toward(
+    p_from: tuple[float, float],
+    p_to: tuple[float, float],
+    dist: float,
+) -> tuple[float, float]:
+    dx = p_to[0] - p_from[0]
+    dy = p_to[1] - p_from[1]
+    length = math.hypot(dx, dy)
+    if length < 1e-9:
+        return p_from
+    return (p_from[0] + dx * (dist / length), p_from[1] + dy * (dist / length))
+
+
+def _poly_str(pts: list[tuple[float, float]]) -> str:
+    return " ".join(f"{x:.2f},{y:.2f}" for x, y in pts)
 
 
 def _measure_display(
@@ -219,28 +267,29 @@ def _cubic_bezier_dots(
     return "\n".join(circles)
 
 
-def _vertical_boostao_bold(
-    left_x: float,
+def _vertical_wordmark_down(
+    word: str,
+    baseline_x: float,
     panel_top: float,
     panel_bottom: float,
     fill: str,
-    tracking_em: float = -0.015,
-) -> tuple[str, float]:
-    """BIG, BOLD vertical BOOSTAO rotated -90 deg (reading bottom-to-top, flush panel_bottom..panel_top)."""
-    target_h = panel_bottom - panel_top
-    m100 = _measure_display("BOOSTAO", 100.0, tracking_em=tracking_em)
+) -> str:
+    """Title-Case Boostao rotated +90 deg (reading top-to-bottom) with pixel-flush top & bottom alignment."""
+    # Compensate ~5pt for rounded 'o' optical overshoot so top of 'B' and bottom of 'o' align pixel-flush
+    # with panel_top..panel_bottom!
+    target_h = (panel_bottom - panel_top) - 5.0
+    m100 = measure_wordmark(word, 100.0)
     fs = round(100.0 * (target_h / m100["ink_w"]), 2)
-    m = _measure_display("BOOSTAO", fs, tracking_em=tracking_em)
-    tx = left_x + m["cap_h"]
-    ty = panel_bottom + m["ink_left_offset"]
-    svg = (
-        f'<g transform="translate({tx:.2f},{ty:.2f}) rotate(-90)">'
+    m = measure_wordmark(word, fs)
+    tx = baseline_x
+    ty = panel_top - m["ink_left_offset"]
+    return (
+        f'<g transform="translate({tx:.2f},{ty:.2f}) rotate(90)">'
         f'<text x="0" y="0" text-anchor="start" '
         f'font-family="Outfit" font-weight="800" font-size="{fs:.2f}" '
-        f'letter-spacing="{m["letter_spacing"]:.2f}" fill="{fill}">BOOSTAO</text>'
+        f'letter-spacing="{m["letter_spacing"]:.2f}" fill="{fill}">{word}</text>'
         f'</g>'
     )
-    return svg, left_x + m["cap_h"]
 
 
 # ---------------------------------------------------------------------------
@@ -304,24 +353,23 @@ def art_64_noir_tbl_centered_glider(variant: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 65: NOIR CROPPED ARCH WINDOW (54 OUTDOOR ARCH + BIG BOLD VERTICAL BOOSTAO)
+# 65: NOIR CROPPED ARCH WINDOW (REFINED FROM BRUNO + NIC FEEDBACK)
 # ---------------------------------------------------------------------------
 
 def art_65_noir_cropped_arch_window(variant: str) -> dict:
-    """65 — Option 54 Sun-Arch outdoor scene in a tall vertical arch window + Tao Blue bar + BIG vertical BOOSTAO."""
+    """65 — Refined Option 54 Sun-Arch in tall vertical window + Tao Blue bar + flush vertical Boostao (+90°)."""
     front = _front_tao_only(size_in=1.65, body_fill=TAO_BLUE, glasses_col=CREAM)
 
     bw, bh = 8.4, 11.2
-    W, H = bw * 72.0, bh * 72.0  # 604.8 x 806.4 pt
-
     px = 24.0
     py = 28.0
     pw = 356.0
     ph = 748.0
     pb = py + ph
     pr = px + pw
-    r_arch = pw / 2.0
+    r_arch = pw / 2.0  # 178 pt
     sw = 6.0
+    base_y = pb - 3.0
 
     arch_path = (
         f"M {px:.2f},{pb:.2f} "
@@ -329,74 +377,82 @@ def art_65_noir_cropped_arch_window(variant: str) -> dict:
         f"A {r_arch:.2f},{r_arch:.2f} 0 0 1 {pr:.2f},{py + r_arch:.2f} "
         f"L {pr:.2f},{pb:.2f} Z"
     )
-
-    cid = f"crop-arch-{next(_CLIP_SEQ)}"
+    cid = f"arch-final-{next(_CLIP_SEQ)}"
     defs = f'<clipPath id="{cid}"><path d="{arch_path}"/></clipPath>'
 
-    # Pure 2-ink eclipsed winter sun clipped strictly above the mountain ridgeline
-    base_y = pb - 10.0
-    p1_apex = (px + 104.0, py + 412.0)
-    p1_left = (px - 60.0, base_y)
-    p2_apex = (px + 238.0, py + 318.0)
-    p2_left = (px + 72.0, base_y)
-    p2_right = (pr + 68.0, base_y)
-    x1, y1, x2, y2 = p1_apex[0], p1_apex[1], px + 258.0, base_y
-    x3, y3, x4, y4 = p2_left[0], p2_left[1], p2_apex[0], p2_apex[1]
-    den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
-    sx = ((x1 * y2 - y1 * x2) * (x3 - x4) - (x1 - x2) * (x3 * y4 - y3 * x4)) / den
-    sy = ((x1 * y2 - y1 * x2) * (y3 - y4) - (y1 - y2) * (x3 * y4 - y3 * x4)) / den
-    saddle = (sx, sy)
+    # Boostao Option 54 signature twin peaks (analytically occluded, wide open hollows for pines & moose)
+    L_L = (px + 4.0, base_y)
+    L_P = (px + 94.0, py + 432.0)
+    L_R_full = (px + 186.0, base_y)
 
-    cid_sky = f"sky-arch-{next(_CLIP_SEQ)}"
-    sky_poly = (
-        f"{px - 70:.1f},{py - 10:.1f} {pr + 70:.1f},{py - 10:.1f} "
-        f"{p2_right[0]:.1f},{p2_right[1]:.1f} {p2_apex[0]:.1f},{p2_apex[1]:.1f} "
-        f"{saddle[0]:.1f},{saddle[1]:.1f} {p1_apex[0]:.1f},{p1_apex[1]:.1f} "
-        f"{p1_left[0]:.1f},{p1_left[1]:.1f}"
-    )
+    M_L = (px + 128.0, base_y)
+    M_P = (px + 240.0, py + 324.0)
+    M_R = (pr - 4.0, base_y)
+
+    sw_main = 6.2
+    sw_sec = 5.4
+
+    I_LM = _intersect(L_P, L_R_full, M_L, M_P)
+    L_stop = _toward(I_LM, L_P, sw_sec * 0.30)
+
+    # Exact exterior sky clipPath with uniform 10pt dark-fabric halo clearance behind BOTH peaks
+    halo = 10.0
+    m_l_out = _offset(M_L, M_P, halo, side=-1)
+    m_r_out = _offset(M_P, M_R, halo, side=-1)
+    l_l_out = _offset(L_L, L_P, halo, side=-1)
+    l_r_out = _offset(L_P, L_R_full, halo, side=-1)
+    horiz_b = ((px - 60.0, base_y), (pr + 60.0, base_y))
+
+    p_ll_base = _intersect(l_l_out[0], l_l_out[1], horiz_b[0], horiz_b[1])
+    p_l_apex = _intersect(l_l_out[0], l_l_out[1], l_r_out[0], l_r_out[1])
+    p_valley = _intersect(l_r_out[0], l_r_out[1], m_l_out[0], m_l_out[1])
+    p_m_apex = _intersect(m_l_out[0], m_l_out[1], m_r_out[0], m_r_out[1])
+    p_mr_base = _intersect(m_r_out[0], m_r_out[1], horiz_b[0], horiz_b[1])
+
+    cid_sky = f"sky-final-{next(_CLIP_SEQ)}"
+    sky_poly = _poly_str([
+        (px - 60.0, py - 20.0), (pr + 60.0, py - 20.0), (pr + 60.0, base_y),
+        p_mr_base, p_m_apex, p_valley, p_l_apex, p_ll_base,
+        (px - 60.0, base_y),
+    ])
     defs += f'<clipPath id="{cid_sky}"><polygon points="{sky_poly}"/></clipPath>'
 
-    sun_cx = px + pw * 0.44
-    sun_cy = py + 236.0
-    sun_r = 112.0
-    sun = f'<g clip-path="url(#{cid_sky})"><circle cx="{sun_cx:.1f}" cy="{sun_cy:.1f}" r="{sun_r:.1f}" fill="{TAO_BLUE}"/></g>'
+    # Refined sun/moon sizing (r=78pt, generous arch breathing room, clean 10pt halo behind Hero Peak)
+    sun_cx = px + pw * 0.43
+    sun_cy = py + 244.0
+    sun = f'<g clip-path="url(#{cid_sky})"><circle cx="{sun_cx:.1f}" cy="{sun_cy:.1f}" r="78.0" fill="{TAO_BLUE}"/></g>'
 
+    # Single-fold crisp glider (show_keel=False — removes the 2nd little blue line)
     glider = paper_plane_outline(
-        cx=px + 286.0,
-        cy=py + 158.0,
+        cx=px + 276.0,
+        cy=py + 168.0,
         scale=1.95,
-        angle_deg=-20.0,
+        angle_deg=-18.0,
         main_col=CREAM,
         accent_col=TAO_BLUE,
-        stroke_w=2.2,
-        show_keel=True,
+        stroke_w=2.15,
+        show_keel=False,
     )
 
     p1_line = (
-        f'<polyline points="{p1_left[0]:.1f},{p1_left[1]:.1f} '
-        f'{p1_apex[0]:.1f},{p1_apex[1]:.1f} {saddle[0]:.1f},{saddle[1]:.1f}" '
-        f'fill="none" stroke="{CREAM}" stroke-width="5.6" stroke-linejoin="round"/>'
-    )
-    p2_facet = (
-        f'<polygon points="{p2_apex[0]:.1f},{p2_apex[1]:.1f} '
-        f'{p2_right[0]:.1f},{p2_right[1]:.1f} '
-        f'{p2_apex[0] + 64:.1f},{base_y:.1f}" fill="{TAO_BLUE}"/>'
+        f'<path d="M {L_L[0]:.2f} {L_L[1]:.2f} L {L_P[0]:.2f} {L_P[1]:.2f} L {L_stop[0]:.2f} {L_stop[1]:.2f}" '
+        f'fill="none" stroke="{CREAM}" stroke-width="{sw_sec:.2f}" stroke-linejoin="round" stroke-linecap="butt"/>'
     )
     p2_line = (
-        f'<polyline points="{p2_left[0]:.1f},{p2_left[1]:.1f} '
-        f'{p2_apex[0]:.1f},{p2_apex[1]:.1f} {p2_right[0]:.1f},{p2_right[1]:.1f}" '
-        f'fill="none" stroke="{CREAM}" stroke-width="5.8" stroke-linejoin="round"/>'
+        f'<polyline points="{M_L[0]:.2f},{M_L[1]:.2f} {M_P[0]:.2f},{M_P[1]:.2f} {M_R[0]:.2f},{M_R[1]:.2f}" '
+        f'fill="none" stroke="{CREAM}" stroke-width="{sw_main:.2f}" stroke-linejoin="round" stroke-linecap="butt"/>'
     )
 
+    # 2 sparse Laurentian spruces strictly inside open left valley (zero slope crossing any pine trunk!)
     pines = "\n".join([
-        pine_tree(px + 42.0, pb - 4.0, 82.0, CREAM),
-        pine_tree(px + 82.0, pb - 4.0, 56.0, CREAM),
-        pine_tree(pr - 46.0, pb - 4.0, 68.0, CREAM),
+        pine_tree(px + 56.0, base_y, 76.0, CREAM),
+        pine_tree(px + 94.0, base_y, 50.0, CREAM),
     ])
+
     moose = moose_svg(
-        x=px + 178.0,
-        baseline_y=pb - 4.0,
-        height=60.0,
+        x=px + 206.0,
+        baseline_y=base_y,
+        height=64.0,
         fill=CREAM,
         looking_up=True,
     )
@@ -404,8 +460,7 @@ def art_65_noir_cropped_arch_window(variant: str) -> dict:
     clipped_scene = (
         f'<g clip-path="url(#{cid})">'
         f'{sun}\n{glider}\n'
-        f'{p1_line}\n'
-        f'{p2_facet}\n{p2_line}\n'
+        f'{p1_line}\n{p2_line}\n'
         f'{pines}\n{moose}'
         f'</g>'
     )
@@ -422,12 +477,13 @@ def art_65_noir_cropped_arch_window(variant: str) -> dict:
         f'height="{ph:.2f}" rx="{bar_w / 2.0:.2f}" fill="{TAO_BLUE}"/>'
     )
 
-    vert_text, _ = _vertical_boostao_bold(
-        left_x=bar_x + bar_w + 18.0,
+    # Pixel-flush flat-baseline Title-Case Boostao (+90° top-to-bottom) hugging the vertical Tao Blue bar
+    vert_text = _vertical_wordmark_down(
+        word="Boostao",
+        baseline_x=bar_x + bar_w + 20.0,
         panel_top=py,
         panel_bottom=pb,
         fill=CREAM,
-        tracking_em=-0.015,
     )
 
     back = svg_wrap(
@@ -529,7 +585,7 @@ OPTIONS = [
         "num": "65",
         "slug": "65-noir-cropped-arch-window",
         "name": "Noir Cropped Arch Window",
-        "sub": "Option 54 sun-arch outdoor scene in a tall vertical window + big bold vertical BOOSTAO",
+        "sub": "Option 54 sun-arch signature in tall vertical window + flush vertical Boostao (+90°)",
         "batch": 5,
         "category": "alpine",
         "vibe": "midnight",
@@ -543,14 +599,15 @@ OPTIONS = [
         "colors": NOIR_ONLY_TEE_COLORS,
         "swatches": [("Sunlit Cream", CREAM), ("Tao Blue", TAO_BLUE)],
         "desc": (
-            "Option 54's eclipsed winter sun, glider, faceted peaks, sparse pines & moose stretched into a "
-            "tall cropped vertical arch window alongside a Tao Blue vertical bar and big bold vertical BOOSTAO."
+            "Refined Option 54 outdoor signature inside a tall vertical arch window: analytically occluded "
+            "twin peaks, refined winter sun with 10pt halo, clean pines & moose, single-fold paper glider, "
+            "and pixel-flush vertical Boostao hugging the Tao Blue bar."
         ),
         "quote": (
             "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 65 (Noir Cropped Arch Window).\n"
             "Décoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n"
             "• Poitrine gauche (1.65\" × 1.65\"): Tao brut Bleu Tao.\n"
-            "• Dos complet (8.40\" × 11.20\"): Fenêtre arche verticale (soleil éclipsé, avion, sommets, sapins, orignal) + barre verticale + BOOSTAO vertical massif.\n"
+            "• Dos complet (8.40\" × 11.20\"): Fenêtre arche verticale (soleil éclipsé, avion simple pli, sommets signature, sapins, orignal) + barre verticale + Boostao vertical.\n"
             "Fichiers PDF vectoriels: 65-noir-cropped-arch-window-front.pdf & 65-noir-cropped-arch-window-back.pdf."
         ),
         "builder": art_65_noir_cropped_arch_window,
