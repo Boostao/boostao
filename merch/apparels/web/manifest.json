@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-30T01:08:55Z",
-  "count": 106,
+  "generated_at": "2026-11-30T01:18:25Z",
+  "count": 108,
   "batches": [
     1,
     2,
@@ -5710,6 +5710,108 @@
       ],
       "desc": "Modern streetwear spine composition on stocked Noir: subtle 1.65\" raw Tao at the left chest paired with a crisp vertical lowercase boostao running cleanly top-to-bottom down the center back spine alongside an optically flush parallel Tao Blue bar.",
       "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 106 (Noir Tee Vertical Spine).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (1.65\" × 1.65\"): Icône Tao seule (Bleu Tao + lunettes Crème).\n• Colonne dos (3.20\" × 10.40\"): boostao minuscule vertical centré dans le dos + barre verticale Bleu Tao alignée.\nFichiers PDF vectoriels: 106-noir-tee-vertical-spine-front.pdf & 106-noir-tee-vertical-spine-back.pdf."
+    },
+    {
+      "num": "107",
+      "slug": "107-noir-tbl-64-titlecase",
+      "name": "Noir TBL Centered (Title-Case)",
+      "sub": "Option 64 in Title-Case · Think. / Build. / Launch. (Outfit) + compact single-fold glider",
+      "batch": 5,
+      "category": "tbl",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir 2-Ink Title-Case",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 3.60\" × 1.15\"",
+      "back_spec": "Full Back · 10.60\" × 9.20\"",
+      "front": {
+        "w_in": 3.6,
+        "h_in": 1.15,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.6,
+        "h_in": 9.2,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Option 64 rendered in Title-Case (Think. / Build. / Launch.) using true Outfit ExtraBold with compact single-fold glider.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 107 (Noir TBL Centered · Title-Case).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (3.60\" × 1.15\"): Tao + Boostao + barre alignée Bleu Tao.\n• Dos complet (10.60\" × 9.20\"): Think. / Build. / Launch. centré en Outfit + petit avion en papier simple pli.\nFichiers PDF vectoriels: 107-noir-tbl-64-titlecase-front.pdf & 107-noir-tbl-64-titlecase-back.pdf."
+    },
+    {
+      "num": "108",
+      "slug": "108-noir-poster-94-titlecase",
+      "name": "Framed Poster · Think. Build. Launch.",
+      "sub": "Option 94 in Title-Case · Cream poster frame + Think. / Build. / Launch., corner Tao & glider",
+      "batch": 5,
+      "category": "tbl",
+      "vibe": "midnight",
+      "track": "tee",
+      "track_label": "Oversized 190 GSM Tee",
+      "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+      "split": "50 Noir",
+      "method": "screenprint",
+      "method_label": "Sérigraphie · 2 Col",
+      "setup_badge": "Noir 2-Ink Poster",
+      "setup_same": true,
+      "hero_side": "back",
+      "front_spec": "Left Chest · 3.60\" × 1.15\"",
+      "back_spec": "Full Back · 10.20\" × 10.80\"",
+      "front": {
+        "w_in": 3.6,
+        "h_in": 1.15,
+        "zone": "left_chest"
+      },
+      "back": {
+        "w_in": 10.2,
+        "h_in": 10.8,
+        "zone": "full_back"
+      },
+      "colors": [
+        {
+          "key": "noir",
+          "label": "Noir",
+          "hex": "#18191C",
+          "swatch": "#18191C",
+          "variant": "dark"
+        }
+      ],
+      "swatches": [
+        [
+          "Sunlit Cream",
+          "#F2EFE9"
+        ],
+        [
+          "Tao Blue",
+          "#11AEED"
+        ]
+      ],
+      "desc": "Option 94 framed conference poster rendered in Title-Case (Think. / Build. / Launch.) using true Outfit ExtraBold.",
+      "quote": "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 108 (Framed Poster · Think. Build. Launch.).\nDécoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n• Poitrine gauche (3.60\" × 1.15\"): Tao + Boostao + barre alignée Bleu Tao.\n• Dos complet (10.20\" × 10.80\"): Cadre affiche Crème, Think. / Build. / Launch. en Outfit, avion simple pli & Tao en coin.\nFichiers PDF vectoriels: 108-noir-poster-94-titlecase-front.pdf & 108-noir-poster-94-titlecase-back.pdf."
     }
   ]
 }

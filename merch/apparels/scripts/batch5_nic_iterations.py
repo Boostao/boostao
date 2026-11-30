@@ -547,6 +547,180 @@ def art_66_noir_cropped_tao_window(variant: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# 107 & 108: TITLE-CASE THINK. / BUILD. / LAUNCH. PREVIEWS (64 & 94 VARIANTS)
+# ---------------------------------------------------------------------------
+
+def _display_flush_left_title(
+    ink_left: float,
+    baseline_y: float,
+    text: str,
+    font_size: float,
+    fill: str,
+    tracking_em: float = -0.025,
+) -> tuple[str, dict[str, float]]:
+    m = _measure_display(text, font_size, tracking_em)
+    text_x = ink_left - m["ink_left_offset"]
+    ink_right = text_x + m["ink_right_offset"]
+    svg = (
+        f'<text x="{text_x:.2f}" y="{baseline_y:.2f}" text-anchor="start" '
+        f'font-family="Outfit" font-weight="800" font-size="{font_size:.2f}" '
+        f'letter-spacing="{m["letter_spacing"]:.2f}" fill="{fill}">{text}</text>'
+    )
+    return svg, {
+        "left": ink_left,
+        "right": ink_right,
+        "width": ink_right - ink_left,
+        "top": baseline_y - m["cap_h"],
+        "bottom": baseline_y,
+        "cap_h": m["cap_h"],
+    }
+
+
+def art_107_noir_tbl_64_titlecase(variant: str) -> dict:
+    """107 — Option 64 in Title-Case: Think. / Build. / Launch. (Outfit ExtraBold) + compact single-fold glider."""
+    front = _front_tao_boostao_bar(width_in=3.6, glasses_col=CREAM)
+
+    bw, bh = 10.6, 9.2
+    W, H = bw * 72.0, bh * 72.0  # 763.2 x 662.4 pt
+    cx = W * 0.5
+    target_w = 620.0
+    tr = -0.025
+
+    m100 = _measure_display("Launch.", 100.0, tracking_em=tr)
+    fs = round(100.0 * (target_w / m100["ink_w"]), 2)
+    cap_h = m100["cap_h"] * (fs / 100.0)
+
+    line_step = round(fs * 0.98, 1)
+    bar_gap = 38.0
+    bar_h = 20.0
+    block_h = cap_h + 2.0 * line_step + bar_gap + bar_h
+    top_y = (H - block_h) / 2.0 - 8.0
+    y1 = top_y + cap_h
+    y2 = y1 + line_step
+    y3 = y2 + line_step
+
+    s1, _ = _display_centered(cx, y1, "Think.", fs, CREAM, tracking_em=tr)
+    s2, _ = _display_centered(cx, y2, "Build.", fs, CREAM, tracking_em=tr)
+    s3, m3 = _display_centered(cx, y3, "Launch.", fs, TAO_BLUE, tracking_em=tr)
+
+    bar_y = y3 + bar_gap
+    bar = (
+        f'<rect x="{m3["left"]:.2f}" y="{bar_y:.2f}" width="{m3["width"]:.2f}" '
+        f'height="{bar_h:.2f}" rx="{bar_h / 2.0:.2f}" fill="{TAO_BLUE}"/>'
+    )
+
+    plane_cx = m3["right"] + 16.0
+    plane_cy = y2 - cap_h * 0.42
+
+    p0 = (m3["right"] + 14.0, y3 - cap_h * 0.18)
+    c1 = (m3["right"] + 28.0, y3 - cap_h * 0.60)
+    c2 = (plane_cx - 10.0, plane_cy + 46.0)
+    p1 = (plane_cx - 22.0, plane_cy + 16.0)
+    trail = _cubic_bezier_dots(p0, c1, c2, p1, n_dots=6, radius=4.0, fill=TAO_BLUE)
+
+    glider = paper_plane_outline(
+        cx=plane_cx,
+        cy=plane_cy,
+        scale=2.05,
+        angle_deg=-36.0,
+        main_col=CREAM,
+        accent_col=TAO_BLUE,
+        stroke_w=2.3,
+        show_keel=False,
+    )
+
+    back = svg_wrap(bw, bh, "\n".join([s1, s2, s3, bar, trail, glider]))
+    return {"front": front, "back": (bw, bh, "full_back", back)}
+
+
+def art_108_noir_poster_94_titlecase(variant: str) -> dict:
+    """108 — Option 94 Framed Conf Poster in Title-Case: Think. / Build. / Launch. (Outfit ExtraBold)."""
+    front = _front_tao_boostao_bar(width_in=3.6, glasses_col=CREAM)
+
+    bw, bh = 10.2, 10.8
+    W, H = bw * 72.0, bh * 72.0  # 734.4 x 777.6 pt
+
+    fx, fy = 26.0, 26.0
+    fw_box = W - 2.0 * fx  # 682.4 pt
+    fh_box = H - 2.0 * fy  # 725.6 pt
+    pad_x = 46.0
+    inner_left = fx + pad_x
+    inner_right = fx + fw_box - pad_x
+    inner_w = inner_right - inner_left  # 590.4 pt
+
+    frame = (
+        f'<rect x="{fx:.2f}" y="{fy:.2f}" width="{fw_box:.2f}" height="{fh_box:.2f}" '
+        f'fill="none" stroke="{CREAM}" stroke-width="6.5" stroke-linejoin="miter"/>'
+    )
+
+    tr = -0.025
+    m100 = _measure_display("Launch.", 100.0, tracking_em=tr)
+    fs = round(100.0 * ((inner_w - 8.0) / m100["ink_w"]), 2)
+    cap_h = m100["cap_h"] * (fs / 100.0)
+    line_step = round(fs * 0.98, 1)
+
+    y1 = fy + 58.0 + cap_h
+    y2 = y1 + line_step
+    y3 = y2 + line_step
+
+    s1, _ = _display_flush_left_title(inner_left, y1, "Think.", fs, CREAM, tracking_em=tr)
+    s2, _ = _display_flush_left_title(inner_left, y2, "Build.", fs, CREAM, tracking_em=tr)
+    s3, _ = _display_flush_left_title(inner_left, y3, "Launch.", fs, TAO_BLUE, tracking_em=tr)
+
+    # Top-right single-fold glider + 4-dot trail (same gallery pocket as Option 94)
+    plane_cx = inner_right - 34.0
+    plane_cy = fy + 92.0
+    plane_scale = 2.05
+    plane_angle = -26.0
+    rad = math.radians(plane_angle)
+    tx_v = -7.5 * plane_scale
+    ty_v = 1.5 * plane_scale
+    tail_x = plane_cx + tx_v * math.cos(rad) - ty_v * math.sin(rad)
+    tail_y = plane_cy + tx_v * math.sin(rad) + ty_v * math.cos(rad)
+    rev_x, rev_y = -math.cos(rad), -math.sin(rad)
+    p1 = (tail_x + rev_x * 18.0, tail_y + rev_y * 18.0)
+    p0 = (plane_cx - 72.0, plane_cy + 42.0)
+    c1 = (p0[0] + 22.0, p0[1] - 6.0)
+    c2 = (p1[0] + rev_x * 24.0, p1[1] + rev_y * 24.0)
+    trail = _cubic_bezier_dots(p0, c1, c2, p1, n_dots=4, radius=3.6, fill=TAO_BLUE)
+    glider = paper_plane_outline(
+        cx=plane_cx,
+        cy=plane_cy,
+        scale=plane_scale,
+        angle_deg=plane_angle,
+        main_col=CREAM,
+        accent_col=TAO_BLUE,
+        stroke_w=2.15,
+        show_keel=False,
+    )
+
+    rule_y = y3 + 42.0
+    rule_h = 8.0
+    rule = (
+        f'<rect x="{inner_left:.2f}" y="{rule_y:.2f}" width="{inner_w:.2f}" '
+        f'height="{rule_h:.2f}" rx="{rule_h / 2.0:.2f}" fill="{TAO_BLUE}"/>'
+    )
+
+    # Bottom-right raw Tao mark + bottom-left minimalist Cream pill bar (exact Option 94 footer)
+    tao_opt_h = 112.0
+    tao_size = tao_opt_h * (24.0 / 19.15)
+    s_t = tao_size / 24.0
+    tao_opt_w = 18.76 * s_t
+    tao_bottom = fy + fh_box - 40.0
+    tao_x = (inner_right - tao_opt_w) - 2.62 * s_t
+    tao_y = (tao_bottom - tao_opt_h) - 2.40 * s_t
+    tao_svg = tao_filled(tao_x, tao_y, tao_size, body_fill=TAO_BLUE, glasses_stroke=CREAM)
+
+    pill_bar = (
+        f'<rect x="{inner_left:.2f}" y="{tao_bottom - 14.0:.2f}" width="118.0" '
+        f'height="12.0" rx="6.0" fill="{CREAM}"/>'
+    )
+
+    back = svg_wrap(bw, bh, "\n".join([frame, s1, s2, s3, trail, glider, rule, tao_svg, pill_bar]))
+    return {"front": front, "back": (bw, bh, "full_back", back)}
+
+
+# ---------------------------------------------------------------------------
 # OPTIONS REGISTRY (BATCH 5 · NIC'S NOIR TRIO: 64–66)
 # ---------------------------------------------------------------------------
 
@@ -642,5 +816,59 @@ OPTIONS = [
             "Fichiers PDF vectoriels: 66-noir-cropped-tao-window-front.pdf & 66-noir-cropped-tao-window-back.pdf."
         ),
         "builder": art_66_noir_cropped_tao_window,
+    },
+    {
+        "num": "107",
+        "slug": "107-noir-tbl-64-titlecase",
+        "name": "Noir TBL Centered (Title-Case)",
+        "sub": "Option 64 in Title-Case · Think. / Build. / Launch. (Outfit) + compact single-fold glider",
+        "batch": 5,
+        "category": "tbl",
+        "vibe": "midnight",
+        "track": "tee",
+        "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+        "method": "screenprint",
+        "method_label": "Sérigraphie · 2 Col",
+        "setup_badge": "Noir 2-Ink Title-Case",
+        "setup_same": True,
+        "hero_side": "back",
+        "colors": NOIR_ONLY_TEE_COLORS,
+        "swatches": [("Sunlit Cream", CREAM), ("Tao Blue", TAO_BLUE)],
+        "desc": "Option 64 rendered in Title-Case (Think. / Build. / Launch.) using true Outfit ExtraBold with compact single-fold glider.",
+        "quote": (
+            "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 107 (Noir TBL Centered · Title-Case).\n"
+            "Décoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n"
+            "• Poitrine gauche (3.60\" × 1.15\"): Tao + Boostao + barre alignée Bleu Tao.\n"
+            "• Dos complet (10.60\" × 9.20\"): Think. / Build. / Launch. centré en Outfit + petit avion en papier simple pli.\n"
+            "Fichiers PDF vectoriels: 107-noir-tbl-64-titlecase-front.pdf & 107-noir-tbl-64-titlecase-back.pdf."
+        ),
+        "builder": art_107_noir_tbl_64_titlecase,
+    },
+    {
+        "num": "108",
+        "slug": "108-noir-poster-94-titlecase",
+        "name": "Framed Poster · Think. Build. Launch.",
+        "sub": "Option 94 in Title-Case · Cream poster frame + Think. / Build. / Launch., corner Tao & glider",
+        "batch": 5,
+        "category": "tbl",
+        "vibe": "midnight",
+        "track": "tee",
+        "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+        "method": "screenprint",
+        "method_label": "Sérigraphie · 2 Col",
+        "setup_badge": "Noir 2-Ink Poster",
+        "setup_same": True,
+        "hero_side": "back",
+        "colors": NOIR_ONLY_TEE_COLORS,
+        "swatches": [("Sunlit Cream", CREAM), ("Tao Blue", TAO_BLUE)],
+        "desc": "Option 94 framed conference poster rendered in Title-Case (Think. / Build. / Launch.) using true Outfit ExtraBold.",
+        "quote": (
+            "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 108 (Framed Poster · Think. Build. Launch.).\n"
+            "Décoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n"
+            "• Poitrine gauche (3.60\" × 1.15\"): Tao + Boostao + barre alignée Bleu Tao.\n"
+            "• Dos complet (10.20\" × 10.80\"): Cadre affiche Crème, Think. / Build. / Launch. en Outfit, avion simple pli & Tao en coin.\n"
+            "Fichiers PDF vectoriels: 108-noir-poster-94-titlecase-front.pdf & 108-noir-poster-94-titlecase-back.pdf."
+        ),
+        "builder": art_108_noir_poster_94_titlecase,
     },
 ]
