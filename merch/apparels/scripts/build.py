@@ -90,6 +90,11 @@ BATCH_MODULES = [
     "batch6_outdoor_alpine",
     "batch6_conference_tbl",
     "batch6_clean_minimal",
+    "batch7_arch65_mastery",
+    "batch7_circles_portals",
+    "batch7_conf94_titlecase",
+    "batch7_outdoor_refined",
+    "batch7_navy_finalists",
 ]
 
 # Per-blank studio flat-lay placement calibration (1024x1024 studio images)
@@ -1059,12 +1064,16 @@ def save_webp(im: Image.Image, dst: Path, max_w: int = 1280, quality: int = 86) 
     im.save(dst, "WEBP", quality=quality, method=6)
 
 
-def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
+def build_all(
+    only: set[str] | None = None,
+    qa_only: bool = False,
+    batches: set[int] | None = None,
+) -> None:
     ensure_fonts()
     for d in (ART_DIR, MOCKUPS_DIR, PROOFS_DIR, WEB_DIR, RASTER_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
-    if not only or qa_only:
+    if (not only and not batches) or qa_only:
         build_primitives_qa()
     if qa_only:
         return
@@ -1075,7 +1084,18 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
     for opt in all_options:
         if only and opt["num"] not in only and opt["slug"] not in only:
             continue
+        opt_batch = int(opt.get("batch", 1))
         slug = opt["slug"]
+        if batches and opt_batch not in batches:
+            duo_png = PROOFS_DIR / f"{slug}-duo.png"
+            duo_webp = WEB_DIR / f"{slug}-duo.webp"
+            if duo_png.exists():
+                duo_items.append((opt, Image.open(duo_png).convert("RGB")))
+                continue
+            if duo_webp.exists():
+                duo_items.append((opt, Image.open(duo_webp).convert("RGB")))
+                continue
+            # Fall through and build if cached duo image is missing
         print(f"▶ Building Option {opt['num']} — {opt['name']} ({opt['blank_label']})")
 
         variants = list(dict.fromkeys(c["variant"] for c in opt["colors"]))
@@ -1145,6 +1165,7 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
         batch3_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 3]
         batch4_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 4]
         batch6_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 6]
+        batch7_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 7]
         all_cols = min(4, 4 if len(duo_items) > 10 else 2)
         track_cols = min(4, 4 if max(len(tee_items), len(crew_items)) > 8 else 2)
 
@@ -1158,7 +1179,7 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
         save_overview(
             "all-apparel-overview",
             f"Complete Apparel Collection ({len(duo_items)} Concepts)",
-            "Oversized 190 GSM Tees (25 Naturel + 25 Gris Charbon) & Heavyweight Crewnecks (25 Bleu Marin + 25 Noir)",
+            "Oversized 190 GSM Tees & Heavyweight Crewnecks · C'est Beau Corpo 2026",
             duo_items,
             cols=all_cols,
             max_w=1800 if all_cols == 4 else 1600,
@@ -1179,7 +1200,7 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
             cols=track_cols,
             max_w=1800 if track_cols == 4 else 1600,
         )
-        if batch1_items:
+        if batch1_items and (not batches or 1 in batches):
             save_overview(
                 "batch1-overview",
                 f"Batch 1 · Core Apparel Collection ({len(batch1_items)} Concepts)",
@@ -1187,7 +1208,7 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
                 batch1_items,
                 cols=2,
             )
-        if batch2_items:
+        if batch2_items and (not batches or 2 in batches):
             cat_specs = [
                 ("minimal", "batch2-minimal-overview", "Batch 2 · Minimal & Pocket Crests", "Quiet luxury embroidery & micro-crest silhouettes"),
                 ("alpine", "batch2-alpine-overview", "Batch 2 · Alpine & Québec Editions", "Laurentian peaks, winter sun, moose & paper gliders"),
@@ -1205,7 +1226,7 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
                         cols=2 if len(cat_items) <= 6 else 4,
                     )
 
-        if batch3_items:
+        if batch3_items and (not batches or 3 in batches):
             save_overview(
                 "batch3-overview",
                 f"Nic Finalized Capsule ({len(batch3_items)} Concepts · Options 33–39)",
@@ -1215,7 +1236,7 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
                 max_w=1600,
             )
 
-        if batch4_items:
+        if batch4_items and (not batches or 4 in batches):
             save_overview(
                 "batch4-overview",
                 f"Batch 4 · Team Convergence ({len(batch4_items)} Concepts · Options 40–63)",
@@ -1242,7 +1263,7 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
                         max_w=1600,
                     )
 
-        if batch6_items:
+        if batch6_items and (not batches or 6 in batches):
             save_overview(
                 "batch6-overview",
                 f"Batch 6 · Complete Expansion ({len(batch6_items)} Concepts · Options 67–106)",
@@ -1270,12 +1291,45 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
                         max_w=1600,
                     )
 
+        if batch7_items and (not batches or 7 in batches):
+            save_overview(
+                "batch7-overview",
+                f"Batch 7 · Finalist Refinements ({len(batch7_items)} Concepts · Options 109–148)",
+                "65/73 Arch Mastery (109–116) · 81/84 Circle Portals (117–124) · 94/64 Title Case (125–132) · Outdoor Editorial (133–140) · Navy Crewnecks (141–148)",
+                batch7_items,
+                cols=4,
+                max_w=1800,
+            )
+            b7_tracks = [
+                (range(109, 117), "batch7-arch65-overview", "Batch 7 · 65/73 Arch Mastery (109–116)", "Refined arch portals & Merrell-scale editorial framing on Noir 190 GSM Tees"),
+                (range(117, 125), "batch7-circles-overview", "Batch 7 · 81/84 Circle Portals (117–124)", "Cropped Tao circular apertures & precision orbital portals on Noir 190 GSM Tees"),
+                (range(125, 133), "batch7-conf94-overview", "Batch 7 · 94/64 Title Case Conference TBL (125–132)", "Title-case Think. Build. Launch. editorial conference tees on Noir 190 GSM Tees"),
+                (range(133, 141), "batch7-outdoor-overview", "Batch 7 · Outdoor & Alpine Editorial Refined (133–140)", "Polished Québec alpine, winter sun & trail studio editions on Noir 190 GSM Tees"),
+                (range(141, 149), "batch7-navy-overview", "Batch 7 · Bleu Marin Crewneck Finalists (141–148)", "Refined executive-casual clean-back & heritage embroidery on Bleu Marin Ouaté"),
+            ]
+            for num_range, stem, title, sub in b7_tracks:
+                track_items = [x for x in batch7_items if int(x[0]["num"]) in num_range]
+                if track_items:
+                    save_overview(
+                        stem,
+                        f"{title} ({len(track_items)} Concepts)",
+                        sub,
+                        track_items,
+                        cols=2,
+                        max_w=1600,
+                    )
+
     print("✓ Done! All vector PDFs, studio mockups, proof cards, manifest.json, and WebP previews built.")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", help="Optional option numbers or slugs to rebuild")
+    ap.add_argument("--batch", nargs="*", type=int, help="Optional batch number(s) to rebuild while reusing cached duo sheets for other batches")
     ap.add_argument("--qa", action="store_true", help="Only build proofs/primitives-qa.png")
     args = ap.parse_args()
-    build_all(set(args.only) if args.only else None, qa_only=args.qa)
+    build_all(
+        set(args.only) if args.only else None,
+        qa_only=args.qa,
+        batches=set(args.batch) if args.batch else None,
+    )

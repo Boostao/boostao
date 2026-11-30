@@ -1,11 +1,11 @@
 ---
 type: Project
 title: Apparels — C'est Beau Corpo 2026
-description: Active apparel project with C'est Beau Corpo 2026, 50-unit MOQ tracks, setup distinctions, and full 106-set inventory across Batches 1–6.
+description: Active apparel project with C'est Beau Corpo 2026, 50-unit MOQ tracks, setup distinctions, and full 148-set inventory across Batches 1–7.
 resource: https://boostao.ca/merch/apparels/
 tags: [apparels, cest-beau, active, embroidery, screenprint, moq-50]
 status: stable
-generated: { by: "okf-author/antigravity", at: "2026-11-30T00:45:00Z" }
+generated: { by: "okf-author/antigravity", at: "2026-11-30T01:35:00Z" }
 sources:
   - id: cestbeau-catalog-2026
     resource: https://cdn.shopify.com/s/files/1/0496/9637/4939/files/CATALOGUE-cestbeau-corpo-2026.pdf
@@ -17,7 +17,7 @@ sources:
     author: "team:boostao"
   - id: apparels-manifest
     resource: https://github.com/Boostao/boostao/blob/main/merch/apparels/web/manifest.json
-    title: Generated 106-Set Apparel Manifest (merch/apparels/web/manifest.json)
+    title: Generated 148-Set Apparel Manifest (merch/apparels/web/manifest.json)
     author: "human:bruno"
 x-boostao-project-status: "active"
 x-boostao-owner: "team:boostao"
@@ -30,7 +30,7 @@ Generated catalog metadata: [`merch/apparels/web/manifest.json`](../../apparels/
 
 # Supplier & Quote Links
 
-- **Status:** **Active** (`106` sets across Batches 1–6; Batch 6 = 40-set expansion `67`–`106` across Arch/Vertical Windows, Tao Windows, Outdoor Alpine, Conference TBL & Clean Minimal Crewnecks/Tees; Batch 5 = Nic's Noir Trio `64`–`66`; Batch 4 = Team Convergence `40`–`63`; Batch 3 = Nic's 7-piece capsule `33`–`39` in [`nic-brief.html`](../../apparels/nic-brief.html))
+- **Status:** **Active** (`148` sets across Batches 1–7; Batch 7 = 40-set Finalist Refinements `109`–`148` across 65/73 Arch Mastery, 81/84 Circle Portals, 94/64 Title Case Conference TBL, Outdoor & Alpine Editorial Refined & Bleu Marin Crewneck Finalists; Batch 6 = 40-set expansion `67`–`106`; Batch 5 = Nic's Noir `64`–`66` & Title-Case `107`–`108`; Batch 4 = Team Convergence `40`–`63`; Batch 3 = Nic's 7-piece capsule `33`–`39` in [`nic-brief.html`](../../apparels/nic-brief.html))
 - **Supplier:** **C'est Beau Corpo 2026** — 100% GOTS-certified organic cotton, knitted/cut/sewn in Canada, decorated locally in Québec[^cestbeau-catalog-2026]
 - **Catalog PDF:** <https://cdn.shopify.com/s/files/1/0496/9637/4939/files/CATALOGUE-cestbeau-corpo-2026.pdf>
 - **FAQ:** <https://cestbeau.co/pages/faq>[^cestbeau-faq]
@@ -57,7 +57,7 @@ Batches 1–2 are structured around two `50`-unit MOQ tracks (contributors are w
 
 ---
 
-# Complete 106-Set Inventory (Batches 1–6)
+# Complete 148-Set Inventory (Batches 1–7)
 
 ## Batch 1 · Core Collection Polished (`01`–`08` · [`batch1_fixed.py`](../../apparels/scripts/batch1_fixed.py))
 
@@ -178,15 +178,17 @@ Built directly from Bruno, Nic, and François's Teams feedback: clean executive-
 | `62` | `62-noir-offset-boostao-glider` | Offset Boostao Glider | `glider` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
 | `63` | `63-noir-glider-tbl-back` | Origami Glider · TBL | `glider` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
 
-## Batch 5 · Nic's Noir Streetwear Trio (`64`–`66` · [`batch5_nic_iterations.py`](../../apparels/scripts/batch5_nic_iterations.py))
+## Batch 5 · Nic's Noir Streetwear (`64`–`66`, `107`–`108` · [`batch5_nic_iterations.py`](../../apparels/scripts/batch5_nic_iterations.py))
 
-Featured in [`nic-brief.html`](../../apparels/nic-brief.html) (10 Finalists):
+Featured in [`nic-brief.html`](../../apparels/nic-brief.html) (12 Finalists):
 
 | # | Slug | Name | Category | Blank | Method | Setup |
 |---|---|---|---|---|---|---|
 | `64` | `64-noir-tbl-centered-glider` | Noir TBL Centered + Glider | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Centered |
 | `65` | `65-noir-cropped-arch-window` | Noir Cropped Arch Window | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Arch |
 | `66` | `66-noir-cropped-tao-window` | Noir Cropped Tao Window | `architectural` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Poster |
+| `107` | `107-noir-tbl-64-titlecase` | Noir TBL 64 · Title Case | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Title Case |
+| `108` | `108-noir-poster-94-titlecase` | Noir Poster 94 · Title Case | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Poster |
 
 ## Batch 6 · Complete Expansion (`67`–`106`)
 
@@ -257,11 +259,80 @@ Featured in [`nic-brief.html`](../../apparels/nic-brief.html) (10 Finalists):
 | `105` | `105-noir-tee-lower-monolith` | Noir Tee Lower Monolith | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
 | `106` | `106-noir-tee-vertical-spine` | Noir Tee Vertical Spine | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
 
+## Batch 7 · Finalist Refinements (`109`–`148`)
+
+40-set finalist refinement wave locked to strict team consensus: ALWAYS capital-`B` `Boostao` in true `Outfit-ExtraBold` (zero lowercase `boostao`), `+90°` top-to-bottom vertical `Boostao` alignment with razor-even parallel spacing, single-fold `show_keel=False` gliders, zero mountain/pine slope crossings, Title Case `Think. Build. Launch.` conference typography, and 100% clean-back `Bleu Marin` embroidered crewnecks. Overview sheet: [`batch7-overview.webp`](../../apparels/web/batch7-overview.webp).
+
+### Track 1 · 65/73 Arch Mastery (`109`–`116` · [`batch7_arch65_mastery.py`](../../apparels/scripts/batch7_arch65_mastery.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `109` | `109-arch65-dual-facets` | Arch 65 · Dual Facets | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Arch |
+| `110` | `110-arch73-reworked-ridges` | Arch 73 · Reworked Ridges | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Ridges |
+| `111` | `111-arch65-hatched-peaks` | Arch 65 · Hatched Peaks | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Hatch |
+| `112` | `112-arch65-snowcap-peaks` | Arch 65 · Snowcap Peaks | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Sépaq |
+| `113` | `113-arch65-crescent-night` | Arch 65 · Crescent Night | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Night |
+| `114` | `114-arch65-wide-clearing` | Arch 65 · Wide Clearing | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Wide |
+| `115` | `115-arch65-topo-contours` | Arch 65 · Topo Contours | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Topo |
+| `116` | `116-rect65-merrell-frame` | Rect 65 · Merrell Frame | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Rect |
+
+### Track 2 · 81/84 Circle Portals (`117`–`124` · [`batch7_circles_portals.py`](../../apparels/scripts/batch7_circles_portals.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `117` | `117-circle81-tao-master` | Circle 81 · Tao Master | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Circle |
+| `118` | `118-circle81-vertical-boostao` | Circle 81 · Vertical Boostao | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Vertical |
+| `119` | `119-circle81-double-ring` | Circle 81 · Double Ring | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Gallery |
+| `120` | `120-circle81-tao-glider-sky` | Circle 81 · Tao & Glider Sky | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Split |
+| `121` | `121-circle84-alpine-master` | Circle 84 · Alpine Master | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Alpine |
+| `122` | `122-circle84-layered-ridges` | Circle 84 · Layered Ridges | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Ridges |
+| `123` | `123-circle84-vertical-boostao` | Circle 84 · Vertical Boostao | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Vertical |
+| `124` | `124-circle84-hatched-crescent` | Circle 84 · Hatched Crescent | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Engraved |
+
+### Track 3 · 94/64 Title Case Conference TBL (`125`–`132` · [`batch7_conf94_titlecase.py`](../../apparels/scripts/batch7_conf94_titlecase.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `125` | `125-conf108-double-frame` | Conf 108 Double Frame | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Double |
+| `126` | `126-conf107-tao-crown` | Conf 107 Tao Crown | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Crown |
+| `127` | `127-conf94-arch-frame` | Conf 94 Arch Frame · TBL | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Arch |
+| `128` | `128-conf94-vertical-boostao` | Conf 94 · Vertical Boostao | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Spine |
+| `129` | `129-conf94-open-brackets` | Conf 94 Open Brackets | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Open |
+| `130` | `130-conf94-alpine-split` | Conf 94 Alpine Split | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Split |
+| `131` | `131-conf-pure-titlecase` | Conf Pure Title Case | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Pure |
+| `132` | `132-conf-framed-tao-titlecase` | Framed Tao · Title Case TBL | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Icon |
+
+### Track 4 · Outdoor & Alpine Editorial Refined (`133`–`140` · [`batch7_outdoor_refined.py`](../../apparels/scripts/batch7_outdoor_refined.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `133` | `133-open-laurentian-layered` | Open Laurentian Layered | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `134` | `134-patagonia-badge-boostao` | Patagonia Badge Boostao | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `135` | `135-crowned-arch-boostao` | Crowned Arch Boostao | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `136` | `136-semicircle-dome-boostao` | Semicircle Dome Boostao | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `137` | `137-two-pane-alpine-tao-vert` | Two-Pane Alpine Tao Vert | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `138` | `138-minimal-skyline-boostao` | Minimal Skyline Boostao | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `139` | `139-tao66-vertical-boostao` | Tao 66 Vertical Boostao | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `140` | `140-moose-valley-poster` | Moose Valley Poster | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+
+### Track 5 · Bleu Marin Crewneck Finalists (`141`–`148` · [`batch7_navy_finalists.py`](../../apparels/scripts/batch7_navy_finalists.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `141` | `141-navy-101-capital-doublebar` | Navy 101 Capital Double Bar | `minimal` | `50 Bleu Marin` | Broderie · 3 Threads | Front-Only Embroidery |
+| `142` | `142-navy-102-micro-tao` | Navy 102 Micro Tao | `minimal` | `50 Bleu Marin` | Broderie · 2 Threads | Front-Only Embroidery |
+| `143` | `143-navy-102-bold-tao` | Navy 102 Bold Tao | `minimal` | `50 Bleu Marin` | Broderie · 2 Threads | Front-Only Embroidery |
+| `144` | `144-navy-102-outline-tao` | Navy 102 Outline Tao | `minimal` | `50 Bleu Marin` | Broderie · 1 Thread | Front-Only Embroidery |
+| `145` | `145-navy-center-clean-nobar` | Navy Center Clean No-Bar | `minimal` | `50 Bleu Marin` | Broderie · 3 Threads | Front-Only Embroidery |
+| `146` | `146-navy-tao-flush-bar` | Navy Tao Flush Bar | `minimal` | `50 Bleu Marin` | Broderie · 2 Threads | Front-Only Embroidery |
+| `147` | `147-navy-boostao-single-bar` | Navy Boostao Single Bar | `minimal` | `50 Bleu Marin` | Broderie · 2 Threads | Front-Only Embroidery |
+| `148` | `148-navy-crest-title-tbl` | Navy Crest Title TBL | `tbl` | `50 Bleu Marin` | Broderie · 3 Threads | Front-Only Embroidery |
+
 ---
 
 # Related Concepts
 
-- [Apparel Artwork Factory Reference](../reference/artwork-factory.md) — Modular Python architecture, `primitives.py` API, and `OPTIONS` schema behind all 106 sets.
+- [Apparel Artwork Factory Reference](../reference/artwork-factory.md) — Modular Python architecture, `primitives.py` API, and `OPTIONS` schema behind all 148 sets.
 - [Build, New Batches & QA Playbook](../howto/build-and-qa.md) — How to iterate with `--only`, add Batch 3+ modules, and run QA checks.
 - [Brand Identity, Invariants & Creative Preferences](../concepts/brand-and-preferences.md) — Hard technical/asset invariants vs. Bruno's Batches 1–2 taste notes vs. Nic's creative freedom.
 
@@ -269,4 +340,4 @@ Featured in [`nic-brief.html`](../../apparels/nic-brief.html) (10 Finalists):
 
 [^cestbeau-catalog-2026]: C'est Beau Corpo 2026 wholesale/corporate catalog PDF.
 [^cestbeau-faq]: C'est Beau Corpo FAQ (`cestbeau.co/pages/faq`).
-[^apparels-manifest]: Auto-generated 106-set apparel manifest (`merch/apparels/web/manifest.json`).
+[^apparels-manifest]: Auto-generated 148-set apparel manifest (`merch/apparels/web/manifest.json`).
