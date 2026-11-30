@@ -1,5 +1,5 @@
 window.BOOSTAO_APPAREL_MANIFEST = {
-  "generated_at": "2026-11-30T00:48:01Z",
+  "generated_at": "2026-11-30T00:51:10Z",
   "count": 106,
   "batches": [
     1,

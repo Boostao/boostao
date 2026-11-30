@@ -319,7 +319,8 @@ def art_34_cream_stacked_monument_tee(variant: str) -> dict:
 
         f'<rect x="56.0" y="800.0" width="{W - 112.0:.1f}" height="18.0" rx="9.0" fill="{CREAM}"/>',
         f'<rect x="56.0" y="828.0" width="{W - 112.0:.1f}" height="7.0" rx="3.5" fill="{TAO_BLUE}"/>',
-        _mono(cx, 886.0, "BOOSTAO  ·  AI & PRODUCT STUDIO  ·  MONTRÉAL, QC", 16.5, CREAM, tracking_em=0.13),
+        f'<text x="{cx:.2f}" y="886.0" text-anchor="middle" font-family="Outfit" font-weight="700" '
+        f'font-size="17.0" letter-spacing="2.3" fill="{CREAM}">BOOSTAO  ·  AI &amp; PRODUCT STUDIO  ·  MONTRÉAL, QC</text>',
     ]
     back = svg_wrap(bw, bh, "\n".join(parts))
     return {"front": front, "back": (bw, bh, "full_back", back)}

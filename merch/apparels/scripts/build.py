@@ -32,6 +32,7 @@ import math
 import os
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -268,7 +269,24 @@ def load_all_options() -> list[dict]:
 # SVG -> Outlined PDF (0 embedded fonts) & Hi-Res Transparent PNG
 # ---------------------------------------------------------------------------
 
+def validate_svg_brand_font(svg_path: Path) -> None:
+    """Hard Brand-Asset Invariant: every <text> containing 'boostao' must use font-family='Outfit'."""
+    root = ET.parse(svg_path).getroot()
+    for elem in root.iter():
+        if elem.tag.split("}")[-1] == "text":
+            txt = "".join(elem.itertext()).strip()
+            if "boostao" in txt.lower():
+                ff = elem.attrib.get("font-family", "").strip()
+                primary = ff.split(",")[0].strip().strip("'\"")
+                if primary != "Outfit":
+                    raise ValueError(
+                        f"Brand-font violation in {svg_path.name}: <text> {txt!r} uses "
+                        f"font-family={ff!r} (must be 'Outfit')"
+                    )
+
+
 def render_svg_png(svg_path: Path, png_path: Path, target_w_px: int) -> None:
+    validate_svg_brand_font(svg_path)
     subprocess.run(
         ["rsvg-convert", "--width", str(target_w_px), "-o", str(png_path), str(svg_path)],
         env=fc_env(),
@@ -277,6 +295,7 @@ def render_svg_png(svg_path: Path, png_path: Path, target_w_px: int) -> None:
 
 
 def render_svg_assets(svg_path: Path, pdf_path: Path, png_path: Path, target_w_px: int) -> None:
+    validate_svg_brand_font(svg_path)
     env = fc_env()
     # 1) Render hi-res transparent PNG for garment compositing & flat spec
     subprocess.run(

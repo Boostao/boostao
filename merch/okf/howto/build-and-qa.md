@@ -30,7 +30,7 @@ Both builders ([`merch/mugs/scripts/build.py`](../../mugs/scripts/build.py) and 
 - **`gs`** (`ghostscript` — converts text to 100% outlined vector paths via `-dNoOutputFonts`)
 - **`pdffonts`** (`poppler-utils` — verifies 0 embedded fonts in supplier PDFs)
 
-> **Automatic Font Caching:** `Outfit` (`Regular`, `Medium`, `SemiBold`, `Bold`, `ExtraBold`) and `DM Mono` (`Regular`, `Medium`) download automatically on first run into `.cache/fonts/` (and `merch/apparels/scripts/primitives.py` reuses `merch/mugs/.cache/fonts/` if already populated). A local `fonts.conf` is generated so `rsvg-convert` renders exact typography without touching system fonts.
+> **Automatic Font Caching & macOS `PANGOCAIRO_BACKEND=fc` Lock:** `Outfit` (`Regular`, `Medium`, `SemiBold`, `Bold`, `ExtraBold`) and `DM Mono` (`Regular`, `Medium`) download automatically on first run into `.cache/fonts/` (and `merch/apparels/scripts/primitives.py` reuses `merch/mugs/.cache/fonts/` if already populated). A local `fonts.conf` is generated and `fc_env()` sets BOTH `FONTCONFIG_FILE` and `PANGOCAIRO_BACKEND=fc` so `rsvg-convert` uses FontConfig + our cached `Outfit` TTF identically on Linux and macOS (preventing macOS CoreText from silently falling back to Helvetica/Arial).
 
 ---
 
@@ -136,7 +136,11 @@ raise SystemExit(1 if bad else 0)
 PY
 ```
 
-### Technical Gate 2 — Visual Geometry & Proof Inspection
+### Technical Gate 2 — Brand-Font Invariant (`Outfit` Only for `"Boostao"`)
+
+Every SVG `<text>` containing `"boostao"` (case-insensitive) MUST declare `font-family="Outfit"`. `build.py` enforces this automatically via `validate_svg_brand_font()` on every SVG render (raising `ValueError` on any violation), and `fc_env()` sets `PANGOCAIRO_BACKEND=fc` so macOS never falls back to Helvetica/Arial.
+
+### Technical Gate 3 — Visual Geometry & Proof Inspection
 
 Before shipping any new option or primitive edit, open and visually inspect:
 1. `merch/apparels/proofs/primitives-qa.png` (check zero plane fold bleed, zero mountain crossings, clean clearances, flush underline bars).

@@ -52,15 +52,18 @@ These rules protect the official Boostao logo geometry, print/embroidery manufac
    - **Never render Tao's solid body in Cream (`#F2EFE9`) or White (`#FFFFFF`).** Tao's solid fill is always `TAO_BLUE` (`#11AEED`) or `CHARCOAL` (`#121110`).
    - **Pill glasses:** Keep crisp `WHITE` (`#FFFFFF`) or clean `evenodd` knockout (`glasses_stroke=None`) showing the garment/ceramic beneath.
    - Official outline variants (`tao_outline`) are permitted for Blueprint or single-thread line-stitch treatments.
-2. **Manufacturable spot-colour artwork:**
+2. **Boostao wordmark brand-font integrity (`Outfit` only + cross-platform `PANGOCAIRO_BACKEND=fc`):**
+   - Every SVG `<text>` node containing `"boostao"` (case-insensitive: `Boostao`, `BOOSTAO`, `boostao`) MUST declare `font-family="Outfit"` — never `DM Mono`, Helvetica, or Arial. Enforced automatically at render time by `validate_svg_brand_font()` in [`merch/apparels/scripts/build.py`](../../apparels/scripts/build.py).
+   - Both [`merch/apparels/scripts/primitives.py`](../../apparels/scripts/primitives.py) (`fc_env()`) and [`merch/mugs/scripts/build.py`](../../mugs/scripts/build.py) (`fc_env()`) MUST set `PANGOCAIRO_BACKEND=fc` alongside `FONTCONFIG_FILE` so macOS `rsvg-convert` always uses FontConfig + our cached `Outfit` TTF instead of silently falling back to macOS CoreText Helvetica.
+3. **Manufacturable spot-colour artwork:**
    - **Zero gradients** — flat spot colours only (built for screen printing, satin embroidery, and ceramic wrap printing).
    - **Respect supplier imprint & embroidery constraints** — see [Coffee Mugs](../projects/mugs.md) (`9.5" × 2.0"` wrap) and [Apparels](../projects/apparels.md) (C'est Beau Corpo 2026 50-unit MOQ, 190 GSM Tee & Heavyweight Crewneck zones).
-3. **100% outlined supplier PDFs:**
+4. **100% outlined supplier PDFs:**
    - Every generated print PDF MUST contain **0 embedded fonts** (verified via `pdffonts`, produced via Ghostscript `-dNoOutputFonts`). See [Build, New Batches & QA Playbook](../howto/build-and-qa.md).
-4. **Zero geometric artefacts:**
+5. **Zero geometric artefacts:**
    - Reuse verified primitives in [`primitives.py`](../../apparels/scripts/primitives.py) when using Tao, paper planes, alpine peaks, moose, pines, or calibrated wordmark underline bars — never introduce plane inner-fold bleed, nose poke-through, crossing mountain slopes, or colliding strokes. See the defect catalogue in [Apparel Artwork Factory Reference](../reference/artwork-factory.md).
    - Always visually inspect `merch/apparels/proofs/primitives-qa.png` and every new/modified proof card before shipping.
-5. **Git & unlisted privacy hygiene:**
+6. **Git & unlisted privacy hygiene:**
    - Never commit `.gitignore`d heavy outputs (`art/`, `mockups/`, `proofs/`, `.cache/`).
    - Retain `<meta name="robots" content="noindex, nofollow">` on every `merch/**/*.html` page and never link `merch/` from public `boostao.ca` navigation or sitemap.
 

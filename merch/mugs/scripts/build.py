@@ -158,6 +158,14 @@ def ensure_fonts() -> None:
     )
 
 
+def fc_env() -> dict:
+    env = os.environ.copy()
+    env["FONTCONFIG_FILE"] = str(FONTS_CONF)
+    # Force FontConfig backend on macOS so librsvg/Pango never silently falls back to CoreText Helvetica
+    env["PANGOCAIRO_BACKEND"] = "fc"
+    return env
+
+
 def tao_solid(cx: float, cy: float, size: float, color: str) -> str:
     s = size / 24.0
     tx = cx - size / 2.0
@@ -2743,8 +2751,7 @@ def main() -> None:
     for d in (ART_DIR, MOCKUPS_DIR, PROOFS_DIR, WEB_DIR, FLAT_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
-    env = os.environ.copy()
-    env["FONTCONFIG_FILE"] = str(FONTS_CONF)
+    env = fc_env()
     blank_rgb = np.array(Image.open(BLANK_MUG).convert("RGB"))
     fronts_for_grid = []
     batch5_cards = []

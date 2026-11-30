@@ -223,6 +223,8 @@ def ensure_fonts() -> None:
 def fc_env() -> dict:
     env = os.environ.copy()
     env["FONTCONFIG_FILE"] = str(FONTS_CONF)
+    # Force FontConfig backend on macOS so librsvg/Pango never silently falls back to CoreText Helvetica
+    env["PANGOCAIRO_BACKEND"] = "fc"
     return env
 
 
