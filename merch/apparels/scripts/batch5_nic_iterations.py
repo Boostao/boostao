@@ -721,6 +721,153 @@ def art_108_noir_poster_94_titlecase(variant: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# 149, 150, 151: OPTION 116 RECTANGLE REFINEMENTS (ZERO DOUBLE PARALLEL LINES)
+# ---------------------------------------------------------------------------
+
+def _build_rect116_variant(
+    mode: str = "shared_blue_wall",
+    word_col: str = CREAM,
+) -> dict:
+    """Option 116 tall 12pt-rounded rectangle scene with clean single-edge right side:
+      - 'shared_blue_wall': 3-sided Cream '[' frame + bold Tao Blue bar IS the shared right wall!
+      - 'no_bar':           Full 12pt-rounded Cream rectangle + zero extra bar (Boostao hugs rectangle cleanly).
+    """
+    front = _front_tao_only(size_in=1.65, body_fill=TAO_BLUE, glasses_col=CREAM)
+
+    bw, bh = 8.4, 11.2
+    px, py, pw, ph = 28.0, 28.0, 356.0, 748.0
+    pr, pb = px + pw, py + ph
+    base_y = pb - 3.0
+    sw = 6.0
+    corner_r = 12.0
+
+    L_L = (px + 10.0, base_y)
+    L_P = (px + 96.0, py + 432.0)
+    L_R_full = (px + 186.0, base_y)
+    M_L = (px + 128.0, base_y)
+    M_P = (px + 240.0, py + 324.0)
+    M_R = (pr - 10.0, base_y)
+    sw_main, sw_sec = 6.2, 5.4
+
+    I_LM = _intersect(L_P, L_R_full, M_L, M_P)
+    L_stop = _toward(I_LM, L_P, sw_sec * 0.30)
+
+    # Exact 10pt sky halo clip behind twin peaks
+    halo = 10.0
+    m_l_out = _offset(M_L, M_P, halo, side=-1)
+    m_r_out = _offset(M_P, M_R, halo, side=-1)
+    l_l_out = _offset(L_L, L_P, halo, side=-1)
+    l_r_out = _offset(L_P, L_R_full, halo, side=-1)
+    horiz_b = ((px - 60.0, base_y), (pr + 60.0, base_y))
+    p_ll_base = _intersect(l_l_out[0], l_l_out[1], horiz_b[0], horiz_b[1])
+    p_l_apex = _intersect(l_l_out[0], l_l_out[1], l_r_out[0], l_r_out[1])
+    p_valley = _intersect(l_r_out[0], l_r_out[1], m_l_out[0], m_l_out[1])
+    p_m_apex = _intersect(m_l_out[0], m_l_out[1], m_r_out[0], m_r_out[1])
+    p_mr_base = _intersect(m_r_out[0], m_r_out[1], horiz_b[0], horiz_b[1])
+
+    cid = f"r116-v-{next(_CLIP_SEQ)}"
+    cid_sky = f"r116-sky-{next(_CLIP_SEQ)}"
+    sky_poly = _poly_str([
+        (px - 60.0, py - 20.0), (pr + 60.0, py - 20.0), (pr + 60.0, base_y),
+        p_mr_base, p_m_apex, p_valley, p_l_apex, p_ll_base,
+        (px - 60.0, base_y),
+    ])
+    defs = (
+        f'<clipPath id="{cid}">'
+        f'<rect x="{px:.2f}" y="{py:.2f}" width="{pw:.2f}" height="{ph:.2f}" rx="{corner_r:.1f}" ry="{corner_r:.1f}"/>'
+        f'</clipPath>'
+        f'<clipPath id="{cid_sky}"><polygon points="{sky_poly}"/></clipPath>'
+    )
+
+    moon = (
+        f'<g clip-path="url(#{cid_sky})">'
+        f'<circle cx="{px + pw * 0.40:.1f}" cy="{py + 210.0:.1f}" r="68.0" fill="{TAO_BLUE}"/>'
+        f'</g>'
+    )
+    glider = paper_plane_outline(
+        cx=px + 278.0,
+        cy=py + 144.0,
+        scale=1.95,
+        angle_deg=-18.0,
+        main_col=CREAM,
+        accent_col=TAO_BLUE,
+        stroke_w=2.15,
+        show_keel=False,
+    )
+    p1_line = (
+        f'<path d="M {L_L[0]:.2f} {L_L[1]:.2f} L {L_P[0]:.2f} {L_P[1]:.2f} L {L_stop[0]:.2f} {L_stop[1]:.2f}" '
+        f'fill="none" stroke="{CREAM}" stroke-width="{sw_sec:.2f}" stroke-linejoin="round" stroke-linecap="butt"/>'
+    )
+    p2_line = (
+        f'<polyline points="{M_L[0]:.2f},{M_L[1]:.2f} {M_P[0]:.2f},{M_P[1]:.2f} {M_R[0]:.2f},{M_R[1]:.2f}" '
+        f'fill="none" stroke="{CREAM}" stroke-width="{sw_main:.2f}" stroke-linejoin="round" stroke-linecap="butt"/>'
+    )
+    pines = "\n".join([
+        pine_tree(px + 58.0, base_y, 74.0, CREAM),
+        pine_tree(px + 94.0, base_y, 48.0, CREAM),
+    ])
+    moose = moose_svg(px + 206.0, base_y, 64.0, CREAM, looking_up=True)
+
+    interior = (
+        f'<g clip-path="url(#{cid})">'
+        f'{moon}\n{glider}\n{p1_line}\n{p2_line}\n{pines}\n{moose}'
+        f'</g>'
+    )
+
+    if mode == "shared_blue_wall":
+        # 3-sided Cream '[' frame connects seamlessly into the Tao Blue vertical spine (zero gap!)
+        bar_w = 12.0
+        bar_x = pr - bar_w * 0.5
+        join_x = bar_x + bar_w * 0.5
+        frame_d = (
+            f"M {join_x:.2f},{py:.2f} "
+            f"L {px + corner_r:.2f},{py:.2f} "
+            f"A {corner_r:.2f},{corner_r:.2f} 0 0 0 {px:.2f},{py + corner_r:.2f} "
+            f"L {px:.2f},{pb - corner_r:.2f} "
+            f"A {corner_r:.2f},{corner_r:.2f} 0 0 0 {px + corner_r:.2f},{pb:.2f} "
+            f"L {join_x:.2f},{pb:.2f}"
+        )
+        frame_svg = (
+            f'<path d="{frame_d}" fill="none" stroke="{CREAM}" '
+            f'stroke-width="{sw:.2f}" stroke-linecap="butt" stroke-linejoin="round"/>'
+            f'<rect x="{bar_x:.2f}" y="{py - 3.0:.2f}" width="{bar_w:.2f}" '
+            f'height="{ph + 6.0:.2f}" rx="{bar_w / 2.0:.2f}" fill="{TAO_BLUE}"/>'
+        )
+        wm_baseline_x = bar_x + bar_w + 22.0
+    else:
+        # Full 12pt-rounded Cream rectangle — zero extra vertical bar!
+        frame_svg = (
+            f'<rect x="{px:.2f}" y="{py:.2f}" width="{pw:.2f}" height="{ph:.2f}" '
+            f'rx="{corner_r:.1f}" ry="{corner_r:.1f}" fill="none" stroke="{CREAM}" '
+            f'stroke-width="{sw:.2f}"/>'
+        )
+        wm_baseline_x = pr + 26.0
+
+    vert_text = _vertical_wordmark_down(
+        word="Boostao",
+        baseline_x=wm_baseline_x,
+        panel_top=py,
+        panel_bottom=pb,
+        fill=word_col,
+    )
+
+    back = svg_wrap(bw, bh, "\n".join([interior, frame_svg, vert_text]), defs=defs)
+    return {"front": front, "back": (bw, bh, "full_back", back)}
+
+
+def art_149_rect116_shared_blue_wall(variant: str) -> dict:
+    return _build_rect116_variant(mode="shared_blue_wall", word_col=CREAM)
+
+
+def art_150_rect116_no_bar_cream(variant: str) -> dict:
+    return _build_rect116_variant(mode="no_bar", word_col=CREAM)
+
+
+def art_151_rect116_no_bar_blue(variant: str) -> dict:
+    return _build_rect116_variant(mode="no_bar", word_col=TAO_BLUE)
+
+
+# ---------------------------------------------------------------------------
 # OPTIONS REGISTRY (BATCH 5 · NIC'S NOIR TRIO: 64–66)
 # ---------------------------------------------------------------------------
 
@@ -870,5 +1017,86 @@ OPTIONS = [
             "Fichiers PDF vectoriels: 108-noir-poster-94-titlecase-front.pdf & 108-noir-poster-94-titlecase-back.pdf."
         ),
         "builder": art_108_noir_poster_94_titlecase,
+    },
+    {
+        "num": "149",
+        "slug": "149-rect116-shared-blue-wall",
+        "name": "Rect 116 · Shared Blue Wall",
+        "sub": "116 refined · 3-sided Cream frame + single shared Tao Blue right wall & +90° Boostao",
+        "batch": 5,
+        "category": "alpine",
+        "vibe": "midnight",
+        "track": "tee",
+        "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+        "method": "screenprint",
+        "method_label": "Sérigraphie · 2 Col",
+        "setup_badge": "Noir 2-Ink Rect",
+        "setup_same": True,
+        "hero_side": "back",
+        "colors": NOIR_ONLY_TEE_COLORS,
+        "swatches": [("Sunlit Cream", CREAM), ("Tao Blue", TAO_BLUE)],
+        "desc": "Eliminates Option 116's double parallel vertical lines by merging them into one seamless Tao Blue right wall that frames the scene and underlines Boostao.",
+        "quote": (
+            "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 149 (Rect 116 · Shared Blue Wall).\n"
+            "Décoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n"
+            "• Poitrine gauche (1.65\" × 1.65\"): Tao brut Bleu Tao.\n"
+            "• Dos complet (8.40\" × 11.20\"): Cadre rectangulaire Crème 3 côtés relié sans coupure à la barre verticale Bleu Tao + Boostao +90°.\n"
+            "Fichiers PDF vectoriels: 149-rect116-shared-blue-wall-front.pdf & 149-rect116-shared-blue-wall-back.pdf."
+        ),
+        "builder": art_149_rect116_shared_blue_wall,
+    },
+    {
+        "num": "150",
+        "slug": "150-rect116-no-bar-cream",
+        "name": "Rect 116 · Clean No-Bar",
+        "sub": "116 refined · Pure 12pt-rounded Cream rectangle + flush +90° Boostao (zero extra bar)",
+        "batch": 5,
+        "category": "alpine",
+        "vibe": "midnight",
+        "track": "tee",
+        "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+        "method": "screenprint",
+        "method_label": "Sérigraphie · 2 Col",
+        "setup_badge": "Noir 2-Ink Rect",
+        "setup_same": True,
+        "hero_side": "back",
+        "colors": NOIR_ONLY_TEE_COLORS,
+        "swatches": [("Sunlit Cream", CREAM), ("Tao Blue", TAO_BLUE)],
+        "desc": "Drops the redundant vertical blue bar so the flat baseline of +90° Boostao sits cleanly right beside the 12pt-rounded Cream rectangle.",
+        "quote": (
+            "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 150 (Rect 116 · Clean No-Bar).\n"
+            "Décoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n"
+            "• Poitrine gauche (1.65\" × 1.65\"): Tao brut Bleu Tao.\n"
+            "• Dos complet (8.40\" × 11.20\"): Cadre rectangulaire arrondi 12pt Crème + Boostao +90° Crème (sans double barre).\n"
+            "Fichiers PDF vectoriels: 150-rect116-no-bar-cream-front.pdf & 150-rect116-no-bar-cream-back.pdf."
+        ),
+        "builder": art_150_rect116_no_bar_cream,
+    },
+    {
+        "num": "151",
+        "slug": "151-rect116-no-bar-blue",
+        "name": "Rect 116 · Tao Blue Boostao",
+        "sub": "116 refined · Pure Cream rectangle + electric Tao Blue +90° Boostao (zero extra bar)",
+        "batch": 5,
+        "category": "alpine",
+        "vibe": "midnight",
+        "track": "tee",
+        "blank_label": "Oversized 190 GSM Tee (50 Noir · Stocked)",
+        "method": "screenprint",
+        "method_label": "Sérigraphie · 2 Col",
+        "setup_badge": "Noir 2-Ink Rect",
+        "setup_same": True,
+        "hero_side": "back",
+        "colors": NOIR_ONLY_TEE_COLORS,
+        "swatches": [("Sunlit Cream", CREAM), ("Tao Blue", TAO_BLUE)],
+        "desc": "Zero-bar rounded rectangle paired with electric Tao Blue vertical Boostao to echo the Tao Blue winter moon.",
+        "quote": (
+            "Projet Boostao — 50× T-Shirt Oversized 190 GSM (Noir, en stock) · Option 151 (Rect 116 · Tao Blue Boostao).\n"
+            "Décoration: Sérigraphie 2 couleurs (Crème #F2EFE9 + Bleu Tao #11AEED).\n"
+            "• Poitrine gauche (1.65\" × 1.65\"): Tao brut Bleu Tao.\n"
+            "• Dos complet (8.40\" × 11.20\"): Cadre rectangulaire arrondi 12pt Crème + Boostao +90° Bleu Tao (sans double barre).\n"
+            "Fichiers PDF vectoriels: 151-rect116-no-bar-blue-front.pdf & 151-rect116-no-bar-blue-back.pdf."
+        ),
+        "builder": art_151_rect116_no_bar_blue,
     },
 ]
