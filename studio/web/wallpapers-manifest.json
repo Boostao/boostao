@@ -1,0 +1,1647 @@
+{
+  "series": "01",
+  "counts": {
+    "worlds": 8,
+    "themes": 5,
+    "formats": 5,
+    "png_files": 200,
+    "heic_files": 16,
+    "webp_previews": 88
+  },
+  "bytes": {
+    "png_total": 1695097392,
+    "heic_total": 154000031,
+    "webp_total": 1648590
+  },
+  "themes": [
+    {
+      "id": "midnight",
+      "name_en": "Midnight",
+      "name_fr": "Minuit",
+      "pairing": "Pairing 01 · Midnight",
+      "mode": "dark",
+      "swatch": "#05080F",
+      "swatch_accent": "#11AEED",
+      "ink": "#F2EFE9",
+      "tao_body": "#11AEED"
+    },
+    {
+      "id": "cream",
+      "name_en": "Daylight Cream",
+      "name_fr": "Crème Jour",
+      "pairing": "Pairing 02 · Daylight",
+      "mode": "light",
+      "swatch": "#F2EFE9",
+      "swatch_accent": "#0974A3",
+      "ink": "#121110",
+      "tao_body": "#11AEED"
+    },
+    {
+      "id": "sky",
+      "name_en": "Daylight Sky",
+      "name_fr": "Ciel Jour",
+      "pairing": "Pairing 02 · Daylight Sky",
+      "mode": "light",
+      "swatch": "#E2F2FD",
+      "swatch_accent": "#11AEED",
+      "ink": "#121110",
+      "tao_body": "#121110"
+    },
+    {
+      "id": "blueprint",
+      "name_en": "Blueprint",
+      "name_fr": "Bleu Plan",
+      "pairing": "Pairing 03 · Blueprint",
+      "mode": "dark",
+      "swatch": "#092338",
+      "swatch_accent": "#7CE3FF",
+      "ink": "#E8FAFF",
+      "tao_body": "#11AEED"
+    },
+    {
+      "id": "signal",
+      "name_en": "Signal",
+      "name_fr": "Signal",
+      "pairing": "Pairing 04 · Signal",
+      "mode": "vivid",
+      "swatch": "#11AEED",
+      "swatch_accent": "#121110",
+      "ink": "#121110",
+      "tao_body": "#121110"
+    }
+  ],
+  "formats": [
+    {
+      "id": "desktop-4k",
+      "w": 3840,
+      "h": 2160,
+      "ratio": "16:9",
+      "layout": "landscape",
+      "label_en": "Desktop 4K (16:9)",
+      "label_fr": "Bureau 4K (16:9)",
+      "res": "3840 × 2160"
+    },
+    {
+      "id": "ultrawide-5k",
+      "w": 5120,
+      "h": 2160,
+      "ratio": "21:9",
+      "layout": "ultrawide",
+      "label_en": "Ultrawide 5K (21:9)",
+      "label_fr": "Ultra-large 5K (21:9)",
+      "res": "5120 × 2160"
+    },
+    {
+      "id": "laptop-16x10",
+      "w": 3840,
+      "h": 2400,
+      "ratio": "16:10",
+      "layout": "laptop",
+      "label_en": "Laptop / MacBook (16:10)",
+      "label_fr": "Portable / MacBook (16:10)",
+      "res": "3840 × 2400"
+    },
+    {
+      "id": "tablet-ipad",
+      "w": 2732,
+      "h": 2048,
+      "ratio": "4:3",
+      "layout": "tablet",
+      "label_en": "Tablet / iPad (4:3)",
+      "label_fr": "Tablette / iPad (4:3)",
+      "res": "2732 × 2048"
+    },
+    {
+      "id": "mobile",
+      "w": 1440,
+      "h": 3120,
+      "ratio": "9:19.5",
+      "layout": "portrait",
+      "label_en": "Mobile Vertical (9:19.5)",
+      "label_fr": "Mobile Vertical (9:19,5)",
+      "res": "1440 × 3120"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "01-skeena-transect",
+      "num": "01",
+      "category": "bc-bec",
+      "name_en": "Skeena Transect",
+      "name_fr": "Transect Skeena",
+      "tag_en": "Northern BC · BEC",
+      "tag_fr": "Nord C.-B. · BEC",
+      "desc_en": "Coast Mountains & Skeena River valley stratified into Biogeoclimatic elevation bands (CWH · ICH · SBS · ESSF · BAFA) with misty cedar-hemlock ridges.",
+      "desc_fr": "Chaîne Côtière et vallée de la Skeena stratifiées selon les zones biogéoclimatiques (CWH · ICH · SBS · ESSF · BAFA) dans la brume nordique.",
+      "hero_theme": "blueprint",
+      "previews": {
+        "desktop": {
+          "midnight": "./web/previews/desktop/01-skeena-transect_midnight.webp",
+          "cream": "./web/previews/desktop/01-skeena-transect_cream.webp",
+          "sky": "./web/previews/desktop/01-skeena-transect_sky.webp",
+          "blueprint": "./web/previews/desktop/01-skeena-transect_blueprint.webp",
+          "signal": "./web/previews/desktop/01-skeena-transect_signal.webp"
+        },
+        "mobile": {
+          "midnight": "./web/previews/mobile/01-skeena-transect_midnight.webp",
+          "cream": "./web/previews/mobile/01-skeena-transect_cream.webp",
+          "sky": "./web/previews/mobile/01-skeena-transect_sky.webp",
+          "blueprint": "./web/previews/mobile/01-skeena-transect_blueprint.webp",
+          "signal": "./web/previews/mobile/01-skeena-transect_signal.webp"
+        },
+        "ultrawide": {
+          "blueprint": "./web/previews/ultrawide/01-skeena-transect_blueprint.webp"
+        }
+      },
+      "files": {
+        "midnight": {
+          "desktop-4k": {
+            "filename": "01-skeena-transect_midnight_desktop-4k.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_midnight_desktop-4k.png",
+            "bytes": 9339566
+          },
+          "ultrawide-5k": {
+            "filename": "01-skeena-transect_midnight_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_midnight_ultrawide-5k.png",
+            "bytes": 12315442
+          },
+          "laptop-16x10": {
+            "filename": "01-skeena-transect_midnight_laptop-16x10.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_midnight_laptop-16x10.png",
+            "bytes": 10387390
+          },
+          "tablet-ipad": {
+            "filename": "01-skeena-transect_midnight_tablet-ipad.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_midnight_tablet-ipad.png",
+            "bytes": 6362042
+          },
+          "mobile": {
+            "filename": "01-skeena-transect_midnight_mobile.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_midnight_mobile.png",
+            "bytes": 5206437
+          }
+        },
+        "cream": {
+          "desktop-4k": {
+            "filename": "01-skeena-transect_cream_desktop-4k.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_cream_desktop-4k.png",
+            "bytes": 9225254
+          },
+          "ultrawide-5k": {
+            "filename": "01-skeena-transect_cream_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_cream_ultrawide-5k.png",
+            "bytes": 12183556
+          },
+          "laptop-16x10": {
+            "filename": "01-skeena-transect_cream_laptop-16x10.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_cream_laptop-16x10.png",
+            "bytes": 10256718
+          },
+          "tablet-ipad": {
+            "filename": "01-skeena-transect_cream_tablet-ipad.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_cream_tablet-ipad.png",
+            "bytes": 6280319
+          },
+          "mobile": {
+            "filename": "01-skeena-transect_cream_mobile.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_cream_mobile.png",
+            "bytes": 5086030
+          }
+        },
+        "sky": {
+          "desktop-4k": {
+            "filename": "01-skeena-transect_sky_desktop-4k.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_sky_desktop-4k.png",
+            "bytes": 8537916
+          },
+          "ultrawide-5k": {
+            "filename": "01-skeena-transect_sky_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_sky_ultrawide-5k.png",
+            "bytes": 11274759
+          },
+          "laptop-16x10": {
+            "filename": "01-skeena-transect_sky_laptop-16x10.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_sky_laptop-16x10.png",
+            "bytes": 9495292
+          },
+          "tablet-ipad": {
+            "filename": "01-skeena-transect_sky_tablet-ipad.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_sky_tablet-ipad.png",
+            "bytes": 5822300
+          },
+          "mobile": {
+            "filename": "01-skeena-transect_sky_mobile.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_sky_mobile.png",
+            "bytes": 4732518
+          }
+        },
+        "blueprint": {
+          "desktop-4k": {
+            "filename": "01-skeena-transect_blueprint_desktop-4k.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_blueprint_desktop-4k.png",
+            "bytes": 9025964
+          },
+          "ultrawide-5k": {
+            "filename": "01-skeena-transect_blueprint_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_blueprint_ultrawide-5k.png",
+            "bytes": 11901460
+          },
+          "laptop-16x10": {
+            "filename": "01-skeena-transect_blueprint_laptop-16x10.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_blueprint_laptop-16x10.png",
+            "bytes": 10043770
+          },
+          "tablet-ipad": {
+            "filename": "01-skeena-transect_blueprint_tablet-ipad.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_blueprint_tablet-ipad.png",
+            "bytes": 6151618
+          },
+          "mobile": {
+            "filename": "01-skeena-transect_blueprint_mobile.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_blueprint_mobile.png",
+            "bytes": 5029012
+          }
+        },
+        "signal": {
+          "desktop-4k": {
+            "filename": "01-skeena-transect_signal_desktop-4k.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_signal_desktop-4k.png",
+            "bytes": 8551237
+          },
+          "ultrawide-5k": {
+            "filename": "01-skeena-transect_signal_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_signal_ultrawide-5k.png",
+            "bytes": 11289705
+          },
+          "laptop-16x10": {
+            "filename": "01-skeena-transect_signal_laptop-16x10.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_signal_laptop-16x10.png",
+            "bytes": 9504746
+          },
+          "tablet-ipad": {
+            "filename": "01-skeena-transect_signal_tablet-ipad.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_signal_tablet-ipad.png",
+            "bytes": 5829983
+          },
+          "mobile": {
+            "filename": "01-skeena-transect_signal_mobile.png",
+            "rel_path": "out/wallpapers/01-skeena-transect/01-skeena-transect_signal_mobile.png",
+            "bytes": 4778275
+          }
+        }
+      },
+      "heic": [
+        {
+          "pair": "cream-midnight",
+          "light_theme": "cream",
+          "dark_theme": "midnight",
+          "label_en": "Daylight Cream ↔ Midnight",
+          "label_fr": "Crème Jour ↔ Minuit",
+          "filename": "01-skeena-transect_cream-midnight.heic",
+          "rel_path": "out/heic/01-skeena-transect_cream-midnight.heic",
+          "bytes": 9845642
+        },
+        {
+          "pair": "sky-blueprint",
+          "light_theme": "sky",
+          "dark_theme": "blueprint",
+          "label_en": "Daylight Sky ↔ Blueprint",
+          "label_fr": "Ciel Jour ↔ Bleu Plan",
+          "filename": "01-skeena-transect_sky-blueprint.heic",
+          "rel_path": "out/heic/01-skeena-transect_sky-blueprint.heic",
+          "bytes": 9283551
+        }
+      ]
+    },
+    {
+      "id": "02-seven-sisters-mist",
+      "num": "02",
+      "category": "bc-bec",
+      "name_en": "Seven Sisters Mist",
+      "name_fr": "Brume des Sept Sœurs",
+      "tag_en": "Skeena Alpine · Zero Text",
+      "tag_fr": "Alpin Skeena · Sans texte",
+      "desc_en": "Zero-text Northern BC alpine silhouette rising out of layered river-valley fog beneath aurora light curtains and delicate elevation contours.",
+      "desc_fr": "Silhouette alpine du nord de la C.-B. émergeant du brouillard de vallée sous des rideaux d'aurores et des courbes de niveau fines.",
+      "hero_theme": "midnight",
+      "previews": {
+        "desktop": {
+          "midnight": "./web/previews/desktop/02-seven-sisters-mist_midnight.webp",
+          "cream": "./web/previews/desktop/02-seven-sisters-mist_cream.webp",
+          "sky": "./web/previews/desktop/02-seven-sisters-mist_sky.webp",
+          "blueprint": "./web/previews/desktop/02-seven-sisters-mist_blueprint.webp",
+          "signal": "./web/previews/desktop/02-seven-sisters-mist_signal.webp"
+        },
+        "mobile": {
+          "midnight": "./web/previews/mobile/02-seven-sisters-mist_midnight.webp",
+          "cream": "./web/previews/mobile/02-seven-sisters-mist_cream.webp",
+          "sky": "./web/previews/mobile/02-seven-sisters-mist_sky.webp",
+          "blueprint": "./web/previews/mobile/02-seven-sisters-mist_blueprint.webp",
+          "signal": "./web/previews/mobile/02-seven-sisters-mist_signal.webp"
+        },
+        "ultrawide": {
+          "midnight": "./web/previews/ultrawide/02-seven-sisters-mist_midnight.webp"
+        }
+      },
+      "files": {
+        "midnight": {
+          "desktop-4k": {
+            "filename": "02-seven-sisters-mist_midnight_desktop-4k.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_midnight_desktop-4k.png",
+            "bytes": 9375160
+          },
+          "ultrawide-5k": {
+            "filename": "02-seven-sisters-mist_midnight_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_midnight_ultrawide-5k.png",
+            "bytes": 12371063
+          },
+          "laptop-16x10": {
+            "filename": "02-seven-sisters-mist_midnight_laptop-16x10.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_midnight_laptop-16x10.png",
+            "bytes": 10410923
+          },
+          "tablet-ipad": {
+            "filename": "02-seven-sisters-mist_midnight_tablet-ipad.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_midnight_tablet-ipad.png",
+            "bytes": 6376022
+          },
+          "mobile": {
+            "filename": "02-seven-sisters-mist_midnight_mobile.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_midnight_mobile.png",
+            "bytes": 5155173
+          }
+        },
+        "cream": {
+          "desktop-4k": {
+            "filename": "02-seven-sisters-mist_cream_desktop-4k.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_cream_desktop-4k.png",
+            "bytes": 9588861
+          },
+          "ultrawide-5k": {
+            "filename": "02-seven-sisters-mist_cream_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_cream_ultrawide-5k.png",
+            "bytes": 12666742
+          },
+          "laptop-16x10": {
+            "filename": "02-seven-sisters-mist_cream_laptop-16x10.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_cream_laptop-16x10.png",
+            "bytes": 10648432
+          },
+          "tablet-ipad": {
+            "filename": "02-seven-sisters-mist_cream_tablet-ipad.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_cream_tablet-ipad.png",
+            "bytes": 6517527
+          },
+          "mobile": {
+            "filename": "02-seven-sisters-mist_cream_mobile.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_cream_mobile.png",
+            "bytes": 5244043
+          }
+        },
+        "sky": {
+          "desktop-4k": {
+            "filename": "02-seven-sisters-mist_sky_desktop-4k.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_sky_desktop-4k.png",
+            "bytes": 8980476
+          },
+          "ultrawide-5k": {
+            "filename": "02-seven-sisters-mist_sky_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_sky_ultrawide-5k.png",
+            "bytes": 11857609
+          },
+          "laptop-16x10": {
+            "filename": "02-seven-sisters-mist_sky_laptop-16x10.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_sky_laptop-16x10.png",
+            "bytes": 9976712
+          },
+          "tablet-ipad": {
+            "filename": "02-seven-sisters-mist_sky_tablet-ipad.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_sky_tablet-ipad.png",
+            "bytes": 6109016
+          },
+          "mobile": {
+            "filename": "02-seven-sisters-mist_sky_mobile.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_sky_mobile.png",
+            "bytes": 4909276
+          }
+        },
+        "blueprint": {
+          "desktop-4k": {
+            "filename": "02-seven-sisters-mist_blueprint_desktop-4k.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_blueprint_desktop-4k.png",
+            "bytes": 9185438
+          },
+          "ultrawide-5k": {
+            "filename": "02-seven-sisters-mist_blueprint_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_blueprint_ultrawide-5k.png",
+            "bytes": 12123904
+          },
+          "laptop-16x10": {
+            "filename": "02-seven-sisters-mist_blueprint_laptop-16x10.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_blueprint_laptop-16x10.png",
+            "bytes": 10197492
+          },
+          "tablet-ipad": {
+            "filename": "02-seven-sisters-mist_blueprint_tablet-ipad.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_blueprint_tablet-ipad.png",
+            "bytes": 6249840
+          },
+          "mobile": {
+            "filename": "02-seven-sisters-mist_blueprint_mobile.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_blueprint_mobile.png",
+            "bytes": 5041416
+          }
+        },
+        "signal": {
+          "desktop-4k": {
+            "filename": "02-seven-sisters-mist_signal_desktop-4k.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_signal_desktop-4k.png",
+            "bytes": 8936058
+          },
+          "ultrawide-5k": {
+            "filename": "02-seven-sisters-mist_signal_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_signal_ultrawide-5k.png",
+            "bytes": 11798263
+          },
+          "laptop-16x10": {
+            "filename": "02-seven-sisters-mist_signal_laptop-16x10.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_signal_laptop-16x10.png",
+            "bytes": 9920026
+          },
+          "tablet-ipad": {
+            "filename": "02-seven-sisters-mist_signal_tablet-ipad.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_signal_tablet-ipad.png",
+            "bytes": 6088679
+          },
+          "mobile": {
+            "filename": "02-seven-sisters-mist_signal_mobile.png",
+            "rel_path": "out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_signal_mobile.png",
+            "bytes": 4907075
+          }
+        }
+      },
+      "heic": [
+        {
+          "pair": "cream-midnight",
+          "light_theme": "cream",
+          "dark_theme": "midnight",
+          "label_en": "Daylight Cream ↔ Midnight",
+          "label_fr": "Crème Jour ↔ Minuit",
+          "filename": "02-seven-sisters-mist_cream-midnight.heic",
+          "rel_path": "out/heic/02-seven-sisters-mist_cream-midnight.heic",
+          "bytes": 10041049
+        },
+        {
+          "pair": "sky-blueprint",
+          "light_theme": "sky",
+          "dark_theme": "blueprint",
+          "label_en": "Daylight Sky ↔ Blueprint",
+          "label_fr": "Ciel Jour ↔ Bleu Plan",
+          "filename": "02-seven-sisters-mist_sky-blueprint.heic",
+          "rel_path": "out/heic/02-seven-sisters-mist_sky-blueprint.heic",
+          "bytes": 9445598
+        }
+      ]
+    },
+    {
+      "id": "03-laurentian-clearing",
+      "num": "03",
+      "category": "quebec",
+      "name_en": "Laurentian Sun Clearing",
+      "name_fr": "Clairière Laurentienne",
+      "tag_en": "Québec Heritage · Moose",
+      "tag_fr": "Patrimoine Québec · Orignal",
+      "desc_en": "Widescreen 4K evolution of approved Mug #19 & Apparel #65/#152: faceted Laurentian peaks, luminous winter sun, origami glider, and the moose Easter egg.",
+      "desc_fr": "Évolution panoramique 4K de nos classiques : sommets laurentiens facettés, soleil d'hiver, planeur en papier et clin d'œil à l'orignal.",
+      "hero_theme": "cream",
+      "previews": {
+        "desktop": {
+          "midnight": "./web/previews/desktop/03-laurentian-clearing_midnight.webp",
+          "cream": "./web/previews/desktop/03-laurentian-clearing_cream.webp",
+          "sky": "./web/previews/desktop/03-laurentian-clearing_sky.webp",
+          "blueprint": "./web/previews/desktop/03-laurentian-clearing_blueprint.webp",
+          "signal": "./web/previews/desktop/03-laurentian-clearing_signal.webp"
+        },
+        "mobile": {
+          "midnight": "./web/previews/mobile/03-laurentian-clearing_midnight.webp",
+          "cream": "./web/previews/mobile/03-laurentian-clearing_cream.webp",
+          "sky": "./web/previews/mobile/03-laurentian-clearing_sky.webp",
+          "blueprint": "./web/previews/mobile/03-laurentian-clearing_blueprint.webp",
+          "signal": "./web/previews/mobile/03-laurentian-clearing_signal.webp"
+        },
+        "ultrawide": {
+          "cream": "./web/previews/ultrawide/03-laurentian-clearing_cream.webp"
+        }
+      },
+      "files": {
+        "midnight": {
+          "desktop-4k": {
+            "filename": "03-laurentian-clearing_midnight_desktop-4k.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_midnight_desktop-4k.png",
+            "bytes": 9402910
+          },
+          "ultrawide-5k": {
+            "filename": "03-laurentian-clearing_midnight_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_midnight_ultrawide-5k.png",
+            "bytes": 12475966
+          },
+          "laptop-16x10": {
+            "filename": "03-laurentian-clearing_midnight_laptop-16x10.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_midnight_laptop-16x10.png",
+            "bytes": 10436804
+          },
+          "tablet-ipad": {
+            "filename": "03-laurentian-clearing_midnight_tablet-ipad.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_midnight_tablet-ipad.png",
+            "bytes": 6368403
+          },
+          "mobile": {
+            "filename": "03-laurentian-clearing_midnight_mobile.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_midnight_mobile.png",
+            "bytes": 5087732
+          }
+        },
+        "cream": {
+          "desktop-4k": {
+            "filename": "03-laurentian-clearing_cream_desktop-4k.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_cream_desktop-4k.png",
+            "bytes": 9530725
+          },
+          "ultrawide-5k": {
+            "filename": "03-laurentian-clearing_cream_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_cream_ultrawide-5k.png",
+            "bytes": 12663708
+          },
+          "laptop-16x10": {
+            "filename": "03-laurentian-clearing_cream_laptop-16x10.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_cream_laptop-16x10.png",
+            "bytes": 10583474
+          },
+          "tablet-ipad": {
+            "filename": "03-laurentian-clearing_cream_tablet-ipad.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_cream_tablet-ipad.png",
+            "bytes": 6450558
+          },
+          "mobile": {
+            "filename": "03-laurentian-clearing_cream_mobile.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_cream_mobile.png",
+            "bytes": 5113858
+          }
+        },
+        "sky": {
+          "desktop-4k": {
+            "filename": "03-laurentian-clearing_sky_desktop-4k.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_sky_desktop-4k.png",
+            "bytes": 8879105
+          },
+          "ultrawide-5k": {
+            "filename": "03-laurentian-clearing_sky_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_sky_ultrawide-5k.png",
+            "bytes": 11790088
+          },
+          "laptop-16x10": {
+            "filename": "03-laurentian-clearing_sky_laptop-16x10.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_sky_laptop-16x10.png",
+            "bytes": 9856015
+          },
+          "tablet-ipad": {
+            "filename": "03-laurentian-clearing_sky_tablet-ipad.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_sky_tablet-ipad.png",
+            "bytes": 6012004
+          },
+          "mobile": {
+            "filename": "03-laurentian-clearing_sky_mobile.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_sky_mobile.png",
+            "bytes": 4759076
+          }
+        },
+        "blueprint": {
+          "desktop-4k": {
+            "filename": "03-laurentian-clearing_blueprint_desktop-4k.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_blueprint_desktop-4k.png",
+            "bytes": 9171270
+          },
+          "ultrawide-5k": {
+            "filename": "03-laurentian-clearing_blueprint_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_blueprint_ultrawide-5k.png",
+            "bytes": 12165150
+          },
+          "laptop-16x10": {
+            "filename": "03-laurentian-clearing_blueprint_laptop-16x10.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_blueprint_laptop-16x10.png",
+            "bytes": 10184578
+          },
+          "tablet-ipad": {
+            "filename": "03-laurentian-clearing_blueprint_tablet-ipad.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_blueprint_tablet-ipad.png",
+            "bytes": 6220341
+          },
+          "mobile": {
+            "filename": "03-laurentian-clearing_blueprint_mobile.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_blueprint_mobile.png",
+            "bytes": 4981763
+          }
+        },
+        "signal": {
+          "desktop-4k": {
+            "filename": "03-laurentian-clearing_signal_desktop-4k.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_signal_desktop-4k.png",
+            "bytes": 8857163
+          },
+          "ultrawide-5k": {
+            "filename": "03-laurentian-clearing_signal_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_signal_ultrawide-5k.png",
+            "bytes": 11771041
+          },
+          "laptop-16x10": {
+            "filename": "03-laurentian-clearing_signal_laptop-16x10.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_signal_laptop-16x10.png",
+            "bytes": 9829468
+          },
+          "tablet-ipad": {
+            "filename": "03-laurentian-clearing_signal_tablet-ipad.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_signal_tablet-ipad.png",
+            "bytes": 6002658
+          },
+          "mobile": {
+            "filename": "03-laurentian-clearing_signal_mobile.png",
+            "rel_path": "out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_signal_mobile.png",
+            "bytes": 4831424
+          }
+        }
+      },
+      "heic": [
+        {
+          "pair": "cream-midnight",
+          "light_theme": "cream",
+          "dark_theme": "midnight",
+          "label_en": "Daylight Cream ↔ Midnight",
+          "label_fr": "Crème Jour ↔ Minuit",
+          "filename": "03-laurentian-clearing_cream-midnight.heic",
+          "rel_path": "out/heic/03-laurentian-clearing_cream-midnight.heic",
+          "bytes": 9688939
+        },
+        {
+          "pair": "sky-blueprint",
+          "light_theme": "sky",
+          "dark_theme": "blueprint",
+          "label_en": "Daylight Sky ↔ Blueprint",
+          "label_fr": "Ciel Jour ↔ Bleu Plan",
+          "filename": "03-laurentian-clearing_sky-blueprint.heic",
+          "rel_path": "out/heic/03-laurentian-clearing_sky-blueprint.heic",
+          "bytes": 9153536
+        }
+      ]
+    },
+    {
+      "id": "04-paper-glider-ascent",
+      "num": "04",
+      "category": "minimal",
+      "name_en": "Paper Glider Ascent",
+      "name_fr": "Ascension du Planeur",
+      "tag_en": "Calm Sky · Icon Safe",
+      "tag_fr": "Ciel calme · Épuré",
+      "desc_en": "Expansive atmospheric sky and distant ridgeline with the origami paper glider banking along a clean flight trajectory — built for uncluttered desktops.",
+      "desc_fr": "Grand ciel atmosphérique et crête lointaine où le planeur en papier trace sa trajectoire — pensé pour des bureaux dégagés.",
+      "hero_theme": "sky",
+      "previews": {
+        "desktop": {
+          "midnight": "./web/previews/desktop/04-paper-glider-ascent_midnight.webp",
+          "cream": "./web/previews/desktop/04-paper-glider-ascent_cream.webp",
+          "sky": "./web/previews/desktop/04-paper-glider-ascent_sky.webp",
+          "blueprint": "./web/previews/desktop/04-paper-glider-ascent_blueprint.webp",
+          "signal": "./web/previews/desktop/04-paper-glider-ascent_signal.webp"
+        },
+        "mobile": {
+          "midnight": "./web/previews/mobile/04-paper-glider-ascent_midnight.webp",
+          "cream": "./web/previews/mobile/04-paper-glider-ascent_cream.webp",
+          "sky": "./web/previews/mobile/04-paper-glider-ascent_sky.webp",
+          "blueprint": "./web/previews/mobile/04-paper-glider-ascent_blueprint.webp",
+          "signal": "./web/previews/mobile/04-paper-glider-ascent_signal.webp"
+        },
+        "ultrawide": {
+          "sky": "./web/previews/ultrawide/04-paper-glider-ascent_sky.webp"
+        }
+      },
+      "files": {
+        "midnight": {
+          "desktop-4k": {
+            "filename": "04-paper-glider-ascent_midnight_desktop-4k.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_midnight_desktop-4k.png",
+            "bytes": 9219903
+          },
+          "ultrawide-5k": {
+            "filename": "04-paper-glider-ascent_midnight_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_midnight_ultrawide-5k.png",
+            "bytes": 12218632
+          },
+          "laptop-16x10": {
+            "filename": "04-paper-glider-ascent_midnight_laptop-16x10.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_midnight_laptop-16x10.png",
+            "bytes": 10258476
+          },
+          "tablet-ipad": {
+            "filename": "04-paper-glider-ascent_midnight_tablet-ipad.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_midnight_tablet-ipad.png",
+            "bytes": 6251343
+          },
+          "mobile": {
+            "filename": "04-paper-glider-ascent_midnight_mobile.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_midnight_mobile.png",
+            "bytes": 5066663
+          }
+        },
+        "cream": {
+          "desktop-4k": {
+            "filename": "04-paper-glider-ascent_cream_desktop-4k.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_cream_desktop-4k.png",
+            "bytes": 9400194
+          },
+          "ultrawide-5k": {
+            "filename": "04-paper-glider-ascent_cream_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_cream_ultrawide-5k.png",
+            "bytes": 12470386
+          },
+          "laptop-16x10": {
+            "filename": "04-paper-glider-ascent_cream_laptop-16x10.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_cream_laptop-16x10.png",
+            "bytes": 10448384
+          },
+          "tablet-ipad": {
+            "filename": "04-paper-glider-ascent_cream_tablet-ipad.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_cream_tablet-ipad.png",
+            "bytes": 6366246
+          },
+          "mobile": {
+            "filename": "04-paper-glider-ascent_cream_mobile.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_cream_mobile.png",
+            "bytes": 5157180
+          }
+        },
+        "sky": {
+          "desktop-4k": {
+            "filename": "04-paper-glider-ascent_sky_desktop-4k.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_sky_desktop-4k.png",
+            "bytes": 8778722
+          },
+          "ultrawide-5k": {
+            "filename": "04-paper-glider-ascent_sky_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_sky_ultrawide-5k.png",
+            "bytes": 11644924
+          },
+          "laptop-16x10": {
+            "filename": "04-paper-glider-ascent_sky_laptop-16x10.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_sky_laptop-16x10.png",
+            "bytes": 9771334
+          },
+          "tablet-ipad": {
+            "filename": "04-paper-glider-ascent_sky_tablet-ipad.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_sky_tablet-ipad.png",
+            "bytes": 5955125
+          },
+          "mobile": {
+            "filename": "04-paper-glider-ascent_sky_mobile.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_sky_mobile.png",
+            "bytes": 4771993
+          }
+        },
+        "blueprint": {
+          "desktop-4k": {
+            "filename": "04-paper-glider-ascent_blueprint_desktop-4k.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_blueprint_desktop-4k.png",
+            "bytes": 8946346
+          },
+          "ultrawide-5k": {
+            "filename": "04-paper-glider-ascent_blueprint_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_blueprint_ultrawide-5k.png",
+            "bytes": 11856551
+          },
+          "laptop-16x10": {
+            "filename": "04-paper-glider-ascent_blueprint_laptop-16x10.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_blueprint_laptop-16x10.png",
+            "bytes": 9957235
+          },
+          "tablet-ipad": {
+            "filename": "04-paper-glider-ascent_blueprint_tablet-ipad.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_blueprint_tablet-ipad.png",
+            "bytes": 6075555
+          },
+          "mobile": {
+            "filename": "04-paper-glider-ascent_blueprint_mobile.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_blueprint_mobile.png",
+            "bytes": 4930846
+          }
+        },
+        "signal": {
+          "desktop-4k": {
+            "filename": "04-paper-glider-ascent_signal_desktop-4k.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_signal_desktop-4k.png",
+            "bytes": 8707848
+          },
+          "ultrawide-5k": {
+            "filename": "04-paper-glider-ascent_signal_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_signal_ultrawide-5k.png",
+            "bytes": 11556577
+          },
+          "laptop-16x10": {
+            "filename": "04-paper-glider-ascent_signal_laptop-16x10.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_signal_laptop-16x10.png",
+            "bytes": 9685522
+          },
+          "tablet-ipad": {
+            "filename": "04-paper-glider-ascent_signal_tablet-ipad.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_signal_tablet-ipad.png",
+            "bytes": 5910084
+          },
+          "mobile": {
+            "filename": "04-paper-glider-ascent_signal_mobile.png",
+            "rel_path": "out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_signal_mobile.png",
+            "bytes": 4776338
+          }
+        }
+      },
+      "heic": [
+        {
+          "pair": "cream-midnight",
+          "light_theme": "cream",
+          "dark_theme": "midnight",
+          "label_en": "Daylight Cream ↔ Midnight",
+          "label_fr": "Crème Jour ↔ Minuit",
+          "filename": "04-paper-glider-ascent_cream-midnight.heic",
+          "rel_path": "out/heic/04-paper-glider-ascent_cream-midnight.heic",
+          "bytes": 9784573
+        },
+        {
+          "pair": "sky-blueprint",
+          "light_theme": "sky",
+          "dark_theme": "blueprint",
+          "label_en": "Daylight Sky ↔ Blueprint",
+          "label_fr": "Ciel Jour ↔ Bleu Plan",
+          "filename": "04-paper-glider-ascent_sky-blueprint.heic",
+          "rel_path": "out/heic/04-paper-glider-ascent_sky-blueprint.heic",
+          "bytes": 9218247
+        }
+      ]
+    },
+    {
+      "id": "05-tao-drafting-plate",
+      "num": "05",
+      "category": "workshop",
+      "name_en": "Tao's Drafting Plate",
+      "name_fr": "Planche à Dessin de Tao",
+      "tag_en": "Workshop · Blueprint CAD",
+      "tag_fr": "Atelier · Plan CAD",
+      "desc_en": "Precision orthographic grid and golden-ratio construction arcs around the canonical 24×24 Tao mark, with a warm wood drafting rule on Daylight Cream.",
+      "desc_fr": "Grille orthographique et arcs au nombre d'or autour du Tao 24×24 officiel, avec règle d'atelier en bois chaleureux en thème Crème.",
+      "hero_theme": "blueprint",
+      "previews": {
+        "desktop": {
+          "midnight": "./web/previews/desktop/05-tao-drafting-plate_midnight.webp",
+          "cream": "./web/previews/desktop/05-tao-drafting-plate_cream.webp",
+          "sky": "./web/previews/desktop/05-tao-drafting-plate_sky.webp",
+          "blueprint": "./web/previews/desktop/05-tao-drafting-plate_blueprint.webp",
+          "signal": "./web/previews/desktop/05-tao-drafting-plate_signal.webp"
+        },
+        "mobile": {
+          "midnight": "./web/previews/mobile/05-tao-drafting-plate_midnight.webp",
+          "cream": "./web/previews/mobile/05-tao-drafting-plate_cream.webp",
+          "sky": "./web/previews/mobile/05-tao-drafting-plate_sky.webp",
+          "blueprint": "./web/previews/mobile/05-tao-drafting-plate_blueprint.webp",
+          "signal": "./web/previews/mobile/05-tao-drafting-plate_signal.webp"
+        },
+        "ultrawide": {
+          "blueprint": "./web/previews/ultrawide/05-tao-drafting-plate_blueprint.webp"
+        }
+      },
+      "files": {
+        "midnight": {
+          "desktop-4k": {
+            "filename": "05-tao-drafting-plate_midnight_desktop-4k.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_midnight_desktop-4k.png",
+            "bytes": 9592335
+          },
+          "ultrawide-5k": {
+            "filename": "05-tao-drafting-plate_midnight_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_midnight_ultrawide-5k.png",
+            "bytes": 12747002
+          },
+          "laptop-16x10": {
+            "filename": "05-tao-drafting-plate_midnight_laptop-16x10.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_midnight_laptop-16x10.png",
+            "bytes": 10650124
+          },
+          "tablet-ipad": {
+            "filename": "05-tao-drafting-plate_midnight_tablet-ipad.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_midnight_tablet-ipad.png",
+            "bytes": 6511792
+          },
+          "mobile": {
+            "filename": "05-tao-drafting-plate_midnight_mobile.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_midnight_mobile.png",
+            "bytes": 5206839
+          }
+        },
+        "cream": {
+          "desktop-4k": {
+            "filename": "05-tao-drafting-plate_cream_desktop-4k.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_cream_desktop-4k.png",
+            "bytes": 9753858
+          },
+          "ultrawide-5k": {
+            "filename": "05-tao-drafting-plate_cream_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_cream_ultrawide-5k.png",
+            "bytes": 12968973
+          },
+          "laptop-16x10": {
+            "filename": "05-tao-drafting-plate_cream_laptop-16x10.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_cream_laptop-16x10.png",
+            "bytes": 10822171
+          },
+          "tablet-ipad": {
+            "filename": "05-tao-drafting-plate_cream_tablet-ipad.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_cream_tablet-ipad.png",
+            "bytes": 6613466
+          },
+          "mobile": {
+            "filename": "05-tao-drafting-plate_cream_mobile.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_cream_mobile.png",
+            "bytes": 5128386
+          }
+        },
+        "sky": {
+          "desktop-4k": {
+            "filename": "05-tao-drafting-plate_sky_desktop-4k.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_sky_desktop-4k.png",
+            "bytes": 9126158
+          },
+          "ultrawide-5k": {
+            "filename": "05-tao-drafting-plate_sky_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_sky_ultrawide-5k.png",
+            "bytes": 12118827
+          },
+          "laptop-16x10": {
+            "filename": "05-tao-drafting-plate_sky_laptop-16x10.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_sky_laptop-16x10.png",
+            "bytes": 10118072
+          },
+          "tablet-ipad": {
+            "filename": "05-tao-drafting-plate_sky_tablet-ipad.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_sky_tablet-ipad.png",
+            "bytes": 6192853
+          },
+          "mobile": {
+            "filename": "05-tao-drafting-plate_sky_mobile.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_sky_mobile.png",
+            "bytes": 4822992
+          }
+        },
+        "blueprint": {
+          "desktop-4k": {
+            "filename": "05-tao-drafting-plate_blueprint_desktop-4k.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_blueprint_desktop-4k.png",
+            "bytes": 9294087
+          },
+          "ultrawide-5k": {
+            "filename": "05-tao-drafting-plate_blueprint_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_blueprint_ultrawide-5k.png",
+            "bytes": 12341000
+          },
+          "laptop-16x10": {
+            "filename": "05-tao-drafting-plate_blueprint_laptop-16x10.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_blueprint_laptop-16x10.png",
+            "bytes": 10318471
+          },
+          "tablet-ipad": {
+            "filename": "05-tao-drafting-plate_blueprint_tablet-ipad.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_blueprint_tablet-ipad.png",
+            "bytes": 6312156
+          },
+          "mobile": {
+            "filename": "05-tao-drafting-plate_blueprint_mobile.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_blueprint_mobile.png",
+            "bytes": 5057726
+          }
+        },
+        "signal": {
+          "desktop-4k": {
+            "filename": "05-tao-drafting-plate_signal_desktop-4k.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_signal_desktop-4k.png",
+            "bytes": 9003007
+          },
+          "ultrawide-5k": {
+            "filename": "05-tao-drafting-plate_signal_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_signal_ultrawide-5k.png",
+            "bytes": 11962966
+          },
+          "laptop-16x10": {
+            "filename": "05-tao-drafting-plate_signal_laptop-16x10.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_signal_laptop-16x10.png",
+            "bytes": 9990654
+          },
+          "tablet-ipad": {
+            "filename": "05-tao-drafting-plate_signal_tablet-ipad.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_signal_tablet-ipad.png",
+            "bytes": 6106493
+          },
+          "mobile": {
+            "filename": "05-tao-drafting-plate_signal_mobile.png",
+            "rel_path": "out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_signal_mobile.png",
+            "bytes": 4896724
+          }
+        }
+      },
+      "heic": [
+        {
+          "pair": "cream-midnight",
+          "light_theme": "cream",
+          "dark_theme": "midnight",
+          "label_en": "Daylight Cream ↔ Midnight",
+          "label_fr": "Crème Jour ↔ Minuit",
+          "filename": "05-tao-drafting-plate_cream-midnight.heic",
+          "rel_path": "out/heic/05-tao-drafting-plate_cream-midnight.heic",
+          "bytes": 9955656
+        },
+        {
+          "pair": "sky-blueprint",
+          "light_theme": "sky",
+          "dark_theme": "blueprint",
+          "label_en": "Daylight Sky ↔ Blueprint",
+          "label_fr": "Ciel Jour ↔ Bleu Plan",
+          "filename": "05-tao-drafting-plate_sky-blueprint.heic",
+          "rel_path": "out/heic/05-tao-drafting-plate_sky-blueprint.heic",
+          "bytes": 9373206
+        }
+      ]
+    },
+    {
+      "id": "06-neon-vault",
+      "num": "06",
+      "category": "workshop",
+      "name_en": "The Neon Vault",
+      "name_fr": "La Voûte Néon",
+      "tag_en": "Fluted Light · Lockup",
+      "tag_fr": "Verre cannelé · Signature",
+      "desc_en": "Sculptural fluted-glass vertical light bars inspired by boostao.ca Stop 02, framing an optically calibrated Tao + Boostao Outfit signature.",
+      "desc_fr": "Barres lumineuses sur verre cannelé inspirées de boostao.ca, encadrant la signature optique Tao + Boostao en Outfit.",
+      "hero_theme": "midnight",
+      "previews": {
+        "desktop": {
+          "midnight": "./web/previews/desktop/06-neon-vault_midnight.webp",
+          "cream": "./web/previews/desktop/06-neon-vault_cream.webp",
+          "sky": "./web/previews/desktop/06-neon-vault_sky.webp",
+          "blueprint": "./web/previews/desktop/06-neon-vault_blueprint.webp",
+          "signal": "./web/previews/desktop/06-neon-vault_signal.webp"
+        },
+        "mobile": {
+          "midnight": "./web/previews/mobile/06-neon-vault_midnight.webp",
+          "cream": "./web/previews/mobile/06-neon-vault_cream.webp",
+          "sky": "./web/previews/mobile/06-neon-vault_sky.webp",
+          "blueprint": "./web/previews/mobile/06-neon-vault_blueprint.webp",
+          "signal": "./web/previews/mobile/06-neon-vault_signal.webp"
+        },
+        "ultrawide": {
+          "midnight": "./web/previews/ultrawide/06-neon-vault_midnight.webp"
+        }
+      },
+      "files": {
+        "midnight": {
+          "desktop-4k": {
+            "filename": "06-neon-vault_midnight_desktop-4k.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_midnight_desktop-4k.png",
+            "bytes": 9451474
+          },
+          "ultrawide-5k": {
+            "filename": "06-neon-vault_midnight_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_midnight_ultrawide-5k.png",
+            "bytes": 12587554
+          },
+          "laptop-16x10": {
+            "filename": "06-neon-vault_midnight_laptop-16x10.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_midnight_laptop-16x10.png",
+            "bytes": 10499750
+          },
+          "tablet-ipad": {
+            "filename": "06-neon-vault_midnight_tablet-ipad.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_midnight_tablet-ipad.png",
+            "bytes": 6387062
+          },
+          "mobile": {
+            "filename": "06-neon-vault_midnight_mobile.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_midnight_mobile.png",
+            "bytes": 5115346
+          }
+        },
+        "cream": {
+          "desktop-4k": {
+            "filename": "06-neon-vault_cream_desktop-4k.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_cream_desktop-4k.png",
+            "bytes": 9777514
+          },
+          "ultrawide-5k": {
+            "filename": "06-neon-vault_cream_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_cream_ultrawide-5k.png",
+            "bytes": 12999517
+          },
+          "laptop-16x10": {
+            "filename": "06-neon-vault_cream_laptop-16x10.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_cream_laptop-16x10.png",
+            "bytes": 10857650
+          },
+          "tablet-ipad": {
+            "filename": "06-neon-vault_cream_tablet-ipad.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_cream_tablet-ipad.png",
+            "bytes": 6586444
+          },
+          "mobile": {
+            "filename": "06-neon-vault_cream_mobile.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_cream_mobile.png",
+            "bytes": 5288825
+          }
+        },
+        "sky": {
+          "desktop-4k": {
+            "filename": "06-neon-vault_sky_desktop-4k.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_sky_desktop-4k.png",
+            "bytes": 8934623
+          },
+          "ultrawide-5k": {
+            "filename": "06-neon-vault_sky_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_sky_ultrawide-5k.png",
+            "bytes": 11898399
+          },
+          "laptop-16x10": {
+            "filename": "06-neon-vault_sky_laptop-16x10.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_sky_laptop-16x10.png",
+            "bytes": 9924624
+          },
+          "tablet-ipad": {
+            "filename": "06-neon-vault_sky_tablet-ipad.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_sky_tablet-ipad.png",
+            "bytes": 6031901
+          },
+          "mobile": {
+            "filename": "06-neon-vault_sky_mobile.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_sky_mobile.png",
+            "bytes": 4834263
+          }
+        },
+        "blueprint": {
+          "desktop-4k": {
+            "filename": "06-neon-vault_blueprint_desktop-4k.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_blueprint_desktop-4k.png",
+            "bytes": 9188039
+          },
+          "ultrawide-5k": {
+            "filename": "06-neon-vault_blueprint_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_blueprint_ultrawide-5k.png",
+            "bytes": 12228613
+          },
+          "laptop-16x10": {
+            "filename": "06-neon-vault_blueprint_laptop-16x10.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_blueprint_laptop-16x10.png",
+            "bytes": 10206796
+          },
+          "tablet-ipad": {
+            "filename": "06-neon-vault_blueprint_tablet-ipad.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_blueprint_tablet-ipad.png",
+            "bytes": 6209204
+          },
+          "mobile": {
+            "filename": "06-neon-vault_blueprint_mobile.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_blueprint_mobile.png",
+            "bytes": 4980430
+          }
+        },
+        "signal": {
+          "desktop-4k": {
+            "filename": "06-neon-vault_signal_desktop-4k.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_signal_desktop-4k.png",
+            "bytes": 8923073
+          },
+          "ultrawide-5k": {
+            "filename": "06-neon-vault_signal_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_signal_ultrawide-5k.png",
+            "bytes": 11887986
+          },
+          "laptop-16x10": {
+            "filename": "06-neon-vault_signal_laptop-16x10.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_signal_laptop-16x10.png",
+            "bytes": 9912245
+          },
+          "tablet-ipad": {
+            "filename": "06-neon-vault_signal_tablet-ipad.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_signal_tablet-ipad.png",
+            "bytes": 6032282
+          },
+          "mobile": {
+            "filename": "06-neon-vault_signal_mobile.png",
+            "rel_path": "out/wallpapers/06-neon-vault/06-neon-vault_signal_mobile.png",
+            "bytes": 4827822
+          }
+        }
+      },
+      "heic": [
+        {
+          "pair": "cream-midnight",
+          "light_theme": "cream",
+          "dark_theme": "midnight",
+          "label_en": "Daylight Cream ↔ Midnight",
+          "label_fr": "Crème Jour ↔ Minuit",
+          "filename": "06-neon-vault_cream-midnight.heic",
+          "rel_path": "out/heic/06-neon-vault_cream-midnight.heic",
+          "bytes": 10145716
+        },
+        {
+          "pair": "sky-blueprint",
+          "light_theme": "sky",
+          "dark_theme": "blueprint",
+          "label_en": "Daylight Sky ↔ Blueprint",
+          "label_fr": "Ciel Jour ↔ Bleu Plan",
+          "filename": "06-neon-vault_sky-blueprint.heic",
+          "rel_path": "out/heic/06-neon-vault_sky-blueprint.heic",
+          "bytes": 9540993
+        }
+      ]
+    },
+    {
+      "id": "07-topographic-caustics",
+      "num": "07",
+      "category": "minimal",
+      "name_en": "Topographic Caustics",
+      "name_fr": "Caustiques Topographiques",
+      "tag_en": "Zen Shader · Zero Text",
+      "tag_fr": "Shader Zen · Sans texte",
+      "desc_en": "Distraction-free desktop zen blending mathematical topographic elevation curves with luminous optical caustics and fine 35mm film grain.",
+      "desc_fr": "Sérénité visuelle combinant courbes topographiques mathématiques, caustiques lumineuses et grain photographique 35 mm.",
+      "hero_theme": "midnight",
+      "previews": {
+        "desktop": {
+          "midnight": "./web/previews/desktop/07-topographic-caustics_midnight.webp",
+          "cream": "./web/previews/desktop/07-topographic-caustics_cream.webp",
+          "sky": "./web/previews/desktop/07-topographic-caustics_sky.webp",
+          "blueprint": "./web/previews/desktop/07-topographic-caustics_blueprint.webp",
+          "signal": "./web/previews/desktop/07-topographic-caustics_signal.webp"
+        },
+        "mobile": {
+          "midnight": "./web/previews/mobile/07-topographic-caustics_midnight.webp",
+          "cream": "./web/previews/mobile/07-topographic-caustics_cream.webp",
+          "sky": "./web/previews/mobile/07-topographic-caustics_sky.webp",
+          "blueprint": "./web/previews/mobile/07-topographic-caustics_blueprint.webp",
+          "signal": "./web/previews/mobile/07-topographic-caustics_signal.webp"
+        },
+        "ultrawide": {
+          "midnight": "./web/previews/ultrawide/07-topographic-caustics_midnight.webp"
+        }
+      },
+      "files": {
+        "midnight": {
+          "desktop-4k": {
+            "filename": "07-topographic-caustics_midnight_desktop-4k.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_midnight_desktop-4k.png",
+            "bytes": 9884161
+          },
+          "ultrawide-5k": {
+            "filename": "07-topographic-caustics_midnight_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_midnight_ultrawide-5k.png",
+            "bytes": 13200712
+          },
+          "laptop-16x10": {
+            "filename": "07-topographic-caustics_midnight_laptop-16x10.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_midnight_laptop-16x10.png",
+            "bytes": 10841967
+          },
+          "tablet-ipad": {
+            "filename": "07-topographic-caustics_midnight_tablet-ipad.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_midnight_tablet-ipad.png",
+            "bytes": 6720282
+          },
+          "mobile": {
+            "filename": "07-topographic-caustics_midnight_mobile.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_midnight_mobile.png",
+            "bytes": 5075002
+          }
+        },
+        "cream": {
+          "desktop-4k": {
+            "filename": "07-topographic-caustics_cream_desktop-4k.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_cream_desktop-4k.png",
+            "bytes": 7882736
+          },
+          "ultrawide-5k": {
+            "filename": "07-topographic-caustics_cream_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_cream_ultrawide-5k.png",
+            "bytes": 10510598
+          },
+          "laptop-16x10": {
+            "filename": "07-topographic-caustics_cream_laptop-16x10.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_cream_laptop-16x10.png",
+            "bytes": 8624863
+          },
+          "tablet-ipad": {
+            "filename": "07-topographic-caustics_cream_tablet-ipad.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_cream_tablet-ipad.png",
+            "bytes": 5330878
+          },
+          "mobile": {
+            "filename": "07-topographic-caustics_cream_mobile.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_cream_mobile.png",
+            "bytes": 4329882
+          }
+        },
+        "sky": {
+          "desktop-4k": {
+            "filename": "07-topographic-caustics_sky_desktop-4k.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_sky_desktop-4k.png",
+            "bytes": 8322802
+          },
+          "ultrawide-5k": {
+            "filename": "07-topographic-caustics_sky_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_sky_ultrawide-5k.png",
+            "bytes": 11118455
+          },
+          "laptop-16x10": {
+            "filename": "07-topographic-caustics_sky_laptop-16x10.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_sky_laptop-16x10.png",
+            "bytes": 9120107
+          },
+          "tablet-ipad": {
+            "filename": "07-topographic-caustics_sky_tablet-ipad.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_sky_tablet-ipad.png",
+            "bytes": 5634199
+          },
+          "mobile": {
+            "filename": "07-topographic-caustics_sky_mobile.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_sky_mobile.png",
+            "bytes": 4411215
+          }
+        },
+        "blueprint": {
+          "desktop-4k": {
+            "filename": "07-topographic-caustics_blueprint_desktop-4k.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_blueprint_desktop-4k.png",
+            "bytes": 9596442
+          },
+          "ultrawide-5k": {
+            "filename": "07-topographic-caustics_blueprint_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_blueprint_ultrawide-5k.png",
+            "bytes": 12800753
+          },
+          "laptop-16x10": {
+            "filename": "07-topographic-caustics_blueprint_laptop-16x10.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_blueprint_laptop-16x10.png",
+            "bytes": 10492967
+          },
+          "tablet-ipad": {
+            "filename": "07-topographic-caustics_blueprint_tablet-ipad.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_blueprint_tablet-ipad.png",
+            "bytes": 6523167
+          },
+          "mobile": {
+            "filename": "07-topographic-caustics_blueprint_mobile.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_blueprint_mobile.png",
+            "bytes": 4909317
+          }
+        },
+        "signal": {
+          "desktop-4k": {
+            "filename": "07-topographic-caustics_signal_desktop-4k.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_signal_desktop-4k.png",
+            "bytes": 8915616
+          },
+          "ultrawide-5k": {
+            "filename": "07-topographic-caustics_signal_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_signal_ultrawide-5k.png",
+            "bytes": 11909027
+          },
+          "laptop-16x10": {
+            "filename": "07-topographic-caustics_signal_laptop-16x10.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_signal_laptop-16x10.png",
+            "bytes": 9805696
+          },
+          "tablet-ipad": {
+            "filename": "07-topographic-caustics_signal_tablet-ipad.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_signal_tablet-ipad.png",
+            "bytes": 6080478
+          },
+          "mobile": {
+            "filename": "07-topographic-caustics_signal_mobile.png",
+            "rel_path": "out/wallpapers/07-topographic-caustics/07-topographic-caustics_signal_mobile.png",
+            "bytes": 4687755
+          }
+        }
+      },
+      "heic": [
+        {
+          "pair": "cream-midnight",
+          "light_theme": "cream",
+          "dark_theme": "midnight",
+          "label_en": "Daylight Cream ↔ Midnight",
+          "label_fr": "Crème Jour ↔ Minuit",
+          "filename": "07-topographic-caustics_cream-midnight.heic",
+          "rel_path": "out/heic/07-topographic-caustics_cream-midnight.heic",
+          "bytes": 10091691
+        },
+        {
+          "pair": "sky-blueprint",
+          "light_theme": "sky",
+          "dark_theme": "blueprint",
+          "label_en": "Daylight Sky ↔ Blueprint",
+          "label_fr": "Ciel Jour ↔ Bleu Plan",
+          "filename": "07-topographic-caustics_sky-blueprint.heic",
+          "rel_path": "out/heic/07-topographic-caustics_sky-blueprint.heic",
+          "bytes": 9711777
+        }
+      ]
+    },
+    {
+      "id": "08-tao-peeking",
+      "num": "08",
+      "category": "playful",
+      "name_en": "Tao Peeking",
+      "name_fr": "Tao en Coucou",
+      "tag_en": "Playful Pop · Dock Safe",
+      "tag_fr": "Ludique · Au-dessus du dock",
+      "desc_en": "Playful canonical Tao peeking above the desktop dock or mobile bar inside a crisp geometric arch with an orbiting origami glider.",
+      "desc_fr": "Tao officiel qui fait un clin d'œil au-dessus du dock ou de la barre mobile sous une arche géométrique avec planeur en orbite.",
+      "hero_theme": "signal",
+      "previews": {
+        "desktop": {
+          "midnight": "./web/previews/desktop/08-tao-peeking_midnight.webp",
+          "cream": "./web/previews/desktop/08-tao-peeking_cream.webp",
+          "sky": "./web/previews/desktop/08-tao-peeking_sky.webp",
+          "blueprint": "./web/previews/desktop/08-tao-peeking_blueprint.webp",
+          "signal": "./web/previews/desktop/08-tao-peeking_signal.webp"
+        },
+        "mobile": {
+          "midnight": "./web/previews/mobile/08-tao-peeking_midnight.webp",
+          "cream": "./web/previews/mobile/08-tao-peeking_cream.webp",
+          "sky": "./web/previews/mobile/08-tao-peeking_sky.webp",
+          "blueprint": "./web/previews/mobile/08-tao-peeking_blueprint.webp",
+          "signal": "./web/previews/mobile/08-tao-peeking_signal.webp"
+        },
+        "ultrawide": {
+          "signal": "./web/previews/ultrawide/08-tao-peeking_signal.webp"
+        }
+      },
+      "files": {
+        "midnight": {
+          "desktop-4k": {
+            "filename": "08-tao-peeking_midnight_desktop-4k.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_midnight_desktop-4k.png",
+            "bytes": 9186271
+          },
+          "ultrawide-5k": {
+            "filename": "08-tao-peeking_midnight_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_midnight_ultrawide-5k.png",
+            "bytes": 12270390
+          },
+          "laptop-16x10": {
+            "filename": "08-tao-peeking_midnight_laptop-16x10.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_midnight_laptop-16x10.png",
+            "bytes": 10194188
+          },
+          "tablet-ipad": {
+            "filename": "08-tao-peeking_midnight_tablet-ipad.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_midnight_tablet-ipad.png",
+            "bytes": 6192154
+          },
+          "mobile": {
+            "filename": "08-tao-peeking_midnight_mobile.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_midnight_mobile.png",
+            "bytes": 4958023
+          }
+        },
+        "cream": {
+          "desktop-4k": {
+            "filename": "08-tao-peeking_cream_desktop-4k.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_cream_desktop-4k.png",
+            "bytes": 9408752
+          },
+          "ultrawide-5k": {
+            "filename": "08-tao-peeking_cream_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_cream_ultrawide-5k.png",
+            "bytes": 12563512
+          },
+          "laptop-16x10": {
+            "filename": "08-tao-peeking_cream_laptop-16x10.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_cream_laptop-16x10.png",
+            "bytes": 10442384
+          },
+          "tablet-ipad": {
+            "filename": "08-tao-peeking_cream_tablet-ipad.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_cream_tablet-ipad.png",
+            "bytes": 6340709
+          },
+          "mobile": {
+            "filename": "08-tao-peeking_cream_mobile.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_cream_mobile.png",
+            "bytes": 5011471
+          }
+        },
+        "sky": {
+          "desktop-4k": {
+            "filename": "08-tao-peeking_sky_desktop-4k.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_sky_desktop-4k.png",
+            "bytes": 8643350
+          },
+          "ultrawide-5k": {
+            "filename": "08-tao-peeking_sky_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_sky_ultrawide-5k.png",
+            "bytes": 11536122
+          },
+          "laptop-16x10": {
+            "filename": "08-tao-peeking_sky_laptop-16x10.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_sky_laptop-16x10.png",
+            "bytes": 9582830
+          },
+          "tablet-ipad": {
+            "filename": "08-tao-peeking_sky_tablet-ipad.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_sky_tablet-ipad.png",
+            "bytes": 5821666
+          },
+          "mobile": {
+            "filename": "08-tao-peeking_sky_mobile.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_sky_mobile.png",
+            "bytes": 4594897
+          }
+        },
+        "blueprint": {
+          "desktop-4k": {
+            "filename": "08-tao-peeking_blueprint_desktop-4k.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_blueprint_desktop-4k.png",
+            "bytes": 8898044
+          },
+          "ultrawide-5k": {
+            "filename": "08-tao-peeking_blueprint_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_blueprint_ultrawide-5k.png",
+            "bytes": 11893293
+          },
+          "laptop-16x10": {
+            "filename": "08-tao-peeking_blueprint_laptop-16x10.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_blueprint_laptop-16x10.png",
+            "bytes": 9873619
+          },
+          "tablet-ipad": {
+            "filename": "08-tao-peeking_blueprint_tablet-ipad.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_blueprint_tablet-ipad.png",
+            "bytes": 6004156
+          },
+          "mobile": {
+            "filename": "08-tao-peeking_blueprint_mobile.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_blueprint_mobile.png",
+            "bytes": 4822864
+          }
+        },
+        "signal": {
+          "desktop-4k": {
+            "filename": "08-tao-peeking_signal_desktop-4k.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_signal_desktop-4k.png",
+            "bytes": 8610304
+          },
+          "ultrawide-5k": {
+            "filename": "08-tao-peeking_signal_ultrawide-5k.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_signal_ultrawide-5k.png",
+            "bytes": 11484630
+          },
+          "laptop-16x10": {
+            "filename": "08-tao-peeking_signal_laptop-16x10.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_signal_laptop-16x10.png",
+            "bytes": 9544432
+          },
+          "tablet-ipad": {
+            "filename": "08-tao-peeking_signal_tablet-ipad.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_signal_tablet-ipad.png",
+            "bytes": 5798626
+          },
+          "mobile": {
+            "filename": "08-tao-peeking_signal_mobile.png",
+            "rel_path": "out/wallpapers/08-tao-peeking/08-tao-peeking_signal_mobile.png",
+            "bytes": 4608836
+          }
+        }
+      },
+      "heic": [
+        {
+          "pair": "cream-midnight",
+          "light_theme": "cream",
+          "dark_theme": "midnight",
+          "label_en": "Daylight Cream ↔ Midnight",
+          "label_fr": "Crème Jour ↔ Minuit",
+          "filename": "08-tao-peeking_cream-midnight.heic",
+          "rel_path": "out/heic/08-tao-peeking_cream-midnight.heic",
+          "bytes": 9663271
+        },
+        {
+          "pair": "sky-blueprint",
+          "light_theme": "sky",
+          "dark_theme": "blueprint",
+          "label_en": "Daylight Sky ↔ Blueprint",
+          "label_fr": "Ciel Jour ↔ Bleu Plan",
+          "filename": "08-tao-peeking_sky-blueprint.heic",
+          "rel_path": "out/heic/08-tao-peeking_sky-blueprint.heic",
+          "bytes": 9056586
+        }
+      ]
+    }
+  ]
+}
