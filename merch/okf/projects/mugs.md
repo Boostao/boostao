@@ -6,7 +6,7 @@ resource: https://boostao.ca/merch/mugs/
 tags: [mugs, 4imprint, ordered, ceramic, wrap-print]
 status: stable
 generated: { by: "okf-author/antigravity", at: "2026-11-29T15:10:00Z" }
-updated: "2026-11-29T19:11:30Z"
+updated: "2026-11-30T17:18:00Z"
 sources:
   - id: 4imprint-c141681
     resource: https://www.4imprint.ca/product/C141681/Monaco-Ceramic-Mug-16-oz
@@ -27,7 +27,8 @@ Generator script: [`merch/mugs/scripts/build.py`](../../mugs/scripts/build.py).
 
 # Supplier & Product Specs
 
-- **Status:** **Ordered**
+- **Status:** **Approved & Ordered** — **Option `#19` (`19-alpine-moose-clearing` · Alpine · Sun Clearing Moose)** locked and ordered!
+- **Approved Production Selection:** **`★ Option #19 · Alpine Sun Clearing Moose`** (`2-Colour Wrap`, `Blue` Blueprint Navy + `Imprint Color to Match Trim` Gloss Sky Blue, `48 pcs`, `$543.28 CAD` / `$11.32/mug`, highlighted in [`merch/mugs/index.html?filter=approved#opt-19`](../../mugs/index.html))
 - **Supplier:** 4imprint Canada — [Monaco Ceramic Mug — 16 oz (`#C141681`)](https://www.4imprint.ca/product/C141681/Monaco-Ceramic-Mug-16-oz)[^4imprint-c141681]
 - **Blank Colourway:** Matte White exterior / Gloss Sky Blue interior & rim
 - **Order Quantity:** `48 pcs` (`$7.79/ea` base = `$373.92 CAD`)
@@ -83,7 +84,7 @@ Matched directly in [`merch/mugs/scripts/build.py`](../../mugs/scripts/build.py)
 - **Batch 4 (`18`–`22`) — Alpine Swapped Ribbon & Québec Moose Easter Egg Editions:**
   - Thick `Imprint Color to Match Trim` Sky Blue bar over thin Blueprint Navy base + 4 subtle Parks-Québec moose variants:
   - `18 Alpine Band · Sky Ribbon`
-  - `19 Alpine · Sun Clearing Moose`
+  - `19 Alpine · Sun Clearing Moose` — **★ APPROVED & ORDERED (48 pcs · 2-Colour Wrap · $543.28 CAD)**
   - `20 Alpine · Valley Moose`
   - `21 Alpine · Moose & Glider`
   - `22 Alpine · Sky Moose Grove`
@@ -104,7 +105,8 @@ Matched directly in [`merch/mugs/scripts/build.py`](../../mugs/scripts/build.py)
 
 - [Brand Identity, Invariants & Creative Preferences](../concepts/brand-and-preferences.md) — Tao integrity and Bruno's optional taste notes reflected in Batches 2–5.
 - [Build, New Batches & QA Playbook](../howto/build-and-qa.md) — Exact rebuild commands (`python3 merch/mugs/scripts/build.py` and `--web-only`).
-- [Apparels — C'est Beau Corpo 2026](apparels.md) — Active follow-on merch project carrying forward motifs (like Laurentian Alpine and the glider) onto garments.
+- [Apparels — C'est Beau Corpo 2026](apparels.md) — Production-approved Tee `#65` and Crewneck `#152` carrying forward Laurentian Alpine & glider motifs onto garments.
+- [Headwears — C'est Beau Corpo 2026 (Tuques)](headwears.md) — 25 ribbed cuffed tuque concepts across Direct Embroidery, Sewn Patches, and Fold-Over Clip Tabs.
 
 ---
 

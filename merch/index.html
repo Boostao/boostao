@@ -8,30 +8,166 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#E2F2FD;--cream:#F2EFE9;--charcoal:#121110;--tao:#11AEED;--tao-hover:#38BFF3;--tao-ink:#0974A3;--muted:#434C56;--font:"Outfit",-apple-system,sans-serif;--mono:"DM Mono",monospace}
+:root{
+  --sky:#E2F2FD; --cream:#F2EFE9; --charcoal:#121110; --tao:#11AEED;
+  --tao-hover:#38BFF3; --tao-ink:#0974A3; --blueprint:#092338;
+  --blueprint-deep:#061726; --gold:#F5C542; --gold-soft:#FFD96E;
+  --muted:#434C56; --studio:#ECF1F7; --font:"Outfit",-apple-system,sans-serif;
+  --mono:"DM Mono",monospace;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:var(--font);background:var(--cream);color:var(--charcoal);line-height:1.5}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+body{margin:0;font-family:var(--font);background:var(--cream);color:var(--charcoal);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
 header{background:var(--sky);border-bottom:2.5px solid var(--charcoal);padding:26px 0 32px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--charcoal);text-decoration:none}
 .brand img{width:32px;height:32px}
 .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--tao-ink);margin:20px 0 8px}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.04;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
-p.lede{margin:0;color:#2b2f36;font-size:16.5px;max-width:640px}
-.grid{display:grid;grid-template-columns:1fr;gap:24px;margin:34px 0 56px}
+p.lede{margin:0;color:#2b2f36;font-size:16.5px;max-width:720px}
+
+/* PRODUCTION LINEUP SHOWCASE */
+.prod-showcase{
+  margin:32px 0 14px;
+  background:radial-gradient(120% 90% at 100% 0%, rgba(17,174,237,.20) 0%, rgba(9,35,56,0) 56%),
+             linear-gradient(160deg, var(--blueprint) 0%, var(--blueprint-deep) 100%);
+  border:2.5px solid var(--charcoal);
+  border-radius:20px;
+  padding:26px 26px 28px;
+  color:#F2F8FC;
+  box-shadow:0 18px 38px rgba(9,35,56,.18);
+  position:relative;
+  overflow:hidden;
+}
+.prod-showcase::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg, var(--gold) 0%, var(--tao) 65%, #7CE3FF 100%);
+}
+.prod-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.prod-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:#7CE3FF;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.prod-eyebrow::before{content:"";width:20px;height:2px;background:var(--gold);display:inline-block}
+.prod-head h2{margin:0;font-size:clamp(24px,3.2vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.08;color:#fff}
+.prod-sub{margin:6px 0 0;font-size:14.5px;color:#C4DFEF;max-width:640px}
+.prod-summary{display:flex;gap:8px;flex-wrap:wrap}
+.prod-stat{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(124,227,255,.35);background:rgba(255,255,255,.06);color:#E8FAFF;white-space:nowrap}
+.prod-stat.locked{border-color:rgba(245,197,66,.65);background:rgba(245,197,66,.14);color:var(--gold-soft)}
+
+.prod-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.prod-grid{grid-template-columns:repeat(4,1fr)}}
+
+.prod-card{
+  background:rgba(255,255,255,.05);
+  border:2px solid rgba(245,197,66,.55);
+  border-radius:15px;
+  overflow:hidden;
+  text-decoration:none;
+  color:inherit;
+  display:flex;
+  flex-direction:column;
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.prod-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--gold-soft);
+  box-shadow:0 12px 26px rgba(0,0,0,.32);
+}
+.prod-card.in-review{
+  border:2px dashed rgba(124,227,255,.55);
+  background:rgba(17,174,237,.07);
+}
+.prod-card.in-review:hover{
+  border-color:#7CE3FF;
+}
+.prod-thumb{
+  background:var(--studio);
+  border-bottom:1.5px solid rgba(255,255,255,.14);
+  aspect-ratio:16/11;
+  overflow:hidden;
+  position:relative;
+}
+.prod-thumb img{width:100%;height:100%;object-fit:contain;display:block;background:var(--studio)}
+.prod-track-pill{
+  position:absolute;
+  top:9px;left:9px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  padding:3px 9px;
+  border-radius:999px;
+  background:rgba(9,35,56,.88);
+  color:#E8FAFF;
+  border:1px solid rgba(124,227,255,.45);
+}
+.prod-body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.status-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  align-self:flex-start;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  padding:3px 9px;
+  border-radius:999px;
+}
+.status-badge.approved{
+  background:linear-gradient(135deg,#FFD166 0%,#F5B726 100%);
+  color:#092338;
+  border:1px solid #FFF2BD;
+  font-weight:700;
+}
+.status-badge.ordered{
+  background:linear-gradient(135deg,#FFD166 0%,#F5B726 100%);
+  color:#092338;
+  border:1px solid #FFF2BD;
+  font-weight:700;
+}
+.status-badge.review{
+  background:rgba(17,174,237,.22);
+  color:#9CEBFF;
+  border:1px solid rgba(124,227,255,.65);
+}
+.prod-card h3{margin:2px 0 0;font-size:17.5px;font-weight:800;letter-spacing:-.015em;line-height:1.18;color:#fff}
+.prod-card p{margin:0;font-size:13px;line-height:1.42;color:#C4DFEF}
+.prod-cta{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--gold-soft);display:inline-flex;align-items:center;gap:5px}
+.prod-card.in-review .prod-cta{color:#7CE3FF}
+
+/* LOOKBOOK ARCHIVE GRID */
+.sec-label{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:36px 0 18px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--charcoal);
+}
+.sec-label h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.sec-label span{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:1fr;gap:24px;margin:0 0 56px}
 @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
 .card{background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .14s ease}
 .card:hover{transform:translateY(-3px)}
-.thumb{background:#ECF1F7;border-bottom:2px solid var(--charcoal);aspect-ratio:16/10;overflow:hidden}
+.thumb{background:var(--studio);border-bottom:2px solid var(--charcoal);aspect-ratio:16/10;overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tao-ink)}
+.meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tao-ink);display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .card h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
 .card p{margin:0;font-size:14.5px;color:var(--muted)}
 .cta{margin-top:auto;padding-top:12px;font-weight:800;font-size:14px;color:var(--charcoal);display:inline-flex;align-items:center;gap:6px}
-.badge{display:inline-block;background:var(--tao);border:1.5px solid var(--charcoal);border-radius:999px;padding:2px 9px;font-family:var(--mono);font-size:10px;color:var(--charcoal);margin-left:6px}
+.badge{display:inline-block;background:var(--tao);border:1.5px solid var(--charcoal);border-radius:999px;padding:2px 9px;font-family:var(--mono);font-size:10px;color:var(--charcoal);font-weight:600}
+.badge.gold{background:linear-gradient(135deg,#FFD166 0%,#F5B726 100%);color:#092338;border-color:#092338;font-weight:700}
 </style>
 </head>
 <body>
@@ -43,42 +179,129 @@ p.lede{margin:0;color:#2b2f36;font-size:16.5px;max-width:640px}
     </a>
     <p class="eyebrow">Unlisted Internal Review Hub · Tao's Workshop</p>
     <h1>Boostao Merch Lookbooks</h1>
-    <p class="lede">Internal concept plates, studio mockups, and print/embroidery specs for Bruno, François, and Nicolas.</p>
+    <p class="lede">Internal concept plates, studio mockups, and print/embroidery specs for Bruno, François, and Nicolas across our 4-track 2026 merch drop.</p>
   </div>
 </header>
 <main class="wrap">
+  <section class="prod-showcase" aria-labelledby="prod-heading">
+    <div class="prod-head">
+      <div>
+        <p class="prod-eyebrow">2026 Production Lineup · 4 Merch Tracks</p>
+        <h2 id="prod-heading">Approved for Production Run</h2>
+        <p class="prod-sub">Locked production selections for our Tee, Crewneck, and Coffee Mug runs — plus our newly opened 25-concept Headwears Tuque review.</p>
+      </div>
+      <div class="prod-summary">
+        <span class="prod-stat locked">★ 3 Tracks Locked</span>
+        <span class="prod-stat">1 Track In Review</span>
+      </div>
+    </div>
+
+    <div class="prod-grid">
+      <a class="prod-card" href="./apparels/?filter=approved#opt-65">
+        <div class="prod-thumb">
+          <span class="prod-track-pill">T-Shirt</span>
+          <img src="./apparels/web/65-noir-cropped-arch-window-duo.webp?v=152" alt="Option #65 Noir Cropped Arch Window Tee">
+        </div>
+        <div class="prod-body">
+          <span class="status-badge approved">★ APPROVED · PRODUCTION</span>
+          <h3>Option #65 · Noir Cropped Arch Window</h3>
+          <p>Oversized 190 GSM Noir · 2-ink Sunlit Cream &amp; Tao Blue screenprint · C'est Beau 50 Qty.</p>
+          <span class="prod-cta">Inspect Approved Tee →</span>
+        </div>
+      </a>
+
+      <a class="prod-card" href="./apparels/?filter=approved#opt-152">
+        <div class="prod-thumb">
+          <span class="prod-track-pill">Crewneck</span>
+          <img src="./apparels/web/152-micro-tao-pocket-crew-duo.webp?v=152" alt="Option #152 Micro Tao Pocket Crew">
+        </div>
+        <div class="prod-body">
+          <span class="status-badge approved">★ APPROVED · PRODUCTION</span>
+          <h3>Option #152 · Micro Tao Pocket Crew</h3>
+          <p>#142 1.35" Micro Tao front + #09 Boostao Cream/Blue back neck · Bleu Marin + Noir 25+25 split · C'est Beau 50 Qty.</p>
+          <span class="prod-cta">Inspect Approved Crewneck →</span>
+        </div>
+      </a>
+
+      <a class="prod-card" href="./mugs/?filter=approved#opt-19">
+        <div class="prod-thumb">
+          <span class="prod-track-pill">Coffee Mug</span>
+          <img src="./mugs/web/19-alpine-moose-clearing-front.webp" alt="Option #19 Alpine Sun Clearing Moose Mug">
+        </div>
+        <div class="prod-body">
+          <span class="status-badge ordered">★ APPROVED · ORDERED</span>
+          <h3>Option #19 · Alpine Sun Clearing Moose</h3>
+          <p>Monaco 16 oz Matte White / Gloss Sky Blue · 4imprint #C141681 · 48 Qty · Ordered.</p>
+          <span class="prod-cta">Inspect Ordered Mug →</span>
+        </div>
+      </a>
+
+      <a class="prod-card in-review" href="./headwears/">
+        <div class="prod-thumb">
+          <span class="prod-track-pill">Tuque</span>
+          <img src="./headwears/web/01-micro-tao-center-cuff-duo.webp?v=25" alt="Boostao Headwears Tuque Concepts Preview">
+        </div>
+        <div class="prod-body">
+          <span class="status-badge review">IN REVIEW · 25 CONCEPTS</span>
+          <h3>Headwears Selection Open</h3>
+          <p>Ribbed Cuffed Tuque · Noir + Charbon · Direct Embroidery · Sewn Patches · Fold-Over Clip Tabs.</p>
+          <span class="prod-cta">Review 25 Tuque Concepts →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <div class="sec-label">
+    <h2>Lookbooks &amp; Concept Archives</h2>
+    <span>4 Internal Catalogs · C'est Beau &amp; 4imprint</span>
+  </div>
+
   <div class="grid">
-    <a class="card" href="./apparels/nic-brief.html">
+    <a class="card" href="./headwears/">
       <div class="thumb">
-        <img src="./apparels/web/65-noir-cropped-arch-window-duo.webp?v=106c" alt="Nic's Finalized Merch Capsule">
+        <img src="./headwears/web/all-headwears-overview.webp?v=25" alt="Boostao Headwears 25 Tuque Concepts Overview">
       </div>
       <div class="body">
-        <span class="meta">Team Vote Shortlist · Options 64–66 &amp; 33–39 <span class="badge">NEW</span></span>
-        <h2>Nic's Proposal Brief (10 Finalists)</h2>
-        <p>Now featuring Nic's <b>3 new Noir Streetwear Tees (64–66)</b> — TBL Centered + Glider, Cropped Arch Window + Vertical BOOSTAO, and Cropped Tao Poster — alongside the core 7-piece capsule (33–39).</p>
-        <span class="cta">Open Nic's Brief →</span>
+        <span class="meta">C'est Beau Corpo 2026 · Noir + Charbon <span class="badge">NEW · TUQUES</span></span>
+        <h2>Headwears (25 Concepts)</h2>
+        <p>Pure brand &amp; Québec outdoor winter tuques (zero slogans) across 3 C'est Beau finishes: <b>Direct Embroidery (01–10)</b>, <b>Sewn Woven Patches (11–19)</b>, and <b>Fold-Over Clip Tabs (20–25)</b>.</p>
+        <span class="cta">Browse Headwears Lookbook →</span>
       </div>
     </a>
+
     <a class="card" href="./apparels/">
       <div class="thumb">
         <img src="./apparels/web/109-arch65-dual-facets-duo.webp" alt="Boostao Apparels Preview">
       </div>
       <div class="body">
-        <span class="meta">C'est Beau Corpo 2026 · 50 Qty MOQ <span class="badge">NEW · B7</span></span>
-        <h2>Apparels (151 Concepts)</h2>
-        <p>Now featuring <b>Batch 7 · Finalist Refinements (109–148)</b> — 40 refined Noir Tees &amp; Bleu Marin Crewnecks across 65/73 Arch Mastery, 81/84 Circle Portals, 94/64 Title Case TBL, Outdoor Editorial &amp; Navy Finalists — plus Batches 1–6 (01–108).</p>
+        <span class="meta">C'est Beau Corpo 2026 · 50 Qty MOQ <span class="badge gold">APPROVED: #65 &amp; #152</span></span>
+        <h2>Apparels (152 Concepts)</h2>
+        <p>Full 152-set catalog spanning <b>Batch 8 Production Crewneck (#152)</b>, <b>Batch 7 Finalists (109–148)</b>, <b>Batch 6 (67–106)</b>, <b>Batch 5 Nic's Noir (64–66, 107–108, 149–151)</b>, and Batches 1–4.</p>
         <span class="cta">Browse Full Apparels Lookbook →</span>
       </div>
     </a>
+
     <a class="card" href="./mugs/">
       <div class="thumb">
         <img src="./mugs/web/21-alpine-moose-glider-front.webp" alt="Boostao Mugs Preview">
       </div>
       <div class="body">
-        <span class="meta">4imprint #C141681 · 48 Qty · Ordered <span class="badge">NEW</span></span>
+        <span class="meta">4imprint #C141681 · 48 Qty · Ordered <span class="badge gold">APPROVED: #19</span></span>
         <h2>Coffee Mugs (30 Options)</h2>
-        <p>Monaco 16 oz Matte White / Gloss Sky Blue ceramic wrap concepts across 5 batches — now featuring Batch 5 Option 19 mountain &amp; tree derivatives (23–30) alongside Alpine Swapped &amp; Québec Moose editions.</p>
+        <p>Monaco 16 oz Matte White / Gloss Sky Blue ceramic wrap concepts across 5 batches — featuring our ordered <b>Option #19 · Alpine Sun Clearing Moose</b> plus Batch 5 derivatives (23–30).</p>
         <span class="cta">Browse Mugs Lookbook →</span>
+      </div>
+    </a>
+
+    <a class="card" href="./apparels/nic-brief.html">
+      <div class="thumb">
+        <img src="./apparels/web/65-noir-cropped-arch-window-duo.webp?v=152" alt="Nic's Finalized Merch Capsule">
+      </div>
+      <div class="body">
+        <span class="meta">Team Vote Shortlist · Options 64–66, 107–108, 149–151 &amp; 33–39</span>
+        <h2>Nic's Proposal Brief</h2>
+        <p>Dedicated shortlist brief featuring <b>Approved Tee #65</b>, Nic's Noir Streetwear &amp; Title-Case iterations (64–66, 107–108, 149–151), and the core 7-piece capsule (33–39).</p>
+        <span class="cta">Open Nic's Brief →</span>
       </div>
     </a>
   </div>

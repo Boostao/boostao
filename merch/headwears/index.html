@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Boostao — Headwears Lookbook · 25 Tuque Concepts (C'est Beau Corpo 2026)</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#E2F2FD; --cream:#F2EFE9; --charcoal:#121110; --tao:#11AEED;
+  --tao-hover:#38BFF3; --tao-ink:#0974A3; --blueprint:#092338;
+  --muted:#434C56; --studio:#ECF1F7; --line:rgba(18,17,16,.16);
+  --font:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--cream);color:var(--charcoal);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--tao-ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+header{background:var(--sky);border-bottom:2.5px solid var(--charcoal);padding:24px 0 32px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.025em;color:var(--charcoal);text-decoration:none}
+.brand img{width:32px;height:32px}
+.brand-sub{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-left:1.5px solid var(--line);padding-left:10px}
+.top-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--tao-ink);display:flex;align-items:center;gap:10px;margin:24px 0 8px}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--tao-ink);display:inline-block}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
+.lede{max-width:860px;font-size:16.5px;color:#2b2f36;margin:0 0 20px}
+.spec-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-family:var(--mono);font-size:11.5px;background:#fff;border:1.5px solid var(--charcoal);border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:7px}
+.pill b{font-weight:500;color:var(--tao-ink)}
+
+.toolbar{display:flex;flex-direction:column;gap:12px;margin:28px 0 22px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{font-family:var(--font);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;border:2px solid var(--charcoal);background:#fff;color:var(--charcoal);cursor:pointer;transition:background .12s ease}
+.fbtn.active{background:var(--tao)}
+.fbtn:hover:not(.active){background:var(--sky)}
+.toolbar-sub{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1.5px dashed var(--line)}
+.overview-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.overview-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.result-count{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:1fr;gap:26px;margin-bottom:44px}
+@media(min-width:980px){.grid{grid-template-columns:1fr 1fr}}
+.empty-state{grid-column:1 / -1;background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;padding:32px 24px;text-align:center;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.card{background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card-head{padding:18px 20px 14px;background:var(--sky);border-bottom:2px solid var(--charcoal);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card-num{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tao-ink);margin:0 0 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag-pill{background:var(--charcoal);color:var(--cream);font-size:9.5px;padding:2px 8px;border-radius:999px;letter-spacing:.08em}
+.tag-pill.same{background:var(--tao);color:var(--charcoal);border:1px solid var(--charcoal);font-weight:600}
+.tag-pill.emb{background:#fff;color:var(--charcoal);border:1px solid var(--charcoal);font-weight:600}
+.tag-pill.patch{background:var(--blueprint);color:#E8FAFF;border:1px solid var(--blueprint)}
+.tag-pill.clip{background:#121110;color:#7CE3FF;border:1px solid #121110}
+.tag-pill.dual{background:#fff;color:var(--tao-ink);border:1.5px solid var(--tao-ink);font-weight:700}
+.card h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.card-sub{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.meta-tag{text-align:right;flex:none}
+.method-badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;padding:4px 10px;border-radius:999px;border:1.5px solid var(--charcoal);background:var(--cream);white-space:nowrap}
+.method-badge.emb{background:var(--tao)}
+.method-badge.patch{background:var(--blueprint);color:#E8FAFF}
+.method-badge.clip{background:var(--charcoal);color:#7CE3FF}
+.split-val{display:block;font-family:var(--mono);font-weight:500;font-size:11.5px;margin-top:6px;color:var(--charcoal);white-space:nowrap}
+
+.view-tabs{display:flex;gap:6px;padding:10px 14px;background:#fff;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.vtab{font-family:var(--mono);font-size:10.5px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--charcoal);background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.vtab i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(0,0,0,.3);display:inline-block}
+.vtab.active{background:var(--charcoal);color:var(--cream)}
+.vtab.active i{border-color:rgba(255,255,255,.5)}
+
+.stage{background:var(--studio);position:relative;border-bottom:2px solid var(--charcoal);cursor:zoom-in}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:contain;background:var(--studio);cursor:zoom-in}
+.stage.is-single img{background:#E3EAF2}
+.zoom-hint{position:absolute;right:12px;bottom:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;background:rgba(18,17,16,.84);color:var(--cream);border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 11px;display:inline-flex;align-items:center;gap:5px;pointer-events:none;transition:opacity .15s ease,transform .15s ease;opacity:.92}
+@media(hover:hover) and (pointer:fine){
+  .zoom-hint{opacity:.0;transform:translateY(3px)}
+  .stage:hover .zoom-hint,.stage:focus-within .zoom-hint{opacity:.95;transform:translateY(0)}
+}
+
+.lb{position:fixed;inset:0;z-index:100;background:rgba(9,17,27,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;flex-direction:column;color:#E8FAFF}
+.lb.open{display:flex}
+.lb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(124,227,255,.22);background:rgba(5,14,24,.75);flex:none}
+.lb-title-wrap{min-width:0}
+.lb-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#7CE3FF;margin:0}
+.lb-title{font-size:16px;font-weight:700;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.lb-close{appearance:none;border:2px solid rgba(255,255,255,.38);background:rgba(255,255,255,.1);color:#fff;font-family:var(--font);font-size:24px;line-height:1;width:44px;height:44px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.lb-close:hover{background:var(--tao);border-color:var(--tao);color:var(--charcoal)}
+.lb-body{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px 54px;overflow:auto}
+.lb-body img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px;background:#0e1b2a;box-shadow:0 18px 48px rgba(0,0,0,.5);transition:transform .18s ease}
+.lb-body.zoomed{align-items:flex-start;justify-content:flex-start;padding:16px}
+.lb-body.zoomed img{max-width:none;max-height:none;width:1600px;cursor:zoom-out}
+.lb-body:not(.zoomed) img{cursor:zoom-in}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.32);background:rgba(5,14,24,.78);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;z-index:2}
+.lb-nav:hover{background:var(--tao);border-color:var(--tao);color:var(--charcoal)}
+.lb-prev{left:10px}
+.lb-next{right:10px}
+.lb-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-top:1px solid rgba(124,227,255,.22);background:rgba(5,14,24,.85);flex-wrap:wrap;flex:none}
+.lb-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lb-tab{font-family:var(--mono);font-size:10.5px;padding:5px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.32);background:rgba(255,255,255,.07);color:#E8FAFF;cursor:pointer}
+.lb-tab.active{background:var(--tao);border-color:var(--tao);color:var(--charcoal);font-weight:600}
+.lb-actions{display:flex;gap:8px;align-items:center;margin-left:auto}
+.lb-btn{font-family:var(--font);font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:8px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.lb-btn.primary{background:var(--tao);border-color:var(--tao);color:var(--charcoal)}
+.lb-btn:hover{filter:brightness(1.08)}
+@media(max-width:640px){
+  .lb-body{padding:10px 10px}
+  .lb-nav{width:38px;height:38px;font-size:20px;background:rgba(5,14,24,.88)}
+  .lb-prev{left:6px}
+  .lb-next{right:6px}
+  .lb-foot{padding:10px 12px}
+  .lb-tabs{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .lb-tab{flex:none}
+  .lb-actions{width:100%;justify-content:space-between}
+}
+
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card-body p{margin:0;font-size:14.5px;color:#2b2f36}
+.spec-line{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--cream);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;display:flex;flex-wrap:wrap;gap:10px 16px}
+.spec-line b{color:var(--charcoal);font-weight:500}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--charcoal);background:var(--cream)}
+.swatch i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.btn{font-family:var(--font);font-weight:700;font-size:12.5px;padding:8px 13px;border-radius:8px;border:2px solid var(--charcoal);background:var(--cream);color:var(--charcoal);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--tao)}
+.btn:hover{background:var(--tao-hover)}
+.btn.secondary:hover{background:#fff}
+
+.order-box{background:var(--blueprint);color:#E8FAFF;border:2.5px solid var(--charcoal);border-radius:16px;padding:26px 28px;margin-bottom:54px}
+.order-box .eyebrow{color:#7CE3FF;margin-top:0}
+.order-box .eyebrow::before{background:#7CE3FF}
+.order-box h2{margin:0 0 12px;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.order-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+@media(min-width:800px){.order-grid{grid-template-columns:1fr 1fr}}
+.obox{background:#050E18;border:1.5px solid rgba(124,227,255,.35);border-radius:12px;padding:16px 18px}
+.obox h3{margin:0 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7CE3FF}
+.obox ul{margin:0;padding-left:18px;font-size:14px;color:#D6EEFA}
+.obox li{margin-bottom:6px}
+.obox code{font-family:var(--mono);font-size:12.5px;background:rgba(124,227,255,.12);padding:2px 6px;border-radius:4px;color:#fff}
+.obox a{color:#7CE3FF}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--charcoal);color:var(--cream);border:2px solid var(--tao);padding:10px 18px;border-radius:999px;font-family:var(--mono);font-size:12.5px;z-index:50;transition:transform .2s}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="../">
+        <img src="../../assets/brand/tao.svg" alt="Tao">
+        Boostao <span class="brand-sub">Merch Lookbook · Headwears</span>
+      </a>
+      <div class="top-links">
+        <a class="btn secondary" href="../apparels/">Apparels (152)</a>
+        <a class="btn secondary" href="../mugs/">Mugs (30)</a>
+        <a class="btn secondary" href="https://cdn.shopify.com/s/files/1/0496/9637/4939/files/CATALOGUE-cestbeau-corpo-2026.pdf" target="_blank" rel="noopener">C'est Beau Catalog ↗</a>
+        <a class="btn btn-primary" href="https://cestbeau.co/pages/soumission-merch" target="_blank" rel="noopener">Request Quote ↗</a>
+      </div>
+    </div>
+    <p class="eyebrow">Boostao Merch · 25 Tuque Concepts · C'est Beau Corpo 2026</p>
+    <h1>Twenty-Five Winter Tuques for the Québec Trail &amp; Workshop.</h1>
+    <p class="lede">Three local decoration techniques calibrated to C'est Beau's stocked ribbed cuffed tuques (<b>25 Noir + 25 Charbon</b>, 100% identical setup across both colours): <b>Direct Embroidery (01–10)</b>, <b>Sewn Woven Patches (11–19)</b>, and <b>Fold-Over Woven Clip Tabs (20–25)</b>. Pure Boostao brand &amp; Québec outdoor marks — zero slogans. Tap any tuque to open the fullscreen zoom viewer.</p>
+    <div class="spec-pills">
+      <span class="pill"><b>SUPPLIER</b> C'est Beau · Local QC / CA (Catalog p. 22)</span>
+      <span class="pill"><b>COLLECTION</b> 25 Concepts · 3 Finishes</span>
+      <span class="pill"><b>BLANK</b> Ribbed Cuffed Tuque · 25 Noir + 25 Charbon</span>
+      <span class="pill"><b>FINISHES</b> Broderie (10) · Woven Patch (9) · Clip Tab (6)</span>
+      <span class="pill"><b>DISCIPLINE</b> Pure Brand &amp; Québec Outdoor · Zero Slogans</span>
+      <span class="pill"><b>ARTWORK</b> 0-Font Outlined PDFs via build.py</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <div class="filters" id="filters"></div>
+    <div class="toolbar-sub">
+      <div class="overview-links">
+        <span class="overview-label">Overviews</span>
+        <a class="btn btn-primary" href="./web/all-headwears-overview.webp" target="_blank" rel="noopener">All 25 Overview ↗</a>
+        <a class="btn secondary" href="./web/track1-embroidery-overview.webp" target="_blank" rel="noopener">Direct Embroidery (10) ↗</a>
+        <a class="btn secondary" href="./web/track2-patches-overview.webp" target="_blank" rel="noopener">Sewn Patches (9) ↗</a>
+        <a class="btn secondary" href="./web/track3-clip-tabs-overview.webp" target="_blank" rel="noopener">Fold-Over Clip Tabs (6) ↗</a>
+      </div>
+      <span class="result-count" id="result-count"></span>
+    </div>
+  </div>
+
+  <div class="grid" id="cards"></div>
+
+  <section class="order-box">
+    <p class="eyebrow">C'est Beau Corpo 2026 · Headwear Production &amp; Quote Cheat Sheet</p>
+    <h2>How to quote Noir + Charbon tuques &amp; export final vector PDFs</h2>
+    <div class="order-grid">
+      <div class="obox">
+        <h3>Three Proven C'est Beau Tuque Finishes (Catalog p. 22)</h3>
+        <ul>
+          <li><b>Direct Cuff Embroidery (01–10):</b> High-density satin stitching straight into the 1×1 ribbed cuff. Best for crisp Tao silhouettes, Outfit wordmarks, and Option 10's dual Front+Back winter sibling to Crewneck #152.</li>
+          <li><b>Sewn Woven Patches (11–19):</b> Ultra-fine woven detail (like the Arch-65 Portal, Laurentian Diamond, and Alpine Moose Seal) locked inside a clean merrow-stitched border sewn right onto the cuff.</li>
+          <li><b>Fold-Over Woven Clip Tabs (20–25):</b> Streetwear woven tags clamped cleanly onto the bottom cuff edge (wearer's left) — zero knit distortion and 100% identical across both Noir &amp; Charbon.</li>
+        </ul>
+      </div>
+      <div class="obox">
+        <h3>Regenerate Outlined Vector PDFs Locally</h3>
+        <ul>
+          <li><b>Single source of truth:</b> Run <code>python3 merch/headwears/scripts/build.py</code> to regenerate all 0-font outlined vector PDFs, SVGs, mockups &amp; <code>web/manifest.js</code> for all 25 options (<code>merch/headwears/art/</code> is gitignored to keep the repo light).</li>
+          <li><b>25 Noir + 25 Charbon split:</b> Every single concept uses <b>100% Identical Setup</b> across both stocked dark colourways — zero thread or patch changeover fee when quoting 50 units at <code>custom@cestbeau.co</code>.</li>
+          <li><b>Exact artwork files:</b> Attach <code>&lt;slug&gt;-front.pdf</code> (plus <code>-back.pdf</code> for Option 10) when submitting via <a href="https://cestbeau.co/pages/soumission-merch" target="_blank" rel="noopener">cestbeau.co/pages/soumission-merch</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" aria-hidden="true">
+  <div class="lb-head">
+    <div class="lb-title-wrap">
+      <p class="lb-eyebrow" id="lb-eyebrow"></p>
+      <div class="lb-title" id="lb-title"></div>
+    </div>
+    <button class="lb-close" id="lb-close" type="button" aria-label="Close zoom viewer">&times;</button>
+  </div>
+  <div class="lb-body" id="lb-body">
+    <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous view">&#8249;</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next view">&#8250;</button>
+  </div>
+  <div class="lb-foot">
+    <div class="lb-tabs" id="lb-tabs"></div>
+    <div class="lb-actions">
+      <button class="lb-btn" id="lb-zoom-toggle" type="button">2&times; Zoom</button>
+      <a class="lb-btn primary" id="lb-fullres" href="#" target="_blank" rel="noopener">Open Full-Res Image &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<script src="./web/manifest.js?v=25"></script>
+<script>
+const MANIFEST = window.BOOSTAO_HEADWEAR_MANIFEST || { options: [] };
+const OPTIONS = Array.isArray(MANIFEST.options) ? MANIFEST.options : [];
+
+const FILTERS = [
+  { id: "all",        label: "All",                 test: () => true },
+  { id: "embroidery", label: "Direct Embroidery",   test: o => o.category === "embroidery" },
+  { id: "patch",      label: "Sewn Patches",        test: o => o.category === "patch" },
+  { id: "clip_tab",   label: "Fold-Over Clip Tabs", test: o => o.category === "clip_tab" },
+  { id: "dual",       label: "Dual Front+Back",     test: o => Boolean(o.has_back || o.back) }
+];
+
+function esc(str){
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+const toast = document.getElementById("toast");
+let tTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(tTimer);
+  tTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function copyText(text, onDone){
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+  } else {
+    fallbackCopy(text, onDone);
+  }
+}
+
+function fallbackCopy(text, onDone){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); onDone(); } finally { document.body.removeChild(ta); }
+}
+
+const urlParams = new URLSearchParams(window.location.search);
+const requestedFilter = urlParams.get("filter");
+let activeFilter = FILTERS.some(f => f.id === requestedFilter) ? requestedFilter : "all";
+
+function renderFilters(){
+  const bar = document.getElementById("filters");
+  bar.innerHTML = "";
+  FILTERS.forEach(f => {
+    const count = OPTIONS.filter(f.test).length;
+    if (f.id !== "all" && count === 0) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "fbtn" + (f.id === activeFilter ? " active" : "");
+    btn.dataset.filter = f.id;
+    btn.textContent = `${f.label} (${count})`;
+    btn.addEventListener("click", () => {
+      activeFilter = f.id;
+      bar.querySelectorAll(".fbtn").forEach(x => x.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards();
+    });
+    bar.appendChild(btn);
+  });
+}
+
+function renderCards(){
+  const wrap = document.getElementById("cards");
+  const countEl = document.getElementById("result-count");
+  wrap.innerHTML = "";
+
+  const activeDef = FILTERS.find(f => f.id === activeFilter) || FILTERS[0];
+  const list = OPTIONS.filter(activeDef.test);
+
+  countEl.textContent = `Showing ${list.length} of ${OPTIONS.length} tuque concepts`;
+
+  if (!list.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "No headwear concepts match this filter yet.";
+    wrap.appendChild(empty);
+    return;
+  }
+
+  list.forEach(o => {
+    const colors = Array.isArray(o.colors) && o.colors.length >= 2
+      ? o.colors
+      : [
+          { key: "noir", label: "Noir", hex: "#161719" },
+          { key: "charbon", label: "Charbon", hex: "#42464B" }
+        ];
+    const c1 = colors[0];
+    const c2 = colors[1];
+    const hasBack = Boolean(o.has_back || o.back);
+
+    const viewTabsHtml = `
+      <button class="vtab active" type="button" data-src="./web/${esc(o.slug)}-duo.webp" data-single="0">Noir + Charbon Duo</button>
+      <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c1.key)}-front.webp" data-single="1"><i style="background:${esc(c1.hex || c1.swatch)}"></i>${esc(c1.label)} Front</button>
+      <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c2.key)}-front.webp" data-single="1"><i style="background:${esc(c2.hex || c2.swatch)}"></i>${esc(c2.label)} Front</button>
+      ${hasBack ? `
+        <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c1.key)}-back.webp" data-single="1"><i style="background:${esc(c1.hex || c1.swatch)}"></i>${esc(c1.label)} Back</button>
+        <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c2.key)}-back.webp" data-single="1"><i style="background:${esc(c2.hex || c2.swatch)}"></i>${esc(c2.label)} Back</button>
+      ` : ""}
+      <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-proof-card.webp" data-single="0">Proof Card</button>
+      <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-flat.webp" data-single="0">Flat Spec</button>
+    `;
+
+    const catClass = o.category === "patch" ? "patch" : (o.category === "clip_tab" ? "clip" : "emb");
+    const catPill = `<span class="tag-pill ${catClass}">${esc((o.category_label || o.category).toUpperCase())}</span>`;
+    const setupPill = `<span class="tag-pill same">100% SAME SETUP</span>`;
+    const dualPill = hasBack ? `<span class="tag-pill dual">DUAL FRONT+BACK</span>` : "";
+    const swatches = Array.isArray(o.swatches) ? o.swatches : [];
+
+    const el = document.createElement("article");
+    el.className = "card";
+    el.id = `opt-${o.num}`;
+    el.innerHTML = `
+      <div class="card-head">
+        <div>
+          <p class="card-num">OPTION ${esc(o.num)} ${catPill} ${setupPill} ${dualPill}</p>
+          <h2>${esc(o.name)}</h2>
+          <p class="card-sub">${esc(o.sub)}</p>
+        </div>
+        <div class="meta-tag">
+          <span class="method-badge ${catClass}">${esc(o.method_label || "")}</span>
+          <span class="split-val">${esc(o.split || "25 Noir + 25 Charbon")}</span>
+        </div>
+      </div>
+      <div class="view-tabs">
+        ${viewTabsHtml}
+      </div>
+      <div class="stage" role="button" tabindex="0" aria-label="Zoom ${esc(o.name)} tuque mockup">
+        <img src="./web/${esc(o.slug)}-duo.webp" alt="${esc(o.name)} tuque mockup" loading="lazy">
+        <span class="zoom-hint" aria-hidden="true">Tap to zoom</span>
+      </div>
+      <div class="card-body">
+        <p>${esc(o.desc)}</p>
+        <div class="spec-line">
+          <span><b>FRONT</b> ${esc(o.front_spec || "")}</span>
+          <span><b>BACK</b> ${esc(o.back_spec || "None (Clean Ribbed Back)")}</span>
+        </div>
+        <div class="swatches">
+          ${swatches.map(([n, h]) => `<span class="swatch"><i style="background:${esc(h)}"></i>${esc(n)}</span>`).join("")}
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary copy-quote" type="button">Copy C'est Beau Quote Brief</button>
+          <a class="btn secondary" href="./web/${esc(o.slug)}-proof-card.webp" target="_blank" rel="noopener">Open Full Proof ↗</a>
+          <a class="btn secondary" href="./web/${esc(o.slug)}-flat.webp" target="_blank" rel="noopener">Flat Spec ↗</a>
+        </div>
+      </div>
+    `;
+
+    const stage = el.querySelector(".stage");
+    const img = stage.querySelector("img");
+    const tabEls = Array.from(el.querySelectorAll(".vtab"));
+    const views = tabEls.map(b => ({
+      label: b.textContent.trim(),
+      src: b.dataset.src,
+      single: b.dataset.single === "1"
+    }));
+    let activeIdx = 0;
+
+    tabEls.forEach((b, idx) => {
+      b.addEventListener("click", () => {
+        activeIdx = idx;
+        tabEls.forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        img.src = b.dataset.src;
+        stage.classList.toggle("is-single", b.dataset.single === "1");
+      });
+    });
+
+    const openCardLightbox = () => openLightbox(o, views, activeIdx);
+    stage.addEventListener("click", openCardLightbox);
+    stage.addEventListener("keydown", ev => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        openCardLightbox();
+      }
+    });
+
+    el.querySelector(".copy-quote").addEventListener("click", () => {
+      copyText(o.quote || "", () => showToast("Copied C'est Beau quote brief for Tuque Option " + o.num));
+    });
+
+    wrap.appendChild(el);
+  });
+
+  if (window.location.hash) {
+    const target = document.querySelector(window.location.hash);
+    if (target) {
+      setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    }
+  }
+}
+
+const lb = document.getElementById("lightbox");
+const lbEyebrow = document.getElementById("lb-eyebrow");
+const lbTitle = document.getElementById("lb-title");
+const lbBody = document.getElementById("lb-body");
+const lbImg = document.getElementById("lb-img");
+const lbTabs = document.getElementById("lb-tabs");
+const lbFullRes = document.getElementById("lb-fullres");
+const lbZoomToggle = document.getElementById("lb-zoom-toggle");
+const lbClose = document.getElementById("lb-close");
+const lbPrev = document.getElementById("lb-prev");
+const lbNext = document.getElementById("lb-next");
+
+let lbState = { opt: null, views: [], idx: 0, zoomed: false };
+let lbTouchStartX = 0;
+let lbTouchStartY = 0;
+
+function setLightboxZoom(zoomed){
+  lbState.zoomed = Boolean(zoomed);
+  lbBody.classList.toggle("zoomed", lbState.zoomed);
+  lbZoomToggle.textContent = lbState.zoomed ? "Fit Screen" : "2× Zoom";
+  if (lbState.zoomed) {
+    lbBody.scrollTop = Math.max(0, (lbBody.scrollHeight - lbBody.clientHeight) / 3);
+    lbBody.scrollLeft = Math.max(0, (lbBody.scrollWidth - lbBody.clientWidth) / 2);
+  }
+}
+
+function renderLightboxView(){
+  if (!lbState.opt || !lbState.views.length) return;
+  const view = lbState.views[lbState.idx];
+  lbEyebrow.textContent = `OPTION ${lbState.opt.num} · ${view.label} (${lbState.idx + 1}/${lbState.views.length})`;
+  lbTitle.textContent = lbState.opt.name;
+  lbImg.src = view.src;
+  lbImg.alt = `${lbState.opt.name} — ${view.label}`;
+  lbFullRes.href = view.src;
+  setLightboxZoom(false);
+  lbTabs.querySelectorAll(".lb-tab").forEach((t, i) => {
+    t.classList.toggle("active", i === lbState.idx);
+  });
+}
+
+function openLightbox(opt, views, startIdx){
+  lbState = { opt, views, idx: startIdx || 0, zoomed: false };
+  lbTabs.innerHTML = "";
+  views.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "lb-tab" + (i === lbState.idx ? " active" : "");
+    b.textContent = v.label;
+    b.addEventListener("click", () => {
+      lbState.idx = i;
+      renderLightboxView();
+    });
+    lbTabs.appendChild(b);
+  });
+  renderLightboxView();
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox(){
+  if (!lb.classList.contains("open")) return;
+  lb.classList.remove("open");
+  lb.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  setLightboxZoom(false);
+}
+
+function stepLightbox(delta){
+  if (!lbState.views.length) return;
+  lbState.idx = (lbState.idx + delta + lbState.views.length) % lbState.views.length;
+  renderLightboxView();
+}
+
+lbClose.addEventListener("click", closeLightbox);
+lbPrev.addEventListener("click", ev => { ev.stopPropagation(); stepLightbox(-1); });
+lbNext.addEventListener("click", ev => { ev.stopPropagation(); stepLightbox(1); });
+lbZoomToggle.addEventListener("click", () => setLightboxZoom(!lbState.zoomed));
+lbImg.addEventListener("click", ev => { ev.stopPropagation(); setLightboxZoom(!lbState.zoomed); });
+lbBody.addEventListener("click", ev => {
+  if (ev.target === lbBody) closeLightbox();
+});
+lbBody.addEventListener("touchstart", ev => {
+  if (ev.touches.length === 1) {
+    lbTouchStartX = ev.touches[0].clientX;
+    lbTouchStartY = ev.touches[0].clientY;
+  }
+}, { passive: true });
+lbBody.addEventListener("touchend", ev => {
+  if (lbState.zoomed || ev.changedTouches.length !== 1) return;
+  const dx = ev.changedTouches[0].clientX - lbTouchStartX;
+  const dy = ev.changedTouches[0].clientY - lbTouchStartY;
+  if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    stepLightbox(dx < 0 ? 1 : -1);
+  }
+}, { passive: true });
+document.addEventListener("keydown", ev => {
+  if (!lb.classList.contains("open")) return;
+  if (ev.key === "Escape") closeLightbox();
+  else if (ev.key === "ArrowLeft") stepLightbox(-1);
+  else if (ev.key === "ArrowRight") stepLightbox(1);
+});
+
+renderFilters();
+renderCards();
+</script>
+</body>
+</html>

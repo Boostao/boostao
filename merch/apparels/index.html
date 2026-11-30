@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Boostao — Apparel Merch Concepts · 151 Sets (C'est Beau Corpo 2026)</title>
+<title>Boostao — Apparel Merch Concepts · 152 Sets (C'est Beau Corpo 2026)</title>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,9 +38,12 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
 
 .toolbar{display:flex;flex-direction:column;gap:12px;margin:28px 0 22px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.fbtn{font-family:var(--font);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;border:2px solid var(--charcoal);background:#fff;color:var(--charcoal);cursor:pointer;transition:background .12s ease}
+.fbtn{font-family:var(--font);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;border:2px solid var(--charcoal);background:#fff;color:var(--charcoal);cursor:pointer;transition:background .12s ease,box-shadow .12s ease}
 .fbtn.active{background:var(--tao)}
 .fbtn:hover:not(.active){background:var(--sky)}
+.fbtn.fbtn-approved{background:#FFF8E1;border-color:#C68A0A;color:#5A3C00}
+.fbtn.fbtn-approved:hover:not(.active){background:#FFECB3}
+.fbtn.fbtn-approved.active{background:var(--blueprint);border-color:#F5C542;color:#FFD166;box-shadow:0 0 0 2px rgba(245,197,66,.45)}
 .toolbar-sub{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1.5px dashed var(--line)}
 .overview-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .overview-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
@@ -49,12 +52,23 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
 .grid{display:grid;grid-template-columns:1fr;gap:26px;margin-bottom:44px}
 @media(min-width:980px){.grid{grid-template-columns:1fr 1fr}}
 .empty-state{grid-column:1 / -1;background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;padding:32px 24px;text-align:center;font-family:var(--mono);font-size:13px;color:var(--muted)}
-.card{background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card{background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:24px}
+.card.is-approved{border:2.5px solid #D49B1A;box-shadow:0 0 0 3px rgba(245,197,66,.35),0 0 28px rgba(17,174,237,.22),0 14px 32px rgba(9,35,56,.16)}
 .card-head{padding:18px 20px 14px;background:var(--sky);border-bottom:2px solid var(--charcoal);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card.is-approved .card-head{background:linear-gradient(135deg,#092338 0%,#0E3657 62%,#0A2D4A 100%);border-bottom:2.5px solid #F5C542;color:#F8FCFF}
+.card.is-approved .card-num{color:#7CE3FF}
+.card.is-approved h2{color:#fff}
+.card.is-approved .card-sub{color:#C8E2F4}
+.card.is-approved .split-val{color:#FFD166}
+.card.is-approved .method-badge{background:rgba(255,255,255,.12);border-color:#7CE3FF;color:#E8FAFF}
+.card.is-approved .method-badge.emb{background:var(--tao);border-color:#fff;color:#092338;font-weight:700}
+.card.is-approved .tag-pill{border-color:rgba(124,227,255,.45)}
 .card-num{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tao-ink);margin:0 0 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tag-pill{background:var(--charcoal);color:var(--cream);font-size:9.5px;padding:2px 8px;border-radius:999px;letter-spacing:.08em}
+.tag-pill.approved{background:linear-gradient(135deg,#FFD166 0%,#F5B726 100%);color:#092338;border:1.5px solid #FFF2BD;font-weight:700;padding:3px 9px;box-shadow:0 2px 10px rgba(245,183,38,.4)}
 .tag-pill.same{background:var(--tao);color:var(--charcoal);border:1px solid var(--charcoal)}
 .tag-pill.crew{background:var(--blueprint);color:#E8FAFF}
+.tag-pill.b8{background:#FFD166;color:#092338;border:1px solid #092338;font-weight:700}
 .tag-pill.b7{background:var(--tao);color:var(--charcoal);border:1px solid var(--charcoal);font-weight:700}
 .tag-pill.b6{background:#fff;color:var(--charcoal);border:1px solid var(--charcoal);font-weight:600}
 .tag-pill.b5{background:#fff;color:var(--charcoal);border:1px solid var(--charcoal);font-weight:600}
@@ -164,21 +178,23 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
         Boostao <span class="brand-sub">Merch Lookbook · Apparels</span>
       </a>
       <div class="top-links">
+        <a class="btn secondary" href="../headwears/">Headwears (25)</a>
         <a class="btn secondary" href="../mugs/">Mugs Lookbook (30)</a>
         <a class="btn secondary" href="https://cdn.shopify.com/s/files/1/0496/9637/4939/files/CATALOGUE-cestbeau-corpo-2026.pdf" target="_blank" rel="noopener">C'est Beau Catalog ↗</a>
         <a class="btn btn-primary" href="./nic-brief.html">Nic's Brief (15 Finalists) ↗</a>
         <a class="btn" href="https://cestbeau.co/pages/soumission-merch" target="_blank" rel="noopener">Request Quote ↗</a>
       </div>
     </div>
-    <p class="eyebrow">Boostao Merch · 151 Apparel Sets · C'est Beau Corpo 2026</p>
-    <h1>One Hundred &amp; Fifty-One Tops for the 5 à 9 Workshop.</h1>
-    <p class="lede">Designed around C'est Beau's local GOTS organic cotton blanks: <b>Batch 7 · Finalist Refinements (109–148)</b>, <b>Batch 6 (67–106)</b>, <b>Batch 5 · Nic's Noir (64–66, 107–108, 149–151)</b>, <b>Batch 4 · Team Convergence (40–63)</b>, <b>Nic's Capsule (33–39)</b>, and <b>Batch 1–2 (01–32)</b>. Tap any shirt to open the fullscreen zoom viewer.</p>
+    <p class="eyebrow">Boostao Merch · 152 Apparel Sets · Batch 8 · Production Crewneck #152</p>
+    <h1>One Hundred &amp; Fifty-Two Tops for the 5 à 9 Workshop.</h1>
+    <p class="lede">Designed around C'est Beau's local GOTS organic cotton blanks — featuring Production-Approved <b>#65 Noir Cropped Arch Window Tee</b> &amp; <b>#152 Micro Tao Pocket Crew (Batch 8)</b>, alongside <b>Batch 7 (109–148)</b>, <b>Batch 6 (67–106)</b>, <b>Batch 5 · Nic's Noir (64–66, 107–108, 149–151)</b>, <b>Batch 4 (40–63)</b>, <b>Nic's Capsule (33–39)</b>, and <b>Batch 1–2 (01–32)</b>. Tap any shirt to open the fullscreen zoom viewer.</p>
     <div class="spec-pills">
+      <span class="pill"><b>APPROVED</b> ★ #65 Tee &amp; #152 Crewneck</span>
       <span class="pill"><b>SUPPLIER</b> C'est Beau · Local QC / CA</span>
-      <span class="pill"><b>COLLECTION</b> 151 Sets · Batch 7 (109–148) · B6 (67–106) · B5 Nic Noir (64–66, 107–108, 149–151) · B4 (40–63) · B3 Nic (33–39) · B1–B2 (01–32)</span>
+      <span class="pill"><b>COLLECTION</b> 152 Sets · B8 (#152) · B7 (109–148) · B6 (67–106) · B5 Nic (64–66, 107–108, 149–151) · B4 (40–63) · B3 Nic (33–39) · B1–B2 (01–32)</span>
       <span class="pill"><b>MOQ</b> 50 units per design</span>
       <span class="pill"><b>TEES</b> Oversized 190 GSM · Noir Focus (+ Blanc, Signal, Naturel, Charbon)</span>
-      <span class="pill"><b>CREWS</b> Heavyweight Ouaté · Bleu Marin Focus (+ Noir)</span>
+      <span class="pill"><b>CREWS</b> Heavyweight Ouaté · Bleu Marin + Noir 25+25 Split</span>
       <span class="pill"><b>PRINT / STITCH ART</b> Generated via build.py</span>
     </div>
   </div>
@@ -190,7 +206,8 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
     <div class="toolbar-sub">
       <div class="overview-links">
         <span class="overview-label">Overviews</span>
-        <a class="btn btn-primary" href="./web/batch7-overview.webp" target="_blank" rel="noopener">Batch 7 (40) ↗</a>
+        <a class="btn btn-primary" href="./web/approved-production-overview.webp?v=152" target="_blank" rel="noopener">★ Approved (2) ↗</a>
+        <a class="btn secondary" href="./web/batch7-overview.webp" target="_blank" rel="noopener">Batch 7 (40) ↗</a>
         <a class="btn secondary" href="./web/batch7-arch65-overview.webp" target="_blank" rel="noopener">65/73 Arch ↗</a>
         <a class="btn secondary" href="./web/batch7-circles-overview.webp" target="_blank" rel="noopener">81/84 Circles ↗</a>
         <a class="btn secondary" href="./web/batch7-conf94-overview.webp" target="_blank" rel="noopener">94/64 Title Case ↗</a>
@@ -210,7 +227,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
         <a class="btn secondary" href="./web/batch2-glider-overview.webp" target="_blank" rel="noopener">Glider ↗</a>
         <a class="btn secondary" href="./web/batch2-arch-overview.webp" target="_blank" rel="noopener">Architectural ↗</a>
         <a class="btn secondary" href="./web/batch1-overview.webp" target="_blank" rel="noopener">Batch 1 ↗</a>
-        <a class="btn secondary" href="./web/all-apparel-overview.webp" target="_blank" rel="noopener">All 148 Overview ↗</a>
+        <a class="btn secondary" href="./web/all-apparel-overview.webp?v=152" target="_blank" rel="noopener">All 152 Overview ↗</a>
       </div>
       <span class="result-count" id="result-count"></span>
     </div>
@@ -233,7 +250,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
       <div class="obox">
         <h3>Regenerate Outlined Vector PDFs Locally</h3>
         <ul>
-          <li><b>Single source of truth:</b> Run <code>python3 merch/apparels/scripts/build.py</code> to regenerate all outlined, zero-font vector PDFs, SVGs, mockups &amp; <code>web/manifest.js</code> for all 148 sets (<code>merch/apparels/art/</code> is gitignored to keep the repo light).</li>
+          <li><b>Single source of truth:</b> Run <code>python3 merch/apparels/scripts/build.py</code> to regenerate all outlined, zero-font vector PDFs, SVGs, mockups &amp; <code>web/manifest.js</code> for all 152 sets (<code>merch/apparels/art/</code> is gitignored to keep the repo light).</li>
           <li><b>Exact artwork files:</b> Attach <code>&lt;slug&gt;-front.pdf</code> and <code>&lt;slug&gt;-back.pdf</code> (or <code>-light</code>/<code>-dark</code> variants for 1-ink swap options) when submitting via <a href="https://cestbeau.co/pages/soumission-merch" target="_blank" rel="noopener">cestbeau.co/pages/soumission-merch</a>.</li>
           <li><b>GOTS Organic &amp; Local:</b> 100% GOTS-certified organic cotton, knitted/cut/sewn in Canada &amp; decorated locally in Québec.</li>
         </ul>
@@ -266,10 +283,11 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
   </div>
 </div>
 
-<script src="./web/manifest.js?v=151"></script>
+<script src="./web/manifest.js?v=152"></script>
 <script>
 const MANIFEST = window.BOOSTAO_APPAREL_MANIFEST || { options: [] };
 const OPTIONS = Array.isArray(MANIFEST.options) ? MANIFEST.options : [];
+const IMG_VER = "?v=152";
 
 const CAT_LABELS = {
   tbl: "Think · Build · Launch",
@@ -291,25 +309,32 @@ function isSameSetup(o){
   return Boolean(o.setup_same !== undefined ? o.setup_same : o.setupSame);
 }
 
+function isApproved(o){
+  const n = String(o.num || "");
+  return Boolean(o.approved || n === "65" || n === "152");
+}
+
 const FILTERS = [
-  { id: "b7",            label: "New · Batch 7 Finalists (109–148)", test: o => o.batch === 7 },
-  { id: "b6",            label: "Batch 6 (67–106)",                  test: o => o.batch === 6 },
+  { id: "approved",      label: "★ Approved",                       test: o => isApproved(o), specialClass: "fbtn-approved" },
+  { id: "b8",            label: "Batch 8 · Production Crewneck (#152)", test: o => o.batch === 8 },
+  { id: "b7",            label: "Batch 7 Finalists (109–148)",      test: o => o.batch === 7 },
+  { id: "b6",            label: "Batch 6 (67–106)",                 test: o => o.batch === 6 },
   { id: "b5",            label: "Nic Noir (64–66, 107–108, 149–151)", test: o => o.batch === 5 },
-  { id: "b4",            label: "Team Convergence (40–63)",       test: o => o.batch === 4 },
-  { id: "b3",            label: "Nic's Capsule (33–39)",          test: o => o.batch === 3 },
-  { id: "b2",            label: "Batch 2",                        test: o => o.batch === 2 },
-  { id: "b1",            label: "Batch 1 · Polished",             test: o => o.batch === 1 },
-  { id: "tbl",           label: "Think · Build · Launch",         test: o => o.category === "tbl" },
-  { id: "minimal",       label: "Minimal & Crests",               test: o => o.category === "minimal" },
-  { id: "alpine",        label: "Alpine & Québec",                test: o => o.category === "alpine" },
-  { id: "glider",        label: "Glider & Studio",                test: o => o.category === "glider" },
-  { id: "architectural", label: "Architectural",                  test: o => o.category === "architectural" },
-  { id: "tee",           label: "Oversized Tees",                 test: o => o.track === "tee" },
-  { id: "crew",          label: "Crewnecks",                      test: o => o.track === "crew" },
-  { id: "same",          label: "100% Same Setup",                test: o => isSameSetup(o) },
-  { id: "embroidery",    label: "Broderie",                       test: o => o.method === "embroidery" },
-  { id: "screenprint",   label: "Sérigraphie",                    test: o => o.method === "screenprint" },
-  { id: "all",           label: null,                             test: () => true }
+  { id: "b4",            label: "Team Convergence (40–63)",         test: o => o.batch === 4 },
+  { id: "b3",            label: "Nic's Capsule (33–39)",            test: o => o.batch === 3 },
+  { id: "b2",            label: "Batch 2",                          test: o => o.batch === 2 },
+  { id: "b1",            label: "Batch 1 · Polished",               test: o => o.batch === 1 },
+  { id: "tbl",           label: "Think · Build · Launch",           test: o => o.category === "tbl" },
+  { id: "minimal",       label: "Minimal & Crests",                 test: o => o.category === "minimal" },
+  { id: "alpine",        label: "Alpine & Québec",                  test: o => o.category === "alpine" },
+  { id: "glider",        label: "Glider & Studio",                  test: o => o.category === "glider" },
+  { id: "architectural", label: "Architectural",                    test: o => o.category === "architectural" },
+  { id: "tee",           label: "Oversized Tees",                   test: o => o.track === "tee" },
+  { id: "crew",          label: "Crewnecks",                        test: o => o.track === "crew" },
+  { id: "same",          label: "100% Same Setup",                  test: o => isSameSetup(o) },
+  { id: "embroidery",    label: "Broderie",                         test: o => o.method === "embroidery" },
+  { id: "screenprint",   label: "Sérigraphie",                      test: o => o.method === "screenprint" },
+  { id: "all",           label: null,                               test: () => true }
 ];
 
 function esc(str){
@@ -355,6 +380,26 @@ const hasBatch3 = OPTIONS.some(o => o.batch === 3);
 const hasBatch2 = OPTIONS.some(o => o.batch === 2);
 let activeFilter = hasBatch7 ? "b7" : (hasBatch6 ? "b6" : (hasBatch5 ? "b5" : (hasBatch4 ? "b4" : (hasBatch3 ? "b3" : (hasBatch2 ? "b2" : "all")))));
 
+function resolveInitialFilter(){
+  const params = new URLSearchParams(window.location.search);
+  const qFilter = (params.get("filter") || "").toLowerCase();
+  const validFilter = FILTERS.find(f => f.id === qFilter && (f.id === "all" || OPTIONS.some(f.test)));
+  if (validFilter) {
+    activeFilter = validFilter.id;
+  }
+  const hashMatch = /^#opt-(\d+)$/i.exec(window.location.hash || "");
+  if (hashMatch) {
+    const targetNum = hashMatch[1];
+    const targetOpt = OPTIONS.find(o => String(o.num) === targetNum);
+    const currentDef = FILTERS.find(f => f.id === activeFilter) || FILTERS[FILTERS.length - 1];
+    if (targetOpt && !currentDef.test(targetOpt)) {
+      activeFilter = isApproved(targetOpt) ? "approved" : "all";
+    }
+    return "opt-" + targetNum;
+  }
+  return null;
+}
+
 function renderFilters(){
   const bar = document.getElementById("filters");
   bar.innerHTML = "";
@@ -363,7 +408,7 @@ function renderFilters(){
     if (f.id !== "all" && count === 0) return;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "fbtn" + (f.id === activeFilter ? " active" : "");
+    btn.className = "fbtn" + (f.specialClass ? " " + f.specialClass : "") + (f.id === activeFilter ? " active" : "");
     btn.dataset.filter = f.id;
     btn.textContent = f.id === "all"
       ? `All ${OPTIONS.length} Sets`
@@ -384,7 +429,10 @@ function renderCards(){
   wrap.innerHTML = "";
 
   const activeDef = FILTERS.find(f => f.id === activeFilter) || FILTERS[FILTERS.length - 1];
-  const list = OPTIONS.filter(activeDef.test);
+  let list = OPTIONS.filter(activeDef.test);
+  if (activeFilter === "approved") {
+    list = list.slice().sort((a, b) => Number(b.num) - Number(a.num));
+  }
 
   countEl.textContent = `Showing ${list.length} of ${OPTIONS.length} sets`;
 
@@ -397,6 +445,7 @@ function renderCards(){
   }
 
   list.forEach(o => {
+    const approved = isApproved(o);
     const colors = Array.isArray(o.colors) && o.colors.length >= 1
       ? o.colors
       : [{ key: "c1", label: "Color 1", hex: "#ECE5D5" }];
@@ -406,32 +455,37 @@ function renderCards(){
     const c1Hex = c1.hex || c1.swatch || "#ECE5D5";
     const c2Hex = c2 ? (c2.hex || c2.swatch || "#3B3E41") : "";
     const colorTabsHtml = singleCol
-      ? `<button class="vtab active" type="button" data-src="./web/${esc(o.slug)}-duo.webp" data-single="0">Front + Back</button>
-         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c1.key)}-front.webp" data-single="1"><i style="background:${esc(c1Hex)}"></i>${esc(c1.label)} F</button>
-         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c1.key)}-back.webp" data-single="1"><i style="background:${esc(c1Hex)}"></i>${esc(c1.label)} B</button>`
-      : `<button class="vtab active" type="button" data-src="./web/${esc(o.slug)}-duo.webp" data-single="0">25+25 Duo</button>
-         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c1.key)}-front.webp" data-single="1"><i style="background:${esc(c1Hex)}"></i>${esc(c1.label)} F</button>
-         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c1.key)}-back.webp" data-single="1"><i style="background:${esc(c1Hex)}"></i>${esc(c1.label)} B</button>
-         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c2.key)}-front.webp" data-single="1"><i style="background:${esc(c2Hex)}"></i>${esc(c2.label)} F</button>
-         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c2.key)}-back.webp" data-single="1"><i style="background:${esc(c2Hex)}"></i>${esc(c2.label)} B</button>`;
+      ? `<button class="vtab active" type="button" data-src="./web/${esc(o.slug)}-duo.webp${IMG_VER}" data-single="0">Front + Back</button>
+         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c1.key)}-front.webp${IMG_VER}" data-single="1"><i style="background:${esc(c1Hex)}"></i>${esc(c1.label)} F</button>
+         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c1.key)}-back.webp${IMG_VER}" data-single="1"><i style="background:${esc(c1Hex)}"></i>${esc(c1.label)} B</button>`
+      : `<button class="vtab active" type="button" data-src="./web/${esc(o.slug)}-duo.webp${IMG_VER}" data-single="0">25+25 Duo</button>
+         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c1.key)}-front.webp${IMG_VER}" data-single="1"><i style="background:${esc(c1Hex)}"></i>${esc(c1.label)} F</button>
+         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c1.key)}-back.webp${IMG_VER}" data-single="1"><i style="background:${esc(c1Hex)}"></i>${esc(c1.label)} B</button>
+         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c2.key)}-front.webp${IMG_VER}" data-single="1"><i style="background:${esc(c2Hex)}"></i>${esc(c2.label)} F</button>
+         <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-${esc(c2.key)}-back.webp${IMG_VER}" data-single="1"><i style="background:${esc(c2Hex)}"></i>${esc(c2.label)} B</button>`;
 
     const same = isSameSetup(o);
     const methodLabel = o.method_label || o.methodLabel || "";
     const frontSpec = o.front_spec || o.frontSpec || "";
     const backSpec = o.back_spec || o.backSpec || "";
-    const batchBadge = o.batch === 7
-      ? `<span class="tag-pill b7">NEW · BATCH 7</span>`
-      : (o.batch === 6
-        ? `<span class="tag-pill b6">BATCH 6</span>`
-        : (o.batch === 5
-          ? `<span class="tag-pill b5">BATCH 5</span>`
-          : (o.batch === 4
-            ? `<span class="tag-pill b4">BATCH 4</span>`
-            : (o.batch === 3
-              ? `<span class="tag-pill b3">BATCH 3</span>`
-              : (o.batch === 2
-                ? `<span class="tag-pill b2">BATCH 2</span>`
-                : `<span class="tag-pill b1">BATCH 1 · POLISHED</span>`)))));
+    const approvedBadge = approved
+      ? `<span class="tag-pill approved">★ ${esc(o.approved_label || "APPROVED · PRODUCTION")}</span>`
+      : "";
+    const batchBadge = o.batch === 8
+      ? `<span class="tag-pill b8">NEW · BATCH 8</span>`
+      : (o.batch === 7
+        ? `<span class="tag-pill b7">BATCH 7</span>`
+        : (o.batch === 6
+          ? `<span class="tag-pill b6">BATCH 6</span>`
+          : (o.batch === 5
+            ? `<span class="tag-pill b5">BATCH 5</span>`
+            : (o.batch === 4
+              ? `<span class="tag-pill b4">BATCH 4</span>`
+              : (o.batch === 3
+                ? `<span class="tag-pill b3">BATCH 3</span>`
+                : (o.batch === 2
+                  ? `<span class="tag-pill b2">BATCH 2</span>`
+                  : `<span class="tag-pill b1">BATCH 1 · POLISHED</span>`))))));
     const vibeBadge = o.vibe && VIBE_LABELS[o.vibe]
       ? `<span class="tag-pill vibe-${esc(o.vibe)}">${esc(VIBE_LABELS[o.vibe])}</span>`
       : "";
@@ -448,11 +502,12 @@ function renderCards(){
     const swatches = Array.isArray(o.swatches) ? o.swatches : [];
 
     const el = document.createElement("article");
-    el.className = "card";
+    el.id = `opt-${o.num}`;
+    el.className = "card" + (approved ? " is-approved" : "");
     el.innerHTML = `
       <div class="card-head">
         <div>
-          <p class="card-num">OPTION ${esc(o.num)} ${batchBadge} ${vibeBadge} ${trackBadge} ${setupBadge} ${catBadge}</p>
+          <p class="card-num">OPTION ${esc(o.num)} ${approvedBadge} ${batchBadge} ${vibeBadge} ${trackBadge} ${setupBadge} ${catBadge}</p>
           <h2>${esc(o.name)}</h2>
           <p class="card-sub">${esc(o.sub)}</p>
         </div>
@@ -463,11 +518,11 @@ function renderCards(){
       </div>
       <div class="view-tabs">
         ${colorTabsHtml}
-        <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-proof-card.webp" data-single="0">Proof Sheet</button>
-        <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-flat.webp" data-single="0">Flat Art</button>
+        <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-proof-card.webp${IMG_VER}" data-single="0">Proof Sheet</button>
+        <button class="vtab" type="button" data-src="./web/${esc(o.slug)}-flat.webp${IMG_VER}" data-single="0">Flat Art</button>
       </div>
       <div class="stage" role="button" tabindex="0" aria-label="Zoom ${esc(o.name)} mockup">
-        <img src="./web/${esc(o.slug)}-duo.webp" alt="${esc(o.name)} apparel mockup" loading="lazy">
+        <img src="./web/${esc(o.slug)}-duo.webp${IMG_VER}" alt="${esc(o.name)} apparel mockup" loading="lazy">
         <span class="zoom-hint" aria-hidden="true">Tap to zoom</span>
       </div>
       <div class="card-body">
@@ -481,8 +536,8 @@ function renderCards(){
         </div>
         <div class="actions">
           <button class="btn btn-primary copy-quote" type="button">Copy C'est Beau Quote Brief</button>
-          <a class="btn secondary" href="./web/${esc(o.slug)}-proof-card.webp" target="_blank" rel="noopener">Open Full Proof ↗</a>
-          <a class="btn secondary" href="./web/${esc(o.slug)}-flat.webp" target="_blank" rel="noopener">Flat Spec ↗</a>
+          <a class="btn secondary" href="./web/${esc(o.slug)}-proof-card.webp${IMG_VER}" target="_blank" rel="noopener">Open Full Proof ↗</a>
+          <a class="btn secondary" href="./web/${esc(o.slug)}-flat.webp${IMG_VER}" target="_blank" rel="noopener">Flat Spec ↗</a>
         </div>
       </div>
     `;
@@ -627,8 +682,15 @@ document.addEventListener("keydown", ev => {
   else if (ev.key === "ArrowRight") stepLightbox(1);
 });
 
+const initialAnchorId = resolveInitialFilter();
 renderFilters();
 renderCards();
+if (initialAnchorId) {
+  const targetEl = document.getElementById(initialAnchorId);
+  if (targetEl) {
+    requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }));
+  }
+}
 </script>
 </body>
 </html>

@@ -95,6 +95,7 @@ BATCH_MODULES = [
     "batch7_conf94_titlecase",
     "batch7_outdoor_refined",
     "batch7_navy_finalists",
+    "batch8_production",
 ]
 
 # Per-blank studio flat-lay placement calibration (1024x1024 studio images)
@@ -611,6 +612,8 @@ def make_proof_card(opt: dict, renders: dict[str, Image.Image], art_meta: dict) 
     f_mono_sm = pil_font("DMMono-Regular.ttf", 16)
 
     batch_lbl = f"BATCH {opt.get('batch', 1)}"
+    if opt.get("approved_label"):
+        batch_lbl = f"{batch_lbl} · {opt['approved_label']}"
     draw.text((54, 24), f"BOOSTAO MERCH · C'EST BEAU CORPO 2026 · {batch_lbl} · OPTION {opt['num']}", font=f_eyebrow, fill=TAO_INK)
     draw.text((54, 52), opt["name"], font=f_h1, fill=CHARCOAL)
     draw.text((54, 120), f"{opt['blank_label']}  —  {opt['sub']}", font=f_sub, fill="#2B2F36")
@@ -996,6 +999,12 @@ def write_manifest(all_options: list[dict]) -> Path:
         if cat not in categories:
             categories.append(cat)
 
+        is_approved = bool(opt.get("approved", False)) or str(opt["num"]) == "65"
+        approved_label = (
+            opt.get("approved_label")
+            or ("APPROVED · PRODUCTION" if is_approved else "")
+        )
+
         entries.append({
             "num": opt["num"],
             "slug": opt["slug"],
@@ -1006,6 +1015,8 @@ def write_manifest(all_options: list[dict]) -> Path:
             "vibe": opt.get("vibe", ""),
             "track": opt["track"],
             "track_label": track_label,
+            "approved": is_approved,
+            "approved_label": approved_label,
             "blank_label": opt["blank_label"],
             "split": split_label,
             "method": opt["method"],
@@ -1318,6 +1329,20 @@ def build_all(
                         cols=2,
                         max_w=1600,
                     )
+
+        approved_items = [
+            x for x in duo_items
+            if bool(x[0].get("approved", False)) or str(x[0]["num"]) == "65"
+        ]
+        if approved_items:
+            save_overview(
+                "approved-production-overview",
+                f"Approved for Production ({len(approved_items)} Apparels · Options #65 & #152)",
+                "C'est Beau Corpo 2026 — Locked Production Run (Oversized Noir Tee + Heavyweight Crewneck)",
+                approved_items,
+                cols=min(2, len(approved_items)),
+                max_w=1600,
+            )
 
     print("✓ Done! All vector PDFs, studio mockups, proof cards, manifest.json, and WebP previews built.")
 

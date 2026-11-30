@@ -37,18 +37,30 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
 
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 22px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.fbtn{font-family:var(--font);font-weight:700;font-size:13.5px;padding:8px 15px;border-radius:999px;border:2px solid var(--charcoal);background:#fff;color:var(--charcoal);cursor:pointer}
+.fbtn{font-family:var(--font);font-weight:700;font-size:13.5px;padding:8px 15px;border-radius:999px;border:2px solid var(--charcoal);background:#fff;color:var(--charcoal);cursor:pointer;transition:background .12s ease,box-shadow .12s ease}
 .fbtn.active{background:var(--tao)}
 .fbtn:hover:not(.active){background:var(--sky)}
+.fbtn.fbtn-approved{background:#FFF8E1;border-color:#C68A0A;color:#5A3C00}
+.fbtn.fbtn-approved:hover:not(.active){background:#FFECB3}
+.fbtn.fbtn-approved.active{background:var(--blueprint);border-color:#F5C542;color:#FFD166;box-shadow:0 0 0 2px rgba(245,197,66,.45)}
 .overview-links{display:flex;gap:8px;flex-wrap:wrap}
 
 .grid{display:grid;grid-template-columns:1fr;gap:26px;margin-bottom:44px}
 @media(min-width:980px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card{background:#fff;border:2.5px solid var(--charcoal);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:24px}
+.card.is-approved{border:2.5px solid #D49B1A;box-shadow:0 0 0 3px rgba(245,197,66,.34),0 14px 30px rgba(9,35,56,.18)}
 .card-head{padding:18px 20px 14px;background:var(--sky);border-bottom:2px solid var(--charcoal);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card.is-approved .card-head{background:linear-gradient(135deg,#092338 0%,#0D3554 100%);border-bottom:2.5px solid #F5C542;color:#F8FCFF}
+.card.is-approved .card-num{color:#7CE3FF}
+.card.is-approved h2{color:#fff}
+.card.is-approved .card-sub{color:#C8E2F4}
+.card.is-approved .price-badge{background:rgba(17,174,237,.18);border-color:#7CE3FF;color:#E8FAFF}
+.card.is-approved .price-val{color:#FFD166}
+.card.is-approved .new-pill{background:rgba(255,255,255,.14);color:#E8FAFF;border:1px solid rgba(124,227,255,.45)}
 .card-num{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tao-ink);margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .new-pill{background:var(--charcoal);color:var(--cream);font-size:9.5px;padding:2px 7px;border-radius:999px;letter-spacing:.09em}
 .new-pill.b3{background:var(--tao);color:var(--charcoal);border:1px solid var(--charcoal)}
+.approved-pill{background:linear-gradient(135deg,#FFD166 0%,#F5B726 100%);color:#092338;border:1.5px solid #FFF2BD;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.08em;box-shadow:0 2px 8px rgba(245,183,38,.35)}
 .card h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .card-sub{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .price-tag{text-align:right;flex:none}
@@ -93,19 +105,21 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
 <header>
   <div class="wrap">
     <div class="topbar">
-      <a class="brand" href="../../assets/brand/brand-guide.html">
+      <a class="brand" href="../">
         <img src="../../assets/brand/tao.svg" alt="Tao">
         Boostao <span class="brand-sub">Merch Lookbook · Mugs</span>
       </a>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn secondary" href="../apparels/">Apparels Lookbook (148)</a>
+        <a class="btn secondary" href="../apparels/">Apparels (152)</a>
+        <a class="btn secondary" href="../headwears/">Headwears (25)</a>
         <a class="btn btn-primary" href="https://www.4imprint.ca/product/C141681/Monaco-Ceramic-Mug-16-oz" target="_blank" rel="noopener">Open 4imprint #C141681 ↗</a>
       </div>
     </div>
-    <p class="eyebrow">Boostao Merch · Print-Ready Concepts</p>
+    <p class="eyebrow">Boostao Merch · Print-Ready Concepts · ★ Option #19 Ordered</p>
     <h1>Thirty Mugs for Tao's Workshop.</h1>
-    <p class="lede">Built for the <b>Monaco Ceramic Mug — 16 oz (#C141681)</b> in <b>Matte White / Gloss Sky Blue</b> at <b>48 Qty</b>. Now featuring <b>Batch 5 (Options 23–30)</b> — 8 mountain &amp; tree art-style derivatives locked to Option 19's exact Sun Clearing Moose placement, sky ribbon, cloud, winter sun &amp; gliding paper plane.</p>
+    <p class="lede">Built for the <b>Monaco Ceramic Mug — 16 oz (#C141681)</b> in <b>Matte White / Gloss Sky Blue</b> at <b>48 Qty</b>. <b>Option #19 · Alpine Sun Clearing Moose</b> is <b>Approved &amp; Ordered</b>, alongside <b>Batch 5 (Options 23–30)</b> mountain &amp; tree derivatives and Batches 1–4.</p>
     <div class="spec-pills">
+      <span class="pill"><b>ORDERED</b> ★ Option #19 · Alpine Sun Clearing Moose</span>
       <span class="pill"><b>SKU</b> #C141681 · Matte White / Gloss Sky Blue</span>
       <span class="pill"><b>QTY</b> 48 pcs ($7.79/ea base)</span>
       <span class="pill"><b>2-COL WRAP</b> $543.28 CAD ($11.32/mug)</span>
@@ -118,6 +132,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em;margin:
 <main class="wrap">
   <div class="toolbar">
     <div class="filters">
+      <button class="fbtn fbtn-approved" data-filter="approved">★ Approved (1)</button>
       <button class="fbtn active" data-filter="b5">New · Opt 19 Mountain/Tree (8)</button>
       <button class="fbtn" data-filter="b4">Batch 4 · Alpine &amp; Moose (5)</button>
       <button class="fbtn" data-filter="b3">Batch 3 · Mashups (6)</button>
@@ -240,6 +255,7 @@ const OPTIONS = [
   },
   {
     num:"19", slug:"19-alpine-moose-clearing", name:"Alpine · Sun Clearing Moose", batch:4,
+    approved:true, approvedLabel:"★ APPROVED · ORDERED",
     sub:"Swapped Ribbon + Subtle Navy Moose Standing Beneath the Winter Sun · Brand Only",
     pairing:"Batch 4 · Moose Easter Egg", cols:2, total:"$543.28 CAD",
     desc:"Swapped Sky-over-Navy ribbon with a subtle, stately Blueprint Navy moose tucked peacefully into the sunlit alpine clearing between the hero peak and spine peak right beneath the Sky Blue winter sun.",
@@ -423,27 +439,39 @@ function showToast(msg){
   tTimer = setTimeout(()=>toast.classList.remove("show"), 2400);
 }
 
+function isApproved(o){
+  return Boolean(o.approved || String(o.num) === "19");
+}
+
+function filterMatches(o, filter){
+  if (filter === "approved") return isApproved(o);
+  if (filter === "b5") return o.batch === 5;
+  if (filter === "b4") return o.batch === 4;
+  if (filter === "b3") return o.batch === 3;
+  if (filter === "b2") return o.batch === 2;
+  if (filter === "b1") return o.batch === 1;
+  return true;
+}
+
 function render(filter="b5"){
   const wrap = document.getElementById("cards");
   wrap.innerHTML = "";
-  const list = OPTIONS.filter(o => {
-    if (filter === "b5") return o.batch === 5;
-    if (filter === "b4") return o.batch === 4;
-    if (filter === "b3") return o.batch === 3;
-    if (filter === "b2") return o.batch === 2;
-    if (filter === "b1") return o.batch === 1;
-    return true;
-  });
+  const list = OPTIONS.filter(o => filterMatches(o, filter));
   list.forEach(o => {
+    const approved = isApproved(o);
+    const approvedBadge = approved
+      ? ` <span class="approved-pill">${o.approvedLabel || "★ APPROVED · ORDERED"}</span>`
+      : "";
     const badgeHtml = o.batch === 5
       ? ' <span class="new-pill b3">NEW · OPT 19 DERIVATIVE</span>'
       : (o.batch === 4 ? ' <span class="new-pill">ALPINE / MOOSE</span>' : (o.batch === 3 ? ' <span class="new-pill">TEAM MASHUP</span>' : (o.batch === 2 ? ' <span class="new-pill">BRAND ONLY</span>' : '')));
     const el = document.createElement("article");
-    el.className = "card";
+    el.id = `opt-${o.num}`;
+    el.className = "card" + (approved ? " is-approved" : "");
     el.innerHTML = `
       <div class="card-head">
         <div>
-          <p class="card-num">OPTION ${o.num} · ${o.pairing}${badgeHtml}</p>
+          <p class="card-num">OPTION ${o.num} · ${o.pairing}${approvedBadge}${badgeHtml}</p>
           <h2>${o.name}</h2>
           <p class="card-sub">${o.sub}</p>
         </div>
@@ -489,15 +517,40 @@ function render(filter="b5"){
   });
 }
 
+function setActiveFilter(filterId){
+  document.querySelectorAll(".fbtn").forEach(x => {
+    x.classList.toggle("active", x.dataset.filter === filterId);
+  });
+  render(filterId);
+}
+
 document.querySelectorAll(".fbtn").forEach(b => {
   b.addEventListener("click", () => {
-    document.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("active"));
-    b.classList.add("active");
-    render(b.dataset.filter);
+    setActiveFilter(b.dataset.filter);
   });
 });
 
-render("b5");
+(function initMugsView(){
+  const VALID = new Set(["approved", "b5", "b4", "b3", "b2", "b1", "all"]);
+  const params = new URLSearchParams(window.location.search);
+  const qFilter = (params.get("filter") || "").toLowerCase();
+  const hashMatch = /^#opt-(\d+)$/i.exec(window.location.hash || "");
+  let initialFilter = VALID.has(qFilter) ? qFilter : "b5";
+  if (hashMatch) {
+    const targetNum = hashMatch[1];
+    const targetOpt = OPTIONS.find(o => String(o.num) === targetNum);
+    if (targetOpt && !filterMatches(targetOpt, initialFilter)) {
+      initialFilter = isApproved(targetOpt) ? "approved" : "all";
+    }
+  }
+  setActiveFilter(initialFilter);
+  if (hashMatch) {
+    const targetEl = document.getElementById("opt-" + hashMatch[1]);
+    if (targetEl) {
+      requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }));
+    }
+  }
+})();
 </script>
 </body>
 </html>

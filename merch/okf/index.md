@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: Boostao Merch Knowledge Bundle
-description: Supplier specs, artwork factory reference, brand invariants, and creative exploration guidelines for Boostao merchandise (coffee mugs and apparels). Use this bundle before designing, building, or reviewing any Boostao merch.
+description: Supplier specs, artwork factory reference, brand invariants, production approvals, and creative exploration guidelines for Boostao merchandise (coffee mugs, apparels, and headwears). Use this bundle before designing, building, or reviewing any Boostao merch.
 x-boostao-owner: "team:boostao"
 x-boostao-repo: "https://github.com/Boostao/boostao"
 ---
@@ -19,8 +19,9 @@ This [Open Knowledge Format (OKF v0.3)](https://okf.md/spec/) bundle is the sing
 
 # Projects
 
-* [Coffee Mugs — 4imprint #C141681](projects/mugs.md) - Ordered 16 oz ceramic mug project (4imprint Canada #C141681), wrap imprint constraints, spot ink mappings, CAD pricing, and 22-option inventory across Batches 1–4.
-* [Apparels — C'est Beau Corpo 2026](projects/apparels.md) - Active apparel project with C'est Beau Corpo 2026, 50-unit MOQ 25+25 colour split tracks, setup distinctions, and full 32-set inventory across Batches 1–2.
+* [Coffee Mugs — 4imprint #C141681](projects/mugs.md) - Approved & ordered 16 oz ceramic mug project (Option `#19 · Alpine Sun Clearing Moose`, 48 pcs, 4imprint Canada #C141681), wrap imprint constraints, spot ink mappings, CAD pricing, and 30-option inventory across Batches 1–5.
+* [Apparels — C'est Beau Corpo 2026](projects/apparels.md) - Production-approved apparel project with C'est Beau Corpo 2026 (Approved: Tee `#65` & Crewneck `#152`), 50-unit MOQ colour split tracks, setup distinctions, and full 152-set inventory across Batches 1–8.
+* [Headwears — C'est Beau Corpo 2026 (Tuques)](projects/headwears.md) - In-review winter headwear project with C'est Beau Corpo 2026: 25 ribbed cuffed tuque concepts on stocked Noir + Charbon blanks across Direct Embroidery (`01`–`10`), Sewn Woven Patches (`11`–`19`), and Fold-Over Clip Tabs (`20`–`25`), enforcing strict pure-brand & Québec outdoor discipline (zero slogans).
 
 # Technical Reference
 

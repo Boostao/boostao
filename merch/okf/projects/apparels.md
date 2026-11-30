@@ -1,11 +1,12 @@
 ---
 type: Project
 title: Apparels — C'est Beau Corpo 2026
-description: Active apparel project with C'est Beau Corpo 2026, 50-unit MOQ tracks, setup distinctions, and full 148-set inventory across Batches 1–7.
+description: Active apparel project with C'est Beau Corpo 2026, 50-unit MOQ tracks, Production-Approved selections (#65 Tee & #152 Crewneck), setup distinctions, and full 152-set inventory across Batches 1–8.
 resource: https://boostao.ca/merch/apparels/
-tags: [apparels, cest-beau, active, embroidery, screenprint, moq-50]
+tags: [apparels, cest-beau, active, approved, embroidery, screenprint, moq-50]
 status: stable
 generated: { by: "okf-author/antigravity", at: "2026-11-30T01:35:00Z" }
+updated: "2026-11-30T17:20:00Z"
 sources:
   - id: cestbeau-catalog-2026
     resource: https://cdn.shopify.com/s/files/1/0496/9637/4939/files/CATALOGUE-cestbeau-corpo-2026.pdf
@@ -17,20 +18,32 @@ sources:
     author: "team:boostao"
   - id: apparels-manifest
     resource: https://github.com/Boostao/boostao/blob/main/merch/apparels/web/manifest.json
-    title: Generated 148-Set Apparel Manifest (merch/apparels/web/manifest.json)
+    title: Generated 152-Set Apparel Manifest (merch/apparels/web/manifest.json)
     author: "human:bruno"
-x-boostao-project-status: "active"
+x-boostao-project-status: "production-approved"
 x-boostao-owner: "team:boostao"
 ---
 
 Internal lookbook: [`merch/apparels/index.html`](../../apparels/index.html) (`https://boostao.ca/merch/apparels/`, manifest-driven, unlisted `noindex, nofollow`).
+Production-approved filter view: `merch/apparels/?filter=approved` (`approved-production-overview.webp`).
 Generated catalog metadata: [`merch/apparels/web/manifest.json`](../../apparels/web/manifest.json)[^apparels-manifest] and [`merch/apparels/web/manifest.js`](../../apparels/web/manifest.js).
+
+---
+
+# Production-Approved Selections (Locked)
+
+Two apparel sets are officially **Approved for Production Run** with C'est Beau Corpo 2026 (both flagged `approved: true`, `approved_label: "APPROVED · PRODUCTION"` in `manifest.json` / `manifest.js` and showcased on [`merch/index.html`](../../index.html)):
+
+| Track | Option | Name | Blank & Split | Method | Artwork Summary |
+|---|---|---|---|---|---|
+| **T-Shirt** | **`#65`** (`65-noir-cropped-arch-window`) | **Noir Cropped Arch Window** | Oversized 190 GSM Tee (`50× Noir`, stocked) | Sérigraphie · 2 Col (`Sunlit Cream` + `Tao Blue`) | `1.65"` raw Tao left chest + `8.40" × 11.20"` vertical arch window (sun, single-fold glider, twin peaks, pines, moose) + `+90°` top-to-bottom `Boostao` (`Outfit-ExtraBold`) |
+| **Crewneck** | **`#152`** (`152-micro-tao-pocket-crew`) | **Micro Tao Pocket Crew** | Heavyweight Crewneck (`25 Bleu Marin` + `25 Noir`, stocked, 100% Identical Setup) | Broderie · 3 Threads (`Tao Blue`, `White`, `Sunlit Cream`) | Exact `#142` front (`1.35" × 1.35"` left-chest micro Tao) + exact `#09` back neck (`2.90" × 0.72"` `Boostao` in `Cream` `Outfit-ExtraBold` + optically flush `Tao Blue` datum bar) |
 
 ---
 
 # Supplier & Quote Links
 
-- **Status:** **Active** (`148` sets across Batches 1–7; Batch 7 = 40-set Finalist Refinements `109`–`148` across 65/73 Arch Mastery, 81/84 Circle Portals, 94/64 Title Case Conference TBL, Outdoor & Alpine Editorial Refined & Bleu Marin Crewneck Finalists; Batch 6 = 40-set expansion `67`–`106`; Batch 5 = Nic's Noir `64`–`66` & Title-Case `107`–`108`; Batch 4 = Team Convergence `40`–`63`; Batch 3 = Nic's 7-piece capsule `33`–`39` in [`nic-brief.html`](../../apparels/nic-brief.html))
+- **Status:** **Production-Approved (`#65` Tee & `#152` Crewneck)** (`152` total sets across Batches 1–8; Batch 8 = Production Crewneck `#152`; Batch 7 = 40-set Finalist Refinements `109`–`148`; Batch 6 = 40-set expansion `67`–`106`; Batch 5 = Nic's Noir `64`–`66`, Title-Case `107`–`108` & Rect-116 refinements `149`–`151`; Batch 4 = Team Convergence `40`–`63`; Batch 3 = Nic's 7-piece capsule `33`–`39` in [`nic-brief.html`](../../apparels/nic-brief.html))
 - **Supplier:** **C'est Beau Corpo 2026** — 100% GOTS-certified organic cotton, knitted/cut/sewn in Canada, decorated locally in Québec[^cestbeau-catalog-2026]
 - **Catalog PDF:** <https://cdn.shopify.com/s/files/1/0496/9637/4939/files/CATALOGUE-cestbeau-corpo-2026.pdf>
 - **FAQ:** <https://cestbeau.co/pages/faq>[^cestbeau-faq]
@@ -57,7 +70,7 @@ Batches 1–2 are structured around two `50`-unit MOQ tracks (contributors are w
 
 ---
 
-# Complete 148-Set Inventory (Batches 1–7)
+# Complete 152-Set Inventory (Batches 1–8)
 
 ## Batch 1 · Core Collection Polished (`01`–`08` · [`batch1_fixed.py`](../../apparels/scripts/batch1_fixed.py))
 
@@ -178,17 +191,20 @@ Built directly from Bruno, Nic, and François's Teams feedback: clean executive-
 | `62` | `62-noir-offset-boostao-glider` | Offset Boostao Glider | `glider` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
 | `63` | `63-noir-glider-tbl-back` | Origami Glider · TBL | `glider` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
 
-## Batch 5 · Nic's Noir Streetwear (`64`–`66`, `107`–`108` · [`batch5_nic_iterations.py`](../../apparels/scripts/batch5_nic_iterations.py))
+## Batch 5 · Nic's Noir Streetwear (`64`–`66`, `107`–`108`, `149`–`151` · [`batch5_nic_iterations.py`](../../apparels/scripts/batch5_nic_iterations.py))
 
-Featured in [`nic-brief.html`](../../apparels/nic-brief.html) (12 Finalists):
+Featured in [`nic-brief.html`](../../apparels/nic-brief.html) (15 Finalists):
 
 | # | Slug | Name | Category | Blank | Method | Setup |
 |---|---|---|---|---|---|---|
 | `64` | `64-noir-tbl-centered-glider` | Noir TBL Centered + Glider | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Centered |
-| `65` | `65-noir-cropped-arch-window` | Noir Cropped Arch Window | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Arch |
+| `65` | `65-noir-cropped-arch-window` | **Noir Cropped Arch Window (★ APPROVED · PRODUCTION)** | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Arch |
 | `66` | `66-noir-cropped-tao-window` | Noir Cropped Tao Window | `architectural` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Poster |
 | `107` | `107-noir-tbl-64-titlecase` | Noir TBL 64 · Title Case | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Title Case |
 | `108` | `108-noir-poster-94-titlecase` | Noir Poster 94 · Title Case | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Poster |
+| `149` | `149-rect116-shared-blue-wall` | Rect 116 · Shared Blue Wall | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Rect |
+| `150` | `150-rect116-no-bar-cream` | Rect 116 · Clean No-Bar | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Rect |
+| `151` | `151-rect116-no-bar-blue` | Rect 116 · Tao Blue Boostao | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Rect |
 
 ## Batch 6 · Complete Expansion (`67`–`106`)
 
@@ -328,11 +344,21 @@ Featured in [`nic-brief.html`](../../apparels/nic-brief.html) (12 Finalists):
 | `147` | `147-navy-boostao-single-bar` | Navy Boostao Single Bar | `minimal` | `50 Bleu Marin` | Broderie · 2 Threads | Front-Only Embroidery |
 | `148` | `148-navy-crest-title-tbl` | Navy Crest Title TBL | `tbl` | `50 Bleu Marin` | Broderie · 3 Threads | Front-Only Embroidery |
 
+## Batch 8 · Production Crewneck (`152` · [`batch8_production.py`](../../apparels/scripts/batch8_production.py))
+
+Production-locked Crewneck combining Option `#142`'s `1.35"` micro raw Tao left-chest embroidery with Option `#09`'s `2.90" × 0.72"` back-neck `Boostao` (`Sunlit Cream` `Outfit-ExtraBold`) + optically flush `Tao Blue` datum bar on the `25 Bleu Marin + 25 Noir` stocked Heavyweight Crewneck split. Approved showcase sheet: [`approved-production-overview.webp`](../../apparels/web/approved-production-overview.webp).
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `152` | `152-micro-tao-pocket-crew` | **Micro Tao Pocket Crew (★ APPROVED · PRODUCTION)** | `minimal` | `25 Bleu Marin + 25 Noir` (Stocked) | Broderie · 3 Threads | 100% Identical Setup |
+
 ---
 
 # Related Concepts
 
-- [Apparel Artwork Factory Reference](../reference/artwork-factory.md) — Modular Python architecture, `primitives.py` API, and `OPTIONS` schema behind all 148 sets.
+- [Apparel Artwork Factory Reference](../reference/artwork-factory.md) — Modular Python architecture, `primitives.py` API, and `OPTIONS` schema behind all 152 sets.
+- [Headwears — C'est Beau Corpo 2026 (Tuques)](headwears.md) — 25 ribbed cuffed tuque concepts pairing directly with Approved Tee `#65` and Approved Crewneck `#152`.
+- [Coffee Mugs — 4imprint #C141681](mugs.md) — Ordered Option `#19` (`Alpine · Sun Clearing Moose`).
 - [Build, New Batches & QA Playbook](../howto/build-and-qa.md) — How to iterate with `--only`, add Batch 3+ modules, and run QA checks.
 - [Brand Identity, Invariants & Creative Preferences](../concepts/brand-and-preferences.md) — Hard technical/asset invariants vs. Bruno's Batches 1–2 taste notes vs. Nic's creative freedom.
 
@@ -340,4 +366,4 @@ Featured in [`nic-brief.html`](../../apparels/nic-brief.html) (12 Finalists):
 
 [^cestbeau-catalog-2026]: C'est Beau Corpo 2026 wholesale/corporate catalog PDF.
 [^cestbeau-faq]: C'est Beau Corpo FAQ (`cestbeau.co/pages/faq`).
-[^apparels-manifest]: Auto-generated 148-set apparel manifest (`merch/apparels/web/manifest.json`).
+[^apparels-manifest]: Auto-generated 152-set apparel manifest (`merch/apparels/web/manifest.json`).
