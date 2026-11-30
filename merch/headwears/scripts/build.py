@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """
 Boostao Headwears Merch Builder — C'est Beau Corpo 2026 Ribbed Cuffed Tuques
-  • Track 1: Direct Cuff Embroidery (Options 01–10)
-  • Track 2: Sewn Woven / Embroidered Cuff Patches (Options 11–19)
-  • Track 3: Fold-Over Woven Clip Tabs on Cuff Edge (Options 20–25)
+  • Batch 1 (01–25):
+    - Track 1: Direct Cuff Embroidery (Options 01–10)
+    - Track 2: Sewn Woven / Embroidered Cuff Patches (Options 11–19)
+    - Track 3: Fold-Over Woven Clip Tabs on Cuff Edge (Options 20–25)
+  • Batch 2 · Team Feedback (26–50):
+    - Track A: Dark Tao Clip Tabs + Back Boostao Combos (Options 26–33)
+    - Track B: Rect 14 + Tao Woven Labels (Options 34–39)
+    - Track C: Branded Outdoor Seals & Patches (Options 40–45)
+    - Track D: Offset #03/#08/#10 Clean Evolutions (Options 46–50)
 
 Modular generator script. Run from anywhere:
     python3 merch/headwears/scripts/build.py
-    python3 merch/headwears/scripts/build.py --only 01 10 23
-    python3 merch/headwears/scripts/build.py --track 1
+    python3 merch/headwears/scripts/build.py --only 26 27 28 ... 50
+    python3 merch/headwears/scripts/build.py --track clip_tab
 
 Outputs:
   - merch/headwears/art/*.svg, *.pdf       (gitignored: print/stitch vector art & 0-font outlined PDFs)
@@ -71,6 +77,10 @@ TRACK_MODULES = [
     "track1_embroidery",
     "track2_patches",
     "track3_clip_tabs",
+    "batch2_darktao_tabs",
+    "batch2_rect_labels",
+    "batch2_branded_seals",
+    "batch2_offset_clean",
 ]
 
 # ---------------------------------------------------------------------------
@@ -149,28 +159,33 @@ def resolve_zone_rect(geom: dict, zone: str, tw: int, th: int) -> tuple[int, int
 
     if zone in ("cuff_center", "cuff_back_center"):
         x0 = int(round(cx - tw / 2))
+        x0 = max(cl + 22, min(cr - 22 - tw, x0))
         y0 = int(round(cy - th / 2))
         # Clamp gently inside cuff band (y=596..808) so tall patches never bleed over the top fold
         y0 = max(ct + 8, min(cb - 10 - th, y0))
     elif zone == "cuff_left":
-        # Wearer's left = viewer's right (cx=645)
+        # Wearer's left = viewer's right (cx=645); clamp horizontally inside cuff_right - 22 (<= 824px)
         ax = 645.0
         x0 = int(round(ax - tw / 2))
+        x0 = max(cl + 22, min(cr - 22 - tw, x0))
         y0 = int(round(cy - th / 2))
         y0 = max(ct + 8, min(cb - 10 - th, y0))
     elif zone == "cuff_right":
-        # Wearer's right = viewer's left (cx=379)
+        # Wearer's right = viewer's left (cx=379); clamp horizontally inside cuff_left + 22
         ax = 379.0
         x0 = int(round(ax - tw / 2))
+        x0 = max(cl + 22, min(cr - 22 - tw, x0))
         y0 = int(round(cy - th / 2))
         y0 = max(ct + 8, min(cb - 10 - th, y0))
     elif zone == "cuff_edge_left":
         # Wearer's left = viewer's right (cx=660), clamped right onto bottom cuff fold edge
         ax = 660.0
         x0 = int(round(ax - tw / 2))
+        x0 = max(cl + 22, min(cr - 22 - tw, x0))
         y0 = int(round(geom["edge_bottom_left"] - th))
     elif zone == "cuff_edge_center":
         x0 = int(round(cx - tw / 2))
+        x0 = max(cl + 22, min(cr - 22 - tw, x0))
         y0 = int(round(geom["edge_bottom_center"] - th))
     else:
         raise ValueError(f"Unsupported headwear zone: {zone!r}")
@@ -637,7 +652,12 @@ def make_flat_spec_sheet(opt: dict, art_meta: dict) -> Image.Image:
     f_mono_sm = pil_font("DMMono-Regular.ttf", 16)
     f_sub = pil_font("Outfit-Medium.ttf", 21)
 
-    draw.text((54, 40), f"OPTION {opt['num']} · {opt['name'].upper()} — HEADWEAR VECTOR SPEC", font=f_title, fill=fg)
+    title_txt = f"OPTION {opt['num']} · {opt['name'].upper()} — HEADWEAR VECTOR SPEC"
+    for sz in (38, 34, 30, 26):
+        f_title = pil_font("Outfit-ExtraBold.ttf", sz)
+        if draw.textbbox((0, 0), title_txt, font=f_title)[2] <= W - 108:
+            break
+    draw.text((54, 40), title_txt, font=f_title, fill=fg)
     draw.text((54, 90), f"{opt['blank_label']}  |  {opt['method_label']}  |  {opt['setup_badge']}", font=f_sub, fill=TAO_PALE)
 
     has_back = art_meta.get("back") is not None
@@ -719,11 +739,19 @@ def make_proof_card(opt: dict, renders: dict[str, Image.Image], art_meta: dict) 
     f_mono_sm = pil_font("DMMono-Regular.ttf", 16)
 
     cat_lbl = opt.get("category_label", opt["category"]).upper()
-    draw.text((54, 24), f"BOOSTAO HEADWEARS · C'EST BEAU CORPO 2026 · {cat_lbl} · OPTION {opt['num']}", font=f_eyebrow, fill=TAO_INK)
-    draw.text((54, 52), opt["name"], font=f_h1, fill=CHARCOAL)
+    batch_num = int(opt.get("batch", 1 if int(opt["num"]) <= 25 else 2))
+    batch_tag = f"BATCH {batch_num} · " if batch_num >= 2 else ""
+    draw.text((54, 24), f"BOOSTAO HEADWEARS · C'EST BEAU CORPO 2026 · {batch_tag}{cat_lbl} · OPTION {opt['num']}", font=f_eyebrow, fill=TAO_INK)
+    max_sub_w = 1370 - 54 - 28  # guaranteed 28px clearance before right-hand badge box
+    h1_font = f_h1
+    for sz in (52, 46, 42, 38, 34):
+        cand = pil_font("Outfit-ExtraBold.ttf", sz)
+        if draw.textbbox((0, 0), opt["name"], font=cand)[2] <= max_sub_w:
+            h1_font = cand
+            break
+    draw.text((54, 54), opt["name"], font=h1_font, fill=CHARCOAL)
 
     sub_text = f"{opt['blank_label']}  —  {opt['sub']}"
-    max_sub_w = 1370 - 54 - 28  # guaranteed 28px clearance before right-hand badge box
     sub_font = f_sub
     if draw.textbbox((0, 0), sub_text, font=sub_font)[2] > max_sub_w:
         sub_font = pil_font("Outfit-Medium.ttf", 18)
@@ -733,7 +761,14 @@ def make_proof_card(opt: dict, renders: dict[str, Image.Image], art_meta: dict) 
 
     badge_box = [1370, 32, 1866, 144]
     draw.rounded_rectangle(badge_box, radius=14, fill="#FFFFFF", outline=CHARCOAL, width=3)
-    draw.text((1396, 48), opt["method_label"].upper(), font=f_eyebrow, fill=TAO_INK)
+    m_lbl_txt = opt["method_label"].upper()
+    m_font = f_eyebrow
+    for sz in (19, 17, 15, 14):
+        cand = pil_font("DMMono-Medium.ttf", sz)
+        if draw.textbbox((0, 0), m_lbl_txt, font=cand)[2] <= 446:
+            m_font = cand
+            break
+    draw.text((1396, 48), m_lbl_txt, font=m_font, fill=TAO_INK)
     draw.text((1396, 78), opt["setup_badge"], font=pil_font("Outfit-ExtraBold.ttf", 28), fill=CHARCOAL)
     draw.text((1396, 112), "50 UNITS (25 NOIR + 25 CHARBON)", font=f_mono_sm, fill="#434C56")
 
@@ -896,12 +931,26 @@ def make_overview_grid(title: str, subtitle: str, items: list[tuple[dict, Image.
         draw.rounded_rectangle([x, y, x + card_w, y + card_h], radius=16, fill="#FFFFFF", outline=CHARCOAL, width=3)
         im_r = duo_im.resize((img_w, img_h), Image.LANCZOS)
         canvas.paste(im_r, (x + 12, y + 72), img_mask)
-        draw.text((x + 20, y + 12), f"OPTION {opt['num']} · {opt['method_label'].upper()}", font=f_num, fill=TAO_INK)
-        draw.text((x + 20, y + 34), opt["name"], font=f_nm, fill=CHARCOAL)
         badge_bg = TAO_BLUE if opt.get("setup_same", True) else CREAM
         f_badge = pil_font("DMMono-Medium.ttf", 14)
         bb = draw.textbbox((0, 0), opt["setup_badge"], font=f_badge)
         pill_w = (bb[2] - bb[0]) + 24
+        max_text_w = card_w - 36 - pill_w - 14
+        eyebrow_txt = f"OPTION {opt['num']} · {opt['method_label'].upper()}"
+        num_font = f_num
+        for sz in (16, 14, 13):
+            cand = pil_font("DMMono-Medium.ttf", sz)
+            if draw.textbbox((0, 0), eyebrow_txt, font=cand)[2] <= max_text_w:
+                num_font = cand
+                break
+        nm_font = f_nm
+        for sz in (24, 21, 19, 17):
+            cand = pil_font("Outfit-ExtraBold.ttf", sz)
+            if draw.textbbox((0, 0), opt["name"], font=cand)[2] <= max_text_w:
+                nm_font = cand
+                break
+        draw.text((x + 20, y + 12), eyebrow_txt, font=num_font, fill=TAO_INK)
+        draw.text((x + 20, y + 36), opt["name"], font=nm_font, fill=CHARCOAL)
         draw_pill(draw, x + card_w - 16 - pill_w, y + 16, opt["setup_badge"], f_badge, badge_bg, CHARCOAL, CHARCOAL, 12, 6)
         draw.rounded_rectangle([x, y, x + card_w, y + card_h], radius=16, fill=None, outline=CHARCOAL, width=3)
 
@@ -943,16 +992,21 @@ def write_manifest(all_options: list[dict]) -> Path:
         if cat not in categories:
             categories.append(cat)
 
+        batch_num = int(opt.get("batch", 1 if int(opt["num"]) <= 25 else 2))
+        back_method = (opt.get("back_method") or opt["method"]) if back_obj is not None else None
         entries.append({
             "num": opt["num"],
             "slug": opt["slug"],
             "name": opt["name"],
             "sub": opt["sub"],
+            "batch": batch_num,
+            "subtrack": opt.get("subtrack"),
             "category": cat,
             "category_label": opt.get("category_label", cat.replace("_", " ").title()),
             "blank_label": opt["blank_label"],
             "split": split_label,
             "method": opt["method"],
+            "back_method": back_method,
             "method_label": opt["method_label"],
             "setup_badge": opt["setup_badge"],
             "setup_same": bool(opt.get("setup_same", True)),
@@ -1009,7 +1063,22 @@ def save_webp(im: Image.Image, dst: Path, max_w: int = 1280, quality: int = 86) 
     im.save(dst, "WEBP", quality=quality, method=6)
 
 
-def build_all(only: set[str] | None = None, tracks: set[str] | None = None) -> None:
+def _opt_batch(opt: dict) -> int:
+    return int(opt.get("batch", 1 if int(opt["num"]) <= 25 else 2))
+
+
+def _load_existing_duo(slug: str) -> Image.Image | None:
+    for p in (PROOFS_DIR / f"{slug}-duo.png", WEB_DIR / f"{slug}-duo.webp"):
+        if p.exists():
+            return Image.open(p).convert("RGB")
+    return None
+
+
+def build_all(
+    only: set[str] | None = None,
+    tracks: set[str] | None = None,
+    skip_overviews: bool = False,
+) -> None:
     ensure_fonts()
     for d in (ART_DIR, MOCKUPS_DIR, PROOFS_DIR, WEB_DIR, RASTER_DIR):
         d.mkdir(parents=True, exist_ok=True)
@@ -1022,15 +1091,15 @@ def build_all(only: set[str] | None = None, tracks: set[str] | None = None) -> N
     duo_items: list[tuple[dict, Image.Image]] = []
 
     for opt in all_options:
-        if only and opt["num"] not in only and opt["slug"] not in only:
-            continue
-        if tracks and opt["category"] not in tracks:
-            duo_png = PROOFS_DIR / f"{opt['slug']}-duo.png"
-            if duo_png.exists():
-                duo_items.append((opt, Image.open(duo_png).convert("RGB")))
-                continue
-
         slug = opt["slug"]
+        skip_only = bool(only and opt["num"] not in only and slug not in only)
+        skip_track = bool(tracks and opt["category"] not in tracks)
+        if skip_only or skip_track:
+            existing = _load_existing_duo(slug)
+            if existing is not None:
+                duo_items.append((opt, existing))
+            continue
+
         print(f"▶ Building Option {opt['num']} — {opt['name']} ({opt['method_label']})")
 
         variants = list(dict.fromkeys(c["variant"] for c in opt["colors"]))
@@ -1065,8 +1134,9 @@ def build_all(only: set[str] | None = None, tracks: set[str] | None = None) -> N
                 if side == "back" and info is None:
                     continue
                 blank_key = col[f"{side}_blank"]
+                side_method = opt["method"] if side == "front" else (opt.get("back_method") or opt["method"])
                 im = composite_on_tuque(
-                    blank_key, info["png"], info["w_in"], info["h_in"], info["zone"], opt["method"]
+                    blank_key, info["png"], info["w_in"], info["h_in"], info["zone"], side_method
                 )
                 key = f"{col['key']}_{side}"
                 renders[key] = im
@@ -1089,7 +1159,7 @@ def build_all(only: set[str] | None = None, tracks: set[str] | None = None) -> N
 
     write_manifest(all_options)
 
-    if not only and duo_items:
+    if not skip_overviews and duo_items:
         print("▶ Building headwear overview contact sheets...")
 
         def save_overview(stem: str, title: str, sub: str, items: list[tuple[dict, Image.Image]], cols: int, max_w: int = 1800) -> None:
@@ -1099,16 +1169,71 @@ def build_all(only: set[str] | None = None, tracks: set[str] | None = None) -> N
             ov.save(PROOFS_DIR / f"{stem}.png")
             save_webp(ov, WEB_DIR / f"{stem}.webp", max_w=max_w, quality=86)
 
-        t1_items = [x for x in duo_items if x[0]["category"] == "embroidery"]
-        t2_items = [x for x in duo_items if x[0]["category"] == "patch"]
-        t3_items = [x for x in duo_items if x[0]["category"] == "clip_tab"]
+        b1_items = [x for x in duo_items if _opt_batch(x[0]) == 1]
+        b2_items = [x for x in duo_items if _opt_batch(x[0]) == 2]
+        b2_darktao = [x for x in b2_items if x[0].get("subtrack") == "darktao_tabs"]
+        b2_rect = [x for x in b2_items if x[0].get("subtrack") == "rect_labels"]
+        b2_seals = [x for x in b2_items if x[0].get("subtrack") == "branded_seals"]
+        b2_offset = [x for x in b2_items if x[0].get("subtrack") == "offset_clean"]
+
+        t1_items = [x for x in b1_items if x[0]["category"] == "embroidery"]
+        t2_items = [x for x in b1_items if x[0]["category"] == "patch"]
+        t3_items = [x for x in b1_items if x[0]["category"] == "clip_tab"]
 
         save_overview(
             "all-headwears-overview",
             f"Complete Headwears Collection ({len(duo_items)} Concepts · Tuques)",
-            "C'est Beau Corpo 2026 Ribbed Cuffed Tuques · Noir + Charbon · Direct Embroidery, Sewn Patches & Clip Tabs",
+            "C'est Beau Corpo 2026 Ribbed Cuffed Tuques · Noir + Charbon · Batch 1 (01–25) & Batch 2 Team Feedback (26–50)",
             duo_items,
-            cols=5 if len(duo_items) == 25 else 4,
+            cols=5 if len(duo_items) >= 25 else 4,
+            max_w=2200 if len(duo_items) > 25 else 2000,
+        )
+        save_overview(
+            "batch2-headwears-overview",
+            f"Batch 2 · Team Feedback Tuques ({len(b2_items)} Concepts · Options 26–50)",
+            "Dark Tao Blue-Eye Clip Tabs, Rect 14 + Tao Woven Labels, Branded Alpine Seals & Offset #03/#08/#10 Clean Evolutions",
+            b2_items,
+            cols=5,
+            max_w=2000,
+        )
+        save_overview(
+            "batch2-darktao-tabs-overview",
+            f"Batch 2A · Dark Tao Clip Tabs + Back Boostao ({len(b2_darktao)} Concepts · Options 26–33)",
+            "Dark Charcoal / Navy Tao with #11AEED Blue Eyes on Signal/Cream/Noir Clip Tabs + Mixed Back Finishes",
+            b2_darktao,
+            cols=2,
+            max_w=1600,
+        )
+        save_overview(
+            "batch2-rect-labels-overview",
+            f"Batch 2B · Rect 14 + Tao Woven Labels ({len(b2_rect)} Concepts · Options 34–39)",
+            "Sewn Rectangular & Square Woven Étiquettes Combining #14, Tao / Dark Tao Blue Eyes & #03 Offset Placement",
+            b2_rect,
+            cols=2,
+            max_w=1600,
+        )
+        save_overview(
+            "batch2-branded-seals-overview",
+            f"Batch 2C · Branded Outdoor Seals & Patches ({len(b2_seals)} Concepts · Options 40–45)",
+            "Option #17 Alpine Moose & #11 Arch-65 Woven Seals Upgraded with Unmistakable Boostao Branding",
+            b2_seals,
+            cols=2,
+            max_w=1600,
+        )
+        save_overview(
+            "batch2-offset-clean-overview",
+            f"Batch 2D · Offset #03/#08/#10 Clean Evolutions ({len(b2_offset)} Concepts · Options 46–50)",
+            "Direct Embroidery & Sleek Woven Étiquette Evolutions of #03, #08 & #10 · Zero Gliders · 100% Identical Setup",
+            b2_offset,
+            cols=2,
+            max_w=1600,
+        )
+        save_overview(
+            "batch1-headwears-overview",
+            f"Batch 1 · Initial Tuque Exploration ({len(b1_items)} Concepts · Options 01–25)",
+            "C'est Beau Corpo 2026 Ribbed Cuffed Tuques · Direct Embroidery (01–10), Patches (11–19) & Clip Tabs (20–25)",
+            b1_items,
+            cols=5,
             max_w=2000,
         )
         save_overview(
@@ -1143,8 +1268,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", help="Optional option numbers or slugs to rebuild")
     ap.add_argument("--track", nargs="*", choices=["embroidery", "patch", "clip_tab"], help="Optional track(s) to rebuild")
+    ap.add_argument("--skip-overviews", action="store_true", help="Skip regenerating overview contact sheets")
     args = ap.parse_args()
     build_all(
         set(args.only) if args.only else None,
         tracks=set(args.track) if args.track else None,
+        skip_overviews=args.skip_overviews,
     )

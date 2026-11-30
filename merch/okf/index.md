@@ -21,7 +21,7 @@ This [Open Knowledge Format (OKF v0.3)](https://okf.md/spec/) bundle is the sing
 
 * [Coffee Mugs — 4imprint #C141681](projects/mugs.md) - Approved & ordered 16 oz ceramic mug project (Option `#19 · Alpine Sun Clearing Moose`, 48 pcs, 4imprint Canada #C141681), wrap imprint constraints, spot ink mappings, CAD pricing, and 30-option inventory across Batches 1–5.
 * [Apparels — C'est Beau Corpo 2026](projects/apparels.md) - Production-approved apparel project with C'est Beau Corpo 2026 (Approved: Tee `#65` & Crewneck `#152`), 50-unit MOQ colour split tracks, setup distinctions, and full 152-set inventory across Batches 1–8.
-* [Headwears — C'est Beau Corpo 2026 (Tuques)](projects/headwears.md) - In-review winter headwear project with C'est Beau Corpo 2026: 25 ribbed cuffed tuque concepts on stocked Noir + Charbon blanks across Direct Embroidery (`01`–`10`), Sewn Woven Patches (`11`–`19`), and Fold-Over Clip Tabs (`20`–`25`), enforcing strict pure-brand & Québec outdoor discipline (zero slogans).
+* [Headwears — C'est Beau Corpo 2026 (Tuques)](projects/headwears.md) - In-review winter headwear project with C'est Beau Corpo 2026: 50 ribbed cuffed tuque concepts on stocked Noir + Charbon blanks across Batch 1 (`01`–`25`) and Batch 2 · Team Feedback (`26`–`50`: Dark Tao blue-eye clip tabs, Rect 14 + Tao woven labels, Branded outdoor seals, and Offset `#03`/`#08`/`#10` clean evolutions), enforcing strict pure-brand & Québec outdoor discipline (zero slogans).
 
 # Technical Reference
 
