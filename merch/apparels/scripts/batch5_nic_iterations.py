@@ -477,9 +477,9 @@ def art_65_noir_cropped_arch_window(variant: str) -> dict:
         f'height="{ph:.2f}" rx="{bar_w / 2.0:.2f}" fill="{TAO_BLUE}"/>'
     )
 
-    # Pixel-flush flat-baseline lowercase boostao (+90° top-to-bottom) hugging the vertical Tao Blue bar
+    # Pixel-flush flat-baseline Title-Case Boostao (+90° top-to-bottom) hugging the vertical Tao Blue bar
     vert_text = _vertical_wordmark_down(
-        word="boostao",
+        word="Boostao",
         baseline_x=bar_x + bar_w + 20.0,
         panel_top=py,
         panel_bottom=pb,
