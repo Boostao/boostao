@@ -29,6 +29,7 @@ import argparse
 import importlib
 import json
 import math
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -83,6 +84,11 @@ BATCH_MODULES = [
     "batch4_noir_laurentian",
     "batch4_noir_bold",
     "batch5_nic_iterations",
+    "batch6_arch_vertical",
+    "batch6_tao_windows",
+    "batch6_outdoor_alpine",
+    "batch6_conference_tbl",
+    "batch6_clean_minimal",
 ]
 
 # Per-blank studio flat-lay placement calibration (1024x1024 studio images)
@@ -1010,10 +1016,15 @@ def write_manifest(all_options: list[dict]) -> Path:
         "options": entries,
     }
     manifest_json = json.dumps(manifest, indent=2, ensure_ascii=False)
+    pid = os.getpid()
     dst = WEB_DIR / "manifest.json"
-    dst.write_text(manifest_json + "\n", encoding="utf-8")
+    tmp_json = WEB_DIR / f".manifest.{pid}.json.tmp"
+    tmp_json.write_text(manifest_json + "\n", encoding="utf-8")
+    tmp_json.replace(dst)
     dst_js = WEB_DIR / "manifest.js"
-    dst_js.write_text(f"window.BOOSTAO_APPAREL_MANIFEST = {manifest_json};\n", encoding="utf-8")
+    tmp_js = WEB_DIR / f".manifest.{pid}.js.tmp"
+    tmp_js.write_text(f"window.BOOSTAO_APPAREL_MANIFEST = {manifest_json};\n", encoding="utf-8")
+    tmp_js.replace(dst_js)
     print(f"✓ Wrote {dst} & {dst_js.name} ({len(entries)} options across batches {sorted(batches)})")
     return dst
 
@@ -1034,7 +1045,8 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
     for d in (ART_DIR, MOCKUPS_DIR, PROOFS_DIR, WEB_DIR, RASTER_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
-    build_primitives_qa()
+    if not only or qa_only:
+        build_primitives_qa()
     if qa_only:
         return
 
@@ -1113,6 +1125,7 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
         batch2_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 2]
         batch3_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 3]
         batch4_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 4]
+        batch6_items = [x for x in duo_items if int(x[0].get("batch", 1)) == 6]
         all_cols = min(4, 4 if len(duo_items) > 10 else 2)
         track_cols = min(4, 4 if max(len(tee_items), len(crew_items)) > 8 else 2)
 
@@ -1200,6 +1213,34 @@ def build_all(only: set[str] | None = None, qa_only: bool = False) -> None:
             ]
             for num_range, stem, title, sub in b4_tracks:
                 track_items = [x for x in batch4_items if int(x[0]["num"]) in num_range]
+                if track_items:
+                    save_overview(
+                        stem,
+                        f"{title} ({len(track_items)} Concepts)",
+                        sub,
+                        track_items,
+                        cols=2,
+                        max_w=1600,
+                    )
+
+        if batch6_items:
+            save_overview(
+                "batch6-overview",
+                f"Batch 6 · Complete Expansion ({len(batch6_items)} Concepts · Options 67–106)",
+                "Arch/Vertical Windows (67–74) · Tao Windows (75–82) · Outdoor Alpine (83–90) · Conference TBL (91–98) · Clean Minimal (99–106)",
+                batch6_items,
+                cols=4,
+                max_w=1800,
+            )
+            b6_tracks = [
+                (range(67, 75), "batch6-arch-overview", "Batch 6 · Arch & Vertical Windows (67–74)", "Refined Option 65 & Merrell-inspired tall vertical portals on Noir 190 GSM Tees"),
+                (range(75, 83), "batch6-tao-overview", "Batch 6 · Cropped Tao Windows (75–82)", "Option 66 evolutions — giant cropped Tao inside architectural portals on Noir 190 GSM Tees"),
+                (range(83, 91), "batch6-outdoor-overview", "Batch 6 · Outdoor & Alpine Editorial (83–90)", "Clean Québec alpine, Sépaq snowcaps & editorial studio marks on Noir Tees"),
+                (range(91, 99), "batch6-tbl-overview", "Batch 6 · Conference THINK. BUILD. LAUNCH. (91–98)", "Refined Option 64 evolutions, lowercase & stepped TBL conference tees on Noir"),
+                (range(99, 107), "batch6-minimal-overview", "Batch 6 · Clean Minimal Crests & Crewnecks (99–106)", "Bleu Marin clean-back crewnecks (99–104) & ultra-clean Noir minimal tees (105–106)"),
+            ]
+            for num_range, stem, title, sub in b6_tracks:
+                track_items = [x for x in batch6_items if int(x[0]["num"]) in num_range]
                 if track_items:
                     save_overview(
                         stem,

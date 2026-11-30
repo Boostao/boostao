@@ -1,11 +1,11 @@
 ---
 type: Project
 title: Apparels — C'est Beau Corpo 2026
-description: Active apparel project with C'est Beau Corpo 2026, 50-unit MOQ tracks, setup distinctions, and full 63-set inventory across Batches 1–4.
+description: Active apparel project with C'est Beau Corpo 2026, 50-unit MOQ tracks, setup distinctions, and full 106-set inventory across Batches 1–6.
 resource: https://boostao.ca/merch/apparels/
 tags: [apparels, cest-beau, active, embroidery, screenprint, moq-50]
 status: stable
-generated: { by: "okf-author/antigravity", at: "2026-11-29T15:10:00Z" }
+generated: { by: "okf-author/antigravity", at: "2026-11-30T00:45:00Z" }
 sources:
   - id: cestbeau-catalog-2026
     resource: https://cdn.shopify.com/s/files/1/0496/9637/4939/files/CATALOGUE-cestbeau-corpo-2026.pdf
@@ -17,7 +17,7 @@ sources:
     author: "team:boostao"
   - id: apparels-manifest
     resource: https://github.com/Boostao/boostao/blob/main/merch/apparels/web/manifest.json
-    title: Generated 63-Set Apparel Manifest (merch/apparels/web/manifest.json)
+    title: Generated 106-Set Apparel Manifest (merch/apparels/web/manifest.json)
     author: "human:bruno"
 x-boostao-project-status: "active"
 x-boostao-owner: "team:boostao"
@@ -30,7 +30,7 @@ Generated catalog metadata: [`merch/apparels/web/manifest.json`](../../apparels/
 
 # Supplier & Quote Links
 
-- **Status:** **Active** (`63` sets across Batches 1–4; Batch 4 = Team Convergence `40`–`63` on stocked `Bleu Marin` crewnecks & `Noir` oversized tees; Batch 3 = Nic's finalized 7-piece colleagues proposal in [`nic-brief.html`](../../apparels/nic-brief.html))
+- **Status:** **Active** (`106` sets across Batches 1–6; Batch 6 = 40-set expansion `67`–`106` across Arch/Vertical Windows, Tao Windows, Outdoor Alpine, Conference TBL & Clean Minimal Crewnecks/Tees; Batch 5 = Nic's Noir Trio `64`–`66`; Batch 4 = Team Convergence `40`–`63`; Batch 3 = Nic's 7-piece capsule `33`–`39` in [`nic-brief.html`](../../apparels/nic-brief.html))
 - **Supplier:** **C'est Beau Corpo 2026** — 100% GOTS-certified organic cotton, knitted/cut/sewn in Canada, decorated locally in Québec[^cestbeau-catalog-2026]
 - **Catalog PDF:** <https://cdn.shopify.com/s/files/1/0496/9637/4939/files/CATALOGUE-cestbeau-corpo-2026.pdf>
 - **FAQ:** <https://cestbeau.co/pages/faq>[^cestbeau-faq]
@@ -57,7 +57,7 @@ Batches 1–2 are structured around two `50`-unit MOQ tracks (contributors are w
 
 ---
 
-# Complete 63-Set Inventory (Batches 1–4)
+# Complete 106-Set Inventory (Batches 1–6)
 
 ## Batch 1 · Core Collection Polished (`01`–`08` · [`batch1_fixed.py`](../../apparels/scripts/batch1_fixed.py))
 
@@ -178,11 +178,90 @@ Built directly from Bruno, Nic, and François's Teams feedback: clean executive-
 | `62` | `62-noir-offset-boostao-glider` | Offset Boostao Glider | `glider` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
 | `63` | `63-noir-glider-tbl-back` | Origami Glider · TBL | `glider` | `50× Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
 
+## Batch 5 · Nic's Noir Streetwear Trio (`64`–`66` · [`batch5_nic_iterations.py`](../../apparels/scripts/batch5_nic_iterations.py))
+
+Featured in [`nic-brief.html`](../../apparels/nic-brief.html) (10 Finalists):
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `64` | `64-noir-tbl-centered-glider` | Noir TBL Centered + Glider | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Centered |
+| `65` | `65-noir-cropped-arch-window` | Noir Cropped Arch Window | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Arch |
+| `66` | `66-noir-cropped-tao-window` | Noir Cropped Tao Window | `architectural` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Poster |
+
+## Batch 6 · Complete Expansion (`67`–`106`)
+
+40-set expansion directly answering Bruno & Nic's Teams feedback: refined Option 65 vertical/arch portals with zero mountain/pine-trunk crossings (`67`–`74`), razor-clipped cropped Tao architectural windows (`75`–`82`), clean Québec outdoor/alpine editorial tees (`83`–`90`), refined Option 64 & lowercase `THINK. BUILD. LAUNCH.` conference tees with single-fold `show_keel=False` gliders (`91`–`98`), and ultra-clean `Bleu Marin` front-only crewnecks + minimal `Noir` tees (`99`–`106`). Overview sheet: [`batch6-overview.webp`](../../apparels/web/batch6-overview.webp).
+
+### Track 1 · Arch & Vertical Windows (`67`–`74` · [`batch6_arch_vertical.py`](../../apparels/scripts/batch6_arch_vertical.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `67` | `67-arch-65-refined-caps` | Arch 65 Refined · CAPS | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Arch |
+| `68` | `68-arch-window-lowercase` | Arch Window · Lowercase | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Arch |
+| `69` | `69-arch-window-titlecase` | Arch Window · Title Case | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Arch |
+| `70` | `70-merrell-night-lowercase` | Merrell Night · Lowercase | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Rect |
+| `71` | `71-arch-hatched-peaks` | Arch Hatched Peaks · Title Case | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Hatch |
+| `72` | `72-rect-snowcap-vertical` | Chamfered Snowcap · CAPS | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Sépaq |
+| `73` | `73-arch-layered-ridges` | Arch Layered Ridges · Lowercase | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Ridges |
+| `74` | `74-tall-sky-horizon-arch` | Tall Sky Horizon · Title Case | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Portal |
+
+### Track 2 · Cropped Tao Windows (`75`–`82` · [`batch6_tao_windows.py`](../../apparels/scripts/batch6_tao_windows.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `75` | `75-tao-window-lowercase` | Tao Window Lowercase | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Window |
+| `76` | `76-tao-window-titlecase` | Tao Window Titlecase | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Window |
+| `77` | `77-tao-window-vertical-lower` | Tao Window Vertical Lower | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Vertical |
+| `78` | `78-tao-arch-portal` | Tao Arch Portal | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Arch |
+| `79` | `79-tao-side-peek-window` | Tao Side-Peek Window | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Peek |
+| `80` | `80-tao-two-pane-glider` | Tao Two-Pane Glider | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink 2-Pane |
+| `81` | `81-tao-circle-aperture` | Tao Circle Aperture | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Aperture |
+| `82` | `82-tao-double-frame-lower` | Tao Double-Frame Lower | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Gallery |
+
+### Track 3 · Outdoor & Alpine Editorial (`83`–`90` · [`batch6_outdoor_alpine.py`](../../apparels/scripts/batch6_outdoor_alpine.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `83` | `83-patagonia-patch-lower` | Patagonia Patch Lowercase | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `84` | `84-alpine-circle-crest` | Alpine Circle Crest | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `85` | `85-open-laurentian-lower` | Open Laurentian Lowercase | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `86` | `86-crescent-nocturne-alpine` | Crescent Nocturne Alpine | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `87` | `87-minimal-ridgeline-lower` | Minimal Ridgeline Lowercase | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `88` | `88-diamond-trail-crest` | Diamond Trail Crest | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `89` | `89-tall-poster-stamp-tao` | Tall Poster Stamp Tao | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+| `90` | `90-moose-horizon-band-lower` | Moose Horizon Band Lowercase | `alpine` | `50 Noir` | Sérigraphie · 2 Col | Noir Stocked · 2-Ink |
+
+### Track 4 · Conference THINK. BUILD. LAUNCH. (`91`–`98` · [`batch6_conference_tbl.py`](../../apparels/scripts/batch6_conference_tbl.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `91` | `91-conf-64-refined-glider` | Conf 64 Refined Glider | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Conf |
+| `92` | `92-lowercase-tbl-glider` | Lowercase TBL + Glider | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Lower |
+| `93` | `93-vertical-boostao-tbl` | Vertical boostao · TBL | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Spine |
+| `94` | `94-framed-conf-poster-tbl` | Framed Conf Poster · TBL | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Poster |
+| `95` | `95-alpine-crown-tbl` | Alpine Crown · TBL | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Alpine |
+| `96` | `96-gros-lowercase-boostao-tbl` | Gros Lowercase boostao | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Gros |
+| `97` | `97-monumental-tao-tbl` | Monumental Tao · TBL | `tbl` | `50 Noir` | Sérigraphie · 3 Col | Noir 3-Ink Icon |
+| `98` | `98-stepped-diagonal-tbl` | Stepped Diagonal · TBL | `tbl` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Swiss |
+
+### Track 5 · Clean Minimal Crests & Crewnecks (`99`–`106` · [`batch6_clean_minimal.py`](../../apparels/scripts/batch6_clean_minimal.py))
+
+| # | Slug | Name | Category | Blank | Method | Setup |
+|---|---|---|---|---|---|---|
+| `99` | `99-navy-crew-lower-center` | Navy Crew Lower Center | `minimal` | `50 Bleu Marin` | Broderie · 2 Threads | Front-Only Embroidery |
+| `100` | `100-navy-crew-tao-lower-center` | Navy Crew Tao Lower Center | `minimal` | `50 Bleu Marin` | Broderie · 3 Threads | Front-Only Embroidery |
+| `101` | `101-navy-crew-lower-doublebar` | Navy Crew Lower Double Bar | `minimal` | `50 Bleu Marin` | Broderie · 3 Threads | Front-Only Embroidery |
+| `102` | `102-navy-crew-raw-tao-only` | Navy Crew Raw Tao Only | `minimal` | `50 Bleu Marin` | Broderie · 2 Threads | Front-Only Embroidery |
+| `103` | `103-navy-crew-arch-micro` | Navy Crew Arch Micro | `minimal` | `50 Bleu Marin` | Broderie · 2 Threads | Front-Only Embroidery |
+| `104` | `104-navy-crew-caps-center` | Navy Crew CAPS Center | `minimal` | `50 Bleu Marin` | Broderie · 3 Threads | Front-Only Embroidery |
+| `105` | `105-noir-tee-lower-monolith` | Noir Tee Lower Monolith | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
+| `106` | `106-noir-tee-vertical-spine` | Noir Tee Vertical Spine | `minimal` | `50 Noir` | Sérigraphie · 2 Col | Noir 2-Ink Setup |
+
 ---
 
 # Related Concepts
 
-- [Apparel Artwork Factory Reference](../reference/artwork-factory.md) — Modular Python architecture, `primitives.py` API, and `OPTIONS` schema behind all 63 sets.
+- [Apparel Artwork Factory Reference](../reference/artwork-factory.md) — Modular Python architecture, `primitives.py` API, and `OPTIONS` schema behind all 106 sets.
 - [Build, New Batches & QA Playbook](../howto/build-and-qa.md) — How to iterate with `--only`, add Batch 3+ modules, and run QA checks.
 - [Brand Identity, Invariants & Creative Preferences](../concepts/brand-and-preferences.md) — Hard technical/asset invariants vs. Bruno's Batches 1–2 taste notes vs. Nic's creative freedom.
 
@@ -190,4 +269,4 @@ Built directly from Bruno, Nic, and François's Teams feedback: clean executive-
 
 [^cestbeau-catalog-2026]: C'est Beau Corpo 2026 wholesale/corporate catalog PDF.
 [^cestbeau-faq]: C'est Beau Corpo FAQ (`cestbeau.co/pages/faq`).
-[^apparels-manifest]: Auto-generated 63-set apparel manifest (`merch/apparels/web/manifest.json`).
+[^apparels-manifest]: Auto-generated 106-set apparel manifest (`merch/apparels/web/manifest.json`).
