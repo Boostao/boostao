@@ -189,7 +189,7 @@ footer{border-top:2px solid var(--charcoal);padding:20px 0 34px;font-family:var(
   </div>
 </footer>
 
-<script src="./web/manifest.js?v=66b"></script>
+<script src="./web/manifest.js?v=106b"></script>
 <script>
 const allOpts = (window.BOOSTAO_APPAREL_MANIFEST && window.BOOSTAO_APPAREL_MANIFEST.options || []);
 const b5Opts = allOpts.filter(o => Number(o.batch) === 5);
@@ -222,9 +222,9 @@ function renderCard(o) {
   const swatches = (o.swatches || []).map(([n, h]) =>
     `<span class="swatch"><i style="background:${h}"></i>${n}</span>`
   ).join('');
-  const duo = `./web/${o.slug}-duo.webp`;
-  const proof = `./web/${o.slug}-proof-card.webp`;
-  const flat = `./web/${o.slug}-flat.webp`;
+  const duo = `./web/${o.slug}-duo.webp?v=106b`;
+  const proof = `./web/${o.slug}-proof-card.webp?v=106b`;
+  const flat = `./web/${o.slug}-flat.webp?v=106b`;
   const el = document.createElement('article');
   el.className = 'card';
   el.innerHTML = `
