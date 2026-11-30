@@ -1,0 +1,27 @@
+# Boostao Midnight — Official Boostao Theme (Pairing 01 · Midnight)
+# https://boostao.ca/studio/#themes
+name: Boostao Midnight
+accent: '#11AEED'
+cursor: '#11AEED'
+background: '#05080F'
+foreground: '#F2EFE9'
+details: darker
+terminal_colors:
+  normal:
+    black: '#181A1D'
+    red: '#F07A65'
+    green: '#78C99B'
+    yellow: '#E8B878'
+    blue: '#11AEED'
+    magenta: '#96ACE0'
+    cyan: '#4AD4C6'
+    white: '#F2EFE9'
+  bright:
+    black: '#7D8B99'
+    red: '#FF9A87'
+    green: '#9BE0B8'
+    yellow: '#F5DFB0'
+    blue: '#5ED0FA'
+    magenta: '#B8C9F2'
+    cyan: '#7CE3FF'
+    white: '#FFFFFF'

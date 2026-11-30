@@ -1,0 +1,4312 @@
+{
+  "schema_version": 1,
+  "series": "Series 01",
+  "generated_at": "2026-11-30T19:07:18Z",
+  "release": {
+    "repo": "Boostao/boostao",
+    "tag": "studio-v1",
+    "base_url": "https://github.com/Boostao/boostao/releases/download/studio-v1",
+    "checksums_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/SHA256SUMS.txt",
+    "local_checksums_url": "./dist/SHA256SUMS.txt",
+    "artifact_count": 58,
+    "total_bytes": 5012169898,
+    "total_size_human": "4.67 GB"
+  },
+  "stats": {
+    "collections": 6,
+    "worlds": 8,
+    "themes": 5,
+    "wallpapers": 200,
+    "heic": 16,
+    "backdrops": 6,
+    "backdrop_files": 24,
+    "social_files": 20,
+    "stickers": 12,
+    "posters": 4,
+    "poster_files": 16,
+    "dev_theme_apps": 5,
+    "dev_theme_palettes": 3,
+    "total_assets": 316,
+    "release_bundles": 42
+  },
+  "wallpapers": {
+    "themes": [
+      {
+        "id": "midnight",
+        "name_en": "Midnight",
+        "name_fr": "Minuit",
+        "pairing": "Pairing 01 · Midnight",
+        "mode": "dark",
+        "swatch": "#05080F",
+        "swatch_accent": "#11AEED",
+        "ink": "#F2EFE9",
+        "tao_body": "#11AEED"
+      },
+      {
+        "id": "cream",
+        "name_en": "Daylight Cream",
+        "name_fr": "Crème Jour",
+        "pairing": "Pairing 02 · Daylight",
+        "mode": "light",
+        "swatch": "#F2EFE9",
+        "swatch_accent": "#0974A3",
+        "ink": "#121110",
+        "tao_body": "#11AEED"
+      },
+      {
+        "id": "sky",
+        "name_en": "Daylight Sky",
+        "name_fr": "Ciel Jour",
+        "pairing": "Pairing 02 · Daylight Sky",
+        "mode": "light",
+        "swatch": "#E2F2FD",
+        "swatch_accent": "#11AEED",
+        "ink": "#121110",
+        "tao_body": "#121110"
+      },
+      {
+        "id": "blueprint",
+        "name_en": "Blueprint",
+        "name_fr": "Bleu Plan",
+        "pairing": "Pairing 03 · Blueprint",
+        "mode": "dark",
+        "swatch": "#092338",
+        "swatch_accent": "#7CE3FF",
+        "ink": "#E8FAFF",
+        "tao_body": "#11AEED"
+      },
+      {
+        "id": "signal",
+        "name_en": "Signal",
+        "name_fr": "Signal",
+        "pairing": "Pairing 04 · Signal",
+        "mode": "vivid",
+        "swatch": "#11AEED",
+        "swatch_accent": "#121110",
+        "ink": "#121110",
+        "tao_body": "#121110"
+      }
+    ],
+    "formats": [
+      {
+        "id": "desktop-4k",
+        "w": 3840,
+        "h": 2160,
+        "ratio": "16:9",
+        "layout": "landscape",
+        "label_en": "Desktop 4K (16:9)",
+        "label_fr": "Bureau 4K (16:9)",
+        "res": "3840 × 2160"
+      },
+      {
+        "id": "ultrawide-5k",
+        "w": 5120,
+        "h": 2160,
+        "ratio": "21:9",
+        "layout": "ultrawide",
+        "label_en": "Ultrawide 5K (21:9)",
+        "label_fr": "Ultra-large 5K (21:9)",
+        "res": "5120 × 2160"
+      },
+      {
+        "id": "laptop-16x10",
+        "w": 3840,
+        "h": 2400,
+        "ratio": "16:10",
+        "layout": "laptop",
+        "label_en": "Laptop / MacBook (16:10)",
+        "label_fr": "Portable / MacBook (16:10)",
+        "res": "3840 × 2400"
+      },
+      {
+        "id": "tablet-ipad",
+        "w": 2732,
+        "h": 2048,
+        "ratio": "4:3",
+        "layout": "tablet",
+        "label_en": "Tablet / iPad (4:3)",
+        "label_fr": "Tablette / iPad (4:3)",
+        "res": "2732 × 2048"
+      },
+      {
+        "id": "mobile",
+        "w": 1440,
+        "h": 3120,
+        "ratio": "9:19.5",
+        "layout": "portrait",
+        "label_en": "Mobile Vertical (9:19.5)",
+        "label_fr": "Mobile Vertical (9:19,5)",
+        "res": "1440 × 3120"
+      }
+    ],
+    "worlds": [
+      {
+        "id": "01-skeena-transect",
+        "num": "01",
+        "category": "bc-bec",
+        "name_en": "Skeena Transect",
+        "name_fr": "Transect Skeena",
+        "tag_en": "Northern BC · BEC",
+        "tag_fr": "Nord C.-B. · BEC",
+        "desc_en": "Coast Mountains & Skeena River valley stratified into Biogeoclimatic elevation bands (CWH · ICH · SBS · ESSF · BAFA) with misty cedar-hemlock ridges.",
+        "desc_fr": "Chaîne Côtière et vallée de la Skeena stratifiées selon les zones biogéoclimatiques (CWH · ICH · SBS · ESSF · BAFA) dans la brume nordique.",
+        "hero_theme": "blueprint",
+        "previews": {
+          "desktop": {
+            "midnight": "./web/previews/desktop/01-skeena-transect_midnight.webp",
+            "cream": "./web/previews/desktop/01-skeena-transect_cream.webp",
+            "sky": "./web/previews/desktop/01-skeena-transect_sky.webp",
+            "blueprint": "./web/previews/desktop/01-skeena-transect_blueprint.webp",
+            "signal": "./web/previews/desktop/01-skeena-transect_signal.webp"
+          },
+          "mobile": {
+            "midnight": "./web/previews/mobile/01-skeena-transect_midnight.webp",
+            "cream": "./web/previews/mobile/01-skeena-transect_cream.webp",
+            "sky": "./web/previews/mobile/01-skeena-transect_sky.webp",
+            "blueprint": "./web/previews/mobile/01-skeena-transect_blueprint.webp",
+            "signal": "./web/previews/mobile/01-skeena-transect_signal.webp"
+          },
+          "ultrawide": {
+            "blueprint": "./web/previews/ultrawide/01-skeena-transect_blueprint.webp"
+          }
+        },
+        "files": {
+          "midnight": {
+            "desktop-4k": {
+              "filename": "01-skeena-transect_midnight_desktop-4k.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_midnight_desktop-4k.png",
+              "bytes": 9339566,
+              "size_human": "8.9 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "01-skeena-transect_midnight_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_midnight_ultrawide-5k.png",
+              "bytes": 12315442,
+              "size_human": "11.7 MB"
+            },
+            "laptop-16x10": {
+              "filename": "01-skeena-transect_midnight_laptop-16x10.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_midnight_laptop-16x10.png",
+              "bytes": 10387390,
+              "size_human": "9.9 MB"
+            },
+            "tablet-ipad": {
+              "filename": "01-skeena-transect_midnight_tablet-ipad.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_midnight_tablet-ipad.png",
+              "bytes": 6362042,
+              "size_human": "6.1 MB"
+            },
+            "mobile": {
+              "filename": "01-skeena-transect_midnight_mobile.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_midnight_mobile.png",
+              "bytes": 5206437,
+              "size_human": "5.0 MB"
+            }
+          },
+          "cream": {
+            "desktop-4k": {
+              "filename": "01-skeena-transect_cream_desktop-4k.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_cream_desktop-4k.png",
+              "bytes": 9225254,
+              "size_human": "8.8 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "01-skeena-transect_cream_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_cream_ultrawide-5k.png",
+              "bytes": 12183556,
+              "size_human": "11.6 MB"
+            },
+            "laptop-16x10": {
+              "filename": "01-skeena-transect_cream_laptop-16x10.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_cream_laptop-16x10.png",
+              "bytes": 10256718,
+              "size_human": "9.8 MB"
+            },
+            "tablet-ipad": {
+              "filename": "01-skeena-transect_cream_tablet-ipad.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_cream_tablet-ipad.png",
+              "bytes": 6280319,
+              "size_human": "6.0 MB"
+            },
+            "mobile": {
+              "filename": "01-skeena-transect_cream_mobile.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_cream_mobile.png",
+              "bytes": 5086030,
+              "size_human": "4.9 MB"
+            }
+          },
+          "sky": {
+            "desktop-4k": {
+              "filename": "01-skeena-transect_sky_desktop-4k.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_sky_desktop-4k.png",
+              "bytes": 8537916,
+              "size_human": "8.1 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "01-skeena-transect_sky_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_sky_ultrawide-5k.png",
+              "bytes": 11274759,
+              "size_human": "10.8 MB"
+            },
+            "laptop-16x10": {
+              "filename": "01-skeena-transect_sky_laptop-16x10.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_sky_laptop-16x10.png",
+              "bytes": 9495292,
+              "size_human": "9.1 MB"
+            },
+            "tablet-ipad": {
+              "filename": "01-skeena-transect_sky_tablet-ipad.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_sky_tablet-ipad.png",
+              "bytes": 5822300,
+              "size_human": "5.6 MB"
+            },
+            "mobile": {
+              "filename": "01-skeena-transect_sky_mobile.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_sky_mobile.png",
+              "bytes": 4732518,
+              "size_human": "4.5 MB"
+            }
+          },
+          "blueprint": {
+            "desktop-4k": {
+              "filename": "01-skeena-transect_blueprint_desktop-4k.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_blueprint_desktop-4k.png",
+              "bytes": 9025964,
+              "size_human": "8.6 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "01-skeena-transect_blueprint_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_blueprint_ultrawide-5k.png",
+              "bytes": 11901460,
+              "size_human": "11.4 MB"
+            },
+            "laptop-16x10": {
+              "filename": "01-skeena-transect_blueprint_laptop-16x10.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_blueprint_laptop-16x10.png",
+              "bytes": 10043770,
+              "size_human": "9.6 MB"
+            },
+            "tablet-ipad": {
+              "filename": "01-skeena-transect_blueprint_tablet-ipad.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_blueprint_tablet-ipad.png",
+              "bytes": 6151618,
+              "size_human": "5.9 MB"
+            },
+            "mobile": {
+              "filename": "01-skeena-transect_blueprint_mobile.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_blueprint_mobile.png",
+              "bytes": 5029012,
+              "size_human": "4.8 MB"
+            }
+          },
+          "signal": {
+            "desktop-4k": {
+              "filename": "01-skeena-transect_signal_desktop-4k.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_signal_desktop-4k.png",
+              "bytes": 8551237,
+              "size_human": "8.2 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "01-skeena-transect_signal_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_signal_ultrawide-5k.png",
+              "bytes": 11289705,
+              "size_human": "10.8 MB"
+            },
+            "laptop-16x10": {
+              "filename": "01-skeena-transect_signal_laptop-16x10.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_signal_laptop-16x10.png",
+              "bytes": 9504746,
+              "size_human": "9.1 MB"
+            },
+            "tablet-ipad": {
+              "filename": "01-skeena-transect_signal_tablet-ipad.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_signal_tablet-ipad.png",
+              "bytes": 5829983,
+              "size_human": "5.6 MB"
+            },
+            "mobile": {
+              "filename": "01-skeena-transect_signal_mobile.png",
+              "local_url": "./out/wallpapers/01-skeena-transect/01-skeena-transect_signal_mobile.png",
+              "bytes": 4778275,
+              "size_human": "4.6 MB"
+            }
+          }
+        },
+        "heic": [
+          {
+            "pair": "cream-midnight",
+            "label_en": "Daylight Cream ↔ Midnight",
+            "label_fr": "Crème Jour ↔ Minuit",
+            "filename": "01-skeena-transect_cream-midnight.heic",
+            "bytes": 9845642,
+            "size_human": "9.4 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/01-skeena-transect_cream-midnight.heic",
+            "local_url": "./dist/01-skeena-transect_cream-midnight.heic"
+          },
+          {
+            "pair": "sky-blueprint",
+            "label_en": "Daylight Sky ↔ Blueprint",
+            "label_fr": "Ciel Jour ↔ Bleu Plan",
+            "filename": "01-skeena-transect_sky-blueprint.heic",
+            "bytes": 9283551,
+            "size_human": "8.9 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/01-skeena-transect_sky-blueprint.heic",
+            "local_url": "./dist/01-skeena-transect_sky-blueprint.heic"
+          }
+        ],
+        "world_pack": {
+          "filename": "boostao-world-01-skeena-transect.zip",
+          "count": 27,
+          "bytes": 227746208,
+          "size_human": "217.2 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-01-skeena-transect.zip",
+          "local_url": "./dist/boostao-world-01-skeena-transect.zip"
+        }
+      },
+      {
+        "id": "02-seven-sisters-mist",
+        "num": "02",
+        "category": "bc-bec",
+        "name_en": "Seven Sisters Mist",
+        "name_fr": "Brume des Sept Sœurs",
+        "tag_en": "Skeena Alpine · Zero Text",
+        "tag_fr": "Alpin Skeena · Sans texte",
+        "desc_en": "Zero-text Northern BC alpine silhouette rising out of layered river-valley fog beneath aurora light curtains and delicate elevation contours.",
+        "desc_fr": "Silhouette alpine du nord de la C.-B. émergeant du brouillard de vallée sous des rideaux d'aurores et des courbes de niveau fines.",
+        "hero_theme": "midnight",
+        "previews": {
+          "desktop": {
+            "midnight": "./web/previews/desktop/02-seven-sisters-mist_midnight.webp",
+            "cream": "./web/previews/desktop/02-seven-sisters-mist_cream.webp",
+            "sky": "./web/previews/desktop/02-seven-sisters-mist_sky.webp",
+            "blueprint": "./web/previews/desktop/02-seven-sisters-mist_blueprint.webp",
+            "signal": "./web/previews/desktop/02-seven-sisters-mist_signal.webp"
+          },
+          "mobile": {
+            "midnight": "./web/previews/mobile/02-seven-sisters-mist_midnight.webp",
+            "cream": "./web/previews/mobile/02-seven-sisters-mist_cream.webp",
+            "sky": "./web/previews/mobile/02-seven-sisters-mist_sky.webp",
+            "blueprint": "./web/previews/mobile/02-seven-sisters-mist_blueprint.webp",
+            "signal": "./web/previews/mobile/02-seven-sisters-mist_signal.webp"
+          },
+          "ultrawide": {
+            "midnight": "./web/previews/ultrawide/02-seven-sisters-mist_midnight.webp"
+          }
+        },
+        "files": {
+          "midnight": {
+            "desktop-4k": {
+              "filename": "02-seven-sisters-mist_midnight_desktop-4k.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_midnight_desktop-4k.png",
+              "bytes": 9375160,
+              "size_human": "8.9 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "02-seven-sisters-mist_midnight_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_midnight_ultrawide-5k.png",
+              "bytes": 12371063,
+              "size_human": "11.8 MB"
+            },
+            "laptop-16x10": {
+              "filename": "02-seven-sisters-mist_midnight_laptop-16x10.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_midnight_laptop-16x10.png",
+              "bytes": 10410923,
+              "size_human": "9.9 MB"
+            },
+            "tablet-ipad": {
+              "filename": "02-seven-sisters-mist_midnight_tablet-ipad.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_midnight_tablet-ipad.png",
+              "bytes": 6376022,
+              "size_human": "6.1 MB"
+            },
+            "mobile": {
+              "filename": "02-seven-sisters-mist_midnight_mobile.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_midnight_mobile.png",
+              "bytes": 5155173,
+              "size_human": "4.9 MB"
+            }
+          },
+          "cream": {
+            "desktop-4k": {
+              "filename": "02-seven-sisters-mist_cream_desktop-4k.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_cream_desktop-4k.png",
+              "bytes": 9588861,
+              "size_human": "9.1 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "02-seven-sisters-mist_cream_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_cream_ultrawide-5k.png",
+              "bytes": 12666742,
+              "size_human": "12.1 MB"
+            },
+            "laptop-16x10": {
+              "filename": "02-seven-sisters-mist_cream_laptop-16x10.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_cream_laptop-16x10.png",
+              "bytes": 10648432,
+              "size_human": "10.2 MB"
+            },
+            "tablet-ipad": {
+              "filename": "02-seven-sisters-mist_cream_tablet-ipad.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_cream_tablet-ipad.png",
+              "bytes": 6517527,
+              "size_human": "6.2 MB"
+            },
+            "mobile": {
+              "filename": "02-seven-sisters-mist_cream_mobile.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_cream_mobile.png",
+              "bytes": 5244043,
+              "size_human": "5.0 MB"
+            }
+          },
+          "sky": {
+            "desktop-4k": {
+              "filename": "02-seven-sisters-mist_sky_desktop-4k.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_sky_desktop-4k.png",
+              "bytes": 8980476,
+              "size_human": "8.6 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "02-seven-sisters-mist_sky_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_sky_ultrawide-5k.png",
+              "bytes": 11857609,
+              "size_human": "11.3 MB"
+            },
+            "laptop-16x10": {
+              "filename": "02-seven-sisters-mist_sky_laptop-16x10.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_sky_laptop-16x10.png",
+              "bytes": 9976712,
+              "size_human": "9.5 MB"
+            },
+            "tablet-ipad": {
+              "filename": "02-seven-sisters-mist_sky_tablet-ipad.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_sky_tablet-ipad.png",
+              "bytes": 6109016,
+              "size_human": "5.8 MB"
+            },
+            "mobile": {
+              "filename": "02-seven-sisters-mist_sky_mobile.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_sky_mobile.png",
+              "bytes": 4909276,
+              "size_human": "4.7 MB"
+            }
+          },
+          "blueprint": {
+            "desktop-4k": {
+              "filename": "02-seven-sisters-mist_blueprint_desktop-4k.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_blueprint_desktop-4k.png",
+              "bytes": 9185438,
+              "size_human": "8.8 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "02-seven-sisters-mist_blueprint_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_blueprint_ultrawide-5k.png",
+              "bytes": 12123904,
+              "size_human": "11.6 MB"
+            },
+            "laptop-16x10": {
+              "filename": "02-seven-sisters-mist_blueprint_laptop-16x10.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_blueprint_laptop-16x10.png",
+              "bytes": 10197492,
+              "size_human": "9.7 MB"
+            },
+            "tablet-ipad": {
+              "filename": "02-seven-sisters-mist_blueprint_tablet-ipad.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_blueprint_tablet-ipad.png",
+              "bytes": 6249840,
+              "size_human": "6.0 MB"
+            },
+            "mobile": {
+              "filename": "02-seven-sisters-mist_blueprint_mobile.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_blueprint_mobile.png",
+              "bytes": 5041416,
+              "size_human": "4.8 MB"
+            }
+          },
+          "signal": {
+            "desktop-4k": {
+              "filename": "02-seven-sisters-mist_signal_desktop-4k.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_signal_desktop-4k.png",
+              "bytes": 8936058,
+              "size_human": "8.5 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "02-seven-sisters-mist_signal_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_signal_ultrawide-5k.png",
+              "bytes": 11798263,
+              "size_human": "11.3 MB"
+            },
+            "laptop-16x10": {
+              "filename": "02-seven-sisters-mist_signal_laptop-16x10.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_signal_laptop-16x10.png",
+              "bytes": 9920026,
+              "size_human": "9.5 MB"
+            },
+            "tablet-ipad": {
+              "filename": "02-seven-sisters-mist_signal_tablet-ipad.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_signal_tablet-ipad.png",
+              "bytes": 6088679,
+              "size_human": "5.8 MB"
+            },
+            "mobile": {
+              "filename": "02-seven-sisters-mist_signal_mobile.png",
+              "local_url": "./out/wallpapers/02-seven-sisters-mist/02-seven-sisters-mist_signal_mobile.png",
+              "bytes": 4907075,
+              "size_human": "4.7 MB"
+            }
+          }
+        },
+        "heic": [
+          {
+            "pair": "cream-midnight",
+            "label_en": "Daylight Cream ↔ Midnight",
+            "label_fr": "Crème Jour ↔ Minuit",
+            "filename": "02-seven-sisters-mist_cream-midnight.heic",
+            "bytes": 10041049,
+            "size_human": "9.6 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/02-seven-sisters-mist_cream-midnight.heic",
+            "local_url": "./dist/02-seven-sisters-mist_cream-midnight.heic"
+          },
+          {
+            "pair": "sky-blueprint",
+            "label_en": "Daylight Sky ↔ Blueprint",
+            "label_fr": "Ciel Jour ↔ Bleu Plan",
+            "filename": "02-seven-sisters-mist_sky-blueprint.heic",
+            "bytes": 9445598,
+            "size_human": "9.0 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/02-seven-sisters-mist_sky-blueprint.heic",
+            "local_url": "./dist/02-seven-sisters-mist_sky-blueprint.heic"
+          }
+        ],
+        "world_pack": {
+          "filename": "boostao-world-02-seven-sisters-mist.zip",
+          "count": 27,
+          "bytes": 234127903,
+          "size_human": "223.3 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-02-seven-sisters-mist.zip",
+          "local_url": "./dist/boostao-world-02-seven-sisters-mist.zip"
+        }
+      },
+      {
+        "id": "03-laurentian-clearing",
+        "num": "03",
+        "category": "quebec",
+        "name_en": "Laurentian Sun Clearing",
+        "name_fr": "Clairière Laurentienne",
+        "tag_en": "Québec Heritage · Moose",
+        "tag_fr": "Patrimoine Québec · Orignal",
+        "desc_en": "Widescreen 4K evolution of approved Mug #19 & Apparel #65/#152: faceted Laurentian peaks, luminous winter sun, origami glider, and the moose Easter egg.",
+        "desc_fr": "Évolution panoramique 4K de nos classiques : sommets laurentiens facettés, soleil d'hiver, planeur en papier et clin d'œil à l'orignal.",
+        "hero_theme": "cream",
+        "previews": {
+          "desktop": {
+            "midnight": "./web/previews/desktop/03-laurentian-clearing_midnight.webp",
+            "cream": "./web/previews/desktop/03-laurentian-clearing_cream.webp",
+            "sky": "./web/previews/desktop/03-laurentian-clearing_sky.webp",
+            "blueprint": "./web/previews/desktop/03-laurentian-clearing_blueprint.webp",
+            "signal": "./web/previews/desktop/03-laurentian-clearing_signal.webp"
+          },
+          "mobile": {
+            "midnight": "./web/previews/mobile/03-laurentian-clearing_midnight.webp",
+            "cream": "./web/previews/mobile/03-laurentian-clearing_cream.webp",
+            "sky": "./web/previews/mobile/03-laurentian-clearing_sky.webp",
+            "blueprint": "./web/previews/mobile/03-laurentian-clearing_blueprint.webp",
+            "signal": "./web/previews/mobile/03-laurentian-clearing_signal.webp"
+          },
+          "ultrawide": {
+            "cream": "./web/previews/ultrawide/03-laurentian-clearing_cream.webp"
+          }
+        },
+        "files": {
+          "midnight": {
+            "desktop-4k": {
+              "filename": "03-laurentian-clearing_midnight_desktop-4k.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_midnight_desktop-4k.png",
+              "bytes": 9402910,
+              "size_human": "9.0 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "03-laurentian-clearing_midnight_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_midnight_ultrawide-5k.png",
+              "bytes": 12475966,
+              "size_human": "11.9 MB"
+            },
+            "laptop-16x10": {
+              "filename": "03-laurentian-clearing_midnight_laptop-16x10.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_midnight_laptop-16x10.png",
+              "bytes": 10436804,
+              "size_human": "10.0 MB"
+            },
+            "tablet-ipad": {
+              "filename": "03-laurentian-clearing_midnight_tablet-ipad.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_midnight_tablet-ipad.png",
+              "bytes": 6368403,
+              "size_human": "6.1 MB"
+            },
+            "mobile": {
+              "filename": "03-laurentian-clearing_midnight_mobile.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_midnight_mobile.png",
+              "bytes": 5087732,
+              "size_human": "4.9 MB"
+            }
+          },
+          "cream": {
+            "desktop-4k": {
+              "filename": "03-laurentian-clearing_cream_desktop-4k.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_cream_desktop-4k.png",
+              "bytes": 9530725,
+              "size_human": "9.1 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "03-laurentian-clearing_cream_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_cream_ultrawide-5k.png",
+              "bytes": 12663708,
+              "size_human": "12.1 MB"
+            },
+            "laptop-16x10": {
+              "filename": "03-laurentian-clearing_cream_laptop-16x10.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_cream_laptop-16x10.png",
+              "bytes": 10583474,
+              "size_human": "10.1 MB"
+            },
+            "tablet-ipad": {
+              "filename": "03-laurentian-clearing_cream_tablet-ipad.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_cream_tablet-ipad.png",
+              "bytes": 6450558,
+              "size_human": "6.2 MB"
+            },
+            "mobile": {
+              "filename": "03-laurentian-clearing_cream_mobile.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_cream_mobile.png",
+              "bytes": 5113858,
+              "size_human": "4.9 MB"
+            }
+          },
+          "sky": {
+            "desktop-4k": {
+              "filename": "03-laurentian-clearing_sky_desktop-4k.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_sky_desktop-4k.png",
+              "bytes": 8879105,
+              "size_human": "8.5 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "03-laurentian-clearing_sky_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_sky_ultrawide-5k.png",
+              "bytes": 11790088,
+              "size_human": "11.2 MB"
+            },
+            "laptop-16x10": {
+              "filename": "03-laurentian-clearing_sky_laptop-16x10.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_sky_laptop-16x10.png",
+              "bytes": 9856015,
+              "size_human": "9.4 MB"
+            },
+            "tablet-ipad": {
+              "filename": "03-laurentian-clearing_sky_tablet-ipad.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_sky_tablet-ipad.png",
+              "bytes": 6012004,
+              "size_human": "5.7 MB"
+            },
+            "mobile": {
+              "filename": "03-laurentian-clearing_sky_mobile.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_sky_mobile.png",
+              "bytes": 4759076,
+              "size_human": "4.5 MB"
+            }
+          },
+          "blueprint": {
+            "desktop-4k": {
+              "filename": "03-laurentian-clearing_blueprint_desktop-4k.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_blueprint_desktop-4k.png",
+              "bytes": 9171270,
+              "size_human": "8.7 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "03-laurentian-clearing_blueprint_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_blueprint_ultrawide-5k.png",
+              "bytes": 12165150,
+              "size_human": "11.6 MB"
+            },
+            "laptop-16x10": {
+              "filename": "03-laurentian-clearing_blueprint_laptop-16x10.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_blueprint_laptop-16x10.png",
+              "bytes": 10184578,
+              "size_human": "9.7 MB"
+            },
+            "tablet-ipad": {
+              "filename": "03-laurentian-clearing_blueprint_tablet-ipad.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_blueprint_tablet-ipad.png",
+              "bytes": 6220341,
+              "size_human": "5.9 MB"
+            },
+            "mobile": {
+              "filename": "03-laurentian-clearing_blueprint_mobile.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_blueprint_mobile.png",
+              "bytes": 4981763,
+              "size_human": "4.8 MB"
+            }
+          },
+          "signal": {
+            "desktop-4k": {
+              "filename": "03-laurentian-clearing_signal_desktop-4k.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_signal_desktop-4k.png",
+              "bytes": 8857163,
+              "size_human": "8.4 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "03-laurentian-clearing_signal_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_signal_ultrawide-5k.png",
+              "bytes": 11771041,
+              "size_human": "11.2 MB"
+            },
+            "laptop-16x10": {
+              "filename": "03-laurentian-clearing_signal_laptop-16x10.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_signal_laptop-16x10.png",
+              "bytes": 9829468,
+              "size_human": "9.4 MB"
+            },
+            "tablet-ipad": {
+              "filename": "03-laurentian-clearing_signal_tablet-ipad.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_signal_tablet-ipad.png",
+              "bytes": 6002658,
+              "size_human": "5.7 MB"
+            },
+            "mobile": {
+              "filename": "03-laurentian-clearing_signal_mobile.png",
+              "local_url": "./out/wallpapers/03-laurentian-clearing/03-laurentian-clearing_signal_mobile.png",
+              "bytes": 4831424,
+              "size_human": "4.6 MB"
+            }
+          }
+        },
+        "heic": [
+          {
+            "pair": "cream-midnight",
+            "label_en": "Daylight Cream ↔ Midnight",
+            "label_fr": "Crème Jour ↔ Minuit",
+            "filename": "03-laurentian-clearing_cream-midnight.heic",
+            "bytes": 9688939,
+            "size_human": "9.2 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/03-laurentian-clearing_cream-midnight.heic",
+            "local_url": "./dist/03-laurentian-clearing_cream-midnight.heic"
+          },
+          {
+            "pair": "sky-blueprint",
+            "label_en": "Daylight Sky ↔ Blueprint",
+            "label_fr": "Ciel Jour ↔ Bleu Plan",
+            "filename": "03-laurentian-clearing_sky-blueprint.heic",
+            "bytes": 9153536,
+            "size_human": "8.7 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/03-laurentian-clearing_sky-blueprint.heic",
+            "local_url": "./dist/03-laurentian-clearing_sky-blueprint.heic"
+          }
+        ],
+        "world_pack": {
+          "filename": "boostao-world-03-laurentian-clearing.zip",
+          "count": 27,
+          "bytes": 232273895,
+          "size_human": "221.5 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-03-laurentian-clearing.zip",
+          "local_url": "./dist/boostao-world-03-laurentian-clearing.zip"
+        }
+      },
+      {
+        "id": "04-paper-glider-ascent",
+        "num": "04",
+        "category": "minimal",
+        "name_en": "Paper Glider Ascent",
+        "name_fr": "Ascension du Planeur",
+        "tag_en": "Calm Sky · Icon Safe",
+        "tag_fr": "Ciel calme · Épuré",
+        "desc_en": "Expansive atmospheric sky and distant ridgeline with the origami paper glider banking along a clean flight trajectory — built for uncluttered desktops.",
+        "desc_fr": "Grand ciel atmosphérique et crête lointaine où le planeur en papier trace sa trajectoire — pensé pour des bureaux dégagés.",
+        "hero_theme": "sky",
+        "previews": {
+          "desktop": {
+            "midnight": "./web/previews/desktop/04-paper-glider-ascent_midnight.webp",
+            "cream": "./web/previews/desktop/04-paper-glider-ascent_cream.webp",
+            "sky": "./web/previews/desktop/04-paper-glider-ascent_sky.webp",
+            "blueprint": "./web/previews/desktop/04-paper-glider-ascent_blueprint.webp",
+            "signal": "./web/previews/desktop/04-paper-glider-ascent_signal.webp"
+          },
+          "mobile": {
+            "midnight": "./web/previews/mobile/04-paper-glider-ascent_midnight.webp",
+            "cream": "./web/previews/mobile/04-paper-glider-ascent_cream.webp",
+            "sky": "./web/previews/mobile/04-paper-glider-ascent_sky.webp",
+            "blueprint": "./web/previews/mobile/04-paper-glider-ascent_blueprint.webp",
+            "signal": "./web/previews/mobile/04-paper-glider-ascent_signal.webp"
+          },
+          "ultrawide": {
+            "sky": "./web/previews/ultrawide/04-paper-glider-ascent_sky.webp"
+          }
+        },
+        "files": {
+          "midnight": {
+            "desktop-4k": {
+              "filename": "04-paper-glider-ascent_midnight_desktop-4k.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_midnight_desktop-4k.png",
+              "bytes": 9219903,
+              "size_human": "8.8 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "04-paper-glider-ascent_midnight_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_midnight_ultrawide-5k.png",
+              "bytes": 12218632,
+              "size_human": "11.7 MB"
+            },
+            "laptop-16x10": {
+              "filename": "04-paper-glider-ascent_midnight_laptop-16x10.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_midnight_laptop-16x10.png",
+              "bytes": 10258476,
+              "size_human": "9.8 MB"
+            },
+            "tablet-ipad": {
+              "filename": "04-paper-glider-ascent_midnight_tablet-ipad.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_midnight_tablet-ipad.png",
+              "bytes": 6251343,
+              "size_human": "6.0 MB"
+            },
+            "mobile": {
+              "filename": "04-paper-glider-ascent_midnight_mobile.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_midnight_mobile.png",
+              "bytes": 5066663,
+              "size_human": "4.8 MB"
+            }
+          },
+          "cream": {
+            "desktop-4k": {
+              "filename": "04-paper-glider-ascent_cream_desktop-4k.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_cream_desktop-4k.png",
+              "bytes": 9400194,
+              "size_human": "9.0 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "04-paper-glider-ascent_cream_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_cream_ultrawide-5k.png",
+              "bytes": 12470386,
+              "size_human": "11.9 MB"
+            },
+            "laptop-16x10": {
+              "filename": "04-paper-glider-ascent_cream_laptop-16x10.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_cream_laptop-16x10.png",
+              "bytes": 10448384,
+              "size_human": "10.0 MB"
+            },
+            "tablet-ipad": {
+              "filename": "04-paper-glider-ascent_cream_tablet-ipad.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_cream_tablet-ipad.png",
+              "bytes": 6366246,
+              "size_human": "6.1 MB"
+            },
+            "mobile": {
+              "filename": "04-paper-glider-ascent_cream_mobile.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_cream_mobile.png",
+              "bytes": 5157180,
+              "size_human": "4.9 MB"
+            }
+          },
+          "sky": {
+            "desktop-4k": {
+              "filename": "04-paper-glider-ascent_sky_desktop-4k.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_sky_desktop-4k.png",
+              "bytes": 8778722,
+              "size_human": "8.4 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "04-paper-glider-ascent_sky_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_sky_ultrawide-5k.png",
+              "bytes": 11644924,
+              "size_human": "11.1 MB"
+            },
+            "laptop-16x10": {
+              "filename": "04-paper-glider-ascent_sky_laptop-16x10.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_sky_laptop-16x10.png",
+              "bytes": 9771334,
+              "size_human": "9.3 MB"
+            },
+            "tablet-ipad": {
+              "filename": "04-paper-glider-ascent_sky_tablet-ipad.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_sky_tablet-ipad.png",
+              "bytes": 5955125,
+              "size_human": "5.7 MB"
+            },
+            "mobile": {
+              "filename": "04-paper-glider-ascent_sky_mobile.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_sky_mobile.png",
+              "bytes": 4771993,
+              "size_human": "4.6 MB"
+            }
+          },
+          "blueprint": {
+            "desktop-4k": {
+              "filename": "04-paper-glider-ascent_blueprint_desktop-4k.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_blueprint_desktop-4k.png",
+              "bytes": 8946346,
+              "size_human": "8.5 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "04-paper-glider-ascent_blueprint_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_blueprint_ultrawide-5k.png",
+              "bytes": 11856551,
+              "size_human": "11.3 MB"
+            },
+            "laptop-16x10": {
+              "filename": "04-paper-glider-ascent_blueprint_laptop-16x10.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_blueprint_laptop-16x10.png",
+              "bytes": 9957235,
+              "size_human": "9.5 MB"
+            },
+            "tablet-ipad": {
+              "filename": "04-paper-glider-ascent_blueprint_tablet-ipad.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_blueprint_tablet-ipad.png",
+              "bytes": 6075555,
+              "size_human": "5.8 MB"
+            },
+            "mobile": {
+              "filename": "04-paper-glider-ascent_blueprint_mobile.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_blueprint_mobile.png",
+              "bytes": 4930846,
+              "size_human": "4.7 MB"
+            }
+          },
+          "signal": {
+            "desktop-4k": {
+              "filename": "04-paper-glider-ascent_signal_desktop-4k.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_signal_desktop-4k.png",
+              "bytes": 8707848,
+              "size_human": "8.3 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "04-paper-glider-ascent_signal_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_signal_ultrawide-5k.png",
+              "bytes": 11556577,
+              "size_human": "11.0 MB"
+            },
+            "laptop-16x10": {
+              "filename": "04-paper-glider-ascent_signal_laptop-16x10.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_signal_laptop-16x10.png",
+              "bytes": 9685522,
+              "size_human": "9.2 MB"
+            },
+            "tablet-ipad": {
+              "filename": "04-paper-glider-ascent_signal_tablet-ipad.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_signal_tablet-ipad.png",
+              "bytes": 5910084,
+              "size_human": "5.6 MB"
+            },
+            "mobile": {
+              "filename": "04-paper-glider-ascent_signal_mobile.png",
+              "local_url": "./out/wallpapers/04-paper-glider-ascent/04-paper-glider-ascent_signal_mobile.png",
+              "bytes": 4776338,
+              "size_human": "4.6 MB"
+            }
+          }
+        },
+        "heic": [
+          {
+            "pair": "cream-midnight",
+            "label_en": "Daylight Cream ↔ Midnight",
+            "label_fr": "Crème Jour ↔ Minuit",
+            "filename": "04-paper-glider-ascent_cream-midnight.heic",
+            "bytes": 9784573,
+            "size_human": "9.3 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/04-paper-glider-ascent_cream-midnight.heic",
+            "local_url": "./dist/04-paper-glider-ascent_cream-midnight.heic"
+          },
+          {
+            "pair": "sky-blueprint",
+            "label_en": "Daylight Sky ↔ Blueprint",
+            "label_fr": "Ciel Jour ↔ Bleu Plan",
+            "filename": "04-paper-glider-ascent_sky-blueprint.heic",
+            "bytes": 9218247,
+            "size_human": "8.8 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/04-paper-glider-ascent_sky-blueprint.heic",
+            "local_url": "./dist/04-paper-glider-ascent_sky-blueprint.heic"
+          }
+        ],
+        "world_pack": {
+          "filename": "boostao-world-04-paper-glider-ascent.zip",
+          "count": 27,
+          "bytes": 229191365,
+          "size_human": "218.6 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-04-paper-glider-ascent.zip",
+          "local_url": "./dist/boostao-world-04-paper-glider-ascent.zip"
+        }
+      },
+      {
+        "id": "05-tao-drafting-plate",
+        "num": "05",
+        "category": "workshop",
+        "name_en": "Tao's Drafting Plate",
+        "name_fr": "Planche à Dessin de Tao",
+        "tag_en": "Workshop · Blueprint CAD",
+        "tag_fr": "Atelier · Plan CAD",
+        "desc_en": "Precision orthographic grid and golden-ratio construction arcs around the canonical 24×24 Tao mark, with a warm wood drafting rule on Daylight Cream.",
+        "desc_fr": "Grille orthographique et arcs au nombre d'or autour du Tao 24×24 officiel, avec règle d'atelier en bois chaleureux en thème Crème.",
+        "hero_theme": "blueprint",
+        "previews": {
+          "desktop": {
+            "midnight": "./web/previews/desktop/05-tao-drafting-plate_midnight.webp",
+            "cream": "./web/previews/desktop/05-tao-drafting-plate_cream.webp",
+            "sky": "./web/previews/desktop/05-tao-drafting-plate_sky.webp",
+            "blueprint": "./web/previews/desktop/05-tao-drafting-plate_blueprint.webp",
+            "signal": "./web/previews/desktop/05-tao-drafting-plate_signal.webp"
+          },
+          "mobile": {
+            "midnight": "./web/previews/mobile/05-tao-drafting-plate_midnight.webp",
+            "cream": "./web/previews/mobile/05-tao-drafting-plate_cream.webp",
+            "sky": "./web/previews/mobile/05-tao-drafting-plate_sky.webp",
+            "blueprint": "./web/previews/mobile/05-tao-drafting-plate_blueprint.webp",
+            "signal": "./web/previews/mobile/05-tao-drafting-plate_signal.webp"
+          },
+          "ultrawide": {
+            "blueprint": "./web/previews/ultrawide/05-tao-drafting-plate_blueprint.webp"
+          }
+        },
+        "files": {
+          "midnight": {
+            "desktop-4k": {
+              "filename": "05-tao-drafting-plate_midnight_desktop-4k.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_midnight_desktop-4k.png",
+              "bytes": 9592335,
+              "size_human": "9.1 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "05-tao-drafting-plate_midnight_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_midnight_ultrawide-5k.png",
+              "bytes": 12747002,
+              "size_human": "12.2 MB"
+            },
+            "laptop-16x10": {
+              "filename": "05-tao-drafting-plate_midnight_laptop-16x10.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_midnight_laptop-16x10.png",
+              "bytes": 10650124,
+              "size_human": "10.2 MB"
+            },
+            "tablet-ipad": {
+              "filename": "05-tao-drafting-plate_midnight_tablet-ipad.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_midnight_tablet-ipad.png",
+              "bytes": 6511792,
+              "size_human": "6.2 MB"
+            },
+            "mobile": {
+              "filename": "05-tao-drafting-plate_midnight_mobile.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_midnight_mobile.png",
+              "bytes": 5206839,
+              "size_human": "5.0 MB"
+            }
+          },
+          "cream": {
+            "desktop-4k": {
+              "filename": "05-tao-drafting-plate_cream_desktop-4k.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_cream_desktop-4k.png",
+              "bytes": 9753858,
+              "size_human": "9.3 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "05-tao-drafting-plate_cream_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_cream_ultrawide-5k.png",
+              "bytes": 12968973,
+              "size_human": "12.4 MB"
+            },
+            "laptop-16x10": {
+              "filename": "05-tao-drafting-plate_cream_laptop-16x10.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_cream_laptop-16x10.png",
+              "bytes": 10822171,
+              "size_human": "10.3 MB"
+            },
+            "tablet-ipad": {
+              "filename": "05-tao-drafting-plate_cream_tablet-ipad.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_cream_tablet-ipad.png",
+              "bytes": 6613466,
+              "size_human": "6.3 MB"
+            },
+            "mobile": {
+              "filename": "05-tao-drafting-plate_cream_mobile.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_cream_mobile.png",
+              "bytes": 5128386,
+              "size_human": "4.9 MB"
+            }
+          },
+          "sky": {
+            "desktop-4k": {
+              "filename": "05-tao-drafting-plate_sky_desktop-4k.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_sky_desktop-4k.png",
+              "bytes": 9126158,
+              "size_human": "8.7 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "05-tao-drafting-plate_sky_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_sky_ultrawide-5k.png",
+              "bytes": 12118827,
+              "size_human": "11.6 MB"
+            },
+            "laptop-16x10": {
+              "filename": "05-tao-drafting-plate_sky_laptop-16x10.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_sky_laptop-16x10.png",
+              "bytes": 10118072,
+              "size_human": "9.6 MB"
+            },
+            "tablet-ipad": {
+              "filename": "05-tao-drafting-plate_sky_tablet-ipad.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_sky_tablet-ipad.png",
+              "bytes": 6192853,
+              "size_human": "5.9 MB"
+            },
+            "mobile": {
+              "filename": "05-tao-drafting-plate_sky_mobile.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_sky_mobile.png",
+              "bytes": 4822992,
+              "size_human": "4.6 MB"
+            }
+          },
+          "blueprint": {
+            "desktop-4k": {
+              "filename": "05-tao-drafting-plate_blueprint_desktop-4k.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_blueprint_desktop-4k.png",
+              "bytes": 9294087,
+              "size_human": "8.9 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "05-tao-drafting-plate_blueprint_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_blueprint_ultrawide-5k.png",
+              "bytes": 12341000,
+              "size_human": "11.8 MB"
+            },
+            "laptop-16x10": {
+              "filename": "05-tao-drafting-plate_blueprint_laptop-16x10.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_blueprint_laptop-16x10.png",
+              "bytes": 10318471,
+              "size_human": "9.8 MB"
+            },
+            "tablet-ipad": {
+              "filename": "05-tao-drafting-plate_blueprint_tablet-ipad.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_blueprint_tablet-ipad.png",
+              "bytes": 6312156,
+              "size_human": "6.0 MB"
+            },
+            "mobile": {
+              "filename": "05-tao-drafting-plate_blueprint_mobile.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_blueprint_mobile.png",
+              "bytes": 5057726,
+              "size_human": "4.8 MB"
+            }
+          },
+          "signal": {
+            "desktop-4k": {
+              "filename": "05-tao-drafting-plate_signal_desktop-4k.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_signal_desktop-4k.png",
+              "bytes": 9003007,
+              "size_human": "8.6 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "05-tao-drafting-plate_signal_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_signal_ultrawide-5k.png",
+              "bytes": 11962966,
+              "size_human": "11.4 MB"
+            },
+            "laptop-16x10": {
+              "filename": "05-tao-drafting-plate_signal_laptop-16x10.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_signal_laptop-16x10.png",
+              "bytes": 9990654,
+              "size_human": "9.5 MB"
+            },
+            "tablet-ipad": {
+              "filename": "05-tao-drafting-plate_signal_tablet-ipad.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_signal_tablet-ipad.png",
+              "bytes": 6106493,
+              "size_human": "5.8 MB"
+            },
+            "mobile": {
+              "filename": "05-tao-drafting-plate_signal_mobile.png",
+              "local_url": "./out/wallpapers/05-tao-drafting-plate/05-tao-drafting-plate_signal_mobile.png",
+              "bytes": 4896724,
+              "size_human": "4.7 MB"
+            }
+          }
+        },
+        "heic": [
+          {
+            "pair": "cream-midnight",
+            "label_en": "Daylight Cream ↔ Midnight",
+            "label_fr": "Crème Jour ↔ Minuit",
+            "filename": "05-tao-drafting-plate_cream-midnight.heic",
+            "bytes": 9955656,
+            "size_human": "9.5 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/05-tao-drafting-plate_cream-midnight.heic",
+            "local_url": "./dist/05-tao-drafting-plate_cream-midnight.heic"
+          },
+          {
+            "pair": "sky-blueprint",
+            "label_en": "Daylight Sky ↔ Blueprint",
+            "label_fr": "Ciel Jour ↔ Bleu Plan",
+            "filename": "05-tao-drafting-plate_sky-blueprint.heic",
+            "bytes": 9373206,
+            "size_human": "8.9 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/05-tao-drafting-plate_sky-blueprint.heic",
+            "local_url": "./dist/05-tao-drafting-plate_sky-blueprint.heic"
+          }
+        ],
+        "world_pack": {
+          "filename": "boostao-world-05-tao-drafting-plate.zip",
+          "count": 27,
+          "bytes": 236992024,
+          "size_human": "226.0 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-05-tao-drafting-plate.zip",
+          "local_url": "./dist/boostao-world-05-tao-drafting-plate.zip"
+        }
+      },
+      {
+        "id": "06-neon-vault",
+        "num": "06",
+        "category": "workshop",
+        "name_en": "The Neon Vault",
+        "name_fr": "La Voûte Néon",
+        "tag_en": "Fluted Light · Lockup",
+        "tag_fr": "Verre cannelé · Signature",
+        "desc_en": "Sculptural fluted-glass vertical light bars inspired by boostao.ca Stop 02, framing an optically calibrated Tao + Boostao Outfit signature.",
+        "desc_fr": "Barres lumineuses sur verre cannelé inspirées de boostao.ca, encadrant la signature optique Tao + Boostao en Outfit.",
+        "hero_theme": "midnight",
+        "previews": {
+          "desktop": {
+            "midnight": "./web/previews/desktop/06-neon-vault_midnight.webp",
+            "cream": "./web/previews/desktop/06-neon-vault_cream.webp",
+            "sky": "./web/previews/desktop/06-neon-vault_sky.webp",
+            "blueprint": "./web/previews/desktop/06-neon-vault_blueprint.webp",
+            "signal": "./web/previews/desktop/06-neon-vault_signal.webp"
+          },
+          "mobile": {
+            "midnight": "./web/previews/mobile/06-neon-vault_midnight.webp",
+            "cream": "./web/previews/mobile/06-neon-vault_cream.webp",
+            "sky": "./web/previews/mobile/06-neon-vault_sky.webp",
+            "blueprint": "./web/previews/mobile/06-neon-vault_blueprint.webp",
+            "signal": "./web/previews/mobile/06-neon-vault_signal.webp"
+          },
+          "ultrawide": {
+            "midnight": "./web/previews/ultrawide/06-neon-vault_midnight.webp"
+          }
+        },
+        "files": {
+          "midnight": {
+            "desktop-4k": {
+              "filename": "06-neon-vault_midnight_desktop-4k.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_midnight_desktop-4k.png",
+              "bytes": 9451474,
+              "size_human": "9.0 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "06-neon-vault_midnight_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_midnight_ultrawide-5k.png",
+              "bytes": 12587554,
+              "size_human": "12.0 MB"
+            },
+            "laptop-16x10": {
+              "filename": "06-neon-vault_midnight_laptop-16x10.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_midnight_laptop-16x10.png",
+              "bytes": 10499750,
+              "size_human": "10.0 MB"
+            },
+            "tablet-ipad": {
+              "filename": "06-neon-vault_midnight_tablet-ipad.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_midnight_tablet-ipad.png",
+              "bytes": 6387062,
+              "size_human": "6.1 MB"
+            },
+            "mobile": {
+              "filename": "06-neon-vault_midnight_mobile.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_midnight_mobile.png",
+              "bytes": 5115346,
+              "size_human": "4.9 MB"
+            }
+          },
+          "cream": {
+            "desktop-4k": {
+              "filename": "06-neon-vault_cream_desktop-4k.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_cream_desktop-4k.png",
+              "bytes": 9777514,
+              "size_human": "9.3 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "06-neon-vault_cream_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_cream_ultrawide-5k.png",
+              "bytes": 12999517,
+              "size_human": "12.4 MB"
+            },
+            "laptop-16x10": {
+              "filename": "06-neon-vault_cream_laptop-16x10.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_cream_laptop-16x10.png",
+              "bytes": 10857650,
+              "size_human": "10.4 MB"
+            },
+            "tablet-ipad": {
+              "filename": "06-neon-vault_cream_tablet-ipad.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_cream_tablet-ipad.png",
+              "bytes": 6586444,
+              "size_human": "6.3 MB"
+            },
+            "mobile": {
+              "filename": "06-neon-vault_cream_mobile.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_cream_mobile.png",
+              "bytes": 5288825,
+              "size_human": "5.0 MB"
+            }
+          },
+          "sky": {
+            "desktop-4k": {
+              "filename": "06-neon-vault_sky_desktop-4k.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_sky_desktop-4k.png",
+              "bytes": 8934623,
+              "size_human": "8.5 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "06-neon-vault_sky_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_sky_ultrawide-5k.png",
+              "bytes": 11898399,
+              "size_human": "11.3 MB"
+            },
+            "laptop-16x10": {
+              "filename": "06-neon-vault_sky_laptop-16x10.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_sky_laptop-16x10.png",
+              "bytes": 9924624,
+              "size_human": "9.5 MB"
+            },
+            "tablet-ipad": {
+              "filename": "06-neon-vault_sky_tablet-ipad.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_sky_tablet-ipad.png",
+              "bytes": 6031901,
+              "size_human": "5.8 MB"
+            },
+            "mobile": {
+              "filename": "06-neon-vault_sky_mobile.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_sky_mobile.png",
+              "bytes": 4834263,
+              "size_human": "4.6 MB"
+            }
+          },
+          "blueprint": {
+            "desktop-4k": {
+              "filename": "06-neon-vault_blueprint_desktop-4k.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_blueprint_desktop-4k.png",
+              "bytes": 9188039,
+              "size_human": "8.8 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "06-neon-vault_blueprint_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_blueprint_ultrawide-5k.png",
+              "bytes": 12228613,
+              "size_human": "11.7 MB"
+            },
+            "laptop-16x10": {
+              "filename": "06-neon-vault_blueprint_laptop-16x10.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_blueprint_laptop-16x10.png",
+              "bytes": 10206796,
+              "size_human": "9.7 MB"
+            },
+            "tablet-ipad": {
+              "filename": "06-neon-vault_blueprint_tablet-ipad.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_blueprint_tablet-ipad.png",
+              "bytes": 6209204,
+              "size_human": "5.9 MB"
+            },
+            "mobile": {
+              "filename": "06-neon-vault_blueprint_mobile.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_blueprint_mobile.png",
+              "bytes": 4980430,
+              "size_human": "4.7 MB"
+            }
+          },
+          "signal": {
+            "desktop-4k": {
+              "filename": "06-neon-vault_signal_desktop-4k.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_signal_desktop-4k.png",
+              "bytes": 8923073,
+              "size_human": "8.5 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "06-neon-vault_signal_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_signal_ultrawide-5k.png",
+              "bytes": 11887986,
+              "size_human": "11.3 MB"
+            },
+            "laptop-16x10": {
+              "filename": "06-neon-vault_signal_laptop-16x10.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_signal_laptop-16x10.png",
+              "bytes": 9912245,
+              "size_human": "9.5 MB"
+            },
+            "tablet-ipad": {
+              "filename": "06-neon-vault_signal_tablet-ipad.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_signal_tablet-ipad.png",
+              "bytes": 6032282,
+              "size_human": "5.8 MB"
+            },
+            "mobile": {
+              "filename": "06-neon-vault_signal_mobile.png",
+              "local_url": "./out/wallpapers/06-neon-vault/06-neon-vault_signal_mobile.png",
+              "bytes": 4827822,
+              "size_human": "4.6 MB"
+            }
+          }
+        },
+        "heic": [
+          {
+            "pair": "cream-midnight",
+            "label_en": "Daylight Cream ↔ Midnight",
+            "label_fr": "Crème Jour ↔ Minuit",
+            "filename": "06-neon-vault_cream-midnight.heic",
+            "bytes": 10145716,
+            "size_human": "9.7 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/06-neon-vault_cream-midnight.heic",
+            "local_url": "./dist/06-neon-vault_cream-midnight.heic"
+          },
+          {
+            "pair": "sky-blueprint",
+            "label_en": "Daylight Sky ↔ Blueprint",
+            "label_fr": "Ciel Jour ↔ Bleu Plan",
+            "filename": "06-neon-vault_sky-blueprint.heic",
+            "bytes": 9540993,
+            "size_human": "9.1 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/06-neon-vault_sky-blueprint.heic",
+            "local_url": "./dist/06-neon-vault_sky-blueprint.heic"
+          }
+        ],
+        "world_pack": {
+          "filename": "boostao-world-06-neon-vault.zip",
+          "count": 27,
+          "bytes": 235263311,
+          "size_human": "224.4 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-06-neon-vault.zip",
+          "local_url": "./dist/boostao-world-06-neon-vault.zip"
+        }
+      },
+      {
+        "id": "07-topographic-caustics",
+        "num": "07",
+        "category": "minimal",
+        "name_en": "Topographic Caustics",
+        "name_fr": "Caustiques Topographiques",
+        "tag_en": "Zen Shader · Zero Text",
+        "tag_fr": "Shader Zen · Sans texte",
+        "desc_en": "Distraction-free desktop zen blending mathematical topographic elevation curves with luminous optical caustics and fine 35mm film grain.",
+        "desc_fr": "Sérénité visuelle combinant courbes topographiques mathématiques, caustiques lumineuses et grain photographique 35 mm.",
+        "hero_theme": "midnight",
+        "previews": {
+          "desktop": {
+            "midnight": "./web/previews/desktop/07-topographic-caustics_midnight.webp",
+            "cream": "./web/previews/desktop/07-topographic-caustics_cream.webp",
+            "sky": "./web/previews/desktop/07-topographic-caustics_sky.webp",
+            "blueprint": "./web/previews/desktop/07-topographic-caustics_blueprint.webp",
+            "signal": "./web/previews/desktop/07-topographic-caustics_signal.webp"
+          },
+          "mobile": {
+            "midnight": "./web/previews/mobile/07-topographic-caustics_midnight.webp",
+            "cream": "./web/previews/mobile/07-topographic-caustics_cream.webp",
+            "sky": "./web/previews/mobile/07-topographic-caustics_sky.webp",
+            "blueprint": "./web/previews/mobile/07-topographic-caustics_blueprint.webp",
+            "signal": "./web/previews/mobile/07-topographic-caustics_signal.webp"
+          },
+          "ultrawide": {
+            "midnight": "./web/previews/ultrawide/07-topographic-caustics_midnight.webp"
+          }
+        },
+        "files": {
+          "midnight": {
+            "desktop-4k": {
+              "filename": "07-topographic-caustics_midnight_desktop-4k.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_midnight_desktop-4k.png",
+              "bytes": 9884161,
+              "size_human": "9.4 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "07-topographic-caustics_midnight_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_midnight_ultrawide-5k.png",
+              "bytes": 13200712,
+              "size_human": "12.6 MB"
+            },
+            "laptop-16x10": {
+              "filename": "07-topographic-caustics_midnight_laptop-16x10.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_midnight_laptop-16x10.png",
+              "bytes": 10841967,
+              "size_human": "10.3 MB"
+            },
+            "tablet-ipad": {
+              "filename": "07-topographic-caustics_midnight_tablet-ipad.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_midnight_tablet-ipad.png",
+              "bytes": 6720282,
+              "size_human": "6.4 MB"
+            },
+            "mobile": {
+              "filename": "07-topographic-caustics_midnight_mobile.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_midnight_mobile.png",
+              "bytes": 5075002,
+              "size_human": "4.8 MB"
+            }
+          },
+          "cream": {
+            "desktop-4k": {
+              "filename": "07-topographic-caustics_cream_desktop-4k.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_cream_desktop-4k.png",
+              "bytes": 7882736,
+              "size_human": "7.5 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "07-topographic-caustics_cream_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_cream_ultrawide-5k.png",
+              "bytes": 10510598,
+              "size_human": "10.0 MB"
+            },
+            "laptop-16x10": {
+              "filename": "07-topographic-caustics_cream_laptop-16x10.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_cream_laptop-16x10.png",
+              "bytes": 8624863,
+              "size_human": "8.2 MB"
+            },
+            "tablet-ipad": {
+              "filename": "07-topographic-caustics_cream_tablet-ipad.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_cream_tablet-ipad.png",
+              "bytes": 5330878,
+              "size_human": "5.1 MB"
+            },
+            "mobile": {
+              "filename": "07-topographic-caustics_cream_mobile.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_cream_mobile.png",
+              "bytes": 4329882,
+              "size_human": "4.1 MB"
+            }
+          },
+          "sky": {
+            "desktop-4k": {
+              "filename": "07-topographic-caustics_sky_desktop-4k.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_sky_desktop-4k.png",
+              "bytes": 8322802,
+              "size_human": "7.9 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "07-topographic-caustics_sky_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_sky_ultrawide-5k.png",
+              "bytes": 11118455,
+              "size_human": "10.6 MB"
+            },
+            "laptop-16x10": {
+              "filename": "07-topographic-caustics_sky_laptop-16x10.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_sky_laptop-16x10.png",
+              "bytes": 9120107,
+              "size_human": "8.7 MB"
+            },
+            "tablet-ipad": {
+              "filename": "07-topographic-caustics_sky_tablet-ipad.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_sky_tablet-ipad.png",
+              "bytes": 5634199,
+              "size_human": "5.4 MB"
+            },
+            "mobile": {
+              "filename": "07-topographic-caustics_sky_mobile.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_sky_mobile.png",
+              "bytes": 4411215,
+              "size_human": "4.2 MB"
+            }
+          },
+          "blueprint": {
+            "desktop-4k": {
+              "filename": "07-topographic-caustics_blueprint_desktop-4k.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_blueprint_desktop-4k.png",
+              "bytes": 9596442,
+              "size_human": "9.2 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "07-topographic-caustics_blueprint_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_blueprint_ultrawide-5k.png",
+              "bytes": 12800753,
+              "size_human": "12.2 MB"
+            },
+            "laptop-16x10": {
+              "filename": "07-topographic-caustics_blueprint_laptop-16x10.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_blueprint_laptop-16x10.png",
+              "bytes": 10492967,
+              "size_human": "10.0 MB"
+            },
+            "tablet-ipad": {
+              "filename": "07-topographic-caustics_blueprint_tablet-ipad.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_blueprint_tablet-ipad.png",
+              "bytes": 6523167,
+              "size_human": "6.2 MB"
+            },
+            "mobile": {
+              "filename": "07-topographic-caustics_blueprint_mobile.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_blueprint_mobile.png",
+              "bytes": 4909317,
+              "size_human": "4.7 MB"
+            }
+          },
+          "signal": {
+            "desktop-4k": {
+              "filename": "07-topographic-caustics_signal_desktop-4k.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_signal_desktop-4k.png",
+              "bytes": 8915616,
+              "size_human": "8.5 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "07-topographic-caustics_signal_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_signal_ultrawide-5k.png",
+              "bytes": 11909027,
+              "size_human": "11.4 MB"
+            },
+            "laptop-16x10": {
+              "filename": "07-topographic-caustics_signal_laptop-16x10.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_signal_laptop-16x10.png",
+              "bytes": 9805696,
+              "size_human": "9.4 MB"
+            },
+            "tablet-ipad": {
+              "filename": "07-topographic-caustics_signal_tablet-ipad.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_signal_tablet-ipad.png",
+              "bytes": 6080478,
+              "size_human": "5.8 MB"
+            },
+            "mobile": {
+              "filename": "07-topographic-caustics_signal_mobile.png",
+              "local_url": "./out/wallpapers/07-topographic-caustics/07-topographic-caustics_signal_mobile.png",
+              "bytes": 4687755,
+              "size_human": "4.5 MB"
+            }
+          }
+        },
+        "heic": [
+          {
+            "pair": "cream-midnight",
+            "label_en": "Daylight Cream ↔ Midnight",
+            "label_fr": "Crème Jour ↔ Minuit",
+            "filename": "07-topographic-caustics_cream-midnight.heic",
+            "bytes": 10091691,
+            "size_human": "9.6 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/07-topographic-caustics_cream-midnight.heic",
+            "local_url": "./dist/07-topographic-caustics_cream-midnight.heic"
+          },
+          {
+            "pair": "sky-blueprint",
+            "label_en": "Daylight Sky ↔ Blueprint",
+            "label_fr": "Ciel Jour ↔ Bleu Plan",
+            "filename": "07-topographic-caustics_sky-blueprint.heic",
+            "bytes": 9711777,
+            "size_human": "9.3 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/07-topographic-caustics_sky-blueprint.heic",
+            "local_url": "./dist/07-topographic-caustics_sky-blueprint.heic"
+          }
+        ],
+        "world_pack": {
+          "filename": "boostao-world-07-topographic-caustics.zip",
+          "count": 27,
+          "bytes": 226538791,
+          "size_human": "216.0 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-07-topographic-caustics.zip",
+          "local_url": "./dist/boostao-world-07-topographic-caustics.zip"
+        }
+      },
+      {
+        "id": "08-tao-peeking",
+        "num": "08",
+        "category": "playful",
+        "name_en": "Tao Peeking",
+        "name_fr": "Tao en Coucou",
+        "tag_en": "Playful Pop · Dock Safe",
+        "tag_fr": "Ludique · Au-dessus du dock",
+        "desc_en": "Playful canonical Tao peeking above the desktop dock or mobile bar inside a crisp geometric arch with an orbiting origami glider.",
+        "desc_fr": "Tao officiel qui fait un clin d'œil au-dessus du dock ou de la barre mobile sous une arche géométrique avec planeur en orbite.",
+        "hero_theme": "signal",
+        "previews": {
+          "desktop": {
+            "midnight": "./web/previews/desktop/08-tao-peeking_midnight.webp",
+            "cream": "./web/previews/desktop/08-tao-peeking_cream.webp",
+            "sky": "./web/previews/desktop/08-tao-peeking_sky.webp",
+            "blueprint": "./web/previews/desktop/08-tao-peeking_blueprint.webp",
+            "signal": "./web/previews/desktop/08-tao-peeking_signal.webp"
+          },
+          "mobile": {
+            "midnight": "./web/previews/mobile/08-tao-peeking_midnight.webp",
+            "cream": "./web/previews/mobile/08-tao-peeking_cream.webp",
+            "sky": "./web/previews/mobile/08-tao-peeking_sky.webp",
+            "blueprint": "./web/previews/mobile/08-tao-peeking_blueprint.webp",
+            "signal": "./web/previews/mobile/08-tao-peeking_signal.webp"
+          },
+          "ultrawide": {
+            "signal": "./web/previews/ultrawide/08-tao-peeking_signal.webp"
+          }
+        },
+        "files": {
+          "midnight": {
+            "desktop-4k": {
+              "filename": "08-tao-peeking_midnight_desktop-4k.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_midnight_desktop-4k.png",
+              "bytes": 9186271,
+              "size_human": "8.8 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "08-tao-peeking_midnight_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_midnight_ultrawide-5k.png",
+              "bytes": 12270390,
+              "size_human": "11.7 MB"
+            },
+            "laptop-16x10": {
+              "filename": "08-tao-peeking_midnight_laptop-16x10.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_midnight_laptop-16x10.png",
+              "bytes": 10194188,
+              "size_human": "9.7 MB"
+            },
+            "tablet-ipad": {
+              "filename": "08-tao-peeking_midnight_tablet-ipad.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_midnight_tablet-ipad.png",
+              "bytes": 6192154,
+              "size_human": "5.9 MB"
+            },
+            "mobile": {
+              "filename": "08-tao-peeking_midnight_mobile.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_midnight_mobile.png",
+              "bytes": 4958023,
+              "size_human": "4.7 MB"
+            }
+          },
+          "cream": {
+            "desktop-4k": {
+              "filename": "08-tao-peeking_cream_desktop-4k.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_cream_desktop-4k.png",
+              "bytes": 9408752,
+              "size_human": "9.0 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "08-tao-peeking_cream_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_cream_ultrawide-5k.png",
+              "bytes": 12563512,
+              "size_human": "12.0 MB"
+            },
+            "laptop-16x10": {
+              "filename": "08-tao-peeking_cream_laptop-16x10.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_cream_laptop-16x10.png",
+              "bytes": 10442384,
+              "size_human": "10.0 MB"
+            },
+            "tablet-ipad": {
+              "filename": "08-tao-peeking_cream_tablet-ipad.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_cream_tablet-ipad.png",
+              "bytes": 6340709,
+              "size_human": "6.0 MB"
+            },
+            "mobile": {
+              "filename": "08-tao-peeking_cream_mobile.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_cream_mobile.png",
+              "bytes": 5011471,
+              "size_human": "4.8 MB"
+            }
+          },
+          "sky": {
+            "desktop-4k": {
+              "filename": "08-tao-peeking_sky_desktop-4k.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_sky_desktop-4k.png",
+              "bytes": 8643350,
+              "size_human": "8.2 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "08-tao-peeking_sky_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_sky_ultrawide-5k.png",
+              "bytes": 11536122,
+              "size_human": "11.0 MB"
+            },
+            "laptop-16x10": {
+              "filename": "08-tao-peeking_sky_laptop-16x10.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_sky_laptop-16x10.png",
+              "bytes": 9582830,
+              "size_human": "9.1 MB"
+            },
+            "tablet-ipad": {
+              "filename": "08-tao-peeking_sky_tablet-ipad.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_sky_tablet-ipad.png",
+              "bytes": 5821666,
+              "size_human": "5.6 MB"
+            },
+            "mobile": {
+              "filename": "08-tao-peeking_sky_mobile.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_sky_mobile.png",
+              "bytes": 4594897,
+              "size_human": "4.4 MB"
+            }
+          },
+          "blueprint": {
+            "desktop-4k": {
+              "filename": "08-tao-peeking_blueprint_desktop-4k.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_blueprint_desktop-4k.png",
+              "bytes": 8898044,
+              "size_human": "8.5 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "08-tao-peeking_blueprint_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_blueprint_ultrawide-5k.png",
+              "bytes": 11893293,
+              "size_human": "11.3 MB"
+            },
+            "laptop-16x10": {
+              "filename": "08-tao-peeking_blueprint_laptop-16x10.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_blueprint_laptop-16x10.png",
+              "bytes": 9873619,
+              "size_human": "9.4 MB"
+            },
+            "tablet-ipad": {
+              "filename": "08-tao-peeking_blueprint_tablet-ipad.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_blueprint_tablet-ipad.png",
+              "bytes": 6004156,
+              "size_human": "5.7 MB"
+            },
+            "mobile": {
+              "filename": "08-tao-peeking_blueprint_mobile.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_blueprint_mobile.png",
+              "bytes": 4822864,
+              "size_human": "4.6 MB"
+            }
+          },
+          "signal": {
+            "desktop-4k": {
+              "filename": "08-tao-peeking_signal_desktop-4k.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_signal_desktop-4k.png",
+              "bytes": 8610304,
+              "size_human": "8.2 MB"
+            },
+            "ultrawide-5k": {
+              "filename": "08-tao-peeking_signal_ultrawide-5k.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_signal_ultrawide-5k.png",
+              "bytes": 11484630,
+              "size_human": "11.0 MB"
+            },
+            "laptop-16x10": {
+              "filename": "08-tao-peeking_signal_laptop-16x10.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_signal_laptop-16x10.png",
+              "bytes": 9544432,
+              "size_human": "9.1 MB"
+            },
+            "tablet-ipad": {
+              "filename": "08-tao-peeking_signal_tablet-ipad.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_signal_tablet-ipad.png",
+              "bytes": 5798626,
+              "size_human": "5.5 MB"
+            },
+            "mobile": {
+              "filename": "08-tao-peeking_signal_mobile.png",
+              "local_url": "./out/wallpapers/08-tao-peeking/08-tao-peeking_signal_mobile.png",
+              "bytes": 4608836,
+              "size_human": "4.4 MB"
+            }
+          }
+        },
+        "heic": [
+          {
+            "pair": "cream-midnight",
+            "label_en": "Daylight Cream ↔ Midnight",
+            "label_fr": "Crème Jour ↔ Minuit",
+            "filename": "08-tao-peeking_cream-midnight.heic",
+            "bytes": 9663271,
+            "size_human": "9.2 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/08-tao-peeking_cream-midnight.heic",
+            "local_url": "./dist/08-tao-peeking_cream-midnight.heic"
+          },
+          {
+            "pair": "sky-blueprint",
+            "label_en": "Daylight Sky ↔ Blueprint",
+            "label_fr": "Ciel Jour ↔ Bleu Plan",
+            "filename": "08-tao-peeking_sky-blueprint.heic",
+            "bytes": 9056586,
+            "size_human": "8.6 MB",
+            "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/08-tao-peeking_sky-blueprint.heic",
+            "local_url": "./dist/08-tao-peeking_sky-blueprint.heic"
+          }
+        ],
+        "world_pack": {
+          "filename": "boostao-world-08-tao-peeking.zip",
+          "count": 27,
+          "bytes": 227010654,
+          "size_human": "216.5 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-08-tao-peeking.zip",
+          "local_url": "./dist/boostao-world-08-tao-peeking.zip"
+        }
+      }
+    ],
+    "packs": [
+      {
+        "id": "4k-midnight",
+        "kind": "theme-4k",
+        "theme": "midnight",
+        "title_en": "All Midnight 4K",
+        "title_fr": "Tous Minuit 4K",
+        "desc_en": "All 8 worlds in 3840×2160 4K (Midnight).",
+        "desc_fr": "Les 8 univers en 4K 3840×2160 (Minuit).",
+        "filename": "boostao-wallpapers-4k-midnight.zip",
+        "count": 8,
+        "bytes": 75453422,
+        "size_human": "72.0 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-midnight.zip",
+        "local_url": "./dist/boostao-wallpapers-4k-midnight.zip"
+      },
+      {
+        "id": "4k-cream",
+        "kind": "theme-4k",
+        "theme": "cream",
+        "title_en": "All Daylight Cream 4K",
+        "title_fr": "Tous Crème Jour 4K",
+        "desc_en": "All 8 worlds in 3840×2160 4K (Daylight Cream).",
+        "desc_fr": "Les 8 univers en 4K 3840×2160 (Crème Jour).",
+        "filename": "boostao-wallpapers-4k-cream.zip",
+        "count": 8,
+        "bytes": 74569440,
+        "size_human": "71.1 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-cream.zip",
+        "local_url": "./dist/boostao-wallpapers-4k-cream.zip"
+      },
+      {
+        "id": "4k-sky",
+        "kind": "theme-4k",
+        "theme": "sky",
+        "title_en": "All Daylight Sky 4K",
+        "title_fr": "Tous Ciel Jour 4K",
+        "desc_en": "All 8 worlds in 3840×2160 4K (Daylight Sky).",
+        "desc_fr": "Les 8 univers en 4K 3840×2160 (Ciel Jour).",
+        "filename": "boostao-wallpapers-4k-sky.zip",
+        "count": 8,
+        "bytes": 70204634,
+        "size_human": "67.0 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-sky.zip",
+        "local_url": "./dist/boostao-wallpapers-4k-sky.zip"
+      },
+      {
+        "id": "4k-blueprint",
+        "kind": "theme-4k",
+        "theme": "blueprint",
+        "title_en": "All Blueprint 4K",
+        "title_fr": "Tous Bleu Plan 4K",
+        "desc_en": "All 8 worlds in 3840×2160 4K (Blueprint).",
+        "desc_fr": "Les 8 univers en 4K 3840×2160 (Bleu Plan).",
+        "filename": "boostao-wallpapers-4k-blueprint.zip",
+        "count": 8,
+        "bytes": 73307304,
+        "size_human": "69.9 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-blueprint.zip",
+        "local_url": "./dist/boostao-wallpapers-4k-blueprint.zip"
+      },
+      {
+        "id": "4k-signal",
+        "kind": "theme-4k",
+        "theme": "signal",
+        "title_en": "All Signal 4K",
+        "title_fr": "Tous Signal 4K",
+        "desc_en": "All 8 worlds in 3840×2160 4K (Signal).",
+        "desc_fr": "Les 8 univers en 4K 3840×2160 (Signal).",
+        "filename": "boostao-wallpapers-4k-signal.zip",
+        "count": 8,
+        "bytes": 70505884,
+        "size_human": "67.2 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-signal.zip",
+        "local_url": "./dist/boostao-wallpapers-4k-signal.zip"
+      },
+      {
+        "id": "skeena-bec",
+        "kind": "region",
+        "title_en": "Full Skeena BEC Pack",
+        "title_fr": "Pack Complet Skeena BEC",
+        "desc_en": "Skeena Transect & Seven Sisters Mist — all 5 themes, 5 formats & 4 macOS Dynamic .heic.",
+        "desc_fr": "Transect Skeena et Brume des Sept Sœurs — 5 thèmes, 5 formats et 4 .heic macOS.",
+        "filename": "boostao-pack-skeena-bec.zip",
+        "count": 54,
+        "bytes": 461875113,
+        "size_human": "440.5 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-pack-skeena-bec.zip",
+        "local_url": "./dist/boostao-pack-skeena-bec.zip"
+      },
+      {
+        "id": "format-desktop-4k",
+        "kind": "format",
+        "format": "desktop-4k",
+        "title_en": "Desktop 4K Complete Pack",
+        "title_fr": "Pack Complet Bureau 4K",
+        "desc_en": "All 40 3840 × 2160 PNGs (16:9).",
+        "desc_fr": "Les 40 PNG en 3840 × 2160 (16:9).",
+        "filename": "boostao-wallpapers-desktop-4k-all.zip",
+        "count": 40,
+        "bytes": 364041236,
+        "size_human": "347.2 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-desktop-4k-all.zip",
+        "local_url": "./dist/boostao-wallpapers-desktop-4k-all.zip"
+      },
+      {
+        "id": "format-ultrawide-5k",
+        "kind": "format",
+        "format": "ultrawide-5k",
+        "title_en": "Ultrawide 5K Complete Pack",
+        "title_fr": "Pack Complet Ultra-large 5K",
+        "desc_en": "All 40 5120 × 2160 PNGs (21:9).",
+        "desc_fr": "Les 40 PNG en 5120 × 2160 (21:9).",
+        "filename": "boostao-wallpapers-ultrawide-5k-all.zip",
+        "count": 40,
+        "bytes": 483432649,
+        "size_human": "461.0 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-ultrawide-5k-all.zip",
+        "local_url": "./dist/boostao-wallpapers-ultrawide-5k-all.zip"
+      },
+      {
+        "id": "format-laptop-16x10",
+        "kind": "format",
+        "format": "laptop-16x10",
+        "title_en": "Laptop 16:10 Complete Pack",
+        "title_fr": "Pack Complet Portable 16:10",
+        "desc_en": "All 40 3840 × 2400 PNGs (16:10).",
+        "desc_fr": "Les 40 PNG en 3840 × 2400 (16:10).",
+        "filename": "boostao-wallpapers-laptop-16x10-all.zip",
+        "count": 40,
+        "bytes": 403685195,
+        "size_human": "385.0 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-laptop-16x10-all.zip",
+        "local_url": "./dist/boostao-wallpapers-laptop-16x10-all.zip"
+      },
+      {
+        "id": "format-tablet-ipad",
+        "kind": "format",
+        "format": "tablet-ipad",
+        "title_en": "iPad / Tablet Complete Pack",
+        "title_fr": "Pack Complet iPad / Tablette",
+        "desc_en": "All 40 2732 × 2048 PNGs (4:3).",
+        "desc_fr": "Les 40 PNG en 2732 × 2048 (4:3).",
+        "filename": "boostao-wallpapers-tablet-ipad-all.zip",
+        "count": 40,
+        "bytes": 246838265,
+        "size_human": "235.4 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-tablet-ipad-all.zip",
+        "local_url": "./dist/boostao-wallpapers-tablet-ipad-all.zip"
+      },
+      {
+        "id": "format-mobile",
+        "kind": "format",
+        "format": "mobile",
+        "title_en": "Mobile Complete Pack",
+        "title_fr": "Pack Complet Mobile",
+        "desc_en": "All 40 1440 × 3120 PNGs (9:19.5).",
+        "desc_fr": "Les 40 PNG en 1440 × 3120 (9:19.5).",
+        "filename": "boostao-wallpapers-mobile-all.zip",
+        "count": 40,
+        "bytes": 197142577,
+        "size_human": "188.0 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-mobile-all.zip",
+        "local_url": "./dist/boostao-wallpapers-mobile-all.zip"
+      },
+      {
+        "id": "macos-heic",
+        "kind": "heic",
+        "title_en": "macOS Dynamic .heic Pack",
+        "title_fr": "Pack macOS Dynamique .heic",
+        "desc_en": "All 16 Auto Light/Dark .heic wallpapers (Cream↔Midnight & Sky↔Blueprint).",
+        "desc_fr": "Les 16 fonds dynamiques macOS Clair/Sombre (Crème↔Minuit & Ciel↔Bleu Plan).",
+        "filename": "boostao-macos-dynamic-heic-pack.zip",
+        "count": 16,
+        "bytes": 154003373,
+        "size_human": "146.9 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-macos-dynamic-heic-pack.zip",
+        "local_url": "./dist/boostao-macos-dynamic-heic-pack.zip"
+      }
+    ],
+    "theme_4k_packs": {
+      "midnight": {
+        "id": "4k-midnight",
+        "kind": "theme-4k",
+        "theme": "midnight",
+        "title_en": "All Midnight 4K",
+        "title_fr": "Tous Minuit 4K",
+        "desc_en": "All 8 worlds in 3840×2160 4K (Midnight).",
+        "desc_fr": "Les 8 univers en 4K 3840×2160 (Minuit).",
+        "filename": "boostao-wallpapers-4k-midnight.zip",
+        "count": 8,
+        "bytes": 75453422,
+        "size_human": "72.0 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-midnight.zip",
+        "local_url": "./dist/boostao-wallpapers-4k-midnight.zip"
+      },
+      "cream": {
+        "id": "4k-cream",
+        "kind": "theme-4k",
+        "theme": "cream",
+        "title_en": "All Daylight Cream 4K",
+        "title_fr": "Tous Crème Jour 4K",
+        "desc_en": "All 8 worlds in 3840×2160 4K (Daylight Cream).",
+        "desc_fr": "Les 8 univers en 4K 3840×2160 (Crème Jour).",
+        "filename": "boostao-wallpapers-4k-cream.zip",
+        "count": 8,
+        "bytes": 74569440,
+        "size_human": "71.1 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-cream.zip",
+        "local_url": "./dist/boostao-wallpapers-4k-cream.zip"
+      },
+      "sky": {
+        "id": "4k-sky",
+        "kind": "theme-4k",
+        "theme": "sky",
+        "title_en": "All Daylight Sky 4K",
+        "title_fr": "Tous Ciel Jour 4K",
+        "desc_en": "All 8 worlds in 3840×2160 4K (Daylight Sky).",
+        "desc_fr": "Les 8 univers en 4K 3840×2160 (Ciel Jour).",
+        "filename": "boostao-wallpapers-4k-sky.zip",
+        "count": 8,
+        "bytes": 70204634,
+        "size_human": "67.0 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-sky.zip",
+        "local_url": "./dist/boostao-wallpapers-4k-sky.zip"
+      },
+      "blueprint": {
+        "id": "4k-blueprint",
+        "kind": "theme-4k",
+        "theme": "blueprint",
+        "title_en": "All Blueprint 4K",
+        "title_fr": "Tous Bleu Plan 4K",
+        "desc_en": "All 8 worlds in 3840×2160 4K (Blueprint).",
+        "desc_fr": "Les 8 univers en 4K 3840×2160 (Bleu Plan).",
+        "filename": "boostao-wallpapers-4k-blueprint.zip",
+        "count": 8,
+        "bytes": 73307304,
+        "size_human": "69.9 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-blueprint.zip",
+        "local_url": "./dist/boostao-wallpapers-4k-blueprint.zip"
+      },
+      "signal": {
+        "id": "4k-signal",
+        "kind": "theme-4k",
+        "theme": "signal",
+        "title_en": "All Signal 4K",
+        "title_fr": "Tous Signal 4K",
+        "desc_en": "All 8 worlds in 3840×2160 4K (Signal).",
+        "desc_fr": "Les 8 univers en 4K 3840×2160 (Signal).",
+        "filename": "boostao-wallpapers-4k-signal.zip",
+        "count": 8,
+        "bytes": 70505884,
+        "size_human": "67.2 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-signal.zip",
+        "local_url": "./dist/boostao-wallpapers-4k-signal.zip"
+      }
+    },
+    "format_packs": {
+      "desktop-4k": {
+        "id": "format-desktop-4k",
+        "kind": "format",
+        "format": "desktop-4k",
+        "title_en": "Desktop 4K Complete Pack",
+        "title_fr": "Pack Complet Bureau 4K",
+        "desc_en": "All 40 3840 × 2160 PNGs (16:9).",
+        "desc_fr": "Les 40 PNG en 3840 × 2160 (16:9).",
+        "filename": "boostao-wallpapers-desktop-4k-all.zip",
+        "count": 40,
+        "bytes": 364041236,
+        "size_human": "347.2 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-desktop-4k-all.zip",
+        "local_url": "./dist/boostao-wallpapers-desktop-4k-all.zip"
+      },
+      "ultrawide-5k": {
+        "id": "format-ultrawide-5k",
+        "kind": "format",
+        "format": "ultrawide-5k",
+        "title_en": "Ultrawide 5K Complete Pack",
+        "title_fr": "Pack Complet Ultra-large 5K",
+        "desc_en": "All 40 5120 × 2160 PNGs (21:9).",
+        "desc_fr": "Les 40 PNG en 5120 × 2160 (21:9).",
+        "filename": "boostao-wallpapers-ultrawide-5k-all.zip",
+        "count": 40,
+        "bytes": 483432649,
+        "size_human": "461.0 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-ultrawide-5k-all.zip",
+        "local_url": "./dist/boostao-wallpapers-ultrawide-5k-all.zip"
+      },
+      "laptop-16x10": {
+        "id": "format-laptop-16x10",
+        "kind": "format",
+        "format": "laptop-16x10",
+        "title_en": "Laptop 16:10 Complete Pack",
+        "title_fr": "Pack Complet Portable 16:10",
+        "desc_en": "All 40 3840 × 2400 PNGs (16:10).",
+        "desc_fr": "Les 40 PNG en 3840 × 2400 (16:10).",
+        "filename": "boostao-wallpapers-laptop-16x10-all.zip",
+        "count": 40,
+        "bytes": 403685195,
+        "size_human": "385.0 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-laptop-16x10-all.zip",
+        "local_url": "./dist/boostao-wallpapers-laptop-16x10-all.zip"
+      },
+      "tablet-ipad": {
+        "id": "format-tablet-ipad",
+        "kind": "format",
+        "format": "tablet-ipad",
+        "title_en": "iPad / Tablet Complete Pack",
+        "title_fr": "Pack Complet iPad / Tablette",
+        "desc_en": "All 40 2732 × 2048 PNGs (4:3).",
+        "desc_fr": "Les 40 PNG en 2732 × 2048 (4:3).",
+        "filename": "boostao-wallpapers-tablet-ipad-all.zip",
+        "count": 40,
+        "bytes": 246838265,
+        "size_human": "235.4 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-tablet-ipad-all.zip",
+        "local_url": "./dist/boostao-wallpapers-tablet-ipad-all.zip"
+      },
+      "mobile": {
+        "id": "format-mobile",
+        "kind": "format",
+        "format": "mobile",
+        "title_en": "Mobile Complete Pack",
+        "title_fr": "Pack Complet Mobile",
+        "desc_en": "All 40 1440 × 3120 PNGs (9:19.5).",
+        "desc_fr": "Les 40 PNG en 1440 × 3120 (9:19.5).",
+        "filename": "boostao-wallpapers-mobile-all.zip",
+        "count": 40,
+        "bytes": 197142577,
+        "size_human": "188.0 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-mobile-all.zip",
+        "local_url": "./dist/boostao-wallpapers-mobile-all.zip"
+      }
+    },
+    "counts": {
+      "worlds": 8,
+      "themes": 5,
+      "formats": 5,
+      "images": 200,
+      "heic": 16
+    }
+  },
+  "backdrops": {
+    "items": [
+      {
+        "id": "skeena-transect-blueprint",
+        "name_en": "Skeena Transect · Blueprint",
+        "name_fr": "Transect Skeena · Bleu Plan",
+        "desc_en": "Soft bokeh Coast Mountains BEC transect with razor-sharp corner Tao + Boostao badge.",
+        "desc_fr": "Transect BEC de la Skeena avec flou optique doux et signature Tao + Boostao nette.",
+        "theme": "midnight",
+        "world": "",
+        "preview": "./web/companions/backdrops/skeena-transect-blueprint.webp",
+        "variants": {
+          "1080p_standard": {
+            "filename": "skeena-transect-blueprint_1080p_standard.png",
+            "local_url": "./out/backdrops/skeena-transect-blueprint_1080p_standard.png",
+            "bytes": 434773,
+            "size_human": "424.6 KB"
+          },
+          "1080p_mirrored": {
+            "filename": "skeena-transect-blueprint_1080p_mirrored.png",
+            "local_url": "./out/backdrops/skeena-transect-blueprint_1080p_mirrored.png",
+            "bytes": 449980,
+            "size_human": "439.4 KB"
+          },
+          "4k_standard": {
+            "filename": "skeena-transect-blueprint_4k_standard.png",
+            "local_url": "./out/backdrops/skeena-transect-blueprint_4k_standard.png",
+            "bytes": 1130905,
+            "size_human": "1.1 MB"
+          },
+          "4k_mirrored": {
+            "filename": "skeena-transect-blueprint_4k_mirrored.png",
+            "local_url": "./out/backdrops/skeena-transect-blueprint_4k_mirrored.png",
+            "bytes": 1172347,
+            "size_human": "1.1 MB"
+          }
+        },
+        "pack": {
+          "filename": "boostao-backdrop-skeena-transect-blueprint.zip",
+          "count": 4,
+          "bytes": 3188879,
+          "size_human": "3.0 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-skeena-transect-blueprint.zip",
+          "local_url": "./dist/boostao-backdrop-skeena-transect-blueprint.zip"
+        }
+      },
+      {
+        "id": "seven-sisters-midnight",
+        "name_en": "Seven Sisters · Midnight",
+        "name_fr": "Sept Sœurs · Minuit",
+        "desc_en": "Calm Midnight aurora & valley mist backdrop designed for clear speaker separation.",
+        "desc_fr": "Fond calme aurores et brume de vallée Minuit pour bien détacher l'orateur.",
+        "theme": "midnight",
+        "world": "",
+        "preview": "./web/companions/backdrops/seven-sisters-midnight.webp",
+        "variants": {
+          "1080p_standard": {
+            "filename": "seven-sisters-midnight_1080p_standard.png",
+            "local_url": "./out/backdrops/seven-sisters-midnight_1080p_standard.png",
+            "bytes": 536847,
+            "size_human": "524.3 KB"
+          },
+          "1080p_mirrored": {
+            "filename": "seven-sisters-midnight_1080p_mirrored.png",
+            "local_url": "./out/backdrops/seven-sisters-midnight_1080p_mirrored.png",
+            "bytes": 533642,
+            "size_human": "521.1 KB"
+          },
+          "4k_standard": {
+            "filename": "seven-sisters-midnight_4k_standard.png",
+            "local_url": "./out/backdrops/seven-sisters-midnight_4k_standard.png",
+            "bytes": 1412844,
+            "size_human": "1.3 MB"
+          },
+          "4k_mirrored": {
+            "filename": "seven-sisters-midnight_4k_mirrored.png",
+            "local_url": "./out/backdrops/seven-sisters-midnight_4k_mirrored.png",
+            "bytes": 1421342,
+            "size_human": "1.4 MB"
+          }
+        },
+        "pack": {
+          "filename": "boostao-backdrop-seven-sisters-midnight.zip",
+          "count": 4,
+          "bytes": 3905501,
+          "size_human": "3.7 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-seven-sisters-midnight.zip",
+          "local_url": "./dist/boostao-backdrop-seven-sisters-midnight.zip"
+        }
+      },
+      {
+        "id": "laurentian-clearing-cream",
+        "name_en": "Laurentian Clearing · Cream",
+        "name_fr": "Clairière Laurentienne · Crème",
+        "desc_en": "Warm Daylight Cream studio scene with soft depth-of-field alpine horizon.",
+        "desc_fr": "Scène lumineuse Crème Jour avec horizon alpin légèrement flouté.",
+        "theme": "midnight",
+        "world": "",
+        "preview": "./web/companions/backdrops/laurentian-clearing-cream.webp",
+        "variants": {
+          "1080p_standard": {
+            "filename": "laurentian-clearing-cream_1080p_standard.png",
+            "local_url": "./out/backdrops/laurentian-clearing-cream_1080p_standard.png",
+            "bytes": 360747,
+            "size_human": "352.3 KB"
+          },
+          "1080p_mirrored": {
+            "filename": "laurentian-clearing-cream_1080p_mirrored.png",
+            "local_url": "./out/backdrops/laurentian-clearing-cream_1080p_mirrored.png",
+            "bytes": 360186,
+            "size_human": "351.7 KB"
+          },
+          "4k_standard": {
+            "filename": "laurentian-clearing-cream_4k_standard.png",
+            "local_url": "./out/backdrops/laurentian-clearing-cream_4k_standard.png",
+            "bytes": 994781,
+            "size_human": "971.5 KB"
+          },
+          "4k_mirrored": {
+            "filename": "laurentian-clearing-cream_4k_mirrored.png",
+            "local_url": "./out/backdrops/laurentian-clearing-cream_4k_mirrored.png",
+            "bytes": 998862,
+            "size_human": "975.5 KB"
+          }
+        },
+        "pack": {
+          "filename": "boostao-backdrop-laurentian-clearing-cream.zip",
+          "count": 4,
+          "bytes": 2715450,
+          "size_human": "2.6 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-laurentian-clearing-cream.zip",
+          "local_url": "./dist/boostao-backdrop-laurentian-clearing-cream.zip"
+        }
+      },
+      {
+        "id": "drafting-plate-cream",
+        "name_en": "Tao's Drafting Plate · Cream",
+        "name_fr": "Planche à Dessin · Crème",
+        "desc_en": "Architectural Cream workshop grid softly defocused behind a crisp studio corner mark.",
+        "desc_fr": "Grille d'atelier Crème adoucie derrière une signature d'angle nette.",
+        "theme": "midnight",
+        "world": "",
+        "preview": "./web/companions/backdrops/drafting-plate-cream.webp",
+        "variants": {
+          "1080p_standard": {
+            "filename": "drafting-plate-cream_1080p_standard.png",
+            "local_url": "./out/backdrops/drafting-plate-cream_1080p_standard.png",
+            "bytes": 262953,
+            "size_human": "256.8 KB"
+          },
+          "1080p_mirrored": {
+            "filename": "drafting-plate-cream_1080p_mirrored.png",
+            "local_url": "./out/backdrops/drafting-plate-cream_1080p_mirrored.png",
+            "bytes": 263709,
+            "size_human": "257.5 KB"
+          },
+          "4k_standard": {
+            "filename": "drafting-plate-cream_4k_standard.png",
+            "local_url": "./out/backdrops/drafting-plate-cream_4k_standard.png",
+            "bytes": 642064,
+            "size_human": "627.0 KB"
+          },
+          "4k_mirrored": {
+            "filename": "drafting-plate-cream_4k_mirrored.png",
+            "local_url": "./out/backdrops/drafting-plate-cream_4k_mirrored.png",
+            "bytes": 642652,
+            "size_human": "627.6 KB"
+          }
+        },
+        "pack": {
+          "filename": "boostao-backdrop-drafting-plate-cream.zip",
+          "count": 4,
+          "bytes": 1812172,
+          "size_human": "1.7 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-drafting-plate-cream.zip",
+          "local_url": "./dist/boostao-backdrop-drafting-plate-cream.zip"
+        }
+      },
+      {
+        "id": "drafting-plate-blueprint",
+        "name_en": "Tao's Drafting Plate · Blueprint",
+        "name_fr": "Planche à Dessin · Bleu Plan",
+        "desc_en": "Deep engineering Blueprint CAD studio backdrop with sharp upper-left lockup.",
+        "desc_fr": "Arrière-plan d'atelier CAD Bleu Plan profond avec signature nette en haut à gauche.",
+        "theme": "midnight",
+        "world": "",
+        "preview": "./web/companions/backdrops/drafting-plate-blueprint.webp",
+        "variants": {
+          "1080p_standard": {
+            "filename": "drafting-plate-blueprint_1080p_standard.png",
+            "local_url": "./out/backdrops/drafting-plate-blueprint_1080p_standard.png",
+            "bytes": 339263,
+            "size_human": "331.3 KB"
+          },
+          "1080p_mirrored": {
+            "filename": "drafting-plate-blueprint_1080p_mirrored.png",
+            "local_url": "./out/backdrops/drafting-plate-blueprint_1080p_mirrored.png",
+            "bytes": 340221,
+            "size_human": "332.2 KB"
+          },
+          "4k_standard": {
+            "filename": "drafting-plate-blueprint_4k_standard.png",
+            "local_url": "./out/backdrops/drafting-plate-blueprint_4k_standard.png",
+            "bytes": 854188,
+            "size_human": "834.2 KB"
+          },
+          "4k_mirrored": {
+            "filename": "drafting-plate-blueprint_4k_mirrored.png",
+            "local_url": "./out/backdrops/drafting-plate-blueprint_4k_mirrored.png",
+            "bytes": 855029,
+            "size_human": "835.0 KB"
+          }
+        },
+        "pack": {
+          "filename": "boostao-backdrop-drafting-plate-blueprint.zip",
+          "count": 4,
+          "bytes": 2389559,
+          "size_human": "2.3 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-drafting-plate-blueprint.zip",
+          "local_url": "./dist/boostao-backdrop-drafting-plate-blueprint.zip"
+        }
+      },
+      {
+        "id": "neon-vault-midnight",
+        "name_en": "The Neon Vault · Midnight",
+        "name_fr": "La Voûte Néon · Minuit",
+        "desc_en": "Sculptural fluted-glass Midnight light bars with cinematic camera bokeh.",
+        "desc_fr": "Barres lumineuses sur verre cannelé Minuit avec bokeh cinématographique.",
+        "theme": "midnight",
+        "world": "",
+        "preview": "./web/companions/backdrops/neon-vault-midnight.webp",
+        "variants": {
+          "1080p_standard": {
+            "filename": "neon-vault-midnight_1080p_standard.png",
+            "local_url": "./out/backdrops/neon-vault-midnight_1080p_standard.png",
+            "bytes": 645397,
+            "size_human": "630.3 KB"
+          },
+          "1080p_mirrored": {
+            "filename": "neon-vault-midnight_1080p_mirrored.png",
+            "local_url": "./out/backdrops/neon-vault-midnight_1080p_mirrored.png",
+            "bytes": 643653,
+            "size_human": "628.6 KB"
+          },
+          "4k_standard": {
+            "filename": "neon-vault-midnight_4k_standard.png",
+            "local_url": "./out/backdrops/neon-vault-midnight_4k_standard.png",
+            "bytes": 1742805,
+            "size_human": "1.7 MB"
+          },
+          "4k_mirrored": {
+            "filename": "neon-vault-midnight_4k_mirrored.png",
+            "local_url": "./out/backdrops/neon-vault-midnight_4k_mirrored.png",
+            "bytes": 1739523,
+            "size_human": "1.7 MB"
+          }
+        },
+        "pack": {
+          "filename": "boostao-backdrop-neon-vault-midnight.zip",
+          "count": 4,
+          "bytes": 4772156,
+          "size_human": "4.6 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-neon-vault-midnight.zip",
+          "local_url": "./dist/boostao-backdrop-neon-vault-midnight.zip"
+        }
+      }
+    ],
+    "packs": {
+      "all": {
+        "filename": "boostao-video-backdrops-all.zip",
+        "count": 24,
+        "bytes": 18783631,
+        "size_human": "17.9 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-video-backdrops-all.zip",
+        "local_url": "./dist/boostao-video-backdrops-all.zip"
+      },
+      "1080p": {
+        "filename": "boostao-video-backdrops-1080p.zip",
+        "count": 12,
+        "bytes": 5174021,
+        "size_human": "4.9 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-video-backdrops-1080p.zip",
+        "local_url": "./dist/boostao-video-backdrops-1080p.zip"
+      },
+      "4k": {
+        "filename": "boostao-video-backdrops-4k.zip",
+        "count": 12,
+        "bytes": 13609848,
+        "size_human": "13.0 MB",
+        "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-video-backdrops-4k.zip",
+        "local_url": "./dist/boostao-video-backdrops-4k.zip"
+      }
+    },
+    "count": 6,
+    "file_count": 24
+  },
+  "social": {
+    "by_theme": {
+      "midnight": {
+        "theme": "midnight",
+        "assets": {
+          "avatar": {
+            "filename": "boostao-avatar_midnight.png",
+            "local_url": "./out/social/avatar/boostao-avatar_midnight.png",
+            "bytes": 1089867,
+            "size_human": "1.0 MB",
+            "preview": "./web/companions/social/avatar_midnight.webp"
+          },
+          "github": {
+            "filename": "boostao-github_midnight.png",
+            "local_url": "./out/social/github/boostao-github_midnight.png",
+            "bytes": 910389,
+            "size_human": "889.1 KB",
+            "preview": "./web/companions/social/github_midnight.webp"
+          },
+          "linkedin": {
+            "filename": "boostao-linkedin_midnight.png",
+            "local_url": "./out/social/linkedin/boostao-linkedin_midnight.png",
+            "bytes": 691377,
+            "size_human": "675.2 KB",
+            "preview": "./web/companions/social/linkedin_midnight.webp"
+          },
+          "x_bluesky": {
+            "filename": "boostao-header_midnight.png",
+            "local_url": "./out/social/x-bluesky/boostao-header_midnight.png",
+            "bytes": 833652,
+            "size_human": "814.1 KB",
+            "preview": "./web/companions/social/x-bluesky_midnight.webp"
+          }
+        },
+        "pack": {
+          "filename": "boostao-social-kit-midnight.zip",
+          "count": 4,
+          "bytes": 3526023,
+          "size_human": "3.4 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-kit-midnight.zip",
+          "local_url": "./dist/boostao-social-kit-midnight.zip"
+        }
+      },
+      "cream": {
+        "theme": "cream",
+        "assets": {
+          "avatar": {
+            "filename": "boostao-avatar_cream.png",
+            "local_url": "./out/social/avatar/boostao-avatar_cream.png",
+            "bytes": 1113071,
+            "size_human": "1.1 MB",
+            "preview": "./web/companions/social/avatar_cream.webp"
+          },
+          "github": {
+            "filename": "boostao-github_cream.png",
+            "local_url": "./out/social/github/boostao-github_cream.png",
+            "bytes": 920554,
+            "size_human": "899.0 KB",
+            "preview": "./web/companions/social/github_cream.webp"
+          },
+          "linkedin": {
+            "filename": "boostao-linkedin_cream.png",
+            "local_url": "./out/social/linkedin/boostao-linkedin_cream.png",
+            "bytes": 696875,
+            "size_human": "680.5 KB",
+            "preview": "./web/companions/social/linkedin_cream.webp"
+          },
+          "x_bluesky": {
+            "filename": "boostao-header_cream.png",
+            "local_url": "./out/social/x-bluesky/boostao-header_cream.png",
+            "bytes": 841067,
+            "size_human": "821.4 KB",
+            "preview": "./web/companions/social/x-bluesky_cream.webp"
+          }
+        },
+        "pack": {
+          "filename": "boostao-social-kit-cream.zip",
+          "count": 4,
+          "bytes": 3572257,
+          "size_human": "3.4 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-kit-cream.zip",
+          "local_url": "./dist/boostao-social-kit-cream.zip"
+        }
+      },
+      "sky": {
+        "theme": "sky",
+        "assets": {
+          "avatar": {
+            "filename": "boostao-avatar_sky.png",
+            "local_url": "./out/social/avatar/boostao-avatar_sky.png",
+            "bytes": 1041316,
+            "size_human": "1016.9 KB",
+            "preview": "./web/companions/social/avatar_sky.webp"
+          },
+          "github": {
+            "filename": "boostao-github_sky.png",
+            "local_url": "./out/social/github/boostao-github_sky.png",
+            "bytes": 852595,
+            "size_human": "832.6 KB",
+            "preview": "./web/companions/social/github_sky.webp"
+          },
+          "linkedin": {
+            "filename": "boostao-linkedin_sky.png",
+            "local_url": "./out/social/linkedin/boostao-linkedin_sky.png",
+            "bytes": 643166,
+            "size_human": "628.1 KB",
+            "preview": "./web/companions/social/linkedin_sky.webp"
+          },
+          "x_bluesky": {
+            "filename": "boostao-header_sky.png",
+            "local_url": "./out/social/x-bluesky/boostao-header_sky.png",
+            "bytes": 779587,
+            "size_human": "761.3 KB",
+            "preview": "./web/companions/social/x-bluesky_sky.webp"
+          }
+        },
+        "pack": {
+          "filename": "boostao-social-kit-sky.zip",
+          "count": 4,
+          "bytes": 3317322,
+          "size_human": "3.2 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-kit-sky.zip",
+          "local_url": "./dist/boostao-social-kit-sky.zip"
+        }
+      },
+      "blueprint": {
+        "theme": "blueprint",
+        "assets": {
+          "avatar": {
+            "filename": "boostao-avatar_blueprint.png",
+            "local_url": "./out/social/avatar/boostao-avatar_blueprint.png",
+            "bytes": 1115023,
+            "size_human": "1.1 MB",
+            "preview": "./web/companions/social/avatar_blueprint.webp"
+          },
+          "github": {
+            "filename": "boostao-github_blueprint.png",
+            "local_url": "./out/social/github/boostao-github_blueprint.png",
+            "bytes": 898371,
+            "size_human": "877.3 KB",
+            "preview": "./web/companions/social/github_blueprint.webp"
+          },
+          "linkedin": {
+            "filename": "boostao-linkedin_blueprint.png",
+            "local_url": "./out/social/linkedin/boostao-linkedin_blueprint.png",
+            "bytes": 686260,
+            "size_human": "670.2 KB",
+            "preview": "./web/companions/social/linkedin_blueprint.webp"
+          },
+          "x_bluesky": {
+            "filename": "boostao-header_blueprint.png",
+            "local_url": "./out/social/x-bluesky/boostao-header_blueprint.png",
+            "bytes": 824271,
+            "size_human": "805.0 KB",
+            "preview": "./web/companions/social/x-bluesky_blueprint.webp"
+          }
+        },
+        "pack": {
+          "filename": "boostao-social-kit-blueprint.zip",
+          "count": 4,
+          "bytes": 3524679,
+          "size_human": "3.4 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-kit-blueprint.zip",
+          "local_url": "./dist/boostao-social-kit-blueprint.zip"
+        }
+      },
+      "signal": {
+        "theme": "signal",
+        "assets": {
+          "avatar": {
+            "filename": "boostao-avatar_signal.png",
+            "local_url": "./out/social/avatar/boostao-avatar_signal.png",
+            "bytes": 1040064,
+            "size_human": "1015.7 KB",
+            "preview": "./web/companions/social/avatar_signal.webp"
+          },
+          "github": {
+            "filename": "boostao-github_signal.png",
+            "local_url": "./out/social/github/boostao-github_signal.png",
+            "bytes": 856135,
+            "size_human": "836.1 KB",
+            "preview": "./web/companions/social/github_signal.webp"
+          },
+          "linkedin": {
+            "filename": "boostao-linkedin_signal.png",
+            "local_url": "./out/social/linkedin/boostao-linkedin_signal.png",
+            "bytes": 658944,
+            "size_human": "643.5 KB",
+            "preview": "./web/companions/social/linkedin_signal.webp"
+          },
+          "x_bluesky": {
+            "filename": "boostao-header_signal.png",
+            "local_url": "./out/social/x-bluesky/boostao-header_signal.png",
+            "bytes": 790876,
+            "size_human": "772.3 KB",
+            "preview": "./web/companions/social/x-bluesky_signal.webp"
+          }
+        },
+        "pack": {
+          "filename": "boostao-social-kit-signal.zip",
+          "count": 4,
+          "bytes": 3346725,
+          "size_human": "3.2 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-kit-signal.zip",
+          "local_url": "./dist/boostao-social-kit-signal.zip"
+        }
+      }
+    },
+    "pack": {
+      "filename": "boostao-social-profile-kit.zip",
+      "count": 20,
+      "bytes": 17287440,
+      "size_human": "16.5 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-profile-kit.zip",
+      "local_url": "./dist/boostao-social-profile-kit.zip"
+    },
+    "file_count": 20
+  },
+  "stickers": {
+    "items": [
+      {
+        "id": "tao-blue",
+        "code": ":tao:",
+        "name_en": "Tao Blue",
+        "name_fr": "Tao Bleu",
+        "desc_en": "Canonical Tao mark in signature Tao Blue (#11AEED).",
+        "desc_fr": "Marque Tao officielle en Bleu Tao (#11AEED).",
+        "png_url": "./stickers/tao-blue.png",
+        "svg_url": "./stickers/tao-blue.svg",
+        "png_bytes": 17477,
+        "svg_bytes": 778,
+        "png_size": "17.1 KB",
+        "svg_size": "778 B"
+      },
+      {
+        "id": "tao-charcoal",
+        "code": ":tao-dark:",
+        "name_en": "Tao Charcoal",
+        "name_fr": "Tao Charbon",
+        "desc_en": "Canonical Charcoal Tao (#121110) with die-cut Cream vinyl border for dark & light chat.",
+        "desc_fr": "Tao Charbon (#121110) avec bordure vinyle Crème lisible en mode clair ou sombre.",
+        "png_url": "./stickers/tao-charcoal.png",
+        "svg_url": "./stickers/tao-charcoal.svg",
+        "png_bytes": 32038,
+        "svg_bytes": 1856,
+        "png_size": "31.3 KB",
+        "svg_size": "1.8 KB"
+      },
+      {
+        "id": "tao-blueprint",
+        "code": ":tao-blueprint:",
+        "name_en": "Tao Blueprint",
+        "name_fr": "Tao Bleu Plan",
+        "desc_en": "Architectural Blueprint CAD badge with glowing outline Tao.",
+        "desc_fr": "Écusson CAD Bleu Plan avec Tao filaire lumineux.",
+        "png_url": "./stickers/tao-blueprint.png",
+        "svg_url": "./stickers/tao-blueprint.svg",
+        "png_bytes": 86567,
+        "svg_bytes": 5029,
+        "png_size": "84.5 KB",
+        "svg_size": "4.9 KB"
+      },
+      {
+        "id": "tao-spark",
+        "code": ":tao-spark:",
+        "name_en": "Tao Spark",
+        "name_fr": "Tao Étincelle",
+        "desc_en": "Tao Blue with electric cyan AI insight sparks — ideal for eureka moments.",
+        "desc_fr": "Tao Bleu couronné d'étincelles cyan IA — parfait pour les idées brillantes.",
+        "png_url": "./stickers/tao-spark.png",
+        "svg_url": "./stickers/tao-spark.svg",
+        "png_bytes": 27443,
+        "svg_bytes": 2183,
+        "png_size": "26.8 KB",
+        "svg_size": "2.1 KB"
+      },
+      {
+        "id": "paper-glider",
+        "code": ":boostao-ship:",
+        "name_en": "Paper Glider",
+        "name_fr": "Planeur Papier",
+        "desc_en": "Zero-bleed Boostao origami glider ascending on a crisp launch arc.",
+        "desc_fr": "Planeur en origami Boostao en pleine ascension — idéal pour célébrer un lancement.",
+        "png_url": "./stickers/paper-glider.png",
+        "svg_url": "./stickers/paper-glider.svg",
+        "png_bytes": 19360,
+        "svg_bytes": 1056,
+        "png_size": "18.9 KB",
+        "svg_size": "1.0 KB"
+      },
+      {
+        "id": "laurentian-moose",
+        "code": ":moose:",
+        "name_en": "Laurentian Moose",
+        "name_fr": "Orignal Laurentien",
+        "desc_en": "Parks-Québec geometric moose badge gazing up at the winter sun.",
+        "desc_fr": "Orignal géométrique québécois contemplant le soleil d'hiver.",
+        "png_url": "./stickers/laurentian-moose.png",
+        "svg_url": "./stickers/laurentian-moose.svg",
+        "png_bytes": 51132,
+        "svg_bytes": 2050,
+        "png_size": "49.9 KB",
+        "svg_size": "2.0 KB"
+      },
+      {
+        "id": "alpine-peak",
+        "code": ":alpine:",
+        "name_en": "Alpine Peak",
+        "name_fr": "Sommet Alpin",
+        "desc_en": "Faceted twin Laurentian mountain crest with Tao Blue snow shadow.",
+        "desc_fr": "Crête alpine laurentienne facettée avec ombrage de neige Bleu Tao.",
+        "png_url": "./stickers/alpine-peak.png",
+        "svg_url": "./stickers/alpine-peak.svg",
+        "png_bytes": 29252,
+        "svg_bytes": 955,
+        "png_size": "28.6 KB",
+        "svg_size": "955 B"
+      },
+      {
+        "id": "laurentian-spruce",
+        "code": ":spruce:",
+        "name_en": "Laurentian Spruce",
+        "name_fr": "Épinette Boréale",
+        "desc_en": "Boreal conifer trio rooted on a frost-lined woodland crest.",
+        "desc_fr": "Trio d'épinettes boréales sur une crête nordique givrée.",
+        "png_url": "./stickers/laurentian-spruce.png",
+        "svg_url": "./stickers/laurentian-spruce.svg",
+        "png_bytes": 48673,
+        "svg_bytes": 1272,
+        "png_size": "47.5 KB",
+        "svg_size": "1.2 KB"
+      },
+      {
+        "id": "workshop-mug",
+        "code": ":coffee-break:",
+        "name_en": "Workshop Mug",
+        "name_fr": "Tasse d'Atelier",
+        "desc_en": "Boostao Lounge ceramic mug stamped with a tiny Tao crest & curling steam.",
+        "desc_fr": "Tasse en céramique de l'Atelier avec mini écusson Tao et vapeur.",
+        "png_url": "./stickers/workshop-mug.png",
+        "svg_url": "./stickers/workshop-mug.svg",
+        "png_bytes": 35584,
+        "svg_bytes": 1601,
+        "png_size": "34.8 KB",
+        "svg_size": "1.6 KB"
+      },
+      {
+        "id": "validate-check",
+        "code": ":validated:",
+        "name_en": "Validate Check",
+        "name_fr": "Validation OK",
+        "desc_en": "Precision inspection lens with verified checkmark for QA approvals.",
+        "desc_fr": "Loupe d'inspection avec crochet de validation pour les revues qualité.",
+        "png_url": "./stickers/validate-check.png",
+        "svg_url": "./stickers/validate-check.svg",
+        "png_bytes": 50003,
+        "svg_bytes": 982,
+        "png_size": "48.8 KB",
+        "svg_size": "982 B"
+      },
+      {
+        "id": "connect-hub",
+        "code": ":connect:",
+        "name_en": "Connect Hub",
+        "name_fr": "Nœud Connect",
+        "desc_en": "Symmetrical 4-node AI signal hub badge from the Boostao Connect room.",
+        "desc_fr": "Nœud de signal IA à 4 branches issu de la salle Connect.",
+        "png_url": "./stickers/connect-hub.png",
+        "svg_url": "./stickers/connect-hub.svg",
+        "png_bytes": 43855,
+        "svg_bytes": 1216,
+        "png_size": "42.8 KB",
+        "svg_size": "1.2 KB"
+      },
+      {
+        "id": "boostao-pill",
+        "code": ":boostao:",
+        "name_en": "Boostao Pill",
+        "name_fr": "Pastille Boostao",
+        "desc_en": "Midnight capsule pill with canonical Tao Blue & Outfit ExtraBold wordmark.",
+        "desc_fr": "Pastille Minuit avec Tao Bleu officiel et typographie Outfit ExtraBold.",
+        "png_url": "./stickers/boostao-pill.png",
+        "svg_url": "./stickers/boostao-pill.svg",
+        "png_bytes": 27805,
+        "svg_bytes": 1266,
+        "png_size": "27.2 KB",
+        "svg_size": "1.2 KB"
+      }
+    ],
+    "pack": {
+      "filename": "boostao-stickers-pack.zip",
+      "count": 24,
+      "bytes": 479271,
+      "size_human": "468.0 KB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-stickers-pack.zip",
+      "local_url": "./dist/boostao-stickers-pack.zip"
+    },
+    "count": 12
+  },
+  "posters": {
+    "items": [
+      {
+        "id": "01-skeena-transect",
+        "name_en": "Skeena Transect · BEC",
+        "name_fr": "Transect Skeena · BEC",
+        "desc_en": "Museum-grade Swiss exhibition print of Northern BC's Biogeoclimatic elevation bands in Blueprint.",
+        "desc_fr": "Affiche d'exposition suisse du transect biogéoclimatique du nord de la C.-B. en Bleu Plan.",
+        "theme": "blueprint",
+        "preview": "./web/companions/posters/01-skeena-transect.webp",
+        "files": {
+          "18x24_pdf": {
+            "filename": "01-skeena-transect_18x24.pdf",
+            "local_url": "./out/posters/01-skeena-transect_18x24.pdf",
+            "bytes": 533967,
+            "size_human": "521.5 KB"
+          },
+          "18x24_png": {
+            "filename": "01-skeena-transect_18x24.png",
+            "local_url": "./out/posters/01-skeena-transect_18x24.png",
+            "bytes": 22182610,
+            "size_human": "21.2 MB"
+          },
+          "a3_pdf": {
+            "filename": "01-skeena-transect_a3.pdf",
+            "local_url": "./out/posters/01-skeena-transect_a3.pdf",
+            "bytes": 254938,
+            "size_human": "249.0 KB"
+          },
+          "a3_png": {
+            "filename": "01-skeena-transect_a3.png",
+            "local_url": "./out/posters/01-skeena-transect_a3.png",
+            "bytes": 6926644,
+            "size_human": "6.6 MB"
+          }
+        },
+        "pack": {
+          "filename": "boostao-poster-01-skeena-transect.zip",
+          "count": 4,
+          "bytes": 29568105,
+          "size_human": "28.2 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-poster-01-skeena-transect.zip",
+          "local_url": "./dist/boostao-poster-01-skeena-transect.zip"
+        }
+      },
+      {
+        "id": "02-seven-sisters-mist",
+        "name_en": "Seven Sisters Mist",
+        "name_fr": "Brume des Sept Sœurs",
+        "desc_en": "Zero-text alpine spires rising from layered river fog under Midnight aurora curtains.",
+        "desc_fr": "Aiguilles alpines émergeant du brouillard de vallée sous des aurores Minuit.",
+        "theme": "blueprint",
+        "preview": "./web/companions/posters/02-seven-sisters-mist.webp",
+        "files": {
+          "18x24_pdf": {
+            "filename": "02-seven-sisters-mist_18x24.pdf",
+            "local_url": "./out/posters/02-seven-sisters-mist_18x24.pdf",
+            "bytes": 592121,
+            "size_human": "578.2 KB"
+          },
+          "18x24_png": {
+            "filename": "02-seven-sisters-mist_18x24.png",
+            "local_url": "./out/posters/02-seven-sisters-mist_18x24.png",
+            "bytes": 22856074,
+            "size_human": "21.8 MB"
+          },
+          "a3_pdf": {
+            "filename": "02-seven-sisters-mist_a3.pdf",
+            "local_url": "./out/posters/02-seven-sisters-mist_a3.pdf",
+            "bytes": 276161,
+            "size_human": "269.7 KB"
+          },
+          "a3_png": {
+            "filename": "02-seven-sisters-mist_a3.png",
+            "local_url": "./out/posters/02-seven-sisters-mist_a3.png",
+            "bytes": 7239862,
+            "size_human": "6.9 MB"
+          }
+        },
+        "pack": {
+          "filename": "boostao-poster-02-seven-sisters-mist.zip",
+          "count": 4,
+          "bytes": 30688162,
+          "size_human": "29.3 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-poster-02-seven-sisters-mist.zip",
+          "local_url": "./dist/boostao-poster-02-seven-sisters-mist.zip"
+        }
+      },
+      {
+        "id": "03-laurentian-clearing",
+        "name_en": "Laurentian Sun Clearing",
+        "name_fr": "Clairière Laurentienne",
+        "desc_en": "Archival Daylight Cream studio poster celebrating Québec's faceted winter peaks & moose heritage.",
+        "desc_fr": "Affiche d'atelier Crème Jour célébrant les sommets laurentiens facettés et l'orignal.",
+        "theme": "blueprint",
+        "preview": "./web/companions/posters/03-laurentian-clearing.webp",
+        "files": {
+          "18x24_pdf": {
+            "filename": "03-laurentian-clearing_18x24.pdf",
+            "local_url": "./out/posters/03-laurentian-clearing_18x24.pdf",
+            "bytes": 602882,
+            "size_human": "588.8 KB"
+          },
+          "18x24_png": {
+            "filename": "03-laurentian-clearing_18x24.png",
+            "local_url": "./out/posters/03-laurentian-clearing_18x24.png",
+            "bytes": 23090572,
+            "size_human": "22.0 MB"
+          },
+          "a3_pdf": {
+            "filename": "03-laurentian-clearing_a3.pdf",
+            "local_url": "./out/posters/03-laurentian-clearing_a3.pdf",
+            "bytes": 272071,
+            "size_human": "265.7 KB"
+          },
+          "a3_png": {
+            "filename": "03-laurentian-clearing_a3.png",
+            "local_url": "./out/posters/03-laurentian-clearing_a3.png",
+            "bytes": 7142034,
+            "size_human": "6.8 MB"
+          }
+        },
+        "pack": {
+          "filename": "boostao-poster-03-laurentian-clearing.zip",
+          "count": 4,
+          "bytes": 30807269,
+          "size_human": "29.4 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-poster-03-laurentian-clearing.zip",
+          "local_url": "./dist/boostao-poster-03-laurentian-clearing.zip"
+        }
+      },
+      {
+        "id": "05-tao-drafting-plate",
+        "name_en": "Tao's Drafting Plate",
+        "name_fr": "Planche à Dessin de Tao",
+        "desc_en": "Precision Blueprint CAD study of the canonical 24×24 Tao mark and golden-ratio geometry.",
+        "desc_fr": "Étude CAD Bleu Plan de la grille 24×24 officielle de Tao et des arcs au nombre d'or.",
+        "theme": "blueprint",
+        "preview": "./web/companions/posters/05-tao-drafting-plate.webp",
+        "files": {
+          "18x24_pdf": {
+            "filename": "05-tao-drafting-plate_18x24.pdf",
+            "local_url": "./out/posters/05-tao-drafting-plate_18x24.pdf",
+            "bytes": 637126,
+            "size_human": "622.2 KB"
+          },
+          "18x24_png": {
+            "filename": "05-tao-drafting-plate_18x24.png",
+            "local_url": "./out/posters/05-tao-drafting-plate_18x24.png",
+            "bytes": 22597225,
+            "size_human": "21.6 MB"
+          },
+          "a3_pdf": {
+            "filename": "05-tao-drafting-plate_a3.pdf",
+            "local_url": "./out/posters/05-tao-drafting-plate_a3.pdf",
+            "bytes": 325103,
+            "size_human": "317.5 KB"
+          },
+          "a3_png": {
+            "filename": "05-tao-drafting-plate_a3.png",
+            "local_url": "./out/posters/05-tao-drafting-plate_a3.png",
+            "bytes": 7009241,
+            "size_human": "6.7 MB"
+          }
+        },
+        "pack": {
+          "filename": "boostao-poster-05-tao-drafting-plate.zip",
+          "count": 4,
+          "bytes": 30206453,
+          "size_human": "28.8 MB",
+          "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-poster-05-tao-drafting-plate.zip",
+          "local_url": "./dist/boostao-poster-05-tao-drafting-plate.zip"
+        }
+      }
+    ],
+    "pack": {
+      "filename": "boostao-posters-pack.zip",
+      "count": 16,
+      "bytes": 121269971,
+      "size_human": "115.7 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-posters-pack.zip",
+      "local_url": "./dist/boostao-posters-pack.zip"
+    },
+    "count": 4,
+    "file_count": 16
+  },
+  "dev_themes": {
+    "manifest": {
+      "schema_version": "1.0",
+      "pack_name_en": "Boostao Developer Theme Pack",
+      "pack_name_fr": "Pack de thèmes développeur Boostao",
+      "theme_count": 3,
+      "app_count": 5,
+      "apps": [
+        {
+          "id": "vscode",
+          "name": "VS Code",
+          "kind": "editor",
+          "install_hint_en": "Copy studio/themes/vscode/ into ~/.vscode/extensions/boostao-themes/ and select Boostao in Color Theme.",
+          "install_hint_fr": "Copiez studio/themes/vscode/ dans ~/.vscode/extensions/boostao-themes/ puis choisissez Boostao dans Thème de couleur."
+        },
+        {
+          "id": "ghostty",
+          "name": "Ghostty",
+          "kind": "terminal",
+          "install_hint_en": "Copy into ~/.config/ghostty/themes/ and add `theme = boostao-midnight` to ~/.config/ghostty/config.",
+          "install_hint_fr": "Copiez dans ~/.config/ghostty/themes/ et ajoutez `theme = boostao-midnight` dans ~/.config/ghostty/config."
+        },
+        {
+          "id": "warp",
+          "name": "Warp",
+          "kind": "terminal",
+          "install_hint_en": "Copy into ~/.warp/themes/ and select under Settings → Appearance → Themes.",
+          "install_hint_fr": "Copiez dans ~/.warp/themes/ puis sélectionnez sous Réglages → Apparence → Thèmes."
+        },
+        {
+          "id": "alacritty",
+          "name": "Alacritty",
+          "kind": "terminal",
+          "install_hint_en": "Copy into ~/.config/alacritty/themes/ and import in alacritty.toml under `[general] import = [...]`.",
+          "install_hint_fr": "Copiez dans ~/.config/alacritty/themes/ puis importez dans alacritty.toml sous `[general] import = [...]`."
+        },
+        {
+          "id": "kitty",
+          "name": "Kitty",
+          "kind": "terminal",
+          "install_hint_en": "Copy into ~/.config/kitty/themes/ and add `include themes/boostao-midnight.conf` to kitty.conf.",
+          "install_hint_fr": "Copiez dans ~/.config/kitty/themes/ et ajoutez `include themes/boostao-midnight.conf` dans kitty.conf."
+        }
+      ],
+      "themes": [
+        {
+          "id": "midnight",
+          "slug": "boostao-midnight",
+          "name": "Boostao Midnight",
+          "name_en": "Boostao Midnight",
+          "name_fr": "Boostao Minuit",
+          "pairing": "Pairing 01 · Midnight",
+          "mode": "dark",
+          "tagline_en": "Near-black Vault ground with warm Cream text, Tao Blue signals, and Glow highlights.",
+          "tagline_fr": "Fond Coffre quasi noir, texte Crème chaleureux, signal Bleu Tao et éclats Glow.",
+          "ui": {
+            "bg": "#05080F",
+            "surface": "#0C121D",
+            "elevated": "#121110",
+            "panel_bg": "#080D16",
+            "input_bg": "#0A101B",
+            "border": "#1D2430",
+            "border_strong": "#2E333A",
+            "fg": "#F2EFE9",
+            "fg_muted": "#A3ABB3",
+            "accent": "#11AEED",
+            "accent_fg": "#05080F",
+            "accent_hover": "#38BFF3",
+            "accent_text": "#5ED0FA",
+            "accent_text_surface": "#7CE3FF",
+            "accent_secondary": "#7CE3FF",
+            "accent_deep": "#0B82B5",
+            "cursor": "#11AEED",
+            "cursor_text": "#05080F",
+            "vi_cursor": "#7CE3FF",
+            "selection_bg": "#143550",
+            "selection_fg": "#F2EFE9",
+            "line_highlight": "#0C1524",
+            "hover_bg": "#131C2B",
+            "gutter_fg": "#727E8C",
+            "gutter_active_fg": "#7CE3FF",
+            "tab_active_bg": "#05080F",
+            "tab_active_fg": "#F2EFE9",
+            "tab_inactive_bg": "#0C121D",
+            "tab_inactive_fg": "#A3ABB3",
+            "tab_border_top": "#11AEED",
+            "status_bg": "#121110",
+            "status_fg": "#F2EFE9",
+            "title_bg": "#121110",
+            "title_fg": "#F2EFE9",
+            "badge_bg": "#11AEED",
+            "badge_fg": "#05080F",
+            "search_bg": "#7CE3FF",
+            "search_fg": "#05080F",
+            "search_focus_bg": "#F5DFB0",
+            "search_focus_fg": "#05080F"
+          },
+          "syntax": {
+            "comment": "#7D8B99",
+            "keyword": "#11AEED",
+            "storage": "#38BFF3",
+            "operator": "#5ED0FA",
+            "function": "#7CE3FF",
+            "type": "#4AD4C6",
+            "string": "#78C99B",
+            "number": "#F5DFB0",
+            "constant": "#E8B878",
+            "property": "#A8DCFA",
+            "variable": "#F2EFE9",
+            "parameter": "#CBD4DC",
+            "punctuation": "#A3ABB3",
+            "tag": "#5ED0FA",
+            "attribute": "#E8B878",
+            "error": "#F07A65",
+            "warning": "#EBB96A",
+            "info": "#5ED0FA",
+            "diff_add": "#66C28F",
+            "diff_mod": "#E8B878",
+            "diff_del": "#F07A65"
+          },
+          "ansi": {
+            "black": "#181A1D",
+            "red": "#F07A65",
+            "green": "#78C99B",
+            "yellow": "#E8B878",
+            "blue": "#11AEED",
+            "magenta": "#96ACE0",
+            "cyan": "#4AD4C6",
+            "white": "#F2EFE9",
+            "bright_black": "#7D8B99",
+            "bright_red": "#FF9A87",
+            "bright_green": "#9BE0B8",
+            "bright_yellow": "#F5DFB0",
+            "bright_blue": "#5ED0FA",
+            "bright_magenta": "#B8C9F2",
+            "bright_cyan": "#7CE3FF",
+            "bright_white": "#FFFFFF"
+          },
+          "swatches": [
+            {
+              "name": "Neon Vault",
+              "kind": "surface",
+              "role_en": "Background",
+              "role_fr": "Fond",
+              "hex": "#05080F",
+              "contrast_on_bg": 1.0,
+              "wcag": "Surface"
+            },
+            {
+              "name": "Midnight Surface",
+              "kind": "surface",
+              "role_en": "Panels & Chrome",
+              "role_fr": "Panneaux",
+              "hex": "#0C121D",
+              "contrast_on_bg": 1.07,
+              "wcag": "Surface"
+            },
+            {
+              "name": "Sunlit Cream",
+              "kind": "text",
+              "role_en": "Primary Text",
+              "role_fr": "Texte principal",
+              "hex": "#F2EFE9",
+              "contrast_on_bg": 17.46,
+              "wcag": "AAA"
+            },
+            {
+              "name": "Tao Blue",
+              "kind": "text",
+              "role_en": "Keywords & Signal",
+              "role_fr": "Mots-clés & Signal",
+              "hex": "#11AEED",
+              "contrast_on_bg": 7.92,
+              "wcag": "AAA"
+            },
+            {
+              "name": "Blueprint Glow",
+              "kind": "text",
+              "role_en": "Functions",
+              "role_fr": "Fonctions",
+              "hex": "#7CE3FF",
+              "contrast_on_bg": 13.63,
+              "wcag": "AAA"
+            },
+            {
+              "name": "Oceanic Teal",
+              "kind": "text",
+              "role_en": "Types & Classes",
+              "role_fr": "Types & Classes",
+              "hex": "#4AD4C6",
+              "contrast_on_bg": 11.0,
+              "wcag": "AAA"
+            },
+            {
+              "name": "Spruce Green",
+              "kind": "text",
+              "role_en": "Strings",
+              "role_fr": "Chaînes",
+              "hex": "#78C99B",
+              "contrast_on_bg": 10.14,
+              "wcag": "AAA"
+            },
+            {
+              "name": "Lamp Gold",
+              "kind": "text",
+              "role_en": "Numbers",
+              "role_fr": "Nombres",
+              "hex": "#F5DFB0",
+              "contrast_on_bg": 15.33,
+              "wcag": "AAA"
+            }
+          ],
+          "wcag": {
+            "fg_bg_ratio": 17.46,
+            "comment_bg_ratio": 5.75,
+            "min_syntax_ratio": 5.75,
+            "max_syntax_ratio": 17.46,
+            "min_ansi_ratio": 5.75,
+            "all_pass_aa": true
+          },
+          "files": {
+            "vscode": {
+              "path": "themes/vscode/boostao-midnight-color-theme.json",
+              "rel_path": "vscode/boostao-midnight-color-theme.json",
+              "filename": "boostao-midnight-color-theme.json",
+              "bytes": 14413
+            },
+            "ghostty": {
+              "path": "themes/ghostty/boostao-midnight",
+              "rel_path": "ghostty/boostao-midnight",
+              "filename": "boostao-midnight",
+              "bytes": 583
+            },
+            "warp": {
+              "path": "themes/warp/boostao_midnight.yaml",
+              "rel_path": "warp/boostao_midnight.yaml",
+              "filename": "boostao_midnight.yaml",
+              "bytes": 597
+            },
+            "alacritty": {
+              "path": "themes/alacritty/boostao-midnight.toml",
+              "rel_path": "alacritty/boostao-midnight.toml",
+              "filename": "boostao-midnight.toml",
+              "bytes": 1004
+            },
+            "kitty": {
+              "path": "themes/kitty/boostao-midnight.conf",
+              "rel_path": "kitty/boostao-midnight.conf",
+              "filename": "boostao-midnight.conf",
+              "bytes": 1295
+            }
+          }
+        },
+        {
+          "id": "blueprint",
+          "slug": "boostao-blueprint",
+          "name": "Boostao Blueprint",
+          "name_en": "Boostao Blueprint",
+          "name_fr": "Boostao Bleu Plan",
+          "pairing": "Pairing 03 · Blueprint",
+          "mode": "dark",
+          "tagline_en": "Deep Prussian Blueprint ground with Glow Ice typography, drafting linework, and warm Cream notes.",
+          "tagline_fr": "Fond Bleu Plan profond, texte Glace Glow, tracés techniques et touches Crème.",
+          "ui": {
+            "bg": "#092338",
+            "surface": "#081C2B",
+            "elevated": "#0E3250",
+            "panel_bg": "#071928",
+            "input_bg": "#061624",
+            "border": "#164061",
+            "border_strong": "#225882",
+            "fg": "#E8FAFF",
+            "fg_muted": "#86B8D4",
+            "accent": "#7CE3FF",
+            "accent_fg": "#081C2B",
+            "accent_hover": "#A5EEFF",
+            "accent_text": "#7CE3FF",
+            "accent_text_surface": "#7CE3FF",
+            "accent_secondary": "#11AEED",
+            "accent_deep": "#0B82B5",
+            "cursor": "#7CE3FF",
+            "cursor_text": "#081C2B",
+            "vi_cursor": "#F5DFB0",
+            "selection_bg": "#154970",
+            "selection_fg": "#E8FAFF",
+            "line_highlight": "#0E3250",
+            "hover_bg": "#113859",
+            "gutter_fg": "#71A3C2",
+            "gutter_active_fg": "#7CE3FF",
+            "tab_active_bg": "#092338",
+            "tab_active_fg": "#E8FAFF",
+            "tab_inactive_bg": "#081C2B",
+            "tab_inactive_fg": "#86B8D4",
+            "tab_border_top": "#7CE3FF",
+            "status_bg": "#081C2B",
+            "status_fg": "#E8FAFF",
+            "title_bg": "#081C2B",
+            "title_fg": "#E8FAFF",
+            "badge_bg": "#11AEED",
+            "badge_fg": "#051420",
+            "search_bg": "#7CE3FF",
+            "search_fg": "#081C2B",
+            "search_focus_bg": "#F5DFB0",
+            "search_focus_fg": "#081C2B"
+          },
+          "syntax": {
+            "comment": "#7EB0CE",
+            "keyword": "#7CE3FF",
+            "storage": "#38BFF3",
+            "operator": "#5ED0FA",
+            "function": "#5ED0FA",
+            "type": "#5CE0D2",
+            "string": "#86D4A6",
+            "number": "#F5DFB0",
+            "constant": "#F0C181",
+            "property": "#F2EFE9",
+            "variable": "#E8FAFF",
+            "parameter": "#C5E5F5",
+            "punctuation": "#86B8D4",
+            "tag": "#7CE3FF",
+            "attribute": "#F5DFB0",
+            "error": "#F48874",
+            "warning": "#F0C181",
+            "info": "#7CE3FF",
+            "diff_add": "#7AD19D",
+            "diff_mod": "#F0C181",
+            "diff_del": "#F48874"
+          },
+          "ansi": {
+            "black": "#061521",
+            "red": "#F48874",
+            "green": "#86D4A6",
+            "yellow": "#F0C181",
+            "blue": "#11AEED",
+            "magenta": "#A6BCEB",
+            "cyan": "#5CE0D2",
+            "white": "#F2EFE9",
+            "bright_black": "#7EB0CE",
+            "bright_red": "#FFA696",
+            "bright_green": "#A8E8C2",
+            "bright_yellow": "#F5DFB0",
+            "bright_blue": "#5ED0FA",
+            "bright_magenta": "#C5D5F7",
+            "bright_cyan": "#7CE3FF",
+            "bright_white": "#E8FAFF"
+          },
+          "swatches": [
+            {
+              "name": "Blueprint",
+              "kind": "surface",
+              "role_en": "Background",
+              "role_fr": "Fond",
+              "hex": "#092338",
+              "contrast_on_bg": 1.0,
+              "wcag": "Surface"
+            },
+            {
+              "name": "Blueprint Head",
+              "kind": "surface",
+              "role_en": "Panels & Chrome",
+              "role_fr": "Panneaux",
+              "hex": "#081C2B",
+              "contrast_on_bg": 1.08,
+              "wcag": "Surface"
+            },
+            {
+              "name": "Glow Ice",
+              "kind": "text",
+              "role_en": "Primary Text",
+              "role_fr": "Texte principal",
+              "hex": "#E8FAFF",
+              "contrast_on_bg": 14.93,
+              "wcag": "AAA"
+            },
+            {
+              "name": "Blueprint Glow",
+              "kind": "text",
+              "role_en": "Keywords & Grid",
+              "role_fr": "Mots-clés & Grille",
+              "hex": "#7CE3FF",
+              "contrast_on_bg": 10.91,
+              "wcag": "AAA"
+            },
+            {
+              "name": "Tao Pale",
+              "kind": "text",
+              "role_en": "Functions",
+              "role_fr": "Fonctions",
+              "hex": "#5ED0FA",
+              "contrast_on_bg": 9.07,
+              "wcag": "AAA"
+            },
+            {
+              "name": "Glacier Teal",
+              "kind": "text",
+              "role_en": "Types & Classes",
+              "role_fr": "Types & Classes",
+              "hex": "#5CE0D2",
+              "contrast_on_bg": 9.97,
+              "wcag": "AAA"
+            },
+            {
+              "name": "Spruce Mist",
+              "kind": "text",
+              "role_en": "Strings",
+              "role_fr": "Chaînes",
+              "hex": "#86D4A6",
+              "contrast_on_bg": 9.15,
+              "wcag": "AAA"
+            },
+            {
+              "name": "Sunlit Cream",
+              "kind": "text",
+              "role_en": "Warm Type",
+              "role_fr": "Texte chaud",
+              "hex": "#F2EFE9",
+              "contrast_on_bg": 13.98,
+              "wcag": "AAA"
+            }
+          ],
+          "wcag": {
+            "fg_bg_ratio": 14.93,
+            "comment_bg_ratio": 6.87,
+            "min_syntax_ratio": 6.58,
+            "max_syntax_ratio": 14.93,
+            "min_ansi_ratio": 6.34,
+            "all_pass_aa": true
+          },
+          "files": {
+            "vscode": {
+              "path": "themes/vscode/boostao-blueprint-color-theme.json",
+              "rel_path": "vscode/boostao-blueprint-color-theme.json",
+              "filename": "boostao-blueprint-color-theme.json",
+              "bytes": 14414
+            },
+            "ghostty": {
+              "path": "themes/ghostty/boostao-blueprint",
+              "rel_path": "ghostty/boostao-blueprint",
+              "filename": "boostao-blueprint",
+              "bytes": 585
+            },
+            "warp": {
+              "path": "themes/warp/boostao_blueprint.yaml",
+              "rel_path": "warp/boostao_blueprint.yaml",
+              "filename": "boostao_blueprint.yaml",
+              "bytes": 600
+            },
+            "alacritty": {
+              "path": "themes/alacritty/boostao-blueprint.toml",
+              "rel_path": "alacritty/boostao-blueprint.toml",
+              "filename": "boostao-blueprint.toml",
+              "bytes": 1006
+            },
+            "kitty": {
+              "path": "themes/kitty/boostao-blueprint.conf",
+              "rel_path": "kitty/boostao-blueprint.conf",
+              "filename": "boostao-blueprint.conf",
+              "bytes": 1309
+            }
+          }
+        },
+        {
+          "id": "daylight-cream",
+          "slug": "boostao-daylight-cream",
+          "name": "Boostao Daylight Cream",
+          "name_en": "Boostao Daylight Cream",
+          "name_fr": "Boostao Crème Jour",
+          "pairing": "Pairing 02 · Daylight",
+          "mode": "light",
+          "tagline_en": "Warm Sunlit Cream paper ground with Charcoal ink, Tao Ink blues, and subtle Wood workbench detail.",
+          "tagline_fr": "Fond papier Crème Jour, encre Charbon, bleus Encre Tao et discrets accents Bois d'établi.",
+          "ui": {
+            "bg": "#F2EFE9",
+            "surface": "#EAE4D8",
+            "elevated": "#E4DDD0",
+            "panel_bg": "#ECE7DC",
+            "input_bg": "#F9F7F2",
+            "border": "#D5CEC2",
+            "border_strong": "#9A7150",
+            "fg": "#121110",
+            "fg_muted": "#434C56",
+            "accent": "#11AEED",
+            "accent_fg": "#121110",
+            "accent_hover": "#38BFF3",
+            "accent_text": "#0974A3",
+            "accent_text_surface": "#08648D",
+            "accent_secondary": "#9A7150",
+            "accent_deep": "#0974A3",
+            "cursor": "#0974A3",
+            "cursor_text": "#F2EFE9",
+            "vi_cursor": "#78553A",
+            "selection_bg": "#C7E3F8",
+            "selection_fg": "#121110",
+            "line_highlight": "#EAE4D8",
+            "hover_bg": "#E4DDD0",
+            "gutter_fg": "#56606B",
+            "gutter_active_fg": "#121110",
+            "tab_active_bg": "#F2EFE9",
+            "tab_active_fg": "#121110",
+            "tab_inactive_bg": "#EAE4D8",
+            "tab_inactive_fg": "#434C56",
+            "tab_border_top": "#11AEED",
+            "status_bg": "#EAE4D8",
+            "status_fg": "#121110",
+            "title_bg": "#EAE4D8",
+            "title_fg": "#121110",
+            "badge_bg": "#11AEED",
+            "badge_fg": "#121110",
+            "search_bg": "#C7E3F8",
+            "search_fg": "#121110",
+            "search_focus_bg": "#F5DFB0",
+            "search_focus_fg": "#121110"
+          },
+          "syntax": {
+            "comment": "#56606B",
+            "keyword": "#0974A3",
+            "storage": "#08648D",
+            "operator": "#0974A3",
+            "function": "#0B5D8A",
+            "type": "#0F6E6A",
+            "string": "#236B48",
+            "number": "#78553A",
+            "constant": "#8A531E",
+            "property": "#1F5475",
+            "variable": "#121110",
+            "parameter": "#34424E",
+            "punctuation": "#434C56",
+            "tag": "#0974A3",
+            "attribute": "#78553A",
+            "error": "#B53827",
+            "warning": "#8C5812",
+            "info": "#0974A3",
+            "diff_add": "#236B48",
+            "diff_mod": "#8A531E",
+            "diff_del": "#B53827"
+          },
+          "ansi": {
+            "black": "#121110",
+            "red": "#B53827",
+            "green": "#236B48",
+            "yellow": "#8A531E",
+            "blue": "#0974A3",
+            "magenta": "#46578A",
+            "cyan": "#0F6E6A",
+            "white": "#E4DDD0",
+            "bright_black": "#434C56",
+            "bright_red": "#9E2B1C",
+            "bright_green": "#195739",
+            "bright_yellow": "#78553A",
+            "bright_blue": "#0B5D8A",
+            "bright_magenta": "#354675",
+            "bright_cyan": "#0A5956",
+            "bright_white": "#FAF8F4"
+          },
+          "swatches": [
+            {
+              "name": "Sunlit Cream",
+              "kind": "surface",
+              "role_en": "Background",
+              "role_fr": "Fond",
+              "hex": "#F2EFE9",
+              "contrast_on_bg": 1.0,
+              "wcag": "Surface"
+            },
+            {
+              "name": "Cream Deep",
+              "kind": "surface",
+              "role_en": "Panels & Chrome",
+              "role_fr": "Panneaux",
+              "hex": "#EAE4D8",
+              "contrast_on_bg": 1.1,
+              "wcag": "Surface"
+            },
+            {
+              "name": "Charcoal",
+              "kind": "text",
+              "role_en": "Primary Ink",
+              "role_fr": "Encre principale",
+              "hex": "#121110",
+              "contrast_on_bg": 16.44,
+              "wcag": "AAA"
+            },
+            {
+              "name": "Tao Ink",
+              "kind": "text",
+              "role_en": "Keywords & Links",
+              "role_fr": "Mots-clés & Liens",
+              "hex": "#0974A3",
+              "contrast_on_bg": 4.53,
+              "wcag": "AA"
+            },
+            {
+              "name": "Tao Blue",
+              "kind": "accent",
+              "role_en": "UI Accents",
+              "role_fr": "Accents UI",
+              "hex": "#11AEED",
+              "contrast_on_bg": 2.2,
+              "wcag": "UI Accent"
+            },
+            {
+              "name": "Oceanic Teal",
+              "kind": "text",
+              "role_en": "Types & Classes",
+              "role_fr": "Types & Classes",
+              "hex": "#0F6E6A",
+              "contrast_on_bg": 5.29,
+              "wcag": "AA"
+            },
+            {
+              "name": "Forest Spruce",
+              "kind": "text",
+              "role_en": "Strings",
+              "role_fr": "Chaînes",
+              "hex": "#236B48",
+              "contrast_on_bg": 5.6,
+              "wcag": "AA"
+            },
+            {
+              "name": "Wood Accent",
+              "kind": "accent",
+              "role_en": "Workbench Detail",
+              "role_fr": "Détail établi",
+              "hex": "#9A7150",
+              "contrast_on_bg": 3.77,
+              "wcag": "UI Accent"
+            }
+          ],
+          "wcag": {
+            "fg_bg_ratio": 16.44,
+            "comment_bg_ratio": 5.58,
+            "min_syntax_ratio": 4.53,
+            "max_syntax_ratio": 16.44,
+            "min_ansi_ratio": 4.53,
+            "all_pass_aa": true
+          },
+          "files": {
+            "vscode": {
+              "path": "themes/vscode/boostao-daylight-cream-color-theme.json",
+              "rel_path": "vscode/boostao-daylight-cream-color-theme.json",
+              "filename": "boostao-daylight-cream-color-theme.json",
+              "bytes": 14420
+            },
+            "ghostty": {
+              "path": "themes/ghostty/boostao-daylight-cream",
+              "rel_path": "ghostty/boostao-daylight-cream",
+              "filename": "boostao-daylight-cream",
+              "bytes": 589
+            },
+            "warp": {
+              "path": "themes/warp/boostao_daylight_cream.yaml",
+              "rel_path": "warp/boostao_daylight_cream.yaml",
+              "filename": "boostao_daylight_cream.yaml",
+              "bytes": 610
+            },
+            "alacritty": {
+              "path": "themes/alacritty/boostao-daylight-cream.toml",
+              "rel_path": "alacritty/boostao-daylight-cream.toml",
+              "filename": "boostao-daylight-cream.toml",
+              "bytes": 1010
+            },
+            "kitty": {
+              "path": "themes/kitty/boostao-daylight-cream.conf",
+              "rel_path": "kitty/boostao-daylight-cream.conf",
+              "filename": "boostao-daylight-cream.conf",
+              "bytes": 1315
+            }
+          }
+        }
+      ],
+      "shared_files": {
+        "vscode_package": {
+          "path": "themes/vscode/package.json",
+          "rel_path": "vscode/package.json",
+          "filename": "package.json",
+          "bytes": 1159
+        },
+        "readme": {
+          "path": "themes/README.md",
+          "rel_path": "README.md",
+          "filename": "README.md",
+          "bytes": 3207
+        }
+      }
+    },
+    "pack": {
+      "filename": "boostao-dev-themes-pack.zip",
+      "count": 18,
+      "bytes": 21730,
+      "size_human": "21.2 KB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-dev-themes-pack.zip",
+      "local_url": "./dist/boostao-dev-themes-pack.zip"
+    },
+    "file_count": 18
+  },
+  "dist_artifacts": [
+    {
+      "filename": "01-skeena-transect_cream-midnight.heic",
+      "sha256": "3196206dce3ef93251bd777e83e89d9dd1fa3effb0a3664686ae7061cf298b3b",
+      "bytes": 9845642,
+      "size_human": "9.4 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/01-skeena-transect_cream-midnight.heic",
+      "local_url": "./dist/01-skeena-transect_cream-midnight.heic"
+    },
+    {
+      "filename": "01-skeena-transect_sky-blueprint.heic",
+      "sha256": "7a7e461c07c79151bb564f1fe8e756f9fede2c8e109cbdf46ce42761ad8e1733",
+      "bytes": 9283551,
+      "size_human": "8.9 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/01-skeena-transect_sky-blueprint.heic",
+      "local_url": "./dist/01-skeena-transect_sky-blueprint.heic"
+    },
+    {
+      "filename": "02-seven-sisters-mist_cream-midnight.heic",
+      "sha256": "9ca398087abde30379b36dc11017e77a75848efc642778e3bc661ca392d9de88",
+      "bytes": 10041049,
+      "size_human": "9.6 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/02-seven-sisters-mist_cream-midnight.heic",
+      "local_url": "./dist/02-seven-sisters-mist_cream-midnight.heic"
+    },
+    {
+      "filename": "02-seven-sisters-mist_sky-blueprint.heic",
+      "sha256": "4829c0426965d96f998bc9fba15db36735ae5a2af59da12db6404454330452af",
+      "bytes": 9445598,
+      "size_human": "9.0 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/02-seven-sisters-mist_sky-blueprint.heic",
+      "local_url": "./dist/02-seven-sisters-mist_sky-blueprint.heic"
+    },
+    {
+      "filename": "03-laurentian-clearing_cream-midnight.heic",
+      "sha256": "05933aca3509891f0d31f2859d3d72ea8f4ef49c33e19b27beccdce8d703114b",
+      "bytes": 9688939,
+      "size_human": "9.2 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/03-laurentian-clearing_cream-midnight.heic",
+      "local_url": "./dist/03-laurentian-clearing_cream-midnight.heic"
+    },
+    {
+      "filename": "03-laurentian-clearing_sky-blueprint.heic",
+      "sha256": "252e44f528e4cd55441db5a5f61b048ffbf3c726c9f76b9f9be54c12a11cbfb5",
+      "bytes": 9153536,
+      "size_human": "8.7 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/03-laurentian-clearing_sky-blueprint.heic",
+      "local_url": "./dist/03-laurentian-clearing_sky-blueprint.heic"
+    },
+    {
+      "filename": "04-paper-glider-ascent_cream-midnight.heic",
+      "sha256": "de1544893172ae73d4ccc8ec36dd6fc3c40dd98966a3d0d06c7ce29f100918da",
+      "bytes": 9784573,
+      "size_human": "9.3 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/04-paper-glider-ascent_cream-midnight.heic",
+      "local_url": "./dist/04-paper-glider-ascent_cream-midnight.heic"
+    },
+    {
+      "filename": "04-paper-glider-ascent_sky-blueprint.heic",
+      "sha256": "8c1dcc1552f5a423fae57a4e60c2ec7999f90c9a438f56cb85e3d97b5c5ff403",
+      "bytes": 9218247,
+      "size_human": "8.8 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/04-paper-glider-ascent_sky-blueprint.heic",
+      "local_url": "./dist/04-paper-glider-ascent_sky-blueprint.heic"
+    },
+    {
+      "filename": "05-tao-drafting-plate_cream-midnight.heic",
+      "sha256": "90ec40de87cfe5e4891fce50987de92899e8a6822c1d9e2e36a4ec3e453bf90c",
+      "bytes": 9955656,
+      "size_human": "9.5 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/05-tao-drafting-plate_cream-midnight.heic",
+      "local_url": "./dist/05-tao-drafting-plate_cream-midnight.heic"
+    },
+    {
+      "filename": "05-tao-drafting-plate_sky-blueprint.heic",
+      "sha256": "7ee141a7e569c7685de093f22f836a7ea2feaf5a574f32d74c0a11a7b629a73b",
+      "bytes": 9373206,
+      "size_human": "8.9 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/05-tao-drafting-plate_sky-blueprint.heic",
+      "local_url": "./dist/05-tao-drafting-plate_sky-blueprint.heic"
+    },
+    {
+      "filename": "06-neon-vault_cream-midnight.heic",
+      "sha256": "2663021a427266c58817ebcba34d3994624f7f061baebb6cd8b3b060a881e8a0",
+      "bytes": 10145716,
+      "size_human": "9.7 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/06-neon-vault_cream-midnight.heic",
+      "local_url": "./dist/06-neon-vault_cream-midnight.heic"
+    },
+    {
+      "filename": "06-neon-vault_sky-blueprint.heic",
+      "sha256": "a42f5e13557d4e3d499346d61d24e08322549a3fdf05b28fa95cdc7f5fc5c907",
+      "bytes": 9540993,
+      "size_human": "9.1 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/06-neon-vault_sky-blueprint.heic",
+      "local_url": "./dist/06-neon-vault_sky-blueprint.heic"
+    },
+    {
+      "filename": "07-topographic-caustics_cream-midnight.heic",
+      "sha256": "b6f14969762a751e11b638eaf83bb669a94e1a5d48ccaf057b677ef8012e4605",
+      "bytes": 10091691,
+      "size_human": "9.6 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/07-topographic-caustics_cream-midnight.heic",
+      "local_url": "./dist/07-topographic-caustics_cream-midnight.heic"
+    },
+    {
+      "filename": "07-topographic-caustics_sky-blueprint.heic",
+      "sha256": "870f1817a1e7364f40e5cb5fcd14cd7dd131c3d8da7b4b4631f79f4a14720dee",
+      "bytes": 9711777,
+      "size_human": "9.3 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/07-topographic-caustics_sky-blueprint.heic",
+      "local_url": "./dist/07-topographic-caustics_sky-blueprint.heic"
+    },
+    {
+      "filename": "08-tao-peeking_cream-midnight.heic",
+      "sha256": "a12432b6200e0dbec928287157c27135b093da6564d0c836457a2e1a21774578",
+      "bytes": 9663271,
+      "size_human": "9.2 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/08-tao-peeking_cream-midnight.heic",
+      "local_url": "./dist/08-tao-peeking_cream-midnight.heic"
+    },
+    {
+      "filename": "08-tao-peeking_sky-blueprint.heic",
+      "sha256": "98decac0b4b227924304263c1bcc9fda07fb9011d22fa7951e2afa619cfab08c",
+      "bytes": 9056586,
+      "size_human": "8.6 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/08-tao-peeking_sky-blueprint.heic",
+      "local_url": "./dist/08-tao-peeking_sky-blueprint.heic"
+    },
+    {
+      "filename": "boostao-backdrop-drafting-plate-blueprint.zip",
+      "sha256": "923b2620b74a429b6a1774a7526d1c552d172c5bb59012ff953abe0e39ee3791",
+      "bytes": 2389559,
+      "size_human": "2.3 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-drafting-plate-blueprint.zip",
+      "local_url": "./dist/boostao-backdrop-drafting-plate-blueprint.zip"
+    },
+    {
+      "filename": "boostao-backdrop-drafting-plate-cream.zip",
+      "sha256": "c3cecea6d8a942ca418e495ecfe9cc44d1e1c85f68c30a9f48dc2be469e5ec0b",
+      "bytes": 1812172,
+      "size_human": "1.7 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-drafting-plate-cream.zip",
+      "local_url": "./dist/boostao-backdrop-drafting-plate-cream.zip"
+    },
+    {
+      "filename": "boostao-backdrop-laurentian-clearing-cream.zip",
+      "sha256": "4f8737e1f809a627723afaba30d5c0b59779d1becdf96fd7f7c3c40d4b22c0c5",
+      "bytes": 2715450,
+      "size_human": "2.6 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-laurentian-clearing-cream.zip",
+      "local_url": "./dist/boostao-backdrop-laurentian-clearing-cream.zip"
+    },
+    {
+      "filename": "boostao-backdrop-neon-vault-midnight.zip",
+      "sha256": "f4105202cdf37fa4b77f8fdc5d9eb64b28b479b0a77bafb4e695abcd1eeeb446",
+      "bytes": 4772156,
+      "size_human": "4.6 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-neon-vault-midnight.zip",
+      "local_url": "./dist/boostao-backdrop-neon-vault-midnight.zip"
+    },
+    {
+      "filename": "boostao-backdrop-seven-sisters-midnight.zip",
+      "sha256": "de9e92046601a29bd11b9a052c2dcca46138e264fd3bd039d2a10a42f0d53001",
+      "bytes": 3905501,
+      "size_human": "3.7 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-seven-sisters-midnight.zip",
+      "local_url": "./dist/boostao-backdrop-seven-sisters-midnight.zip"
+    },
+    {
+      "filename": "boostao-backdrop-skeena-transect-blueprint.zip",
+      "sha256": "d74babe933895ee5a79813678655d5e457e133771d79e9210a78c3f15a410081",
+      "bytes": 3188879,
+      "size_human": "3.0 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-backdrop-skeena-transect-blueprint.zip",
+      "local_url": "./dist/boostao-backdrop-skeena-transect-blueprint.zip"
+    },
+    {
+      "filename": "boostao-dev-themes-pack.zip",
+      "sha256": "4985fabe01e64afda53e2ed489d102213fc5e021ff7271631290fa61221c13f3",
+      "bytes": 21730,
+      "size_human": "21.2 KB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-dev-themes-pack.zip",
+      "local_url": "./dist/boostao-dev-themes-pack.zip"
+    },
+    {
+      "filename": "boostao-macos-dynamic-heic-pack.zip",
+      "sha256": "092ddbef86f438591d5d170c829ebfe1633a07b9daf5c5ebfd953f8f449019be",
+      "bytes": 154003373,
+      "size_human": "146.9 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-macos-dynamic-heic-pack.zip",
+      "local_url": "./dist/boostao-macos-dynamic-heic-pack.zip"
+    },
+    {
+      "filename": "boostao-pack-skeena-bec.zip",
+      "sha256": "eeea54beb804566645847d03d85bd66453fc68ab0b9bc8e8295777acca1b4ac2",
+      "bytes": 461875113,
+      "size_human": "440.5 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-pack-skeena-bec.zip",
+      "local_url": "./dist/boostao-pack-skeena-bec.zip"
+    },
+    {
+      "filename": "boostao-poster-01-skeena-transect.zip",
+      "sha256": "3d52b484f7c1a319de899df3cf4ce8819833e95e9798e222efff8c4806e75d5c",
+      "bytes": 29568105,
+      "size_human": "28.2 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-poster-01-skeena-transect.zip",
+      "local_url": "./dist/boostao-poster-01-skeena-transect.zip"
+    },
+    {
+      "filename": "boostao-poster-02-seven-sisters-mist.zip",
+      "sha256": "a6f60cc1fca26c40bf7bfd960fb8f0f79aec421455aaa993b94b38595f268583",
+      "bytes": 30688162,
+      "size_human": "29.3 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-poster-02-seven-sisters-mist.zip",
+      "local_url": "./dist/boostao-poster-02-seven-sisters-mist.zip"
+    },
+    {
+      "filename": "boostao-poster-03-laurentian-clearing.zip",
+      "sha256": "2714a10fc7bd716d8cf5c6478ee02f3069e483c9f7e79d5f620e4019333c3ee4",
+      "bytes": 30807269,
+      "size_human": "29.4 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-poster-03-laurentian-clearing.zip",
+      "local_url": "./dist/boostao-poster-03-laurentian-clearing.zip"
+    },
+    {
+      "filename": "boostao-poster-05-tao-drafting-plate.zip",
+      "sha256": "7977f11d88e367c076b536990ff117f2d9c1be279f0e281e54e6efbf683488eb",
+      "bytes": 30206453,
+      "size_human": "28.8 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-poster-05-tao-drafting-plate.zip",
+      "local_url": "./dist/boostao-poster-05-tao-drafting-plate.zip"
+    },
+    {
+      "filename": "boostao-posters-pack.zip",
+      "sha256": "6e006f2ddfec84235909e028161e9945fd98fe46a9c28109ac9a73099e3eab8c",
+      "bytes": 121269971,
+      "size_human": "115.7 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-posters-pack.zip",
+      "local_url": "./dist/boostao-posters-pack.zip"
+    },
+    {
+      "filename": "boostao-social-kit-blueprint.zip",
+      "sha256": "f4a6771275bc5eeeedd6ed891cfeeeeef63f4374e49a0312970f759d9aad4e9d",
+      "bytes": 3524679,
+      "size_human": "3.4 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-kit-blueprint.zip",
+      "local_url": "./dist/boostao-social-kit-blueprint.zip"
+    },
+    {
+      "filename": "boostao-social-kit-cream.zip",
+      "sha256": "1b8daf1d72b8cf20843b774f71e300556d46be9b634017802e139e3581e97e51",
+      "bytes": 3572257,
+      "size_human": "3.4 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-kit-cream.zip",
+      "local_url": "./dist/boostao-social-kit-cream.zip"
+    },
+    {
+      "filename": "boostao-social-kit-midnight.zip",
+      "sha256": "d536f559787c58dc0d2e256035d1f9c4819efcd3e446c0fe850e92de4e352717",
+      "bytes": 3526023,
+      "size_human": "3.4 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-kit-midnight.zip",
+      "local_url": "./dist/boostao-social-kit-midnight.zip"
+    },
+    {
+      "filename": "boostao-social-kit-signal.zip",
+      "sha256": "3e2691c03a8f23cf9dc7dcdda6e22376a63485b19faddd48d513a31a4fe5f1bc",
+      "bytes": 3346725,
+      "size_human": "3.2 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-kit-signal.zip",
+      "local_url": "./dist/boostao-social-kit-signal.zip"
+    },
+    {
+      "filename": "boostao-social-kit-sky.zip",
+      "sha256": "e9295628c3267d78ac1c2df2af74689e0681e6d4dbe27620fc8702eb72882598",
+      "bytes": 3317322,
+      "size_human": "3.2 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-kit-sky.zip",
+      "local_url": "./dist/boostao-social-kit-sky.zip"
+    },
+    {
+      "filename": "boostao-social-profile-kit.zip",
+      "sha256": "fbdb554ae8d3750e3987099ffdbf79844fcef4c07e977435b793cc34cb43eaba",
+      "bytes": 17287440,
+      "size_human": "16.5 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-social-profile-kit.zip",
+      "local_url": "./dist/boostao-social-profile-kit.zip"
+    },
+    {
+      "filename": "boostao-stickers-pack.zip",
+      "sha256": "3564c90d1a0345a2917953978359a8ffe603f98c7748f32b0f06eec7b7c591b2",
+      "bytes": 479271,
+      "size_human": "468.0 KB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-stickers-pack.zip",
+      "local_url": "./dist/boostao-stickers-pack.zip"
+    },
+    {
+      "filename": "boostao-video-backdrops-1080p.zip",
+      "sha256": "3c71297b7b521e6279157732fd089d97dc0f3a403425381052ee25d3139bf04f",
+      "bytes": 5174021,
+      "size_human": "4.9 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-video-backdrops-1080p.zip",
+      "local_url": "./dist/boostao-video-backdrops-1080p.zip"
+    },
+    {
+      "filename": "boostao-video-backdrops-4k.zip",
+      "sha256": "ceca25ef66cf9b2cfe7fc4a0b3ff728aa766c6256404ebe4b7d9f0a623705282",
+      "bytes": 13609848,
+      "size_human": "13.0 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-video-backdrops-4k.zip",
+      "local_url": "./dist/boostao-video-backdrops-4k.zip"
+    },
+    {
+      "filename": "boostao-video-backdrops-all.zip",
+      "sha256": "ca03cd00217b1f2f45909b30a6a8fca79cf52fb452deda8197fa7afb3b5af2c4",
+      "bytes": 18783631,
+      "size_human": "17.9 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-video-backdrops-all.zip",
+      "local_url": "./dist/boostao-video-backdrops-all.zip"
+    },
+    {
+      "filename": "boostao-wallpapers-4k-blueprint.zip",
+      "sha256": "a1537cac623b180a22f0804cb81e114820daaccaaa3ee31fcf5f481c7bfb1def",
+      "bytes": 73307304,
+      "size_human": "69.9 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-blueprint.zip",
+      "local_url": "./dist/boostao-wallpapers-4k-blueprint.zip"
+    },
+    {
+      "filename": "boostao-wallpapers-4k-cream.zip",
+      "sha256": "2a6d1a9a2915d2da9b988d6211f559dde492b2ff1bdfe5818d8f6c544233e50a",
+      "bytes": 74569440,
+      "size_human": "71.1 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-cream.zip",
+      "local_url": "./dist/boostao-wallpapers-4k-cream.zip"
+    },
+    {
+      "filename": "boostao-wallpapers-4k-midnight.zip",
+      "sha256": "427bbd0f19be4ca16439c6c26b64423c17a6a0497046ef66fc61ad5081078bb6",
+      "bytes": 75453422,
+      "size_human": "72.0 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-midnight.zip",
+      "local_url": "./dist/boostao-wallpapers-4k-midnight.zip"
+    },
+    {
+      "filename": "boostao-wallpapers-4k-signal.zip",
+      "sha256": "0bba0bfbea8d49505ede12e7d66e1d23260371c9ac42b55a2a786fba3b8e75d8",
+      "bytes": 70505884,
+      "size_human": "67.2 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-signal.zip",
+      "local_url": "./dist/boostao-wallpapers-4k-signal.zip"
+    },
+    {
+      "filename": "boostao-wallpapers-4k-sky.zip",
+      "sha256": "270aa572e38d2cdb01a90056fc55f27c9fa1efe0af9096ea68c0d1acf796f010",
+      "bytes": 70204634,
+      "size_human": "67.0 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-4k-sky.zip",
+      "local_url": "./dist/boostao-wallpapers-4k-sky.zip"
+    },
+    {
+      "filename": "boostao-wallpapers-desktop-4k-all.zip",
+      "sha256": "fbadbf49f9a6d5b1b9d185f57b3e51495e5c6b3cd9ea28ec90c02718d3f50177",
+      "bytes": 364041236,
+      "size_human": "347.2 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-desktop-4k-all.zip",
+      "local_url": "./dist/boostao-wallpapers-desktop-4k-all.zip"
+    },
+    {
+      "filename": "boostao-wallpapers-laptop-16x10-all.zip",
+      "sha256": "c452e9bf292620c172c95093fab49330774e45d06138c9b27d74563c24f0aced",
+      "bytes": 403685195,
+      "size_human": "385.0 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-laptop-16x10-all.zip",
+      "local_url": "./dist/boostao-wallpapers-laptop-16x10-all.zip"
+    },
+    {
+      "filename": "boostao-wallpapers-mobile-all.zip",
+      "sha256": "8403475b847d455dca6e72dd5401b8bee4ea3e0cec65d4f8b671efeee3d40999",
+      "bytes": 197142577,
+      "size_human": "188.0 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-mobile-all.zip",
+      "local_url": "./dist/boostao-wallpapers-mobile-all.zip"
+    },
+    {
+      "filename": "boostao-wallpapers-tablet-ipad-all.zip",
+      "sha256": "ccd04a8efc8dd4d90d3bbcbcc7a4be9dda55efb79fad1ac2b4e9f06f747a0a4e",
+      "bytes": 246838265,
+      "size_human": "235.4 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-tablet-ipad-all.zip",
+      "local_url": "./dist/boostao-wallpapers-tablet-ipad-all.zip"
+    },
+    {
+      "filename": "boostao-wallpapers-ultrawide-5k-all.zip",
+      "sha256": "94ddeb7c807b230e37c07bf7fe481c31a9b8713ba2a46ec308027a83cf578720",
+      "bytes": 483432649,
+      "size_human": "461.0 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-wallpapers-ultrawide-5k-all.zip",
+      "local_url": "./dist/boostao-wallpapers-ultrawide-5k-all.zip"
+    },
+    {
+      "filename": "boostao-world-01-skeena-transect.zip",
+      "sha256": "1e63f8ddf72c6d9eb0ca476b788d881834111148c476e9ea498e6b19cb276335",
+      "bytes": 227746208,
+      "size_human": "217.2 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-01-skeena-transect.zip",
+      "local_url": "./dist/boostao-world-01-skeena-transect.zip"
+    },
+    {
+      "filename": "boostao-world-02-seven-sisters-mist.zip",
+      "sha256": "234c8e97338cb2f42c56cb69c6832581228d5e2e57383f0cf074d4d59b82db01",
+      "bytes": 234127903,
+      "size_human": "223.3 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-02-seven-sisters-mist.zip",
+      "local_url": "./dist/boostao-world-02-seven-sisters-mist.zip"
+    },
+    {
+      "filename": "boostao-world-03-laurentian-clearing.zip",
+      "sha256": "147cf3c3278bbaf7efc8714fa01fdc4527a122227d1d47375e185af605b858c9",
+      "bytes": 232273895,
+      "size_human": "221.5 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-03-laurentian-clearing.zip",
+      "local_url": "./dist/boostao-world-03-laurentian-clearing.zip"
+    },
+    {
+      "filename": "boostao-world-04-paper-glider-ascent.zip",
+      "sha256": "94174d75af203e029ac00e3cb51f40abf96818ccf5a49dfaaf9f3b452bea528d",
+      "bytes": 229191365,
+      "size_human": "218.6 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-04-paper-glider-ascent.zip",
+      "local_url": "./dist/boostao-world-04-paper-glider-ascent.zip"
+    },
+    {
+      "filename": "boostao-world-05-tao-drafting-plate.zip",
+      "sha256": "7041ea2ffc70e2f8d5e76bfb2889a8e05c5c6d4f89aee7a62826d711bef70bd8",
+      "bytes": 236992024,
+      "size_human": "226.0 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-05-tao-drafting-plate.zip",
+      "local_url": "./dist/boostao-world-05-tao-drafting-plate.zip"
+    },
+    {
+      "filename": "boostao-world-06-neon-vault.zip",
+      "sha256": "66720756ee26fcc143f6e93d2be43486505543ab06a96dde282823736730a492",
+      "bytes": 235263311,
+      "size_human": "224.4 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-06-neon-vault.zip",
+      "local_url": "./dist/boostao-world-06-neon-vault.zip"
+    },
+    {
+      "filename": "boostao-world-07-topographic-caustics.zip",
+      "sha256": "59b00579218575d4181f7528959be1a4acfd8dd621606aed87202dad54f5b5e4",
+      "bytes": 226538791,
+      "size_human": "216.0 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-07-topographic-caustics.zip",
+      "local_url": "./dist/boostao-world-07-topographic-caustics.zip"
+    },
+    {
+      "filename": "boostao-world-08-tao-peeking.zip",
+      "sha256": "da1deb7403431b1e3c1701274b523cdb22f5f566fa808b6cb7cde425f19cd878",
+      "bytes": 227010654,
+      "size_human": "216.5 MB",
+      "release_url": "https://github.com/Boostao/boostao/releases/download/studio-v1/boostao-world-08-tao-peeking.zip",
+      "local_url": "./dist/boostao-world-08-tao-peeking.zip"
+    }
+  ]
+}

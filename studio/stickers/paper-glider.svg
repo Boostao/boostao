@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<path d="M 52 440 Q 168 386 240 294" fill="none" stroke="#11AEED" stroke-width="15" stroke-dasharray="22,20" stroke-linecap="round"/>
+<path d="M 52 440 Q 168 386 240 294" fill="none" stroke="#7CE3FF" stroke-width="7" stroke-dasharray="22,20" stroke-linecap="round"/>
+<circle cx="52" cy="440" r="16" fill="#11AEED" stroke="#FFFFFF" stroke-width="5"/>
+<g transform="translate(298,214) rotate(-26) scale(9.2)"><polygon points="-16,-9.5 20,0 -11.5,10.5 -7.5,1.5" fill="#092338" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/></g>
+<g transform="translate(298.00,214.00) rotate(-26.0) scale(9.2000)"><polygon points="-16,-9.5 20,0 -11.5,10.5 -7.5,1.5" fill="#11AEED"/><polygon points="-8.14,0.68 13.20,0.22 -8.08,2.81 -7.50,1.50" fill="#FFFFFF"/></g>
+<line x1="196" y1="158" x2="226" y2="144" stroke="#7CE3FF" stroke-width="8" stroke-linecap="round"/>
+<line x1="334" y1="322" x2="366" y2="306" stroke="#11AEED" stroke-width="8" stroke-linecap="round"/>
+</svg>

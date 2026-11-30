@@ -1,0 +1,788 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T19:04:31Z",
+  "stickers": [
+    {
+      "id": "tao-blue",
+      "name_en": "Tao Blue",
+      "name_fr": "Tao Bleu",
+      "code": ":tao:",
+      "desc_en": "Canonical Tao mark in signature Tao Blue (#11AEED).",
+      "desc_fr": "Marque Tao officielle en Bleu Tao (#11AEED).",
+      "svg": "stickers/tao-blue.svg",
+      "png": "stickers/tao-blue.png",
+      "preview": "stickers/tao-blue.png",
+      "svg_bytes": 778,
+      "png_bytes": 17477,
+      "res": "512 × 512"
+    },
+    {
+      "id": "tao-charcoal",
+      "name_en": "Tao Charcoal",
+      "name_fr": "Tao Charbon",
+      "code": ":tao-dark:",
+      "desc_en": "Canonical Charcoal Tao (#121110) with die-cut Cream vinyl border for dark & light chat.",
+      "desc_fr": "Tao Charbon (#121110) avec bordure vinyle Crème lisible en mode clair ou sombre.",
+      "svg": "stickers/tao-charcoal.svg",
+      "png": "stickers/tao-charcoal.png",
+      "preview": "stickers/tao-charcoal.png",
+      "svg_bytes": 1856,
+      "png_bytes": 32038,
+      "res": "512 × 512"
+    },
+    {
+      "id": "tao-blueprint",
+      "name_en": "Tao Blueprint",
+      "name_fr": "Tao Bleu Plan",
+      "code": ":tao-blueprint:",
+      "desc_en": "Architectural Blueprint CAD badge with glowing outline Tao.",
+      "desc_fr": "Écusson CAD Bleu Plan avec Tao filaire lumineux.",
+      "svg": "stickers/tao-blueprint.svg",
+      "png": "stickers/tao-blueprint.png",
+      "preview": "stickers/tao-blueprint.png",
+      "svg_bytes": 5029,
+      "png_bytes": 86567,
+      "res": "512 × 512"
+    },
+    {
+      "id": "tao-spark",
+      "name_en": "Tao Spark",
+      "name_fr": "Tao Étincelle",
+      "code": ":tao-spark:",
+      "desc_en": "Tao Blue with electric cyan AI insight sparks — ideal for eureka moments.",
+      "desc_fr": "Tao Bleu couronné d'étincelles cyan IA — parfait pour les idées brillantes.",
+      "svg": "stickers/tao-spark.svg",
+      "png": "stickers/tao-spark.png",
+      "preview": "stickers/tao-spark.png",
+      "svg_bytes": 2183,
+      "png_bytes": 27443,
+      "res": "512 × 512"
+    },
+    {
+      "id": "paper-glider",
+      "name_en": "Paper Glider",
+      "name_fr": "Planeur Papier",
+      "code": ":boostao-ship:",
+      "desc_en": "Zero-bleed Boostao origami glider ascending on a crisp launch arc.",
+      "desc_fr": "Planeur en origami Boostao en pleine ascension — idéal pour célébrer un lancement.",
+      "svg": "stickers/paper-glider.svg",
+      "png": "stickers/paper-glider.png",
+      "preview": "stickers/paper-glider.png",
+      "svg_bytes": 1056,
+      "png_bytes": 19360,
+      "res": "512 × 512"
+    },
+    {
+      "id": "laurentian-moose",
+      "name_en": "Laurentian Moose",
+      "name_fr": "Orignal Laurentien",
+      "code": ":moose:",
+      "desc_en": "Parks-Québec geometric moose badge gazing up at the winter sun.",
+      "desc_fr": "Orignal géométrique québécois contemplant le soleil d'hiver.",
+      "svg": "stickers/laurentian-moose.svg",
+      "png": "stickers/laurentian-moose.png",
+      "preview": "stickers/laurentian-moose.png",
+      "svg_bytes": 2050,
+      "png_bytes": 51132,
+      "res": "512 × 512"
+    },
+    {
+      "id": "alpine-peak",
+      "name_en": "Alpine Peak",
+      "name_fr": "Sommet Alpin",
+      "code": ":alpine:",
+      "desc_en": "Faceted twin Laurentian mountain crest with Tao Blue snow shadow.",
+      "desc_fr": "Crête alpine laurentienne facettée avec ombrage de neige Bleu Tao.",
+      "svg": "stickers/alpine-peak.svg",
+      "png": "stickers/alpine-peak.png",
+      "preview": "stickers/alpine-peak.png",
+      "svg_bytes": 955,
+      "png_bytes": 29252,
+      "res": "512 × 512"
+    },
+    {
+      "id": "laurentian-spruce",
+      "name_en": "Laurentian Spruce",
+      "name_fr": "Épinette Boréale",
+      "code": ":spruce:",
+      "desc_en": "Boreal conifer trio rooted on a frost-lined woodland crest.",
+      "desc_fr": "Trio d'épinettes boréales sur une crête nordique givrée.",
+      "svg": "stickers/laurentian-spruce.svg",
+      "png": "stickers/laurentian-spruce.png",
+      "preview": "stickers/laurentian-spruce.png",
+      "svg_bytes": 1272,
+      "png_bytes": 48673,
+      "res": "512 × 512"
+    },
+    {
+      "id": "workshop-mug",
+      "name_en": "Workshop Mug",
+      "name_fr": "Tasse d'Atelier",
+      "code": ":coffee-break:",
+      "desc_en": "Boostao Lounge ceramic mug stamped with a tiny Tao crest & curling steam.",
+      "desc_fr": "Tasse en céramique de l'Atelier avec mini écusson Tao et vapeur.",
+      "svg": "stickers/workshop-mug.svg",
+      "png": "stickers/workshop-mug.png",
+      "preview": "stickers/workshop-mug.png",
+      "svg_bytes": 1601,
+      "png_bytes": 35584,
+      "res": "512 × 512"
+    },
+    {
+      "id": "validate-check",
+      "name_en": "Validate Check",
+      "name_fr": "Validation OK",
+      "code": ":validated:",
+      "desc_en": "Precision inspection lens with verified checkmark for QA approvals.",
+      "desc_fr": "Loupe d'inspection avec crochet de validation pour les revues qualité.",
+      "svg": "stickers/validate-check.svg",
+      "png": "stickers/validate-check.png",
+      "preview": "stickers/validate-check.png",
+      "svg_bytes": 982,
+      "png_bytes": 50003,
+      "res": "512 × 512"
+    },
+    {
+      "id": "connect-hub",
+      "name_en": "Connect Hub",
+      "name_fr": "Nœud Connect",
+      "code": ":connect:",
+      "desc_en": "Symmetrical 4-node AI signal hub badge from the Boostao Connect room.",
+      "desc_fr": "Nœud de signal IA à 4 branches issu de la salle Connect.",
+      "svg": "stickers/connect-hub.svg",
+      "png": "stickers/connect-hub.png",
+      "preview": "stickers/connect-hub.png",
+      "svg_bytes": 1216,
+      "png_bytes": 43855,
+      "res": "512 × 512"
+    },
+    {
+      "id": "boostao-pill",
+      "name_en": "Boostao Pill",
+      "name_fr": "Pastille Boostao",
+      "code": ":boostao:",
+      "desc_en": "Midnight capsule pill with canonical Tao Blue & Outfit ExtraBold wordmark.",
+      "desc_fr": "Pastille Minuit avec Tao Bleu officiel et typographie Outfit ExtraBold.",
+      "svg": "stickers/boostao-pill.svg",
+      "png": "stickers/boostao-pill.png",
+      "preview": "stickers/boostao-pill.png",
+      "svg_bytes": 1266,
+      "png_bytes": 27805,
+      "res": "512 × 512"
+    }
+  ],
+  "social": {
+    "formats": [
+      {
+        "id": "linkedin",
+        "label_en": "LinkedIn Cover Banner",
+        "label_fr": "Bannière LinkedIn",
+        "res": "1584 × 396",
+        "note_en": "Left avatar safe zone kept clear",
+        "note_fr": "Zone avatar gauche dégagée"
+      },
+      {
+        "id": "github",
+        "label_en": "GitHub Org / Profile Banner",
+        "label_fr": "Bannière GitHub / Org",
+        "res": "1280 × 640",
+        "note_en": "2:1 README & social preview ratio",
+        "note_fr": "Ratio 2:1 README et aperçu social"
+      },
+      {
+        "id": "x-bluesky",
+        "label_en": "X / Bluesky Header",
+        "label_fr": "En-tête X / Bluesky",
+        "res": "1500 × 500",
+        "note_en": "Bottom-left avatar safe zone clear",
+        "note_fr": "Zone avatar bas-gauche dégagée"
+      },
+      {
+        "id": "avatar",
+        "label_en": "Crisp Tao Avatar",
+        "label_fr": "Avatar Tao Officiel",
+        "res": "1024 × 1024",
+        "note_en": "Circular-crop safe centered canonical Tao",
+        "note_fr": "Tao centré avec marge de recadrage circulaire"
+      }
+    ],
+    "items": [
+      {
+        "format": "linkedin",
+        "theme": "midnight",
+        "file": "social/linkedin/boostao-linkedin_midnight.png",
+        "bytes": 691377,
+        "preview": "companions/social/linkedin_midnight.webp",
+        "preview_bytes": 13694,
+        "w": 1584,
+        "h": 396
+      },
+      {
+        "format": "github",
+        "theme": "midnight",
+        "file": "social/github/boostao-github_midnight.png",
+        "bytes": 910389,
+        "preview": "companions/social/github_midnight.webp",
+        "preview_bytes": 18272,
+        "w": 1280,
+        "h": 640
+      },
+      {
+        "format": "x-bluesky",
+        "theme": "midnight",
+        "file": "social/x-bluesky/boostao-header_midnight.png",
+        "bytes": 833652,
+        "preview": "companions/social/x-bluesky_midnight.webp",
+        "preview_bytes": 17250,
+        "w": 1500,
+        "h": 500
+      },
+      {
+        "format": "avatar",
+        "theme": "midnight",
+        "file": "social/avatar/boostao-avatar_midnight.png",
+        "bytes": 1089867,
+        "preview": "companions/social/avatar_midnight.webp",
+        "preview_bytes": 3888,
+        "w": 1024,
+        "h": 1024
+      },
+      {
+        "format": "linkedin",
+        "theme": "cream",
+        "file": "social/linkedin/boostao-linkedin_cream.png",
+        "bytes": 696875,
+        "preview": "companions/social/linkedin_cream.webp",
+        "preview_bytes": 12618,
+        "w": 1584,
+        "h": 396
+      },
+      {
+        "format": "github",
+        "theme": "cream",
+        "file": "social/github/boostao-github_cream.png",
+        "bytes": 920554,
+        "preview": "companions/social/github_cream.webp",
+        "preview_bytes": 17104,
+        "w": 1280,
+        "h": 640
+      },
+      {
+        "format": "x-bluesky",
+        "theme": "cream",
+        "file": "social/x-bluesky/boostao-header_cream.png",
+        "bytes": 841067,
+        "preview": "companions/social/x-bluesky_cream.webp",
+        "preview_bytes": 15258,
+        "w": 1500,
+        "h": 500
+      },
+      {
+        "format": "avatar",
+        "theme": "cream",
+        "file": "social/avatar/boostao-avatar_cream.png",
+        "bytes": 1113071,
+        "preview": "companions/social/avatar_cream.webp",
+        "preview_bytes": 3658,
+        "w": 1024,
+        "h": 1024
+      },
+      {
+        "format": "linkedin",
+        "theme": "sky",
+        "file": "social/linkedin/boostao-linkedin_sky.png",
+        "bytes": 643166,
+        "preview": "companions/social/linkedin_sky.webp",
+        "preview_bytes": 11766,
+        "w": 1584,
+        "h": 396
+      },
+      {
+        "format": "github",
+        "theme": "sky",
+        "file": "social/github/boostao-github_sky.png",
+        "bytes": 852595,
+        "preview": "companions/social/github_sky.webp",
+        "preview_bytes": 15492,
+        "w": 1280,
+        "h": 640
+      },
+      {
+        "format": "x-bluesky",
+        "theme": "sky",
+        "file": "social/x-bluesky/boostao-header_sky.png",
+        "bytes": 779587,
+        "preview": "companions/social/x-bluesky_sky.webp",
+        "preview_bytes": 14088,
+        "w": 1500,
+        "h": 500
+      },
+      {
+        "format": "avatar",
+        "theme": "sky",
+        "file": "social/avatar/boostao-avatar_sky.png",
+        "bytes": 1041316,
+        "preview": "companions/social/avatar_sky.webp",
+        "preview_bytes": 3254,
+        "w": 1024,
+        "h": 1024
+      },
+      {
+        "format": "linkedin",
+        "theme": "blueprint",
+        "file": "social/linkedin/boostao-linkedin_blueprint.png",
+        "bytes": 686260,
+        "preview": "companions/social/linkedin_blueprint.webp",
+        "preview_bytes": 13580,
+        "w": 1584,
+        "h": 396
+      },
+      {
+        "format": "github",
+        "theme": "blueprint",
+        "file": "social/github/boostao-github_blueprint.png",
+        "bytes": 898371,
+        "preview": "companions/social/github_blueprint.webp",
+        "preview_bytes": 17064,
+        "w": 1280,
+        "h": 640
+      },
+      {
+        "format": "x-bluesky",
+        "theme": "blueprint",
+        "file": "social/x-bluesky/boostao-header_blueprint.png",
+        "bytes": 824271,
+        "preview": "companions/social/x-bluesky_blueprint.webp",
+        "preview_bytes": 16762,
+        "w": 1500,
+        "h": 500
+      },
+      {
+        "format": "avatar",
+        "theme": "blueprint",
+        "file": "social/avatar/boostao-avatar_blueprint.png",
+        "bytes": 1115023,
+        "preview": "companions/social/avatar_blueprint.webp",
+        "preview_bytes": 5550,
+        "w": 1024,
+        "h": 1024
+      },
+      {
+        "format": "linkedin",
+        "theme": "signal",
+        "file": "social/linkedin/boostao-linkedin_signal.png",
+        "bytes": 658944,
+        "preview": "companions/social/linkedin_signal.webp",
+        "preview_bytes": 14144,
+        "w": 1584,
+        "h": 396
+      },
+      {
+        "format": "github",
+        "theme": "signal",
+        "file": "social/github/boostao-github_signal.png",
+        "bytes": 856135,
+        "preview": "companions/social/github_signal.webp",
+        "preview_bytes": 17836,
+        "w": 1280,
+        "h": 640
+      },
+      {
+        "format": "x-bluesky",
+        "theme": "signal",
+        "file": "social/x-bluesky/boostao-header_signal.png",
+        "bytes": 790876,
+        "preview": "companions/social/x-bluesky_signal.webp",
+        "preview_bytes": 17542,
+        "w": 1500,
+        "h": 500
+      },
+      {
+        "format": "avatar",
+        "theme": "signal",
+        "file": "social/avatar/boostao-avatar_signal.png",
+        "bytes": 1040064,
+        "preview": "companions/social/avatar_signal.webp",
+        "preview_bytes": 3602,
+        "w": 1024,
+        "h": 1024
+      }
+    ]
+  },
+  "backdrops": {
+    "orientations": [
+      {
+        "id": "standard",
+        "label_en": "Standard (Teams / Meet / Zoom)",
+        "label_fr": "Standard (Teams / Meet / Zoom)",
+        "desc_en": "Reads correctly to all meeting participants.",
+        "desc_fr": "Lisible correctement pour tous les participants."
+      },
+      {
+        "id": "mirrored",
+        "label_en": "Mirrored (Pre-Flipped)",
+        "label_fr": "Miroir (Pré-inversé)",
+        "desc_en": "Horizontally flipped backdrop + pre-mirrored corner badge for mirrored feeds.",
+        "desc_fr": "Fond et signature inversés horizontalement pour les flux miroir."
+      }
+    ],
+    "items": [
+      {
+        "id": "skeena-transect-blueprint",
+        "world_id": "01-skeena-transect",
+        "theme_id": "blueprint",
+        "name_en": "Skeena Transect · Blueprint",
+        "name_fr": "Transect Skeena · Bleu Plan",
+        "desc_en": "Soft bokeh Coast Mountains BEC transect with razor-sharp corner Tao + Boostao badge.",
+        "desc_fr": "Transect BEC de la Skeena avec flou optique doux et signature Tao + Boostao nette.",
+        "preview": "companions/backdrops/skeena-transect-blueprint.webp",
+        "preview_bytes": 10956,
+        "variants": {
+          "1080p_standard": {
+            "file": "backdrops/skeena-transect-blueprint_1080p_standard.png",
+            "bytes": 434773,
+            "res": "1920 × 1080"
+          },
+          "1080p_mirrored": {
+            "file": "backdrops/skeena-transect-blueprint_1080p_mirrored.png",
+            "bytes": 449980,
+            "res": "1920 × 1080"
+          },
+          "4k_standard": {
+            "file": "backdrops/skeena-transect-blueprint_4k_standard.png",
+            "bytes": 1130905,
+            "res": "3840 × 2160"
+          },
+          "4k_mirrored": {
+            "file": "backdrops/skeena-transect-blueprint_4k_mirrored.png",
+            "bytes": 1172347,
+            "res": "3840 × 2160"
+          }
+        }
+      },
+      {
+        "id": "seven-sisters-midnight",
+        "world_id": "02-seven-sisters-mist",
+        "theme_id": "midnight",
+        "name_en": "Seven Sisters · Midnight",
+        "name_fr": "Sept Sœurs · Minuit",
+        "desc_en": "Calm Midnight aurora & valley mist backdrop designed for clear speaker separation.",
+        "desc_fr": "Fond calme aurores et brume de vallée Minuit pour bien détacher l'orateur.",
+        "preview": "companions/backdrops/seven-sisters-midnight.webp",
+        "preview_bytes": 12892,
+        "variants": {
+          "1080p_standard": {
+            "file": "backdrops/seven-sisters-midnight_1080p_standard.png",
+            "bytes": 536847,
+            "res": "1920 × 1080"
+          },
+          "1080p_mirrored": {
+            "file": "backdrops/seven-sisters-midnight_1080p_mirrored.png",
+            "bytes": 533642,
+            "res": "1920 × 1080"
+          },
+          "4k_standard": {
+            "file": "backdrops/seven-sisters-midnight_4k_standard.png",
+            "bytes": 1412844,
+            "res": "3840 × 2160"
+          },
+          "4k_mirrored": {
+            "file": "backdrops/seven-sisters-midnight_4k_mirrored.png",
+            "bytes": 1421342,
+            "res": "3840 × 2160"
+          }
+        }
+      },
+      {
+        "id": "laurentian-clearing-cream",
+        "world_id": "03-laurentian-clearing",
+        "theme_id": "cream",
+        "name_en": "Laurentian Clearing · Cream",
+        "name_fr": "Clairière Laurentienne · Crème",
+        "desc_en": "Warm Daylight Cream studio scene with soft depth-of-field alpine horizon.",
+        "desc_fr": "Scène lumineuse Crème Jour avec horizon alpin légèrement flouté.",
+        "preview": "companions/backdrops/laurentian-clearing-cream.webp",
+        "preview_bytes": 10938,
+        "variants": {
+          "1080p_standard": {
+            "file": "backdrops/laurentian-clearing-cream_1080p_standard.png",
+            "bytes": 360747,
+            "res": "1920 × 1080"
+          },
+          "1080p_mirrored": {
+            "file": "backdrops/laurentian-clearing-cream_1080p_mirrored.png",
+            "bytes": 360186,
+            "res": "1920 × 1080"
+          },
+          "4k_standard": {
+            "file": "backdrops/laurentian-clearing-cream_4k_standard.png",
+            "bytes": 994781,
+            "res": "3840 × 2160"
+          },
+          "4k_mirrored": {
+            "file": "backdrops/laurentian-clearing-cream_4k_mirrored.png",
+            "bytes": 998862,
+            "res": "3840 × 2160"
+          }
+        }
+      },
+      {
+        "id": "drafting-plate-cream",
+        "world_id": "05-tao-drafting-plate",
+        "theme_id": "cream",
+        "name_en": "Tao's Drafting Plate · Cream",
+        "name_fr": "Planche à Dessin · Crème",
+        "desc_en": "Architectural Cream workshop grid softly defocused behind a crisp studio corner mark.",
+        "desc_fr": "Grille d'atelier Crème adoucie derrière une signature d'angle nette.",
+        "preview": "companions/backdrops/drafting-plate-cream.webp",
+        "preview_bytes": 8438,
+        "variants": {
+          "1080p_standard": {
+            "file": "backdrops/drafting-plate-cream_1080p_standard.png",
+            "bytes": 262953,
+            "res": "1920 × 1080"
+          },
+          "1080p_mirrored": {
+            "file": "backdrops/drafting-plate-cream_1080p_mirrored.png",
+            "bytes": 263709,
+            "res": "1920 × 1080"
+          },
+          "4k_standard": {
+            "file": "backdrops/drafting-plate-cream_4k_standard.png",
+            "bytes": 642064,
+            "res": "3840 × 2160"
+          },
+          "4k_mirrored": {
+            "file": "backdrops/drafting-plate-cream_4k_mirrored.png",
+            "bytes": 642652,
+            "res": "3840 × 2160"
+          }
+        }
+      },
+      {
+        "id": "drafting-plate-blueprint",
+        "world_id": "05-tao-drafting-plate",
+        "theme_id": "blueprint",
+        "name_en": "Tao's Drafting Plate · Blueprint",
+        "name_fr": "Planche à Dessin · Bleu Plan",
+        "desc_en": "Deep engineering Blueprint CAD studio backdrop with sharp upper-left lockup.",
+        "desc_fr": "Arrière-plan d'atelier CAD Bleu Plan profond avec signature nette en haut à gauche.",
+        "preview": "companions/backdrops/drafting-plate-blueprint.webp",
+        "preview_bytes": 9466,
+        "variants": {
+          "1080p_standard": {
+            "file": "backdrops/drafting-plate-blueprint_1080p_standard.png",
+            "bytes": 339263,
+            "res": "1920 × 1080"
+          },
+          "1080p_mirrored": {
+            "file": "backdrops/drafting-plate-blueprint_1080p_mirrored.png",
+            "bytes": 340221,
+            "res": "1920 × 1080"
+          },
+          "4k_standard": {
+            "file": "backdrops/drafting-plate-blueprint_4k_standard.png",
+            "bytes": 854188,
+            "res": "3840 × 2160"
+          },
+          "4k_mirrored": {
+            "file": "backdrops/drafting-plate-blueprint_4k_mirrored.png",
+            "bytes": 855029,
+            "res": "3840 × 2160"
+          }
+        }
+      },
+      {
+        "id": "neon-vault-midnight",
+        "world_id": "06-neon-vault",
+        "theme_id": "midnight",
+        "name_en": "The Neon Vault · Midnight",
+        "name_fr": "La Voûte Néon · Minuit",
+        "desc_en": "Sculptural fluted-glass Midnight light bars with cinematic camera bokeh.",
+        "desc_fr": "Barres lumineuses sur verre cannelé Minuit avec bokeh cinématographique.",
+        "preview": "companions/backdrops/neon-vault-midnight.webp",
+        "preview_bytes": 12400,
+        "variants": {
+          "1080p_standard": {
+            "file": "backdrops/neon-vault-midnight_1080p_standard.png",
+            "bytes": 645397,
+            "res": "1920 × 1080"
+          },
+          "1080p_mirrored": {
+            "file": "backdrops/neon-vault-midnight_1080p_mirrored.png",
+            "bytes": 643653,
+            "res": "1920 × 1080"
+          },
+          "4k_standard": {
+            "file": "backdrops/neon-vault-midnight_4k_standard.png",
+            "bytes": 1742805,
+            "res": "3840 × 2160"
+          },
+          "4k_mirrored": {
+            "file": "backdrops/neon-vault-midnight_4k_mirrored.png",
+            "bytes": 1739523,
+            "res": "3840 × 2160"
+          }
+        }
+      }
+    ]
+  },
+  "posters": {
+    "sizes": [
+      {
+        "id": "18x24",
+        "label_en": "18 × 24 in (300 DPI)",
+        "label_fr": "18 × 24 po (300 DPI)",
+        "res": "5400 × 7200"
+      },
+      {
+        "id": "a3",
+        "label_en": "A3 · 297 × 420 mm (300 DPI)",
+        "label_fr": "A3 · 297 × 420 mm (300 DPI)",
+        "res": "3508 × 4961"
+      }
+    ],
+    "items": [
+      {
+        "id": "01-skeena-transect",
+        "plate": "PLATE 01",
+        "world_id": "01-skeena-transect",
+        "theme_id": "blueprint",
+        "name_en": "Skeena Transect · BEC",
+        "name_fr": "Transect Skeena · BEC",
+        "subtitle": "COAST MOUNTAINS · 54°15'N 128°36'W · CWH / ICH / SBS / ESSF / BAFA",
+        "desc_en": "Museum-grade Swiss exhibition print of Northern BC's Biogeoclimatic elevation bands in Blueprint.",
+        "desc_fr": "Affiche d'exposition suisse du transect biogéoclimatique du nord de la C.-B. en Bleu Plan.",
+        "preview": "companions/posters/01-skeena-transect.webp",
+        "preview_bytes": 33214,
+        "sizes": {
+          "18x24": {
+            "label_en": "18 × 24 in (300 DPI)",
+            "label_fr": "18 × 24 po (300 DPI)",
+            "res": "5400 × 7200",
+            "png": "posters/01-skeena-transect_18x24.png",
+            "png_bytes": 22182610,
+            "pdf": "posters/01-skeena-transect_18x24.pdf",
+            "pdf_bytes": 533967,
+            "pdf_fonts": 0
+          },
+          "a3": {
+            "label_en": "A3 · 297 × 420 mm (300 DPI)",
+            "label_fr": "A3 · 297 × 420 mm (300 DPI)",
+            "res": "3508 × 4961",
+            "png": "posters/01-skeena-transect_a3.png",
+            "png_bytes": 6926644,
+            "pdf": "posters/01-skeena-transect_a3.pdf",
+            "pdf_bytes": 254938,
+            "pdf_fonts": 0
+          }
+        }
+      },
+      {
+        "id": "02-seven-sisters-mist",
+        "plate": "PLATE 02",
+        "world_id": "02-seven-sisters-mist",
+        "theme_id": "midnight",
+        "name_en": "Seven Sisters Mist",
+        "name_fr": "Brume des Sept Sœurs",
+        "subtitle": "SEVEN SISTERS RANGE · 54°58'N 128°14'W · AURORA & VALLEY FOG",
+        "desc_en": "Zero-text alpine spires rising from layered river fog under Midnight aurora curtains.",
+        "desc_fr": "Aiguilles alpines émergeant du brouillard de vallée sous des aurores Minuit.",
+        "preview": "companions/posters/02-seven-sisters-mist.webp",
+        "preview_bytes": 39428,
+        "sizes": {
+          "18x24": {
+            "label_en": "18 × 24 in (300 DPI)",
+            "label_fr": "18 × 24 po (300 DPI)",
+            "res": "5400 × 7200",
+            "png": "posters/02-seven-sisters-mist_18x24.png",
+            "png_bytes": 22856074,
+            "pdf": "posters/02-seven-sisters-mist_18x24.pdf",
+            "pdf_bytes": 592121,
+            "pdf_fonts": 0
+          },
+          "a3": {
+            "label_en": "A3 · 297 × 420 mm (300 DPI)",
+            "label_fr": "A3 · 297 × 420 mm (300 DPI)",
+            "res": "3508 × 4961",
+            "png": "posters/02-seven-sisters-mist_a3.png",
+            "png_bytes": 7239862,
+            "pdf": "posters/02-seven-sisters-mist_a3.pdf",
+            "pdf_bytes": 276161,
+            "pdf_fonts": 0
+          }
+        }
+      },
+      {
+        "id": "03-laurentian-clearing",
+        "plate": "PLATE 03",
+        "world_id": "03-laurentian-clearing",
+        "theme_id": "cream",
+        "name_en": "Laurentian Sun Clearing",
+        "name_fr": "Clairière Laurentienne",
+        "subtitle": "LAURENTIDES · 46°12'N 74°35'W · FACETED PEAKS & MOOSE HERITAGE",
+        "desc_en": "Archival Daylight Cream studio poster celebrating Québec's faceted winter peaks & moose heritage.",
+        "desc_fr": "Affiche d'atelier Crème Jour célébrant les sommets laurentiens facettés et l'orignal.",
+        "preview": "companions/posters/03-laurentian-clearing.webp",
+        "preview_bytes": 33362,
+        "sizes": {
+          "18x24": {
+            "label_en": "18 × 24 in (300 DPI)",
+            "label_fr": "18 × 24 po (300 DPI)",
+            "res": "5400 × 7200",
+            "png": "posters/03-laurentian-clearing_18x24.png",
+            "png_bytes": 23090572,
+            "pdf": "posters/03-laurentian-clearing_18x24.pdf",
+            "pdf_bytes": 602882,
+            "pdf_fonts": 0
+          },
+          "a3": {
+            "label_en": "A3 · 297 × 420 mm (300 DPI)",
+            "label_fr": "A3 · 297 × 420 mm (300 DPI)",
+            "res": "3508 × 4961",
+            "png": "posters/03-laurentian-clearing_a3.png",
+            "png_bytes": 7142034,
+            "pdf": "posters/03-laurentian-clearing_a3.pdf",
+            "pdf_bytes": 272071,
+            "pdf_fonts": 0
+          }
+        }
+      },
+      {
+        "id": "05-tao-drafting-plate",
+        "plate": "PLATE 04",
+        "world_id": "05-tao-drafting-plate",
+        "theme_id": "blueprint",
+        "name_en": "Tao's Drafting Plate",
+        "name_fr": "Planche à Dessin de Tao",
+        "subtitle": "BOOSTAO WORKSHOP · 24×24 CANONICAL GRID · 1:1.618 PROPORTION",
+        "desc_en": "Precision Blueprint CAD study of the canonical 24×24 Tao mark and golden-ratio geometry.",
+        "desc_fr": "Étude CAD Bleu Plan de la grille 24×24 officielle de Tao et des arcs au nombre d'or.",
+        "preview": "companions/posters/05-tao-drafting-plate.webp",
+        "preview_bytes": 36664,
+        "sizes": {
+          "18x24": {
+            "label_en": "18 × 24 in (300 DPI)",
+            "label_fr": "18 × 24 po (300 DPI)",
+            "res": "5400 × 7200",
+            "png": "posters/05-tao-drafting-plate_18x24.png",
+            "png_bytes": 22597225,
+            "pdf": "posters/05-tao-drafting-plate_18x24.pdf",
+            "pdf_bytes": 637126,
+            "pdf_fonts": 0
+          },
+          "a3": {
+            "label_en": "A3 · 297 × 420 mm (300 DPI)",
+            "label_fr": "A3 · 297 × 420 mm (300 DPI)",
+            "res": "3508 × 4961",
+            "png": "posters/05-tao-drafting-plate_a3.png",
+            "png_bytes": 7009241,
+            "pdf": "posters/05-tao-drafting-plate_a3.pdf",
+            "pdf_bytes": 325103,
+            "pdf_fonts": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<circle cx="256.0" cy="256.0" r="224.0" fill="#05080F" stroke="#11AEED" stroke-width="12"/>
+<circle cx="236" cy="186" r="110" fill="#11AEED" opacity="0.14"/>
+<path d="M 326 226 C 406 226 406 346 326 346" fill="none" stroke="#F2EFE9" stroke-width="26" stroke-linecap="round"/>
+<path d="M 326 226 C 406 226 406 346 326 346" fill="none" stroke="#121110" stroke-width="7" stroke-linecap="round"/>
+<rect x="130" y="196" width="202" height="196" rx="28" fill="#F2EFE9" stroke="#121110" stroke-width="10"/>
+<rect x="108" y="392" width="248" height="18" rx="9" fill="#9A7150"/>
+<g transform="translate(181.00,244.00) scale(4.16667)"><path d="M5.4 2.4c-1.38.02-2.48 1.14-2.48 2.52 0 1.12.74 2.11 1.81 2.42C3.37 8.91 2.62 10.91 2.62 12.99c0 4.73 3.83 8.56 8.56 8.56h1.64c4.73 0 8.56-3.83 8.56-8.56 0-2.08-.75-4.08-2.11-5.65 1.07-.31 1.81-1.3 1.81-2.42 0-1.39-1.13-2.52-2.52-2.52s-2.52 1.13-2.52 2.52c0 .04 0 .09 0 .13-1.02-.42-2.11-.63-3.22-.63h-.64c-1.11 0-2.2.21-3.22.63 0-.04 0-.09 0-.13 0-1.39-1.13-2.52-2.52-2.52-.01 0-.02 0-.03 0z" fill="#11AEED"/><rect x="4.8" y="9.4" width="5.2" height="7.4" rx="2.6" fill="none" stroke="#FFFFFF" stroke-width="2"/><rect x="14" y="9.4" width="5.2" height="7.4" rx="2.6" fill="none" stroke="#FFFFFF" stroke-width="2"/></g>
+<path d="M 194 168 Q 174 134 202 104 Q 218 86 206 68" fill="none" stroke="#7CE3FF" stroke-width="13" stroke-linecap="round"/>
+<path d="M 268 168 Q 248 134 276 104 Q 292 86 280 68" fill="none" stroke="#11AEED" stroke-width="13" stroke-linecap="round"/>
+</svg>

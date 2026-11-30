@@ -1,0 +1,49 @@
+{
+  "name": "boostao-themes",
+  "displayName": "Boostao Official Themes",
+  "description": "Official Boostao developer colour themes — Midnight, Blueprint, and Daylight Cream. Crafted from boostao.ca visual identity with WCAG AA+ readability.",
+  "version": "1.0.0",
+  "publisher": "boostao",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "boostao",
+    "theme",
+    "color-theme",
+    "dark",
+    "light",
+    "midnight",
+    "blueprint",
+    "daylight",
+    "cream"
+  ],
+  "homepage": "https://boostao.ca/studio/#themes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Boostao/boostao"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Boostao Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./boostao-midnight-color-theme.json"
+      },
+      {
+        "label": "Boostao Blueprint",
+        "uiTheme": "vs-dark",
+        "path": "./boostao-blueprint-color-theme.json"
+      },
+      {
+        "label": "Boostao Daylight Cream",
+        "uiTheme": "vs",
+        "path": "./boostao-daylight-cream-color-theme.json"
+      }
+    ]
+  }
+}

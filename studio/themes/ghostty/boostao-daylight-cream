@@ -1,0 +1,25 @@
+# Boostao Daylight Cream — Official Boostao Theme (Pairing 02 · Daylight)
+# https://boostao.ca/studio/#themes
+
+palette = 0=#121110
+palette = 1=#B53827
+palette = 2=#236B48
+palette = 3=#8A531E
+palette = 4=#0974A3
+palette = 5=#46578A
+palette = 6=#0F6E6A
+palette = 7=#E4DDD0
+palette = 8=#434C56
+palette = 9=#9E2B1C
+palette = 10=#195739
+palette = 11=#78553A
+palette = 12=#0B5D8A
+palette = 13=#354675
+palette = 14=#0A5956
+palette = 15=#FAF8F4
+background = #F2EFE9
+foreground = #121110
+cursor-color = #0974A3
+cursor-text = #F2EFE9
+selection-background = #C7E3F8
+selection-foreground = #121110

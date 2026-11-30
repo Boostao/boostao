@@ -1,0 +1,25 @@
+# Boostao Midnight — Official Boostao Theme (Pairing 01 · Midnight)
+# https://boostao.ca/studio/#themes
+
+palette = 0=#181A1D
+palette = 1=#F07A65
+palette = 2=#78C99B
+palette = 3=#E8B878
+palette = 4=#11AEED
+palette = 5=#96ACE0
+palette = 6=#4AD4C6
+palette = 7=#F2EFE9
+palette = 8=#7D8B99
+palette = 9=#FF9A87
+palette = 10=#9BE0B8
+palette = 11=#F5DFB0
+palette = 12=#5ED0FA
+palette = 13=#B8C9F2
+palette = 14=#7CE3FF
+palette = 15=#FFFFFF
+background = #05080F
+foreground = #F2EFE9
+cursor-color = #11AEED
+cursor-text = #05080F
+selection-background = #143550
+selection-foreground = #F2EFE9

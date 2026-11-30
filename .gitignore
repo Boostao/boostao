@@ -18,3 +18,9 @@ merch/headwears/proofs/
 merch/headwears/.cache/
 __pycache__/
 
+# Generated Digital Studio 4K/5K masters, HEIC, print PDFs & release archives (hosted via GitHub Releases)
+studio/out/
+studio/proofs/
+studio/dist/
+studio/.cache/
+

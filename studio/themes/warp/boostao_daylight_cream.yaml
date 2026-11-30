@@ -1,0 +1,27 @@
+# Boostao Daylight Cream — Official Boostao Theme (Pairing 02 · Daylight)
+# https://boostao.ca/studio/#themes
+name: Boostao Daylight Cream
+accent: '#0974A3'
+cursor: '#0974A3'
+background: '#F2EFE9'
+foreground: '#121110'
+details: lighter
+terminal_colors:
+  normal:
+    black: '#121110'
+    red: '#B53827'
+    green: '#236B48'
+    yellow: '#8A531E'
+    blue: '#0974A3'
+    magenta: '#46578A'
+    cyan: '#0F6E6A'
+    white: '#E4DDD0'
+  bright:
+    black: '#434C56'
+    red: '#9E2B1C'
+    green: '#195739'
+    yellow: '#78553A'
+    blue: '#0B5D8A'
+    magenta: '#354675'
+    cyan: '#0A5956'
+    white: '#FAF8F4'

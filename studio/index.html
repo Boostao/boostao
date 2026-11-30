@@ -1,0 +1,3228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boostao Digital Studio — Series 01 · Wallpapers, Themes, Stickers &amp; Posters</title>
+<meta name="description" content="Official Boostao Digital Studio (Series 01): 4K/5K desktop &amp; mobile wallpapers, macOS Dynamic HEIC, video call backdrops, social profile kits, Slack/Teams stickers, developer themes (VS Code, Ghostty, Warp, Alacritty, Kitty), and 300-DPI gallery posters.">
+<link rel="canonical" href="https://boostao.ca/studio/">
+<meta property="og:title" content="Boostao Digital Studio — Series 01">
+<meta property="og:description" content="Free 4K/5K wallpapers, macOS Dynamic HEIC, video call backdrops, social kits, reaction stickers, developer themes, and printable posters from Tao's Workshop.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://boostao.ca/studio/">
+<meta property="og:image" content="https://boostao.ca/share.jpg">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boostao Digital Studio — Series 01">
+<meta name="twitter:description" content="4K/5K wallpapers, macOS Dynamic HEIC, video backdrops, stickers, dev themes &amp; gallery posters from Tao's Workshop.">
+<meta name="twitter:image" content="https://boostao.ca/share.jpg">
+<meta name="theme-color" content="#E2F2FD">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Boostao Digital Studio — Official Graphic System (Brand Guide Parity)
+   Outfit + DM Mono · Crisp 2px Borders · Five Adaptive Theme Expressions
+   ========================================================================== */
+:root {
+  --tao: #11AEED;
+  --tao-pale: #5ED0FA;
+  --tao-deep: #0B82B5;
+  --tao-ink: #0974A3;
+  --tao-hover: #38BFF3;
+  --glow: #7CE3FF;
+  --glow-ice: #E8FAFF;
+
+  --charcoal: #121110;
+  --vault: #05080F;
+  --vault-surface: #0C121D;
+  --lounge: #141517;
+  --blueprint: #092338;
+  --blueprint-head: #081C2B;
+
+  --cream: #F2EFE9;
+  --cream-deep: #EAE4D8;
+  --sky: #E2F2FD;
+  --crt: #DFEAF3;
+  --white: #FFFFFF;
+
+  --slate-900: #181A1D;
+  --slate-800: #22252A;
+  --slate-700: #2E333A;
+  --slate-500: #68727D;
+  --slate-300: #CBD4DC;
+  --muted-d: #A3ABB3;
+  --muted-l: #434C56;
+
+  --wood: #9A7150;
+  --line: rgba(18, 17, 16, 0.16);
+  --line-dark: rgba(242, 239, 233, 0.2);
+
+  --font: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Adaptive hero tokens (updated by global theme switcher) */
+  --hero-bg: var(--sky);
+  --hero-ink: var(--charcoal);
+  --hero-muted: #2B333C;
+  --hero-eyebrow: var(--tao-ink);
+  --hero-border: var(--charcoal);
+  --hero-pill-bg: #FFFFFF;
+  --hero-pill-ink: var(--charcoal);
+  --hero-line: rgba(18, 17, 16, 0.16);
+}
+
+body[data-studio-theme="midnight"] {
+  --hero-bg: var(--vault);
+  --hero-ink: var(--cream);
+  --hero-muted: #B6C5D4;
+  --hero-eyebrow: var(--glow);
+  --hero-border: rgba(124, 227, 255, 0.32);
+  --hero-pill-bg: #0E1624;
+  --hero-pill-ink: var(--cream);
+  --hero-line: rgba(242, 239, 233, 0.16);
+}
+body[data-studio-theme="cream"] {
+  --hero-bg: var(--cream);
+  --hero-ink: var(--charcoal);
+  --hero-muted: #343941;
+  --hero-eyebrow: var(--tao-ink);
+  --hero-border: var(--charcoal);
+  --hero-pill-bg: #FFFFFF;
+  --hero-pill-ink: var(--charcoal);
+  --hero-line: rgba(18, 17, 16, 0.16);
+}
+body[data-studio-theme="sky"] {
+  --hero-bg: var(--sky);
+  --hero-ink: var(--charcoal);
+  --hero-muted: #2B333C;
+  --hero-eyebrow: var(--tao-ink);
+  --hero-border: var(--charcoal);
+  --hero-pill-bg: #FFFFFF;
+  --hero-pill-ink: var(--charcoal);
+  --hero-line: rgba(18, 17, 16, 0.16);
+}
+body[data-studio-theme="blueprint"] {
+  --hero-bg: var(--blueprint);
+  --hero-ink: var(--glow-ice);
+  --hero-muted: #B8D5E8;
+  --hero-eyebrow: var(--glow);
+  --hero-border: rgba(124, 227, 255, 0.35);
+  --hero-pill-bg: #061828;
+  --hero-pill-ink: var(--glow-ice);
+  --hero-line: rgba(124, 227, 255, 0.22);
+}
+body[data-studio-theme="signal"] {
+  --hero-bg: var(--tao);
+  --hero-ink: var(--charcoal);
+  --hero-muted: #0A2A3A;
+  --hero-eyebrow: var(--charcoal);
+  --hero-border: var(--charcoal);
+  --hero-pill-bg: var(--cream);
+  --hero-pill-ink: var(--charcoal);
+  --hero-line: rgba(18, 17, 16, 0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--cream);
+  color: var(--charcoal);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { max-width: 100%; }
+a { color: var(--tao-ink); }
+button { font-family: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--tao); outline-offset: 2px; }
+.mono { font-family: var(--mono); }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+@media (min-width: 760px) { .wrap { padding: 0 32px; } }
+
+/* ---------- STICKY HEADER ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border-bottom: 2px solid var(--charcoal);
+  transition: background 0.22s ease, color 0.22s ease;
+}
+.site-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 62px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--hero-ink);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  flex: none;
+}
+.brand svg { width: 32px; height: 32px; flex: none; display: block; }
+.brand-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hero-muted);
+  border-left: 1.5px solid var(--hero-line);
+  padding-left: 10px;
+}
+@media (max-width: 560px) { .brand-sub { display: none; } }
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+@media (min-width: 1020px) { .nav-links { display: flex; } }
+.nav-links a {
+  text-decoration: none;
+  color: var(--hero-ink);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  transition: background 0.14s, border-color 0.14s;
+  white-space: nowrap;
+}
+.nav-links a:hover {
+  border-color: var(--hero-border);
+  background: rgba(128, 128, 128, 0.1);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.lang-toggle {
+  display: inline-flex;
+  border: 2px solid var(--charcoal);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--cream);
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--charcoal);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 11px;
+  min-height: 36px;
+  transition: background 0.14s, color 0.14s;
+}
+.lang-btn.active {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+.nav-cta {
+  background: var(--tao);
+  border: 2px solid var(--charcoal);
+  color: var(--charcoal);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  white-space: nowrap;
+}
+body[data-studio-theme="signal"] .nav-cta {
+  background: var(--cream);
+}
+.nav-cta:hover { background: var(--tao-hover); }
+body[data-studio-theme="signal"] .nav-cta:hover { background: #FFFFFF; }
+
+/* ---------- HERO ---------- */
+.hero {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border-bottom: 2.5px solid var(--charcoal);
+  transition: background 0.25s ease, color 0.25s ease;
+  position: relative;
+}
+.hero-inner {
+  padding-top: 36px;
+  padding-bottom: 34px;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--hero-eyebrow);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: currentColor;
+  display: inline-block;
+}
+.hero h1 {
+  font-size: clamp(34px, 5.4vw, 60px);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  margin: 0 0 14px;
+  font-weight: 800;
+  max-width: 860px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--hero-eyebrow);
+}
+body[data-studio-theme="signal"] .hero h1 em {
+  color: var(--cream);
+  text-shadow: 0 2px 0 rgba(18, 17, 16, 0.25);
+}
+.hero-lede {
+  font-size: clamp(16px, 2vw, 19.5px);
+  line-height: 1.48;
+  max-width: 740px;
+  margin: 0 0 24px;
+  color: var(--hero-muted);
+}
+
+.hero-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+@media (min-width: 900px) {
+  .hero-controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.switcher-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hero-muted);
+  margin-right: 4px;
+}
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--charcoal);
+  background: var(--cream);
+  color: var(--charcoal);
+  min-height: 38px;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+.theme-pill i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.35);
+  display: inline-block;
+  flex: none;
+}
+.theme-pill:hover { transform: translateY(-1px); }
+.theme-pill.active {
+  background: var(--charcoal);
+  color: var(--cream);
+  box-shadow: 0 0 0 2px var(--tao);
+}
+.theme-pill.active i { border-color: rgba(255, 255, 255, 0.65); }
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (min-width: 640px) { .stats-strip { grid-template-columns: repeat(5, 1fr); } }
+.stat-box {
+  background: var(--hero-pill-bg);
+  color: var(--hero-pill-ink);
+  border: 2px solid var(--charcoal);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+body[data-studio-theme="midnight"] .stat-box,
+body[data-studio-theme="blueprint"] .stat-box {
+  border-color: rgba(124, 227, 255, 0.38);
+}
+.stat-num {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.stat-lbl {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.78;
+  margin-top: 3px;
+}
+
+.quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.jump-chip {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--hero-pill-ink);
+  background: var(--hero-pill-bg);
+  border: 1.5px solid var(--hero-border);
+  border-radius: 999px;
+  padding: 7px 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background 0.14s, transform 0.12s;
+}
+.jump-chip b { color: var(--tao-ink); }
+body[data-studio-theme="midnight"] .jump-chip b,
+body[data-studio-theme="blueprint"] .jump-chip b { color: var(--glow); }
+.jump-chip:hover { transform: translateY(-1px); background: var(--tao); color: var(--charcoal); border-color: var(--charcoal); }
+.jump-chip:hover b { color: var(--charcoal); }
+
+/* Brand Guide signature 5-theme strip at bottom of hero */
+.five-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 2px solid var(--charcoal);
+}
+.five-bars button {
+  border: 0;
+  border-right: 1.5px solid rgba(18, 17, 16, 0.25);
+  padding: 12px 14px;
+  text-align: left;
+  transition: filter 0.15s;
+}
+.five-bars button:last-child { border-right: 0; }
+.five-bars button:hover { filter: brightness(1.06); }
+.five-bars b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.five-bars span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+.fb-midnight { background: var(--vault); color: var(--cream); }
+.fb-cream { background: var(--cream); color: var(--charcoal); }
+.fb-sky { background: var(--sky); color: var(--charcoal); }
+.fb-blueprint { background: var(--blueprint); color: var(--glow-ice); }
+.fb-signal { background: var(--tao); color: var(--charcoal); }
+@media (max-width: 720px) {
+  .five-bars { grid-template-columns: repeat(2, 1fr); }
+  .five-bars button { border-bottom: 1.5px solid rgba(18, 17, 16, 0.22); }
+  .five-bars .fb-signal { grid-column: span 2; border-bottom: 0; }
+}
+
+/* ---------- SECTIONS ---------- */
+.sec {
+  padding: 60px 0;
+  border-bottom: 2px solid var(--charcoal);
+  scroll-margin-top: 64px;
+}
+.sec-cream { background: var(--cream); color: var(--charcoal); }
+.sec-sky { background: var(--sky); color: var(--charcoal); }
+.sec-white { background: #FFFFFF; color: var(--charcoal); }
+.sec-midnight { background: var(--vault); color: var(--cream); }
+.sec-blueprint { background: var(--blueprint); color: var(--glow-ice); }
+
+.sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+@media (min-width: 860px) {
+  .sec-head.has-actions {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+.sec-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  color: var(--tao-ink);
+}
+.sec-eyebrow::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+.sec-midnight .sec-eyebrow,
+.sec-blueprint .sec-eyebrow { color: var(--glow); }
+
+.sec-head h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+.sec-head p {
+  margin: 0;
+  max-width: 680px;
+  font-size: 16px;
+  color: var(--muted-l);
+}
+.sec-midnight .sec-head p,
+.sec-blueprint .sec-head p { color: #B8D0E2; }
+
+/* ---------- BUTTONS & PILLS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 2px solid var(--charcoal);
+  background: var(--cream);
+  color: var(--charcoal);
+  text-decoration: none;
+  min-height: 38px;
+  transition: background 0.14s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--tao-hover); color: var(--charcoal); }
+.btn-primary { background: var(--tao); color: var(--charcoal); }
+.btn-dark { background: var(--charcoal); color: var(--cream); }
+.btn-dark:hover { background: #262A31; color: var(--cream); }
+.btn-ghost-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(124, 227, 255, 0.45);
+  color: var(--glow-ice);
+}
+.btn-ghost-dark:hover { background: var(--tao); border-color: var(--tao); color: var(--charcoal); }
+.btn-sm { font-size: 12px; padding: 6px 10px; min-height: 32px; border-width: 1.5px; }
+.btn-mono { font-family: var(--mono); font-size: 11.5px; font-weight: 500; }
+
+/* ---------- TOOLBARS & FILTERS ---------- */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 16px 18px;
+  background: #FFFFFF;
+  border: 2px solid var(--charcoal);
+  border-radius: 14px;
+}
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filter-group {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.fbtn {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 2px solid var(--charcoal);
+  background: #FFFFFF;
+  color: var(--charcoal);
+  min-height: 36px;
+  transition: background 0.12s;
+}
+.fbtn.active { background: var(--tao); }
+.fbtn:hover:not(.active) { background: var(--sky); }
+
+.seg-toggle {
+  display: inline-flex;
+  border: 2px solid var(--charcoal);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--cream);
+}
+.seg-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--charcoal);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  min-height: 34px;
+}
+.seg-toggle button.active {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+
+/* ---------- ONE-CLICK PACKS BAR ---------- */
+.packs-panel {
+  background: var(--blueprint);
+  color: var(--glow-ice);
+  border: 2px solid var(--charcoal);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 28px;
+}
+.packs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.packs-head h3 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--glow);
+}
+.source-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(124, 227, 255, 0.45);
+  color: var(--glow-ice);
+  background: rgba(5, 14, 24, 0.55);
+}
+.packs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 640px) { .packs-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1020px) { .packs-grid { grid-template-columns: repeat(4, 1fr); } }
+.pack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--glow-ice);
+  background: #061828;
+  border: 1.5px solid rgba(124, 227, 255, 0.32);
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color 0.14s, background 0.14s, transform 0.12s;
+}
+.pack-card:hover {
+  border-color: var(--tao);
+  background: #0B253D;
+  transform: translateY(-1px);
+}
+.pack-card.featured {
+  border-color: var(--tao);
+  background: #0A2842;
+}
+.pack-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pack-card b { font-size: 14px; color: #FFFFFF; }
+.pack-card .sz {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--glow);
+  white-space: nowrap;
+}
+.pack-card span {
+  font-size: 12.5px;
+  color: #A9CAE0;
+  line-height: 1.38;
+}
+
+/* ---------- WALLPAPER CARDS ---------- */
+.wp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 860px) { .wp-grid { grid-template-columns: 1fr 1fr; } }
+
+.wp-card {
+  background: #FFFFFF;
+  border: 2.5px solid var(--charcoal);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.wp-stage {
+  position: relative;
+  background: #0A131E;
+  border-bottom: 2px solid var(--charcoal);
+  cursor: zoom-in;
+  overflow: hidden;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wp-stage img.desktop-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.wp-stage:hover img.desktop-img { transform: scale(1.015); }
+
+/* Mobile Lock-Screen Mockup Frame inside Card & Lightbox */
+.phone-stage-wrap {
+  padding: 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #1C2B3B 0%, #0A1018 100%);
+  aspect-ratio: 16 / 9;
+}
+.phone-frame {
+  position: relative;
+  height: 100%;
+  max-height: 290px;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 26px;
+  border: 4px solid #1C2026;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  background: #05080F;
+}
+.phone-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.phone-notch {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34%;
+  height: 10px;
+  border-radius: 999px;
+  background: #080A0D;
+  z-index: 3;
+}
+.phone-clock {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+  color: #F2EFE9;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+.phone-frame.light-clock .phone-clock {
+  color: #121110;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.45);
+}
+.phone-clock .pc-date {
+  font-family: var(--font);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.phone-clock .pc-time {
+  font-family: var(--font);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.phone-homebar {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38%;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  z-index: 3;
+}
+.phone-frame.light-clock .phone-homebar { background: rgba(18, 17, 16, 0.7); }
+
+.stage-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  gap: 8px;
+}
+.stage-pill {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(5, 8, 15, 0.8);
+  color: var(--cream);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+}
+.stage-pill.hero-tag {
+  background: var(--tao);
+  color: var(--charcoal);
+  border-color: var(--charcoal);
+  font-weight: 500;
+}
+.stage-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  background: rgba(5, 8, 15, 0.84);
+  color: var(--cream);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 5px 11px;
+  pointer-events: none;
+}
+
+.wp-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.wp-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wp-title-row h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+.wp-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--tao-ink);
+  margin: 0 0 3px;
+}
+.wp-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted-l);
+}
+.wp-card-dots {
+  display: flex;
+  gap: 6px;
+  flex: none;
+  padding-top: 4px;
+}
+.theme-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--charcoal);
+  padding: 0;
+  transition: transform 0.12s;
+}
+.theme-dot:hover { transform: scale(1.12); }
+.theme-dot.active { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--tao); }
+
+.dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--line);
+}
+.dl-chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--charcoal);
+  background: var(--cream);
+  border: 1.5px solid var(--charcoal);
+  border-radius: 7px;
+  padding: 5px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.12s;
+}
+.dl-chip:hover { background: var(--tao); }
+.dl-chip.heic { background: var(--sky); color: #063046; border-color: var(--tao-ink); }
+.dl-chip.heic:hover { background: var(--tao); color: var(--charcoal); border-color: var(--charcoal); }
+.dl-chip.pack-btn { background: var(--charcoal); color: var(--cream); }
+.dl-chip.pack-btn:hover { background: var(--tao); color: var(--charcoal); }
+
+/* ---------- VIDEO CALL BACKDROPS ---------- */
+.bd-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+@media (min-width: 780px) { .bd-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1140px) { .bd-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.bd-card {
+  background: #0C121D;
+  border: 2px solid rgba(124, 227, 255, 0.32);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.bd-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #05080F;
+  border-bottom: 1.5px solid rgba(124, 227, 255, 0.22);
+  overflow: hidden;
+}
+.bd-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.22s ease;
+}
+.bd-stage.mirrored img { transform: scaleX(-1); }
+
+/* Webcam Meeting Frame Overlay */
+.webcam-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+}
+.bd-stage.show-cam .webcam-overlay { opacity: 1; }
+.cam-top {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.cam-badge {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(5, 8, 15, 0.78);
+  color: #E8FAFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cam-dot { width: 6px; height: 6px; border-radius: 50%; background: #34D399; }
+.cam-silhouette {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44%;
+  height: 76%;
+  opacity: 0.72;
+}
+.cam-bar {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  display: inline-flex;
+  gap: 8px;
+  background: rgba(12, 16, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #E8FAFF;
+}
+.cam-bar .end-call {
+  background: #E04F5F;
+  color: #FFFFFF;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.bd-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.bd-body h3 { margin: 0; font-size: 18px; color: #FFFFFF; }
+.bd-body p { margin: 0; font-size: 13.5px; color: #A8BAC9; }
+.bd-dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(242, 239, 233, 0.16);
+}
+.bd-dl a {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-decoration: none;
+  color: var(--glow-ice);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(124, 227, 255, 0.35);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+.bd-dl a:hover { background: var(--tao); color: var(--charcoal); border-color: var(--tao); }
+
+/* ---------- SOCIAL & DEV PROFILE KIT ---------- */
+.social-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 920px) {
+  .social-grid { grid-template-columns: 1.35fr 0.65fr; }
+}
+.social-card {
+  background: #FFFFFF;
+  border: 2px solid var(--charcoal);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.social-card-head {
+  padding: 12px 16px;
+  border-bottom: 1.5px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--cream);
+}
+.social-card-head b { font-size: 14px; }
+.social-card-head span { font-family: var(--mono); font-size: 11px; color: var(--muted-l); }
+.social-preview {
+  position: relative;
+  padding: 16px;
+  background: #E8EEF4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+.social-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1.5px solid var(--charcoal);
+  display: block;
+}
+.li-mock {
+  position: relative;
+  width: 100%;
+  padding-bottom: 22px;
+}
+.li-avatar-overlay {
+  position: absolute;
+  left: 20px;
+  bottom: 0;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 3.5px solid #FFFFFF;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  background: var(--vault);
+}
+.li-avatar-overlay img { border: 0; border-radius: 50%; width: 100%; height: 100%; object-fit: cover; }
+
+.avatar-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+.avatar-circle {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 2.5px solid var(--charcoal);
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(9, 35, 56, 0.16);
+}
+.avatar-square {
+  width: 132px;
+  height: 132px;
+  border-radius: 16px;
+  border: 2.5px solid var(--charcoal);
+  overflow: hidden;
+}
+.avatar-circle img, .avatar-square img { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+
+/* ---------- STICKERS ---------- */
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+@media (min-width: 640px) { .sticker-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 980px) { .sticker-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1180px) { .sticker-grid { grid-template-columns: repeat(6, 1fr); } }
+
+.sticker-card {
+  background: #FFFFFF;
+  border: 2px solid var(--charcoal);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.sticker-stage {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  border-bottom: 1.5px solid var(--charcoal);
+  transition: background 0.18s ease;
+}
+.sticker-stage.bg-checker {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(45deg, #E2E7EC 25%, transparent 25%),
+    linear-gradient(-45deg, #E2E7EC 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #E2E7EC 75%),
+    linear-gradient(-45deg, transparent 75%, #E2E7EC 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+.sticker-stage.bg-light { background: var(--cream); }
+.sticker-stage.bg-dark { background: var(--vault); }
+.sticker-stage.bg-blueprint { background: var(--blueprint); }
+.sticker-stage img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  transition: transform 0.15s ease;
+}
+.sticker-card:hover .sticker-stage img { transform: scale(1.06); }
+.sticker-foot {
+  padding: 10px 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+.sticker-name { font-weight: 700; font-size: 13px; line-height: 1.2; }
+.sticker-slug { font-family: var(--mono); font-size: 10.5px; color: var(--muted-l); }
+.sticker-dls { display: flex; gap: 6px; margin-top: auto; }
+.sticker-dls a {
+  flex: 1;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--charcoal);
+  background: var(--cream);
+  border: 1.5px solid var(--charcoal);
+  border-radius: 6px;
+  padding: 5px 6px;
+}
+.sticker-dls a:hover { background: var(--tao); }
+
+/* ---------- DEVELOPER THEME PACK ---------- */
+.dev-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.dev-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 2px solid rgba(124, 227, 255, 0.35);
+  background: rgba(5, 14, 24, 0.55);
+  color: var(--glow-ice);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.dev-tab i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  display: inline-block;
+}
+.dev-tab.active {
+  background: var(--tao);
+  color: var(--charcoal);
+  border-color: var(--cream);
+}
+
+.dev-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+@media (min-width: 960px) { .dev-stage { grid-template-columns: 1.15fr 0.85fr; } }
+
+.ide-win {
+  border-radius: 14px;
+  border: 2px solid rgba(124, 227, 255, 0.4);
+  overflow: hidden;
+  font-family: var(--mono);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transition: background 0.2s, color 0.2s;
+}
+.ide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+}
+.ide-dots { display: inline-flex; gap: 6px; }
+.ide-dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.ide-code {
+  margin: 0;
+  padding: 16px 18px;
+  font-size: 12.5px;
+  line-height: 1.72;
+  overflow-x: auto;
+}
+.ide-code .ln { display: inline-block; width: 24px; opacity: 0.45; user-select: none; }
+
+.dev-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.dev-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(124, 227, 255, 0.38);
+  background: rgba(5, 14, 24, 0.65);
+  color: var(--glow-ice);
+}
+.dev-swatch:hover { background: var(--tao); color: var(--charcoal); border-color: var(--charcoal); }
+.dev-swatch i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  display: inline-block;
+}
+
+.dev-apps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 640px) { .dev-apps-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1020px) { .dev-apps-grid { grid-template-columns: repeat(5, 1fr); } }
+.dev-app-card {
+  background: #061828;
+  border: 1.5px solid rgba(124, 227, 255, 0.35);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dev-app-card h4 { margin: 0; font-size: 15px; color: #FFFFFF; }
+.dev-app-card .app-hint {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: #95BDD6;
+  margin: 0;
+  word-break: break-word;
+}
+.dev-app-card a {
+  margin-top: auto;
+  text-decoration: none;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: var(--tao);
+  color: var(--charcoal);
+  border: 1.5px solid var(--charcoal);
+}
+.dev-app-card a:hover { background: var(--tao-hover); }
+
+/* ---------- PRINTABLE POSTERS ---------- */
+.poster-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 640px) { .poster-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .poster-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.poster-card {
+  background: #FFFFFF;
+  border: 2px solid var(--charcoal);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.poster-gallery-wall {
+  background: linear-gradient(180deg, #E8E3D9 0%, #DFD9CD 100%);
+  padding: 20px 18px;
+  border-bottom: 2px solid var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+}
+.poster-frame {
+  background: #FFFFFF;
+  padding: 8px;
+  border: 5px solid var(--charcoal);
+  box-shadow: 0 12px 26px rgba(18, 17, 16, 0.24);
+  width: 100%;
+  max-width: 240px;
+  transition: transform 0.2s ease;
+}
+.poster-card:hover .poster-frame { transform: translateY(-2px); }
+.poster-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.poster-body {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.poster-body h3 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.15; }
+.poster-body p { margin: 0; font-size: 13px; color: var(--muted-l); }
+.poster-dls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.poster-dls a {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-decoration: none;
+  color: var(--charcoal);
+  background: var(--cream);
+  border: 1.5px solid var(--charcoal);
+  border-radius: 6px;
+  padding: 6px 6px;
+}
+.poster-dls a:hover { background: var(--tao); }
+.poster-dls a.pdf-btn { background: var(--sky); border-color: var(--tao-ink); color: #063046; }
+.poster-dls a.pdf-btn:hover { background: var(--tao); border-color: var(--charcoal); color: var(--charcoal); }
+
+/* ---------- LIGHTBOX MODAL ---------- */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(5, 8, 15, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  flex-direction: column;
+  color: var(--glow-ice);
+}
+.lb.open { display: flex; }
+.lb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1.5px solid rgba(124, 227, 255, 0.24);
+  background: rgba(5, 12, 22, 0.9);
+  flex: none;
+}
+.lb-eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--glow);
+}
+.lb-title {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.lb-close {
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  font-size: 24px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.lb-close:hover { background: var(--tao); border-color: var(--tao); color: var(--charcoal); }
+
+.lb-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  border-bottom: 1px solid rgba(124, 227, 255, 0.16);
+  background: rgba(8, 20, 34, 0.72);
+  flex-wrap: wrap;
+}
+.lb-pill-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.lb-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--glow-ice);
+}
+.lb-pill.active { background: var(--tao); border-color: var(--tao); color: var(--charcoal); font-weight: 600; }
+
+.lb-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lb-side-by-side {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 1180px;
+  align-items: center;
+}
+@media (min-width: 860px) {
+  .lb-side-by-side.is-split { grid-template-columns: 1.6fr 0.65fr; }
+}
+.lb-desktop-box {
+  text-align: center;
+}
+.lb-desktop-box img {
+  max-height: 58vh;
+  width: auto;
+  max-width: 100%;
+  border-radius: 10px;
+  border: 2px solid rgba(124, 227, 255, 0.32);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  display: inline-block;
+}
+.lb-caption {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #9CC0D8;
+  margin-top: 8px;
+}
+.lb-phone-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lb-phone-box .phone-frame {
+  height: 52vh;
+  max-height: 460px;
+  border-radius: 34px;
+  border-width: 6px;
+}
+.lb-phone-box .phone-clock .pc-date { font-size: 11px; }
+.lb-phone-box .phone-clock .pc-time { font-size: 46px; }
+
+.lb-foot {
+  padding: 12px 18px;
+  border-top: 1.5px solid rgba(124, 227, 255, 0.24);
+  background: rgba(5, 12, 22, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lb-dls { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.lb-dl {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-decoration: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(124, 227, 255, 0.42);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+.lb-dl:hover { background: var(--tao); border-color: var(--tao); color: var(--charcoal); }
+.lb-dl.primary { background: var(--tao); border-color: var(--tao); color: var(--charcoal); font-weight: 600; }
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: var(--vault);
+  color: var(--muted-d);
+  padding: 36px 0 44px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.foot-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+footer a { color: var(--tao-pale); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+.foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- TOAST ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 90px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--charcoal);
+  color: var(--cream);
+  border: 2px solid var(--tao);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  z-index: 150;
+  transition: transform 0.22s ease, opacity 0.22s ease, visibility 0.22s ease;
+  max-width: 92vw;
+  text-align: center;
+}
+.toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body data-studio-theme="sky">
+
+<!-- ==================== STICKY HEADER ==================== -->
+<nav class="site-nav" aria-label="Primary navigation">
+  <div class="wrap site-nav-inner">
+    <a class="brand" href="#top" id="brand-home">
+      <!-- Canonical 24x24 Tao SVG mark (body strictly #11AEED or #121110 — NEVER Cream/White) -->
+      <svg id="header-tao-svg" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tao, Boostao mascot">
+        <path id="header-tao-body" d="M5.4 2.4c-1.38.02-2.48 1.14-2.48 2.52 0 1.12.74 2.11 1.81 2.42C3.37 8.91 2.62 10.91 2.62 12.99c0 4.73 3.83 8.56 8.56 8.56h1.64c4.73 0 8.56-3.83 8.56-8.56 0-2.08-.75-4.08-2.11-5.65 1.07-.31 1.81-1.3 1.81-2.42 0-1.39-1.13-2.52-2.52-2.52s-2.52 1.13-2.52 2.52c0 .04 0 .09 0 .13-1.02-.42-2.11-.63-3.22-.63h-.64c-1.11 0-2.2.21-3.22.63 0-.04 0-.09 0-.13 0-1.39-1.13-2.52-2.52-2.52-.01 0-.02 0-.03 0z" fill="#11AEED"/>
+        <rect x="4.8" y="9.4" width="5.2" height="7.4" rx="2.6" stroke="#FFFFFF" stroke-width="2"/>
+        <rect x="14" y="9.4" width="5.2" height="7.4" rx="2.6" stroke="#FFFFFF" stroke-width="2"/>
+      </svg>
+      <span>Boostao</span>
+      <span class="brand-sub" data-i18n="brandSub">Digital Studio</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#wallpapers" data-i18n="navWallpapers">Wallpapers</a>
+      <a href="#backdrops" data-i18n="navBackdrops">Backdrops</a>
+      <a href="#social" data-i18n="navSocial">Social Kit</a>
+      <a href="#stickers" data-i18n="navStickers">Stickers</a>
+      <a href="#themes" data-i18n="navThemes">Dev Themes</a>
+      <a href="#posters" data-i18n="navPosters">Posters</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <a class="nav-cta" href="https://boostao.ca/" target="_blank" rel="noopener">boostao.ca &#8599;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HERO BAND ==================== -->
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <p class="eyebrow" data-i18n="heroEyebrow">Boostao Digital Studio · Series 01</p>
+    <h1 id="hero-title">Tao's Workshop, <em>built for every screen.</em></h1>
+    <p class="hero-lede" data-i18n="heroLede">4K &amp; 5K desktop wallpapers, native macOS Auto Light/Dark .heic bundles, depth-blurred video backdrops, social kits, reaction stickers, WCAG AA+ developer themes, and 300-DPI gallery posters — free to download and crafted in one unmistakable Boostao system.</p>
+
+    <div class="hero-controls">
+      <div class="theme-switcher" id="hero-theme-switcher" role="group" aria-label="Global theme preview switcher">
+        <span class="switcher-label" data-i18n="themeLabel">Theme Preview:</span>
+      </div>
+    </div>
+
+    <div class="stats-strip" id="stats-strip" aria-live="polite"></div>
+
+    <div class="quick-jump">
+      <a class="jump-chip" href="#wallpapers"><b>01</b> <span data-i18n="navWallpapers">Wallpapers</span></a>
+      <a class="jump-chip" href="#backdrops"><b>02</b> <span data-i18n="navBackdrops">Video Backdrops</span></a>
+      <a class="jump-chip" href="#social"><b>03</b> <span data-i18n="navSocial">Social &amp; Dev Kit</span></a>
+      <a class="jump-chip" href="#stickers"><b>04</b> <span data-i18n="navStickers">Stickers</span></a>
+      <a class="jump-chip" href="#themes"><b>05</b> <span data-i18n="navThemes">Dev Themes</span></a>
+      <a class="jump-chip" href="#posters"><b>06</b> <span data-i18n="navPosters">Studio Posters</span></a>
+    </div>
+  </div>
+
+  <div class="five-bars" aria-label="Switch global theme across the five Boostao pairings">
+    <button type="button" class="fb-midnight" data-switch-theme="midnight"><b>01 · Midnight</b><span>Vault #05080F</span></button>
+    <button type="button" class="fb-cream" data-switch-theme="cream"><b>02 · Daylight Cream</b><span>Sunlit #F2EFE9</span></button>
+    <button type="button" class="fb-sky" data-switch-theme="sky"><b>03 · Daylight Sky</b><span>Sky #E2F2FD</span></button>
+    <button type="button" class="fb-blueprint" data-switch-theme="blueprint"><b>04 · Blueprint</b><span>Prussian #092338</span></button>
+    <button type="button" class="fb-signal" data-switch-theme="signal"><b>05 · Signal</b><span>Tao Blue #11AEED</span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== 01. WALLPAPERS ==================== -->
+  <section class="sec sec-cream" id="wallpapers">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow" data-i18n="wpEyebrow">01 · Wallpapers &amp; macOS Dynamic .heic</p>
+          <h2 data-i18n="wpTitle">Eight Worlds. Five Themes. Every Screen.</h2>
+          <p data-i18n="wpSub">From Northern BC's Skeena BEC zones and Seven Sisters mist to the Laurentians and Tao's drafting workbench — switch themes live, preview mobile lock-screen clock zones, or grab complete one-click ZIP packs.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="filter-group" id="wp-cat-filters" role="group" aria-label="Filter wallpapers by world category"></div>
+          <div class="seg-toggle" id="wp-device-toggle" role="group" aria-label="Card preview device mode">
+            <button type="button" class="active" data-device="desktop" data-i18n="devDesktop">Desktop 16:9</button>
+            <button type="button" data-device="mobile" data-i18n="devMobile">Mobile Lock-Screen</button>
+          </div>
+        </div>
+        <div class="toolbar-row" style="padding-top:10px;border-top:1.5px dashed var(--line)">
+          <div class="theme-switcher" id="wp-theme-switcher" role="group" aria-label="Wallpaper theme switcher"></div>
+          <span class="mono" style="font-size:12px;color:var(--muted-l)" id="wp-count-label"></span>
+        </div>
+      </div>
+
+      <div class="packs-panel">
+        <div class="packs-head">
+          <h3 data-i18n="packsHeading">One-Click Release Pack Downloads (ZIP &amp; .heic)</h3>
+          <span class="source-badge" id="dl-source-badge">GitHub Releases · studio-v1</span>
+        </div>
+        <div class="packs-grid" id="wp-packs-grid"></div>
+      </div>
+
+      <div class="wp-grid" id="wp-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 02. VIDEO CALL BACKDROPS ==================== -->
+  <section class="sec sec-midnight" id="backdrops">
+    <div class="wrap">
+      <div class="sec-head has-actions">
+        <div>
+          <p class="sec-eyebrow" data-i18n="bdEyebrow">02 · Teams · Google Meet · Zoom</p>
+          <h2 data-i18n="bdTitle">Video Call Backdrops</h2>
+          <p data-i18n="bdSub">Gently depth-of-field blurred worlds so you stay crisp on camera, paired with a razor-sharp Tao + Boostao mark tucked cleanly into the upper-left safe zone. Available in 1080p &amp; 4K, Standard and Mirrored.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn btn-ghost-dark" id="toggle-webcam-all" aria-pressed="false" data-i18n="webcamToggle">Toggle Webcam Frame</button>
+          <button type="button" class="btn btn-ghost-dark" id="toggle-mirror-all" aria-pressed="false" data-i18n="mirrorToggle">Preview Mirrored</button>
+          <a class="btn btn-primary" id="bd-pack-all-btn" href="#" data-i18n="downloadAllBackdrops">Download All Backdrops (ZIP)</a>
+        </div>
+      </div>
+      <div class="bd-grid" id="bd-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. SOCIAL & DEV PROFILE KIT ==================== -->
+  <section class="sec sec-sky" id="social">
+    <div class="wrap">
+      <div class="sec-head has-actions">
+        <div>
+          <p class="sec-eyebrow" data-i18n="socEyebrow">03 · LinkedIn · GitHub · X / Bluesky</p>
+          <h2 data-i18n="socTitle">Social &amp; Dev Profile Kit</h2>
+          <p data-i18n="socSub">Left-safe LinkedIn cover banners, GitHub org/profile headers, X &amp; Bluesky banners, and circular-safe 1024×1024 Tao avatars across all five Boostao themes.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" id="social-theme-pack-btn" href="#" data-i18n="downloadThemeSocial">Download Active Theme Kit</a>
+          <a class="btn btn-primary" id="social-all-pack-btn" href="#" data-i18n="downloadAllSocial">All 5 Themes (ZIP)</a>
+        </div>
+      </div>
+
+      <div class="social-tabs" id="social-tabs" role="tablist" aria-label="Social kit theme tabs"></div>
+      <div class="social-grid" id="social-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 04. REACTION & STICKER PACK ==================== -->
+  <section class="sec sec-white" id="stickers">
+    <div class="wrap">
+      <div class="sec-head has-actions">
+        <div>
+          <p class="sec-eyebrow" data-i18n="stEyebrow">04 · Slack · Teams · Discord</p>
+          <h2 data-i18n="stTitle">Reaction &amp; Sticker Pack</h2>
+          <p data-i18n="stSub">Twelve crisp 512×512 transparent PNG + clean vector SVG stickers straight from Tao's Workshop. Switch preview backgrounds to test edge contrast, or download any SVG/PNG instantly.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div class="seg-toggle" id="sticker-bg-toggle" role="group" aria-label="Sticker preview background">
+            <button type="button" class="active" data-bg="checker" data-i18n="bgChecker">Checker</button>
+            <button type="button" data-bg="light" data-i18n="bgLight">Cream</button>
+            <button type="button" data-bg="dark" data-i18n="bgDark">Midnight</button>
+            <button type="button" data-bg="blueprint">Blueprint</button>
+          </div>
+          <a class="btn btn-primary" id="stickers-pack-btn" href="#" data-i18n="downloadAllStickers">All 12 Stickers (ZIP)</a>
+        </div>
+      </div>
+      <div class="sticker-grid" id="sticker-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 05. DEVELOPER THEME PACK ==================== -->
+  <section class="sec sec-blueprint" id="themes">
+    <div class="wrap">
+      <div class="sec-head has-actions">
+        <div>
+          <p class="sec-eyebrow" data-i18n="devEyebrow">05 · VS Code · Ghostty · Warp · Alacritty · Kitty</p>
+          <h2 data-i18n="devTitle">Developer Theme Pack</h2>
+          <p data-i18n="devSub">Three WCAG AA+ calibrated palettes engineered directly from boostao.ca's design tokens — zero neon clashes, high contrast for long sessions, and direct instant config downloads.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-ghost-dark" href="./themes/README.md" target="_blank" rel="noopener" data-i18n="devInstallGuide">Install Guide &#8599;</a>
+          <a class="btn btn-primary" id="dev-pack-btn" href="#" data-i18n="downloadAllThemes">All Dev Themes (ZIP)</a>
+        </div>
+      </div>
+
+      <div class="dev-tabs" id="dev-tabs" role="tablist" aria-label="Developer palette selector"></div>
+      <div class="dev-swatches" id="dev-swatches"></div>
+      <div class="dev-stage" id="dev-stage"></div>
+      <div class="dev-apps-grid" id="dev-apps-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 06. PRINTABLE STUDIO POSTERS ==================== -->
+  <section class="sec sec-cream" id="posters">
+    <div class="wrap">
+      <div class="sec-head has-actions">
+        <div>
+          <p class="sec-eyebrow" data-i18n="posEyebrow">06 · 300-DPI Print · 0-Font Outlined PDF</p>
+          <h2 data-i18n="posTitle">Printable Studio Posters</h2>
+          <p data-i18n="posSub">Four Swiss-matted art prints ready for local print shops in 18×24″ and A3 formats — both 300-DPI lossless PNG and zero-embedded-font vector-outlined PDFs.</p>
+        </div>
+        <a class="btn btn-primary" id="posters-pack-btn" href="#" data-i18n="downloadAllPosters">Download All 4 Posters (ZIP)</a>
+      </div>
+      <div class="poster-grid" id="poster-grid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <strong style="color:#F2EFE9">Boostao Digital Studio · Series 01</strong> &nbsp;·&nbsp;
+      <span data-i18n="footerTag">Crafted in Québec &amp; Northern BC · Tao's Workshop</span>
+    </div>
+    <div class="foot-links">
+      <a id="footer-checksums" href="https://github.com/Boostao/boostao/releases/download/studio-v1/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
+      <a href="https://github.com/Boostao/boostao/releases/tag/studio-v1" target="_blank" rel="noopener" data-i18n="footerRelease">GitHub Release (studio-v1)</a>
+      <a href="../assets/brand/brand-guide.html" data-i18n="footerBrand">Brand Guide</a>
+      <a href="https://boostao.ca/" target="_blank" rel="noopener">boostao.ca &#8599;</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== LIGHTBOX MODAL ==================== -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" aria-hidden="true">
+  <div class="lb-head">
+    <div>
+      <p class="lb-eyebrow" id="lb-eyebrow"></p>
+      <div class="lb-title" id="lb-title"></div>
+    </div>
+    <button type="button" class="lb-close" id="lb-close" aria-label="Close preview">&times;</button>
+  </div>
+  <div class="lb-controls" id="lb-controls">
+    <div class="lb-pill-group" id="lb-view-pills"></div>
+    <div class="lb-pill-group" id="lb-theme-pills"></div>
+  </div>
+  <div class="lb-body" id="lb-body"></div>
+  <div class="lb-foot">
+    <div class="lb-dls" id="lb-dls"></div>
+    <button type="button" class="lb-dl" id="lb-close-foot" data-i18n="closeLabel">Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./web/studio-manifest.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const MANIFEST = window.BOOSTAO_STUDIO_MANIFEST || null;
+  const RELEASE_BASE = (MANIFEST && MANIFEST.release && MANIFEST.release.base_url) || "https://github.com/Boostao/boostao/releases/download/studio-v1";
+
+  // -------------------------------------------------------------------------
+  // Bilingual Dictionary (EN / FR)
+  // -------------------------------------------------------------------------
+  const I18N = {
+    en: {
+      pageTitle: "Boostao Digital Studio — Series 01 · Wallpapers, Themes, Stickers & Posters",
+      brandSub: "Digital Studio",
+      navWallpapers: "Wallpapers",
+      navBackdrops: "Backdrops",
+      navSocial: "Social Kit",
+      navStickers: "Stickers",
+      navThemes: "Dev Themes",
+      navPosters: "Posters",
+      heroEyebrow: "Boostao Digital Studio · Series 01",
+      heroTitleHtml: "Tao's Workshop, <em>built for every screen.</em>",
+      heroLede: "4K & 5K desktop wallpapers, native macOS Auto Light/Dark .heic bundles, depth-blurred video backdrops, social kits, reaction stickers, WCAG AA+ developer themes, and 300-DPI gallery posters — free to download and crafted in one unmistakable Boostao system.",
+      themeLabel: "Theme Preview:",
+      statAssets: "Total Assets",
+      statWallpapers: "4K / 5K / Mobile",
+      statHeic: "macOS Dynamic .heic",
+      statStickers: "PNG + SVG Stickers",
+      statBundles: "Release ZIP Packs",
+      wpEyebrow: "01 · Wallpapers & macOS Dynamic .heic",
+      wpTitle: "Eight Worlds. Five Themes. Every Screen.",
+      wpSub: "From Northern BC's Skeena BEC zones and Seven Sisters mist to the Laurentians and Tao's drafting workbench — switch themes live, preview mobile lock-screen clock zones, or grab complete one-click ZIP packs.",
+      devDesktop: "Desktop 16:9",
+      devMobile: "Mobile Lock-Screen",
+      packsHeading: "One-Click Release Pack Downloads (ZIP & .heic)",
+      sourceLocal: "Local Dev Assets Detected (./dist & ./out)",
+      sourceRemote: "GitHub Releases · studio-v1",
+      cats: {
+        all: "All Worlds",
+        "bc-bec": "Northern BC BEC",
+        quebec: "Québec",
+        workshop: "Workshop",
+        minimal: "Minimal",
+        playful: "Playful"
+      },
+      showingWorlds: (n, t) => `${n} world${n === 1 ? "" : "s"} · Active theme: ${t}`,
+      heroBadge: "Hero Pairing",
+      inspectDevices: "Inspect Devices ↗",
+      fullWorldZip: "World Pack ZIP",
+      heicCreamMidnight: "macOS .heic (Cream↔Midnight)",
+      heicSkyBlueprint: "macOS .heic (Sky↔Blueprint)",
+      bdEyebrow: "02 · Teams · Google Meet · Zoom",
+      bdTitle: "Video Call Backdrops",
+      bdSub: "Gently depth-of-field blurred worlds so you stay crisp on camera, paired with a razor-sharp Tao + Boostao mark tucked cleanly into the upper-left safe zone. Available in 1080p & 4K, Standard and Mirrored.",
+      webcamToggle: "Toggle Webcam Frame",
+      webcamOn: "Webcam Frame: ON",
+      mirrorToggle: "Preview Mirrored",
+      mirrorOn: "Mirrored Preview: ON",
+      downloadAllBackdrops: "Download All Backdrops (ZIP)",
+      camMic: "Mic",
+      camVideo: "Cam",
+      camLeave: "Leave",
+      socEyebrow: "03 · LinkedIn · GitHub · X / Bluesky",
+      socTitle: "Social & Dev Profile Kit",
+      socSub: "Left-safe LinkedIn cover banners, GitHub org/profile headers, X & Bluesky banners, and circular-safe 1024×1024 Tao avatars across all five Boostao themes.",
+      downloadThemeSocial: "Download Active Theme Kit",
+      downloadAllSocial: "All 5 Themes (ZIP)",
+      slotLinkedin: "LinkedIn Cover Banner",
+      slotGithub: "GitHub Profile / Org Banner",
+      slotX: "X / Bluesky Header",
+      slotAvatar: "Canonical Tao Avatar (Circle & Square)",
+      stEyebrow: "04 · Slack · Teams · Discord",
+      stTitle: "Reaction & Sticker Pack",
+      stSub: "Twelve crisp 512×512 transparent PNG + clean vector SVG stickers straight from Tao's Workshop. Switch preview backgrounds to test edge contrast, or download any SVG/PNG instantly.",
+      bgChecker: "Checker",
+      bgLight: "Cream",
+      bgDark: "Midnight",
+      downloadAllStickers: "All 12 Stickers (ZIP)",
+      devEyebrow: "05 · VS Code · Ghostty · Warp · Alacritty · Kitty",
+      devTitle: "Developer Theme Pack",
+      devSub: "Three WCAG AA+ calibrated palettes engineered directly from boostao.ca's design tokens — zero neon clashes, high contrast for long sessions, and direct instant config downloads.",
+      devInstallGuide: "Install Guide ↗",
+      downloadAllThemes: "All Dev Themes (ZIP)",
+      downloadConfig: "Download Config",
+      copiedHex: (h) => `Copied ${h} to clipboard`,
+      posEyebrow: "06 · 300-DPI Print · 0-Font Outlined PDF",
+      posTitle: "Printable Studio Posters",
+      posSub: "Four Swiss-matted art prints ready for local print shops in 18×24″ and A3 formats — both 300-DPI lossless PNG and zero-embedded-font vector-outlined PDFs.",
+      downloadAllPosters: "Download All 4 Posters (ZIP)",
+      posterInspect: "Zoom Poster",
+      lbSplit: "Desktop + Mobile",
+      lbDesktop: "Desktop 16:9",
+      lbUltrawide: "Ultrawide 21:9",
+      lbMobile: "Mobile Lock-Screen",
+      closeLabel: "Close",
+      clockDate: "MON NOV 30",
+      footerTag: "Crafted in Québec & Northern BC · Tao's Workshop",
+      footerRelease: "GitHub Release (studio-v1)",
+      footerBrand: "Brand Guide",
+      pendingData: "Assets are packaging — refresh once build completes."
+    },
+    fr: {
+      pageTitle: "Boostao Studio Numérique — Série 01 · Fonds d'écran, Thèmes, Autocollants & Affiches",
+      brandSub: "Studio Numérique",
+      navWallpapers: "Fonds d'écran",
+      navBackdrops: "Visioconférence",
+      navSocial: "Kit Social",
+      navStickers: "Autocollants",
+      navThemes: "Thèmes Dev",
+      navPosters: "Affiches",
+      heroEyebrow: "Boostao Studio Numérique · Série 01",
+      heroTitleHtml: "L'atelier de Tao, <em>conçu pour chaque écran.</em>",
+      heroLede: "Fonds d'écran 4K et 5K, packs dynamiques macOS Clair/Sombre (.heic), arrière-plans d'appel vidéo, kits de profil social, autocollants, thèmes développeurs WCAG AA+ et affiches 300 PPP — gratuits et unifiés par l'identité Boostao.",
+      themeLabel: "Aperçu du thème :",
+      statAssets: "Fichiers au total",
+      statWallpapers: "4K / 5K / Mobile",
+      statHeic: "macOS Dynamique .heic",
+      statStickers: "Autocollants PNG + SVG",
+      statBundles: "Packs ZIP Release",
+      wpEyebrow: "01 · Fonds d'écran & macOS Dynamique .heic",
+      wpTitle: "Huit univers. Cinq thèmes. Chaque écran.",
+      wpSub: "Des zones BEC de la Skeena et des Sept Sœurs jusqu'aux Laurentides et à la table à dessin de Tao — changez de thème en direct, vérifiez l'horloge mobile ou téléchargez un pack complet en un clic.",
+      devDesktop: "Bureau 16:9",
+      devMobile: "Écran verrouillé mobile",
+      packsHeading: "Téléchargements de packs en un clic (ZIP & .heic)",
+      sourceLocal: "Fichiers locaux détectés (./dist & ./out)",
+      sourceRemote: "GitHub Releases · studio-v1",
+      cats: {
+        all: "Tous les univers",
+        "bc-bec": "Nord C.-B. · BEC",
+        quebec: "Québec",
+        workshop: "Atelier",
+        minimal: "Minimal",
+        playful: "Ludique"
+      },
+      showingWorlds: (n, t) => `${n} univers · Thème actif : ${t}`,
+      heroBadge: "Thème vedette",
+      inspectDevices: "Aperçu multi-écrans ↗",
+      fullWorldZip: "Pack Univers ZIP",
+      heicCreamMidnight: "macOS .heic (Crème↔Minuit)",
+      heicSkyBlueprint: "macOS .heic (Ciel↔Bleu Plan)",
+      bdEyebrow: "02 · Teams · Google Meet · Zoom",
+      bdTitle: "Arrière-plans de visioconférence",
+      bdSub: "Profondeur de champ douce pour vous garder net à la caméra, avec la signature Tao + Boostao dans la zone sécuritaire en haut à gauche. Offerts en 1080p et 4K, Standard et Miroir.",
+      webcamToggle: "Afficher le cadre webcam",
+      webcamOn: "Cadre webcam : ACTIF",
+      mirrorToggle: "Aperçu miroir",
+      mirrorOn: "Aperçu miroir : ACTIF",
+      downloadAllBackdrops: "Tous les arrière-plans (ZIP)",
+      camMic: "Micro",
+      camVideo: "Caméra",
+      camLeave: "Quitter",
+      socEyebrow: "03 · LinkedIn · GitHub · X / Bluesky",
+      socTitle: "Kit Social & Profil Développeur",
+      socSub: "Bannières LinkedIn avec zone avatar dégagée, bannières GitHub, en-têtes X/Bluesky et avatars Tao 1024×1024 dans les cinq thèmes officiels Boostao.",
+      downloadThemeSocial: "Kit du thème actif",
+      downloadAllSocial: "Les 5 thèmes (ZIP)",
+      slotLinkedin: "Bannière LinkedIn",
+      slotGithub: "Bannière GitHub",
+      slotX: "En-tête X / Bluesky",
+      slotAvatar: "Avatar Tao officiel (Cercle & Carré)",
+      stEyebrow: "04 · Slack · Teams · Discord",
+      stTitle: "Pack de réactions & autocollants",
+      stSub: "Douze autocollants 512×512 PNG transparents et SVG vectoriels issus de l'atelier de Tao. Testez le contraste sur chaque fond ou téléchargez en un clic.",
+      bgChecker: "Damier",
+      bgLight: "Crème",
+      bgDark: "Minuit",
+      downloadAllStickers: "Les 12 autocollants (ZIP)",
+      devEyebrow: "05 · VS Code · Ghostty · Warp · Alacritty · Kitty",
+      devTitle: "Pack de thèmes développeurs",
+      devSub: "Trois palettes calibrées WCAG AA+ tirées des jetons de boostao.ca — contraste net pour les longues sessions et téléchargement direct pour 5 éditeurs et terminaux.",
+      devInstallGuide: "Guide d'installation ↗",
+      downloadAllThemes: "Tous les thèmes Dev (ZIP)",
+      downloadConfig: "Télécharger",
+      copiedHex: (h) => `${h} copié dans le presse-papiers`,
+      posEyebrow: "06 · Impression 300 PPP · PDF 0 police",
+      posTitle: "Affiches d'atelier imprimables",
+      posSub: "Quatre affiches style galerie prêtes pour l'imprimeur en 18×24 po et A3 — PNG 300 PPP sans perte et PDF vectorisés sans aucune police intégrée.",
+      downloadAllPosters: "Toutes les 4 affiches (ZIP)",
+      posterInspect: "Agrandir l'affiche",
+      lbSplit: "Bureau + Mobile",
+      lbDesktop: "Bureau 16:9",
+      lbUltrawide: "Ultra-large 21:9",
+      lbMobile: "Écran verrouillé mobile",
+      closeLabel: "Fermer",
+      clockDate: "LUN 30 NOV",
+      footerTag: "Conçu au Québec & Nord C.-B. · L'atelier de Tao",
+      footerRelease: "Release GitHub (studio-v1)",
+      footerBrand: "Guide de marque",
+      pendingData: "Assemblage en cours — actualisez une fois terminé."
+    }
+  };
+
+  // Fallback theme definitions (used cleanly if manifest isn't loaded yet)
+  const DEFAULT_THEMES = [
+    { id: "midnight", name_en: "Midnight", name_fr: "Minuit", mode: "dark", swatch: "#05080F", swatch_accent: "#11AEED" },
+    { id: "cream", name_en: "Daylight Cream", name_fr: "Crème Jour", mode: "light", swatch: "#F2EFE9", swatch_accent: "#0974A3" },
+    { id: "sky", name_en: "Daylight Sky", name_fr: "Ciel Jour", mode: "light", swatch: "#E2F2FD", swatch_accent: "#11AEED" },
+    { id: "blueprint", name_en: "Blueprint", name_fr: "Bleu Plan", mode: "dark", swatch: "#092338", swatch_accent: "#7CE3FF" },
+    { id: "signal", name_en: "Signal", name_fr: "Signal", mode: "vivid", swatch: "#11AEED", swatch_accent: "#121110" }
+  ];
+
+  // Fallback developer palettes for live preview
+  const FALLBACK_DEV_PALETTES = {
+    midnight: {
+      id: "midnight",
+      name_en: "Boostao Midnight",
+      name_fr: "Boostao Minuit",
+      mode: "dark",
+      bg: "#05080F",
+      surface: "#0C121D",
+      border: "#1F2B3D",
+      fg: "#F2EFE9",
+      muted: "#8C9AA8",
+      accent: "#11AEED",
+      glow: "#7CE3FF",
+      keyword: "#5ED0FA",
+      func: "#7CE3FF",
+      string: "#7EE0B5",
+      type: "#F5C97B",
+      number: "#F2A879",
+      error: "#F27983",
+      comment: "#6E8296"
+    },
+    blueprint: {
+      id: "blueprint",
+      name_en: "Boostao Blueprint",
+      name_fr: "Boostao Bleu Plan",
+      mode: "dark",
+      bg: "#092338",
+      surface: "#081C2B",
+      border: "#18466B",
+      fg: "#E8FAFF",
+      muted: "#86B8D4",
+      accent: "#11AEED",
+      glow: "#7CE3FF",
+      keyword: "#7CE3FF",
+      func: "#5ED0FA",
+      string: "#8BE5C0",
+      type: "#F6D48B",
+      number: "#F5B488",
+      error: "#FF8A94",
+      comment: "#6C9BB8"
+    },
+    "daylight-cream": {
+      id: "daylight-cream",
+      name_en: "Boostao Daylight Cream",
+      name_fr: "Boostao Crème Jour",
+      mode: "light",
+      bg: "#F2EFE9",
+      surface: "#EAE4D8",
+      border: "#D2C9B8",
+      fg: "#121110",
+      muted: "#434C56",
+      accent: "#0974A3",
+      glow: "#11AEED",
+      keyword: "#0974A3",
+      func: "#0B5F87",
+      string: "#1F6F54",
+      type: "#78553A",
+      number: "#9A4E22",
+      error: "#B52B36",
+      comment: "#5E6873"
+    }
+  };
+
+  // -------------------------------------------------------------------------
+  // State
+  // -------------------------------------------------------------------------
+  const savedLang = (() => {
+    try { return localStorage.getItem("boostao_studio_lang"); } catch (_) { return null; }
+  })();
+  const initialLang = savedLang === "fr" || savedLang === "en"
+    ? savedLang
+    : ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en");
+
+  const state = {
+    lang: initialLang,
+    theme: "midnight",
+    category: "all",
+    deviceMode: "desktop",
+    webcamOn: false,
+    mirrorOn: false,
+    socialTheme: "midnight",
+    stickerBg: "checker",
+    devPalette: "midnight",
+    localDistAvailable: false,
+    localOutAvailable: false,
+    lightbox: null
+  };
+
+  const THEMES = (MANIFEST && MANIFEST.wallpapers && MANIFEST.wallpapers.themes) || DEFAULT_THEMES;
+  const THEMES_BY_ID = Object.fromEntries(THEMES.map((t) => [t.id, t]));
+  const WORLDS = (MANIFEST && MANIFEST.wallpapers && MANIFEST.wallpapers.worlds) || [];
+  const FORMATS = (MANIFEST && MANIFEST.wallpapers && MANIFEST.wallpapers.formats) || [];
+
+  const t = () => I18N[state.lang] || I18N.en;
+  const pickLang = (obj, base) => {
+    if (!obj) return "";
+    return obj[`${base}_${state.lang}`] || obj[`${base}_en`] || obj[base] || "";
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function resolvePackUrl(packObj, fallbackFilename) {
+    if (packObj) {
+      if (state.localDistAvailable && packObj.local_url) return packObj.local_url;
+      if (packObj.release_url) return packObj.release_url;
+      if (packObj.filename) return `${RELEASE_BASE}/${packObj.filename}`;
+    }
+    if (fallbackFilename) {
+      return state.localDistAvailable ? `./dist/${fallbackFilename}` : `${RELEASE_BASE}/${fallbackFilename}`;
+    }
+    return "#";
+  }
+
+  function resolveFileOrPackUrl(fileObj, fallbackPackObj) {
+    if (state.localOutAvailable && fileObj && fileObj.local_url) {
+      return fileObj.local_url;
+    }
+    return resolvePackUrl(fallbackPackObj);
+  }
+
+  // Detect local studio/dist/ and studio/out/ when browsing on localhost
+  async function detectLocalAssets() {
+    const isLocalHost = ["localhost", "127.0.0.1", "::1", ""].includes(window.location.hostname);
+    if (!isLocalHost) return;
+    try {
+      const rDist = await fetch("./dist/SHA256SUMS.txt", { method: "HEAD" });
+      if (rDist.ok) state.localDistAvailable = true;
+    } catch (_) {}
+    if (WORLDS.length > 0) {
+      const sampleWorld = WORLDS[0];
+      const sampleFile = sampleWorld.files && sampleWorld.files.midnight && sampleWorld.files.midnight["desktop-4k"];
+      if (sampleFile && sampleFile.local_url) {
+        try {
+          const rOut = await fetch(sampleFile.local_url, { method: "HEAD" });
+          if (rOut.ok) state.localOutAvailable = true;
+        } catch (_) {}
+      }
+    }
+    if (state.localDistAvailable || state.localOutAvailable) {
+      renderAll();
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Header Tao & Adaptive Global Theme
+  // -------------------------------------------------------------------------
+  function applyGlobalTheme(themeId) {
+    if (!THEMES_BY_ID[themeId]) return;
+    state.theme = themeId;
+    state.socialTheme = themeId;
+    document.body.setAttribute("data-studio-theme", themeId);
+
+    // Enforce Boostao Tao Body Invariant: ALWAYS #11AEED or #121110 (Charcoal on Signal!)
+    const taoBody = document.getElementById("header-tao-body");
+    if (taoBody) {
+      taoBody.setAttribute("fill", themeId === "signal" ? "#121110" : "#11AEED");
+    }
+
+    renderThemeSwitchers();
+    renderWallpapers();
+    renderWallpaperPacks();
+    renderSocial();
+  }
+
+  function applyLanguage(lang) {
+    state.lang = lang === "fr" ? "fr" : "en";
+    document.documentElement.lang = state.lang;
+    try { localStorage.setItem("boostao_studio_lang", state.lang); } catch (_) {}
+
+    const tr = t();
+    document.title = tr.pageTitle;
+    document.getElementById("hero-title").innerHTML = tr.heroTitleHtml;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (typeof tr[key] === "string") el.textContent = tr[key];
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      const active = btn.dataset.lang === state.lang;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    renderAll();
+    if (state.lightbox) renderLightbox();
+  }
+
+  // -------------------------------------------------------------------------
+  // Render: Stats & Theme Switchers
+  // -------------------------------------------------------------------------
+  function renderStats() {
+    const tr = t();
+    const s = (MANIFEST && MANIFEST.stats) || {
+      total_assets: 290,
+      wallpapers: 200,
+      heic: 16,
+      stickers: 12,
+      release_bundles: 30
+    };
+    const items = [
+      { num: s.total_assets || 0, lbl: tr.statAssets },
+      { num: s.wallpapers || 0, lbl: tr.statWallpapers },
+      { num: s.heic || 0, lbl: tr.statHeic },
+      { num: s.stickers || 0, lbl: tr.statStickers },
+      { num: s.release_bundles || 0, lbl: tr.statBundles }
+    ];
+    document.getElementById("stats-strip").innerHTML = items
+      .map((it) => `<div class="stat-box"><span class="stat-num">${it.num}</span><span class="stat-lbl">${escapeHtml(it.lbl)}</span></div>`)
+      .join("");
+  }
+
+  function renderThemeSwitchers() {
+    const tr = t();
+    const pillsHtml = THEMES.map((th) => {
+      const active = th.id === state.theme ? " active" : "";
+      const lbl = escapeHtml(pickLang(th, "name"));
+      return `<button type="button" class="theme-pill${active}" data-switch-theme="${th.id}" aria-pressed="${th.id === state.theme}"><i style="background:${th.swatch}"></i>${lbl}</button>`;
+    }).join("");
+
+    document.getElementById("hero-theme-switcher").innerHTML =
+      `<span class="switcher-label">${escapeHtml(tr.themeLabel)}</span>${pillsHtml}`;
+    document.getElementById("wp-theme-switcher").innerHTML =
+      `<span class="switcher-label" style="color:var(--muted-l)">${escapeHtml(tr.themeLabel)}</span>${pillsHtml}`;
+  }
+
+  // -------------------------------------------------------------------------
+  // Render: Wallpapers & One-Click Packs
+  // -------------------------------------------------------------------------
+  function renderWallpaperFilters() {
+    const tr = t();
+    const order = ["all", "bc-bec", "quebec", "workshop", "minimal", "playful"];
+    document.getElementById("wp-cat-filters").innerHTML = order
+      .map((cat) => {
+        const active = state.category === cat ? " active" : "";
+        return `<button type="button" class="fbtn${active}" data-cat="${cat}">${escapeHtml(tr.cats[cat])}</button>`;
+      })
+      .join("");
+  }
+
+  function renderWallpaperPacks() {
+    const tr = t();
+    const badge = document.getElementById("dl-source-badge");
+    badge.textContent = state.localDistAvailable ? tr.sourceLocal : tr.sourceRemote;
+
+    const checksumLink = document.getElementById("footer-checksums");
+    if (checksumLink) {
+      checksumLink.href = state.localDistAvailable ? "./dist/SHA256SUMS.txt" : `${RELEASE_BASE}/SHA256SUMS.txt`;
+    }
+
+    const wpSec = (MANIFEST && MANIFEST.wallpapers) || {};
+    const packs = wpSec.packs || [];
+    const activeThemePack = (wpSec.theme_4k_packs && wpSec.theme_4k_packs[state.theme]) || null;
+    const skeena = packs.find((p) => p.id === "skeena-bec");
+    const mobilePack = (wpSec.format_packs && wpSec.format_packs.mobile) || null;
+    const ultrawidePack = (wpSec.format_packs && wpSec.format_packs["ultrawide-5k"]) || null;
+    const heicPack = packs.find((p) => p.id === "macos-heic");
+    const desktopAll = (wpSec.format_packs && wpSec.format_packs["desktop-4k"]) || null;
+    const laptopPack = (wpSec.format_packs && wpSec.format_packs["laptop-16x10"]) || null;
+    const ipadPack = (wpSec.format_packs && wpSec.format_packs["tablet-ipad"]) || null;
+
+    const curated = [
+      activeThemePack && { ...activeThemePack, featured: true },
+      skeena,
+      mobilePack,
+      heicPack,
+      desktopAll,
+      ultrawidePack,
+      laptopPack,
+      ipadPack
+    ].filter(Boolean);
+
+    const grid = document.getElementById("wp-packs-grid");
+    if (!curated.length) {
+      grid.innerHTML = `<div class="mono" style="font-size:12px;color:#A9CAE0">${escapeHtml(tr.pendingData)}</div>`;
+      return;
+    }
+
+    grid.innerHTML = curated
+      .map((p) => {
+        const href = resolvePackUrl(p);
+        const cls = p.featured ? "pack-card featured" : "pack-card";
+        return `
+          <a class="${cls}" href="${escapeHtml(href)}" download>
+            <div class="pack-card-top">
+              <b>&#8595; ${escapeHtml(pickLang(p, "title"))}</b>
+              <span class="sz">${escapeHtml(p.size_human || "")}</span>
+            </div>
+            <span>${escapeHtml(pickLang(p, "desc"))}</span>
+          </a>`;
+      })
+      .join("");
+  }
+
+  function renderWallpapers() {
+    const tr = t();
+    const th = THEMES_BY_ID[state.theme] || DEFAULT_THEMES[0];
+    const filtered = state.category === "all"
+      ? WORLDS
+      : WORLDS.filter((w) => w.category === state.category);
+
+    document.getElementById("wp-count-label").textContent = tr.showingWorlds(filtered.length, pickLang(th, "name"));
+
+    const grid = document.getElementById("wp-grid");
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="mono" style="padding:24px">${escapeHtml(tr.pendingData)}</div>`;
+      return;
+    }
+
+    const fmtShort = {
+      "desktop-4k": "4K 16:9",
+      "ultrawide-5k": "5K 21:9",
+      "laptop-16x10": "Laptop 16:10",
+      "tablet-ipad": "iPad 4:3",
+      mobile: "Mobile"
+    };
+
+    const isLightClock = th.mode === "light" || th.mode === "vivid";
+
+    grid.innerHTML = filtered
+      .map((w) => {
+        const deskSrc = (w.previews && w.previews.desktop && w.previews.desktop[state.theme]) || "";
+        const mobSrc = (w.previews && w.previews.mobile && w.previews.mobile[state.theme]) || deskSrc;
+        const isHero = w.hero_theme === state.theme;
+        const wName = pickLang(w, "name");
+        const wTag = pickLang(w, "tag");
+        const wDesc = pickLang(w, "desc");
+
+        const stageInner = state.deviceMode === "mobile"
+          ? `<div class="phone-stage-wrap">
+               <div class="phone-frame${isLightClock ? " light-clock" : ""}">
+                 <div class="phone-notch"></div>
+                 <div class="phone-clock">
+                   <div class="pc-date">${escapeHtml(tr.clockDate)}</div>
+                   <div class="pc-time">09:41</div>
+                 </div>
+                 <img src="${escapeHtml(mobSrc)}" alt="${escapeHtml(wName)} mobile preview" loading="lazy">
+                 <div class="phone-homebar"></div>
+               </div>
+             </div>`
+          : `<img class="desktop-img" src="${escapeHtml(deskSrc)}" alt="${escapeHtml(wName)} — ${escapeHtml(pickLang(th, "name"))}" loading="lazy">`;
+
+        const dotsHtml = THEMES.map((ti) =>
+          `<button type="button" class="theme-dot${ti.id === state.theme ? " active" : ""}" style="background:${ti.swatch}" data-switch-theme="${ti.id}" title="${escapeHtml(pickLang(ti, "name"))}" aria-label="${escapeHtml(pickLang(ti, "name"))}"></button>`
+        ).join("");
+
+        const filesForTheme = (w.files && w.files[state.theme]) || {};
+        const fmtLinks = ["desktop-4k", "ultrawide-5k", "laptop-16x10", "tablet-ipad", "mobile"]
+          .map((fid) => {
+            const fObj = filesForTheme[fid];
+            const href = resolveFileOrPackUrl(fObj, w.world_pack);
+            const titleHint = state.localOutAvailable && fObj
+              ? `${fObj.filename} (${fObj.size_human})`
+              : `${w.world_pack ? w.world_pack.filename : ""} (${w.world_pack ? w.world_pack.size_human : ""})`;
+            return `<a class="dl-chip" href="${escapeHtml(href)}" title="${escapeHtml(titleHint)}" download>&#8595; ${fmtShort[fid]}</a>`;
+          })
+          .join("");
+
+        const heicLinks = (w.heic || [])
+          .map((h) => {
+            const href = resolvePackUrl(h);
+            const lbl = h.pair === "cream-midnight" ? tr.heicCreamMidnight : tr.heicSkyBlueprint;
+            return `<a class="dl-chip heic" href="${escapeHtml(href)}" title="${escapeHtml(h.filename)} (${escapeHtml(h.size_human)})" download>&#9681; ${escapeHtml(lbl)}</a>`;
+          })
+          .join("");
+
+        const worldZipHref = resolvePackUrl(w.world_pack);
+        const worldZipSize = w.world_pack ? ` · ${w.world_pack.size_human}` : "";
+
+        return `
+          <article class="wp-card" data-world-id="${escapeHtml(w.id)}">
+            <div class="wp-stage" data-open-world="${escapeHtml(w.id)}" role="button" tabindex="0" aria-label="${escapeHtml(wName)} — ${escapeHtml(tr.inspectDevices)}">
+              ${stageInner}
+              <div class="stage-badges">
+                <span class="stage-pill">${escapeHtml(w.num)} · ${escapeHtml(wTag)}</span>
+                ${isHero ? `<span class="stage-pill hero-tag">&#9733; ${escapeHtml(tr.heroBadge)}</span>` : ""}
+              </div>
+              <span class="stage-zoom">${escapeHtml(tr.inspectDevices)}</span>
+            </div>
+            <div class="wp-body">
+              <div class="wp-title-row">
+                <div>
+                  <p class="wp-num">${escapeHtml(w.num)} · ${escapeHtml(pickLang(th, "name"))}</p>
+                  <h3>${escapeHtml(wName)}</h3>
+                </div>
+                <div class="wp-card-dots">${dotsHtml}</div>
+              </div>
+              <p class="wp-desc">${escapeHtml(wDesc)}</p>
+              <div class="dl-row">
+                ${fmtLinks}
+                ${heicLinks}
+                <a class="dl-chip pack-btn" href="${escapeHtml(worldZipHref)}" download>&#8595; ${escapeHtml(tr.fullWorldZip)}${escapeHtml(worldZipSize)}</a>
+              </div>
+            </div>
+          </article>`;
+      })
+      .join("");
+  }
+
+  // -------------------------------------------------------------------------
+  // Render: Video Call Backdrops
+  // -------------------------------------------------------------------------
+  function renderBackdrops() {
+    const tr = t();
+    const bdSec = (MANIFEST && MANIFEST.backdrops) || { items: [], packs: {} };
+    const allBtn = document.getElementById("bd-pack-all-btn");
+    const allPack = bdSec.packs && bdSec.packs.all;
+    allBtn.href = resolvePackUrl(allPack, "boostao-video-backdrops-all.zip");
+    allBtn.textContent = allPack ? `${tr.downloadAllBackdrops} (${allPack.size_human})` : tr.downloadAllBackdrops;
+
+    const camBtn = document.getElementById("toggle-webcam-all");
+    camBtn.textContent = state.webcamOn ? tr.webcamOn : tr.webcamToggle;
+    camBtn.setAttribute("aria-pressed", String(state.webcamOn));
+    camBtn.classList.toggle("btn-primary", state.webcamOn);
+    camBtn.classList.toggle("btn-ghost-dark", !state.webcamOn);
+
+    const mirBtn = document.getElementById("toggle-mirror-all");
+    mirBtn.textContent = state.mirrorOn ? tr.mirrorOn : tr.mirrorToggle;
+    mirBtn.setAttribute("aria-pressed", String(state.mirrorOn));
+    mirBtn.classList.toggle("btn-primary", state.mirrorOn);
+    mirBtn.classList.toggle("btn-ghost-dark", !state.mirrorOn);
+
+    const grid = document.getElementById("bd-grid");
+    if (!bdSec.items || !bdSec.items.length) {
+      grid.innerHTML = `<div class="mono" style="color:#A8BAC9">${escapeHtml(tr.pendingData)}</div>`;
+      return;
+    }
+
+    const variantOrder = [
+      ["1080p_standard", "1080p Std"],
+      ["1080p_mirrored", "1080p Mirrored"],
+      ["4k_standard", "4K Std"],
+      ["4k_mirrored", "4K Mirrored"]
+    ];
+
+    grid.innerHTML = bdSec.items
+      .map((item) => {
+        const cls = `bd-stage${state.webcamOn ? " show-cam" : ""}${state.mirrorOn ? " mirrored" : ""}`;
+        const links = variantOrder
+          .map(([k, lbl]) => {
+            const vObj = item.variants && item.variants[k];
+            const packFallback = item.pack || (k.startsWith("4k") ? bdSec.packs["4k"] : bdSec.packs["1080p"]) || allPack;
+            const href = resolveFileOrPackUrl(vObj, packFallback);
+            return `<a href="${escapeHtml(href)}" download>&#8595; ${lbl}</a>`;
+          })
+          .join("");
+        return `
+          <article class="bd-card">
+            <div class="${cls}">
+              <img src="${escapeHtml(item.preview || "")}" alt="${escapeHtml(pickLang(item, "name"))}" loading="lazy">
+              <div class="webcam-overlay" aria-hidden="true">
+                <div class="cam-top">
+                  <span class="cam-badge"><span class="cam-dot"></span>HD 1080p</span>
+                </div>
+                <svg class="cam-silhouette" viewBox="0 0 200 180" fill="none">
+                  <circle cx="100" cy="60" r="34" fill="rgba(18,24,33,0.68)" stroke="rgba(124,227,255,0.45)" stroke-width="2" stroke-dasharray="5 4"/>
+                  <path d="M28 180 C28 128 60 108 100 108 C140 108 172 128 172 180 Z" fill="rgba(18,24,33,0.68)" stroke="rgba(124,227,255,0.45)" stroke-width="2" stroke-dasharray="5 4"/>
+                </svg>
+                <div class="cam-bar">
+                  <span>${escapeHtml(tr.camMic)}</span>
+                  <span>${escapeHtml(tr.camVideo)}</span>
+                  <span class="end-call">${escapeHtml(tr.camLeave)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="bd-body">
+              <h3>${escapeHtml(pickLang(item, "name"))}</h3>
+              <p>${escapeHtml(pickLang(item, "desc"))}</p>
+              <div class="bd-dl">${links}</div>
+            </div>
+          </article>`;
+      })
+      .join("");
+  }
+
+  // -------------------------------------------------------------------------
+  // Render: Social & Dev Profile Kit
+  // -------------------------------------------------------------------------
+  function renderSocial() {
+    const tr = t();
+    const socSec = (MANIFEST && MANIFEST.social) || { by_theme: {}, pack: null };
+
+    document.getElementById("social-tabs").innerHTML = THEMES.map((th) => {
+      const active = th.id === state.socialTheme;
+      return `<button type="button" role="tab" aria-selected="${active}" class="theme-pill${active ? " active" : ""}" data-social-theme="${th.id}"><i style="background:${th.swatch}"></i>${escapeHtml(pickLang(th, "name"))}</button>`;
+    }).join("");
+
+    const activeData = (socSec.by_theme && socSec.by_theme[state.socialTheme]) || { assets: {}, pack: null };
+    const assets = activeData.assets || {};
+
+    const thBtn = document.getElementById("social-theme-pack-btn");
+    thBtn.href = resolvePackUrl(activeData.pack, `boostao-social-kit-${state.socialTheme}.zip`);
+    thBtn.textContent = activeData.pack ? `${tr.downloadThemeSocial} (${activeData.pack.size_human})` : tr.downloadThemeSocial;
+
+    const allBtn = document.getElementById("social-all-pack-btn");
+    allBtn.href = resolvePackUrl(socSec.pack, "boostao-social-profile-kit.zip");
+    allBtn.textContent = socSec.pack ? `${tr.downloadAllSocial} (${socSec.pack.size_human})` : tr.downloadAllSocial;
+
+    const li = assets.linkedin || {};
+    const gh = assets.github || {};
+    const xb = assets.x_bluesky || {};
+    const av = assets.avatar || {};
+
+    const grid = document.getElementById("social-grid");
+    if (!li.preview && !gh.preview && !xb.preview && !av.preview) {
+      grid.innerHTML = `<div class="mono" style="padding:18px">${escapeHtml(tr.pendingData)}</div>`;
+      return;
+    }
+
+    grid.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <article class="social-card">
+          <div class="social-card-head">
+            <b>${escapeHtml(tr.slotLinkedin)}</b>
+            <span>1584 × 396 · <a href="${escapeHtml(resolveFileOrPackUrl(li, activeData.pack))}" download>PNG &#8595;</a></span>
+          </div>
+          <div class="social-preview">
+            <div class="li-mock">
+              <img src="${escapeHtml(li.preview || "")}" alt="${escapeHtml(tr.slotLinkedin)}" loading="lazy">
+              ${av.preview ? `<div class="li-avatar-overlay"><img src="${escapeHtml(av.preview)}" alt="Tao Avatar"></div>` : ""}
+            </div>
+          </div>
+        </article>
+
+        <article class="social-card">
+          <div class="social-card-head">
+            <b>${escapeHtml(tr.slotX)}</b>
+            <span>1500 × 500 · <a href="${escapeHtml(resolveFileOrPackUrl(xb, activeData.pack))}" download>PNG &#8595;</a></span>
+          </div>
+          <div class="social-preview">
+            <img src="${escapeHtml(xb.preview || "")}" alt="${escapeHtml(tr.slotX)}" loading="lazy">
+          </div>
+        </article>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <article class="social-card">
+          <div class="social-card-head">
+            <b>${escapeHtml(tr.slotGithub)}</b>
+            <span>1280 × 640 · <a href="${escapeHtml(resolveFileOrPackUrl(gh, activeData.pack))}" download>PNG &#8595;</a></span>
+          </div>
+          <div class="social-preview">
+            <img src="${escapeHtml(gh.preview || "")}" alt="${escapeHtml(tr.slotGithub)}" loading="lazy">
+          </div>
+        </article>
+
+        <article class="social-card">
+          <div class="social-card-head">
+            <b>${escapeHtml(tr.slotAvatar)}</b>
+            <span>1024 × 1024 · <a href="${escapeHtml(resolveFileOrPackUrl(av, activeData.pack))}" download>PNG &#8595;</a></span>
+          </div>
+          <div class="avatar-showcase">
+            <div class="avatar-circle"><img src="${escapeHtml(av.preview || "")}" alt="Circular Tao Avatar" loading="lazy"></div>
+            <div class="avatar-square"><img src="${escapeHtml(av.preview || "")}" alt="Square Tao Avatar" loading="lazy"></div>
+          </div>
+        </article>
+      </div>`;
+  }
+
+  // -------------------------------------------------------------------------
+  // Render: Reaction & Sticker Pack
+  // -------------------------------------------------------------------------
+  function renderStickers() {
+    const tr = t();
+    const stSec = (MANIFEST && MANIFEST.stickers) || { items: [], pack: null };
+    const packBtn = document.getElementById("stickers-pack-btn");
+    packBtn.href = resolvePackUrl(stSec.pack, "boostao-stickers-pack.zip");
+    packBtn.textContent = stSec.pack ? `${tr.downloadAllStickers} (${stSec.pack.size_human})` : tr.downloadAllStickers;
+
+    const grid = document.getElementById("sticker-grid");
+    if (!stSec.items || !stSec.items.length) {
+      grid.innerHTML = `<div class="mono" style="grid-column:1/-1;padding:18px">${escapeHtml(tr.pendingData)}</div>`;
+      return;
+    }
+
+    grid.innerHTML = stSec.items
+      .map((s) => {
+        const imgSrc = s.png_url || s.svg_url || "";
+        return `
+          <article class="sticker-card">
+            <div class="sticker-stage bg-${state.stickerBg}">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(pickLang(s, "name"))}" loading="lazy">
+            </div>
+            <div class="sticker-foot">
+              <div class="sticker-name">${escapeHtml(pickLang(s, "name"))}</div>
+              <div class="sticker-slug">${escapeHtml(s.code || `:${s.id}:`)}</div>
+              <div class="sticker-dls">
+                ${s.svg_url ? `<a href="${escapeHtml(s.svg_url)}" download>SVG</a>` : ""}
+                ${s.png_url ? `<a href="${escapeHtml(s.png_url)}" download>PNG</a>` : ""}
+              </div>
+            </div>
+          </article>`;
+      })
+      .join("");
+  }
+
+  // -------------------------------------------------------------------------
+  // Render: Developer Theme Pack (Live Code + Terminal Preview)
+  // -------------------------------------------------------------------------
+  function normalizeDevPalettes() {
+    const devManifest = (MANIFEST && MANIFEST.dev_themes && MANIFEST.dev_themes.manifest) || {};
+    const rawThemes = devManifest.themes || devManifest.palettes || [];
+    const list = Array.isArray(rawThemes)
+      ? rawThemes
+      : Object.entries(rawThemes).map(([id, obj]) => ({ id, ...obj }));
+
+    const result = {};
+    for (const [fid, fb] of Object.entries(FALLBACK_DEV_PALETTES)) {
+      const match = list.find((x) => {
+        const xid = (x.id || x.slug || "").toLowerCase();
+        return xid === fid || xid === `boostao-${fid}` || (fid === "daylight-cream" && xid.includes("cream"));
+      }) || {};
+
+      const ui = match.ui || match.colors || match.palette || {};
+      const syn = match.syntax || match.tokens || {};
+      const ansi = match.ansi || match.terminal || {};
+
+      result[fid] = {
+        ...fb,
+        id: fid,
+        name_en: match.name_en || match.name || fb.name_en,
+        name_fr: match.name_fr || fb.name_fr,
+        tagline_en: match.tagline_en || "",
+        tagline_fr: match.tagline_fr || "",
+        mode: match.mode || match.type || fb.mode,
+        bg: ui.bg || ui.background || match.background || fb.bg,
+        surface: ui.surface || ui.sidebar || ui.panel || fb.surface,
+        border: ui.border || fb.border,
+        fg: ui.fg || ui.foreground || match.foreground || fb.fg,
+        muted: ui.fg_muted || ui.muted || ui.comment || syn.comment || fb.muted,
+        accent: ui.accent || ui.cursor || fb.accent,
+        glow: ui.accent_secondary || ui.glow || ansi.bright_cyan || fb.glow,
+        keyword: syn.keyword || syn.keywords || fb.keyword,
+        func: syn.function || syn.functions || fb.func,
+        string: syn.string || syn.strings || fb.string,
+        type: syn.type || syn.types || syn.class || fb.type,
+        number: syn.number || syn.numbers || syn.constant || fb.number,
+        error: syn.error || ui.error || ansi.red || fb.error,
+        comment: syn.comment || syn.comments || fb.comment,
+        swatches: Array.isArray(match.swatches) ? match.swatches : null,
+        wcag: match.wcag || null,
+        files: match.files || null
+      };
+    }
+    return result;
+  }
+
+  function renderDevThemes() {
+    const tr = t();
+    const palettes = normalizeDevPalettes();
+    const order = ["midnight", "blueprint", "daylight-cream"];
+    const p = palettes[state.devPalette] || palettes.midnight;
+
+    const devSec = (MANIFEST && MANIFEST.dev_themes) || {};
+    const devAppsMeta = (devSec.manifest && Array.isArray(devSec.manifest.apps))
+      ? Object.fromEntries(devSec.manifest.apps.map((a) => [a.id, a]))
+      : {};
+
+    const packBtn = document.getElementById("dev-pack-btn");
+    packBtn.href = resolvePackUrl(devSec.pack, "boostao-dev-themes-pack.zip");
+    packBtn.textContent = devSec.pack ? `${tr.downloadAllThemes} (${devSec.pack.size_human})` : tr.downloadAllThemes;
+
+    document.getElementById("dev-tabs").innerHTML = order
+      .map((pid) => {
+        const pal = palettes[pid];
+        const active = pid === state.devPalette;
+        const ratio = pal.wcag && pal.wcag.fg_bg_ratio ? ` · ${pal.wcag.fg_bg_ratio}:1` : "";
+        return `<button type="button" role="tab" aria-selected="${active}" class="dev-tab${active ? " active" : ""}" data-dev-palette="${pid}"><i style="background:${pal.bg}"></i>${escapeHtml(pickLang(pal, "name"))}${ratio}</button>`;
+      })
+      .join("");
+
+    const swatchesHtml = p.swatches
+      ? p.swatches
+          .map((sw) => {
+            const role = pickLang(sw, "role") || sw.name;
+            const badge = sw.wcag && sw.wcag !== "Surface" ? ` (${sw.wcag})` : "";
+            return `<button type="button" class="dev-swatch" data-copy-hex="${escapeHtml(sw.hex)}"><i style="background:${escapeHtml(sw.hex)}"></i>${escapeHtml(role)} · ${escapeHtml(sw.hex)}${escapeHtml(badge)}</button>`;
+          })
+          .join("")
+      : [
+          ["Background", p.bg],
+          ["Surface", p.surface],
+          ["Foreground", p.fg],
+          ["Accent", p.accent],
+          ["Keyword", p.keyword],
+          ["Function", p.func],
+          ["String", p.string],
+          ["Type", p.type],
+          ["Number", p.number],
+          ["Error", p.error]
+        ]
+          .map(([lbl, hex]) => `<button type="button" class="dev-swatch" data-copy-hex="${escapeHtml(hex)}"><i style="background:${escapeHtml(hex)}"></i>${escapeHtml(lbl)} · ${escapeHtml(hex)}</button>`)
+          .join("");
+    document.getElementById("dev-swatches").innerHTML = swatchesHtml;
+
+    const barBorder = p.mode === "light" ? "rgba(18,17,16,0.14)" : "rgba(124,227,255,0.22)";
+    document.getElementById("dev-stage").innerHTML = `
+      <div class="ide-win" style="background:${p.bg};color:${p.fg};border-color:${barBorder}">
+        <div class="ide-bar" style="background:${p.surface};border-color:${barBorder}">
+          <span class="ide-dots"><i style="background:#E05D6F"></i><i style="background:#E8B95B"></i><i style="background:#46B98A"></i></span>
+          <span>studio/workshop.ts — ${escapeHtml(pickLang(p, "name"))}</span>
+          <span style="opacity:0.7">UTF-8 · TS</span>
+        </div>
+        <pre class="ide-code"><span class="ln">1</span><span style="color:${p.comment}">// Boostao · Tao's Workshop — deterministic + agentic systems</span>
+<span class="ln">2</span><span style="color:${p.keyword}">export interface</span> <span style="color:${p.type}">WorkshopSpec</span> {
+<span class="ln">3</span>  studio: <span style="color:${p.type}">string</span>;
+<span class="ln">4</span>  contrastRatio: <span style="color:${p.type}">number</span>;
+<span class="ln">5</span>  sovereign: <span style="color:${p.type}">boolean</span>;
+<span class="ln">6</span>}
+<span class="ln">7</span>
+<span class="ln">8</span><span style="color:${p.keyword}">export function</span> <span style="color:${p.func}">launchSeries</span>(spec: <span style="color:${p.type}">WorkshopSpec</span>) {
+<span class="ln">9</span>  <span style="color:${p.keyword}">if</span> (spec.contrastRatio &lt; <span style="color:${p.number}">4.5</span>) {
+<span class="ln">10</span>    <span style="color:${p.keyword}">throw new</span> <span style="color:${p.error}">Error</span>(<span style="color:${p.string}">"WCAG AA contrast required"</span>);
+<span class="ln">11</span>  }
+<span class="ln">12</span>  <span style="color:${p.keyword}">return</span> <span style="color:${p.string}">\`\${spec.studio} · Series 01 ready\`</span>;
+<span class="ln">13</span>}</pre>
+      </div>
+
+      <div class="ide-win" style="background:${p.bg};color:${p.fg};border-color:${barBorder}">
+        <div class="ide-bar" style="background:${p.surface};border-color:${barBorder}">
+          <span class="ide-dots"><i style="background:#E05D6F"></i><i style="background:#E8B95B"></i><i style="background:#46B98A"></i></span>
+          <span>ghostty — ~/boostao</span>
+          <span style="color:${p.accent}">zsh</span>
+        </div>
+        <pre class="ide-code"><span style="color:${p.accent}">➜</span> <span style="color:${p.func}">boostao</span> <span style="color:${p.muted}">git:(</span><span style="color:${p.string}">main</span><span style="color:${p.muted}">)</span> python3 studio/scripts/package_release.py
+<span style="color:${p.string}">✓</span> Packaged <span style="color:${p.type}">Series 01</span> · 8 worlds × 5 themes
+<span style="color:${p.string}">✓</span> Verified <span style="color:${p.number}">16</span> macOS Dynamic .heic bundles
+<span style="color:${p.string}">✓</span> Outlined <span style="color:${p.number}">0</span>-font print PDFs (<span style="color:${p.keyword}">pdffonts</span> clean)
+<span style="color:${p.string}">✓</span> Wrote <span style="color:${p.glow}">SHA256SUMS.txt</span>
+
+<span style="color:${p.accent}">➜</span> <span style="color:${p.func}">boostao</span> <span style="color:${p.muted}">git:(</span><span style="color:${p.string}">main</span><span style="color:${p.muted}">)</span> <span style="background:${p.accent};color:${p.bg}">&nbsp;</span></pre>
+      </div>`;
+
+    // Direct downloads straight from ./themes/...
+    const slugDash = `boostao-${state.devPalette}`;
+    const slugUnder = `boostao_${state.devPalette.replace(/-/g, "_")}`;
+    const fileMap = p.files || {};
+    const normThemeFile = (entry, fallback) => {
+      const rel = entry && typeof entry === "object" ? (entry.path || entry.rel_path) : entry;
+      if (!rel) return fallback;
+      const clean = String(rel).replace(/^\.?\//, "");
+      if (clean.startsWith("studio/")) return `./${clean.slice("studio/".length)}`;
+      if (clean.startsWith("themes/")) return `./${clean}`;
+      return `./themes/${clean}`;
+    };
+    const fileLabel = (entry, fallback) => (entry && typeof entry === "object" && entry.filename) ? entry.filename : fallback;
+
+    const apps = [
+      {
+        id: "vscode",
+        name: "VS Code",
+        path: normThemeFile(fileMap.vscode, `./themes/vscode/${slugDash}-color-theme.json`),
+        hint: fileLabel(fileMap.vscode, `${slugDash}-color-theme.json`)
+      },
+      {
+        id: "ghostty",
+        name: "Ghostty",
+        path: normThemeFile(fileMap.ghostty, `./themes/ghostty/${slugDash}`),
+        hint: fileLabel(fileMap.ghostty, slugDash)
+      },
+      {
+        id: "warp",
+        name: "Warp",
+        path: normThemeFile(fileMap.warp, `./themes/warp/${slugUnder}.yaml`),
+        hint: fileLabel(fileMap.warp, `${slugUnder}.yaml`)
+      },
+      {
+        id: "alacritty",
+        name: "Alacritty",
+        path: normThemeFile(fileMap.alacritty, `./themes/alacritty/${slugDash}.toml`),
+        hint: fileLabel(fileMap.alacritty, `${slugDash}.toml`)
+      },
+      {
+        id: "kitty",
+        name: "Kitty",
+        path: normThemeFile(fileMap.kitty, `./themes/kitty/${slugDash}.conf`),
+        hint: fileLabel(fileMap.kitty, `${slugDash}.conf`)
+      }
+    ];
+
+    document.getElementById("dev-apps-grid").innerHTML = apps
+      .map((app) => {
+        const meta = devAppsMeta[app.id];
+        const tip = meta ? pickLang(meta, "install_hint") : "";
+        return `
+          <div class="dev-app-card" title="${escapeHtml(tip)}">
+            <h4>${escapeHtml(app.name)}</h4>
+            <p class="app-hint">${escapeHtml(app.hint)}</p>
+            <a href="${escapeHtml(app.path)}" download>&#8595; ${escapeHtml(tr.downloadConfig)}</a>
+          </div>`;
+      })
+      .join("");
+  }
+
+  // -------------------------------------------------------------------------
+  // Render: Printable Studio Posters
+  // -------------------------------------------------------------------------
+  function renderPosters() {
+    const tr = t();
+    const posSec = (MANIFEST && MANIFEST.posters) || { items: [], pack: null };
+    const packBtn = document.getElementById("posters-pack-btn");
+    packBtn.href = resolvePackUrl(posSec.pack, "boostao-posters-pack.zip");
+    packBtn.textContent = posSec.pack ? `${tr.downloadAllPosters} (${posSec.pack.size_human})` : tr.downloadAllPosters;
+
+    const grid = document.getElementById("poster-grid");
+    if (!posSec.items || !posSec.items.length) {
+      grid.innerHTML = `<div class="mono" style="grid-column:1/-1;padding:18px">${escapeHtml(tr.pendingData)}</div>`;
+      return;
+    }
+
+    grid.innerHTML = posSec.items
+      .map((item) => {
+        const files = item.files || {};
+        const p18 = resolveFileOrPackUrl(files["18x24_png"], item.pack || posSec.pack);
+        const pa3 = resolveFileOrPackUrl(files["a3_png"], item.pack || posSec.pack);
+        const f18 = resolveFileOrPackUrl(files["18x24_pdf"], item.pack || posSec.pack);
+        const fa3 = resolveFileOrPackUrl(files["a3_pdf"], item.pack || posSec.pack);
+
+        return `
+          <article class="poster-card">
+            <div class="poster-gallery-wall" data-open-poster="${escapeHtml(item.id)}" role="button" tabindex="0" aria-label="${escapeHtml(pickLang(item, "name"))} — ${escapeHtml(tr.posterInspect)}">
+              <div class="poster-frame">
+                <img src="${escapeHtml(item.preview || "")}" alt="${escapeHtml(pickLang(item, "name"))}" loading="lazy">
+              </div>
+            </div>
+            <div class="poster-body">
+              <h3>${escapeHtml(pickLang(item, "name"))}</h3>
+              <p>${escapeHtml(pickLang(item, "desc"))}</p>
+              <div class="poster-dls">
+                <a href="${escapeHtml(p18)}" download>&#8595; 18×24″ PNG</a>
+                <a href="${escapeHtml(pa3)}" download>&#8595; A3 PNG</a>
+                <a class="pdf-btn" href="${escapeHtml(f18)}" download>&#8595; 18×24″ PDF</a>
+                <a class="pdf-btn" href="${escapeHtml(fa3)}" download>&#8595; A3 PDF</a>
+              </div>
+            </div>
+          </article>`;
+      })
+      .join("");
+  }
+
+  // -------------------------------------------------------------------------
+  // Lightbox Modal (Wallpapers Multi-Device & Posters)
+  // -------------------------------------------------------------------------
+  function openWallpaperLightbox(worldId) {
+    state.lightbox = { kind: "world", id: worldId, theme: state.theme, view: "split" };
+    renderLightbox();
+    const lb = document.getElementById("lightbox");
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("lb-close").focus();
+  }
+
+  function openPosterLightbox(posterId) {
+    state.lightbox = { kind: "poster", id: posterId };
+    renderLightbox();
+    const lb = document.getElementById("lightbox");
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("lb-close").focus();
+  }
+
+  function closeLightbox() {
+    state.lightbox = null;
+    const lb = document.getElementById("lightbox");
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function renderLightbox() {
+    if (!state.lightbox) return;
+    const tr = t();
+    const eyebrow = document.getElementById("lb-eyebrow");
+    const title = document.getElementById("lb-title");
+    const controls = document.getElementById("lb-controls");
+    const viewPills = document.getElementById("lb-view-pills");
+    const themePills = document.getElementById("lb-theme-pills");
+    const body = document.getElementById("lb-body");
+    const dls = document.getElementById("lb-dls");
+
+    if (state.lightbox.kind === "poster") {
+      const items = (MANIFEST && MANIFEST.posters && MANIFEST.posters.items) || [];
+      const poster = items.find((p) => p.id === state.lightbox.id);
+      if (!poster) return;
+      controls.style.display = "none";
+      eyebrow.textContent = tr.posEyebrow;
+      title.textContent = pickLang(poster, "name");
+      body.innerHTML = `<div class="lb-desktop-box"><img src="${escapeHtml(poster.preview || "")}" alt="${escapeHtml(pickLang(poster, "name"))}" style="max-height:70vh;background:#fff"><div class="lb-caption">18×24″ (5400×7200) · A3 (3508×4961) · 300 DPI · 0-Font Outlined PDF</div></div>`;
+      const files = poster.files || {};
+      const pack = poster.pack || (MANIFEST && MANIFEST.posters && MANIFEST.posters.pack);
+      dls.innerHTML = `
+        <a class="lb-dl" href="${escapeHtml(resolveFileOrPackUrl(files["18x24_png"], pack))}" download>&#8595; 18×24″ PNG</a>
+        <a class="lb-dl" href="${escapeHtml(resolveFileOrPackUrl(files["a3_png"], pack))}" download>&#8595; A3 PNG</a>
+        <a class="lb-dl primary" href="${escapeHtml(resolveFileOrPackUrl(files["18x24_pdf"], pack))}" download>&#8595; 18×24″ PDF (0-Font)</a>
+        <a class="lb-dl primary" href="${escapeHtml(resolveFileOrPackUrl(files["a3_pdf"], pack))}" download>&#8595; A3 PDF (0-Font)</a>`;
+      return;
+    }
+
+    // World Lightbox
+    const w = WORLDS.find((x) => x.id === state.lightbox.id);
+    if (!w) return;
+    controls.style.display = "flex";
+    const th = THEMES_BY_ID[state.lightbox.theme] || DEFAULT_THEMES[0];
+    eyebrow.textContent = `${w.num} · ${pickLang(w, "tag")} · ${pickLang(th, "name")}`;
+    title.textContent = pickLang(w, "name");
+
+    const hasUw = Boolean(w.previews && w.previews.ultrawide && Object.keys(w.previews.ultrawide).length > 0);
+    const views = [
+      ["split", tr.lbSplit],
+      ["desktop", tr.lbDesktop],
+      hasUw ? ["ultrawide", tr.lbUltrawide] : null,
+      ["mobile", tr.lbMobile]
+    ].filter(Boolean);
+
+    viewPills.innerHTML = views
+      .map(([vid, lbl]) => `<button type="button" class="lb-pill${state.lightbox.view === vid ? " active" : ""}" data-lb-view="${vid}">${escapeHtml(lbl)}</button>`)
+      .join("");
+
+    themePills.innerHTML = THEMES.map((ti) =>
+      `<button type="button" class="lb-pill${state.lightbox.theme === ti.id ? " active" : ""}" data-lb-theme="${ti.id}">${escapeHtml(pickLang(ti, "name"))}</button>`
+    ).join("");
+
+    const deskSrc = (w.previews && w.previews.desktop && w.previews.desktop[state.lightbox.theme]) || "";
+    const mobSrc = (w.previews && w.previews.mobile && w.previews.mobile[state.lightbox.theme]) || deskSrc;
+    const uwMap = (w.previews && w.previews.ultrawide) || {};
+    const uwSrc = uwMap[state.lightbox.theme] || uwMap[w.hero_theme] || Object.values(uwMap)[0] || deskSrc;
+    const isLightClock = th.mode === "light" || th.mode === "vivid";
+
+    const phoneHtml = `
+      <div class="lb-phone-box">
+        <div class="phone-frame${isLightClock ? " light-clock" : ""}">
+          <div class="phone-notch"></div>
+          <div class="phone-clock">
+            <div class="pc-date">${escapeHtml(tr.clockDate)}</div>
+            <div class="pc-time">09:41</div>
+          </div>
+          <img src="${escapeHtml(mobSrc)}" alt="${escapeHtml(pickLang(w, "name"))} mobile">
+          <div class="phone-homebar"></div>
+        </div>
+        <div class="lb-caption">Mobile 9:19.5 · 1440 × 3120</div>
+      </div>`;
+
+    if (state.lightbox.view === "split") {
+      body.innerHTML = `
+        <div class="lb-side-by-side is-split">
+          <div class="lb-desktop-box">
+            <img src="${escapeHtml(deskSrc)}" alt="${escapeHtml(pickLang(w, "name"))} desktop">
+            <div class="lb-caption">Desktop 4K 16:9 · 3840 × 2160 (${escapeHtml(pickLang(th, "name"))})</div>
+          </div>
+          ${phoneHtml}
+        </div>`;
+    } else if (state.lightbox.view === "desktop") {
+      body.innerHTML = `<div class="lb-desktop-box"><img src="${escapeHtml(deskSrc)}" alt="Desktop 4K" style="max-height:66vh"><div class="lb-caption">Desktop 4K 16:9 · 3840 × 2160</div></div>`;
+    } else if (state.lightbox.view === "ultrawide") {
+      body.innerHTML = `<div class="lb-desktop-box"><img src="${escapeHtml(uwSrc)}" alt="Ultrawide 5K" style="max-height:62vh"><div class="lb-caption">Ultrawide 5K 21:9 · 5120 × 2160</div></div>`;
+    } else {
+      body.innerHTML = phoneHtml;
+    }
+
+    const filesForTheme = (w.files && w.files[state.lightbox.theme]) || {};
+    const fmtBtns = [
+      ["desktop-4k", "4K 16:9"],
+      ["ultrawide-5k", "5K 21:9"],
+      ["laptop-16x10", "Laptop 16:10"],
+      ["tablet-ipad", "iPad 4:3"],
+      ["mobile", "Mobile"]
+    ]
+      .map(([fid, lbl]) => `<a class="lb-dl" href="${escapeHtml(resolveFileOrPackUrl(filesForTheme[fid], w.world_pack))}" download>&#8595; ${lbl}</a>`)
+      .join("");
+
+    const heicBtns = (w.heic || [])
+      .map((h) => `<a class="lb-dl primary" href="${escapeHtml(resolvePackUrl(h))}" download>&#9681; ${escapeHtml(h.pair === "cream-midnight" ? tr.heicCreamMidnight : tr.heicSkyBlueprint)}</a>`)
+      .join("");
+
+    dls.innerHTML = `${fmtBtns}${heicBtns}<a class="lb-dl" href="${escapeHtml(resolvePackUrl(w.world_pack))}" download>&#8595; ${escapeHtml(tr.fullWorldZip)}</a>`;
+  }
+
+  function renderAll() {
+    renderStats();
+    renderThemeSwitchers();
+    renderWallpaperFilters();
+    renderWallpaperPacks();
+    renderWallpapers();
+    renderBackdrops();
+    renderSocial();
+    renderStickers();
+    renderDevThemes();
+    renderPosters();
+  }
+
+  // -------------------------------------------------------------------------
+  // Event Delegation
+  // -------------------------------------------------------------------------
+  document.addEventListener("click", (e) => {
+    const langBtn = e.target.closest("[data-lang]");
+    if (langBtn) {
+      applyLanguage(langBtn.dataset.lang);
+      return;
+    }
+
+    const themeBtn = e.target.closest("[data-switch-theme]");
+    if (themeBtn) {
+      applyGlobalTheme(themeBtn.dataset.switchTheme);
+      return;
+    }
+
+    const catBtn = e.target.closest("[data-cat]");
+    if (catBtn) {
+      state.category = catBtn.dataset.cat;
+      renderWallpaperFilters();
+      renderWallpapers();
+      return;
+    }
+
+    const devBtn = e.target.closest("#wp-device-toggle button[data-device]");
+    if (devBtn) {
+      state.deviceMode = devBtn.dataset.device;
+      document.querySelectorAll("#wp-device-toggle button").forEach((b) => b.classList.toggle("active", b === devBtn));
+      renderWallpapers();
+      return;
+    }
+
+    const openWorld = e.target.closest("[data-open-world]");
+    if (openWorld) {
+      openWallpaperLightbox(openWorld.dataset.openWorld);
+      return;
+    }
+
+    const openPoster = e.target.closest("[data-open-poster]");
+    if (openPoster) {
+      openPosterLightbox(openPoster.dataset.openPoster);
+      return;
+    }
+
+    if (e.target.closest("#toggle-webcam-all")) {
+      state.webcamOn = !state.webcamOn;
+      renderBackdrops();
+      return;
+    }
+
+    if (e.target.closest("#toggle-mirror-all")) {
+      state.mirrorOn = !state.mirrorOn;
+      renderBackdrops();
+      return;
+    }
+
+    const socBtn = e.target.closest("[data-social-theme]");
+    if (socBtn) {
+      state.socialTheme = socBtn.dataset.socialTheme;
+      renderSocial();
+      return;
+    }
+
+    const stBgBtn = e.target.closest("#sticker-bg-toggle button[data-bg]");
+    if (stBgBtn) {
+      state.stickerBg = stBgBtn.dataset.bg;
+      document.querySelectorAll("#sticker-bg-toggle button").forEach((b) => b.classList.toggle("active", b === stBgBtn));
+      renderStickers();
+      return;
+    }
+
+    const devPalBtn = e.target.closest("[data-dev-palette]");
+    if (devPalBtn) {
+      state.devPalette = devPalBtn.dataset.devPalette;
+      renderDevThemes();
+      return;
+    }
+
+    const copyBtn = e.target.closest("[data-copy-hex]");
+    if (copyBtn) {
+      const hex = copyBtn.dataset.copyHex;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(hex).catch(() => {});
+      }
+      showToast(t().copiedHex(hex));
+      return;
+    }
+
+    const lbViewBtn = e.target.closest("[data-lb-view]");
+    if (lbViewBtn && state.lightbox) {
+      state.lightbox.view = lbViewBtn.dataset.lbView;
+      renderLightbox();
+      return;
+    }
+
+    const lbThemeBtn = e.target.closest("[data-lb-theme]");
+    if (lbThemeBtn && state.lightbox) {
+      state.lightbox.theme = lbThemeBtn.dataset.lbTheme;
+      renderLightbox();
+      return;
+    }
+
+    if (e.target.closest("#lb-close") || e.target.closest("#lb-close-foot") || e.target === document.getElementById("lightbox")) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.lightbox) {
+      closeLightbox();
+      return;
+    }
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement) {
+      const ow = document.activeElement.getAttribute("data-open-world");
+      if (ow) { e.preventDefault(); openWallpaperLightbox(ow); return; }
+      const op = document.activeElement.getAttribute("data-open-poster");
+      if (op) { e.preventDefault(); openPosterLightbox(op); }
+    }
+  });
+
+  // Boot
+  applyGlobalTheme("sky");
+  applyLanguage(state.lang);
+  detectLocalAssets();
+})();
+</script>
+</body>
+</html>

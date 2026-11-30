@@ -1,0 +1,27 @@
+# Boostao Blueprint — Official Boostao Theme (Pairing 03 · Blueprint)
+# https://boostao.ca/studio/#themes
+name: Boostao Blueprint
+accent: '#7CE3FF'
+cursor: '#7CE3FF'
+background: '#092338'
+foreground: '#E8FAFF'
+details: darker
+terminal_colors:
+  normal:
+    black: '#061521'
+    red: '#F48874'
+    green: '#86D4A6'
+    yellow: '#F0C181'
+    blue: '#11AEED'
+    magenta: '#A6BCEB'
+    cyan: '#5CE0D2'
+    white: '#F2EFE9'
+  bright:
+    black: '#7EB0CE'
+    red: '#FFA696'
+    green: '#A8E8C2'
+    yellow: '#F5DFB0'
+    blue: '#5ED0FA'
+    magenta: '#C5D5F7'
+    cyan: '#7CE3FF'
+    white: '#E8FAFF'
