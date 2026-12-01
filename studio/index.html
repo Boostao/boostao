@@ -1941,18 +1941,23 @@ footer a:hover { text-decoration: underline; }
     </div>
   </section>
 
-  <!-- ==================== 07. GARMIN WATCHFACES ==================== -->
+  <!-- ==================== 07. SMART WATCHFACES ==================== -->
   <section class="sec sec-midnight" id="watchfaces">
     <div class="wrap">
       <div class="sec-head has-actions">
         <div>
-          <p class="sec-eyebrow" data-i18n="wfEyebrow">07 · Garmin Connect IQ · Forerunner 965 &amp; 955 Solar</p>
-          <h2 data-i18n="wfTitle">Garmin Watchfaces</h2>
-          <p data-i18n="wfSub">Four Boostao watchface styles compiled into one native Connect IQ app with custom Outfit ExtraBold numerals, pure #000000 AMOLED pitch black (+ burn-in-safe AOD), and an on-watch style switcher — zero phone app needed.</p>
+          <p class="sec-eyebrow" data-i18n="wfEyebrow">07 · Garmin Connect IQ &amp; Amazfit Zepp OS</p>
+          <h2 data-i18n="wfTitle">Smart Watchfaces</h2>
+          <p data-i18n="wfSub">Four Boostao watchface styles compiled natively for Garmin Forerunner 965 (AMOLED), Forerunner 955 Solar (MIP), and Amazfit Bip 6 (390×450 Squircle AMOLED) — pure #000000 pitch black, custom Outfit ExtraBold numerals, and on-watch style switching.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <div class="seg-toggle" id="wf-device-toggle" role="group" aria-label="Watchface device preview">
+            <button type="button" class="active" data-wf-device="garmin">Garmin 965 / 955</button>
+            <button type="button" data-wf-device="bip6">Amazfit Bip 6</button>
+          </div>
           <a class="btn btn-primary" href="./watchfaces/BoostaoWatch-fr965.prg" download data-i18n="wfDl965">&#8595; Forerunner 965 (.prg)</a>
-          <a class="btn btn-primary" href="./watchfaces/BoostaoWatch-fr955.prg" download data-i18n="wfDl955">&#8595; Forerunner 955 / Solar (.prg)</a>
+          <a class="btn btn-primary" href="./watchfaces/BoostaoWatch-fr955.prg" download data-i18n="wfDl955">&#8595; Forerunner 955 (.prg)</a>
+          <a class="btn btn-primary" href="./watchfaces/BoostaoWatch-bip6.zab" download data-i18n="wfDlBip6">&#8595; Amazfit Bip 6 (.zab)</a>
           <a class="btn btn-ghost-dark" href="./watchfaces/README.md" target="_blank" rel="noopener" data-i18n="devInstallGuide">Install Guide &#8599;</a>
         </div>
       </div>
@@ -2093,11 +2098,12 @@ footer a:hover { text-decoration: underline; }
       posSub: "Four Swiss-matted art prints ready for local print shops in 18×24″ and A3 formats — both 300-DPI lossless PNG and zero-embedded-font vector-outlined PDFs.",
       downloadAllPosters: "Download All 4 Posters (ZIP)",
       posterInspect: "Zoom Poster",
-      wfEyebrow: "07 · Garmin Connect IQ · Forerunner 965 & 955 Solar",
-      wfTitle: "Garmin Watchfaces",
-      wfSub: "Four Boostao watchface styles compiled into one native Connect IQ app with custom Outfit ExtraBold numerals, pure #000000 AMOLED pitch black (+ burn-in-safe AOD), and an on-watch style switcher — zero phone app needed.",
+      wfEyebrow: "07 · Garmin Connect IQ & Amazfit Zepp OS",
+      wfTitle: "Smart Watchfaces",
+      wfSub: "Four Boostao watchface styles compiled natively for Garmin Forerunner 965 (AMOLED), Forerunner 955 Solar (MIP), and Amazfit Bip 6 (390×450 Squircle AMOLED) — pure #000000 pitch black, custom Outfit ExtraBold numerals, and on-watch style switching.",
       wfDl965: "↓ Forerunner 965 (.prg)",
-      wfDl955: "↓ Forerunner 955 / Solar (.prg)",
+      wfDl955: "↓ Forerunner 955 (.prg)",
+      wfDlBip6: "↓ Amazfit Bip 6 (.zab)",
       wfInspect: "Inspect Watchface",
       wfStep1Title: "1. Download Your Model",
       wfStep1Desc: "Grab BoostaoWatch-fr965.prg (AMOLED) or BoostaoWatch-fr955.prg (MIP Solar) — all 4 styles are built into one file.",
@@ -2105,6 +2111,12 @@ footer a:hover { text-decoration: underline; }
       wfStep2Desc: "Connect via USB (OpenMTP on macOS or File Explorer on Windows) and copy the .prg file into GARMIN/APPS/.",
       wfStep3Title: "3. Switch Styles on Watch",
       wfStep3Desc: "Select Boostao Watch on your Garmin, then open Customize → Boostao Face to switch between all 4 faces live.",
+      wfBipStep1Title: "1. Download Bip 6 Package",
+      wfBipStep1Desc: "Grab BoostaoWatch-bip6.zab on your phone — native 390×450 AMOLED with all 4 squircle Boostao styles + AOD.",
+      wfBipStep2Title: "2. Install via Zepp App (Bluetooth)",
+      wfBipStep2Desc: "Unlock Developer Mode in Zepp (tap logo 7× in About), then install BoostaoWatch-bip6.zab over Bluetooth.",
+      wfBipStep3Title: "3. Tap Watchface to Switch",
+      wfBipStep3Desc: "Tap the screen on your Amazfit Bip 6 to cycle live between Dark Tao Chrono, Stacked Runner, Alpine Minimal, and Cockpit Telemetry.",
       lbSplit: "Desktop + Mobile",
       lbDesktop: "Desktop 16:9",
       lbUltrawide: "Ultrawide 21:9",
@@ -2196,11 +2208,12 @@ footer a:hover { text-decoration: underline; }
       posSub: "Quatre affiches style galerie prêtes pour l'imprimeur en 18×24 po et A3 — PNG 300 PPP sans perte et PDF vectorisés sans aucune police intégrée.",
       downloadAllPosters: "Toutes les 4 affiches (ZIP)",
       posterInspect: "Agrandir l'affiche",
-      wfEyebrow: "07 · Garmin Connect IQ · Forerunner 965 & 955 Solar",
-      wfTitle: "Cadrans Garmin",
-      wfSub: "Quatre styles Boostao compilés dans une seule application Connect IQ native avec chiffres Outfit ExtraBold, noir AMOLED #000000 (+ mode veille anti-marquage) et sélecteur de style intégré directement sur la montre.",
+      wfEyebrow: "07 · Garmin Connect IQ & Amazfit Zepp OS",
+      wfTitle: "Cadrans Connectés",
+      wfSub: "Quatre styles Boostao compilés nativement pour Garmin Forerunner 965 (AMOLED), Forerunner 955 Solar (MIP) et Amazfit Bip 6 (AMOLED 390×450) — noir #000000, chiffres Outfit ExtraBold et changement de style directement sur la montre.",
       wfDl965: "↓ Forerunner 965 (.prg)",
-      wfDl955: "↓ Forerunner 955 / Solar (.prg)",
+      wfDl955: "↓ Forerunner 955 (.prg)",
+      wfDlBip6: "↓ Amazfit Bip 6 (.zab)",
       wfInspect: "Agrandir le cadran",
       wfStep1Title: "1. Téléchargez votre modèle",
       wfStep1Desc: "Choisissez BoostaoWatch-fr965.prg (AMOLED) ou BoostaoWatch-fr955.prg (MIP Solar) — les 4 styles sont inclus.",
@@ -2208,6 +2221,12 @@ footer a:hover { text-decoration: underline; }
       wfStep2Desc: "Branchez en USB (OpenMTP sur macOS ou Explorateur sur Windows) et déposez le fichier .prg dans GARMIN/APPS/.",
       wfStep3Title: "3. Changez de style sur la montre",
       wfStep3Desc: "Sélectionnez Boostao Watch, puis Personnaliser → Boostao Face pour alterner entre les 4 cadrans en direct.",
+      wfBipStep1Title: "1. Téléchargez le pack Bip 6",
+      wfBipStep1Desc: "Récupérez BoostaoWatch-bip6.zab sur votre téléphone — format AMOLED 390×450 natif avec les 4 styles + AOD.",
+      wfBipStep2Title: "2. Installez via l'app Zepp (Bluetooth)",
+      wfBipStep2Desc: "Activez le mode développeur dans Zepp (7× sur le logo dans À propos), puis installez BoostaoWatch-bip6.zab en Bluetooth.",
+      wfBipStep3Title: "3. Touchez l'écran pour changer",
+      wfBipStep3Desc: "Touchez le cadran sur votre Amazfit Bip 6 pour alterner en direct entre les 4 styles Boostao.",
       lbSplit: "Bureau + Mobile",
       lbDesktop: "Bureau 16:9",
       lbUltrawide: "Ultra-large 21:9",
@@ -2314,6 +2333,7 @@ footer a:hover { text-decoration: underline; }
     socialTheme: "midnight",
     stickerBg: "checker",
     devPalette: "midnight",
+    wfDevice: "garmin",
     localDistAvailable: false,
     localOutAvailable: false,
     lightbox: null
@@ -3092,29 +3112,32 @@ footer a:hover { text-decoration: underline; }
     {
       id: "01-dark-tao-chrono",
       num: "01",
-      preview: "./watchfaces/previews/01-dark-tao-chrono.webp",
+      preview_garmin: "./watchfaces/previews/01-dark-tao-chrono.webp",
+      preview_bip6: "./watchfaces/previews/bip6-01-dark-tao-chrono.webp",
       badge_en: "Style 01 · Default",
       badge_fr: "Style 01 · Défaut",
       name_en: "Dark Tao Chrono",
       name_fr: "Chrono Tao Sombre",
-      desc_en: "Swiss 60-tick chapter ring, Dark Tao medallion at 12 o'clock, Outfit ExtraBold digital time, and dual BPM & Steps chronograph sub-dials.",
-      desc_fr: "Cadran suisse à 60 graduations, médaillon Tao sombre à midi, heure numérique Outfit ExtraBold et deux sous-cadrans BPM & Pas."
+      desc_en: "Precision bezel ticks, Dark Tao medallion at 12 o'clock, Outfit ExtraBold digital time, and dual BPM & Steps chronograph sub-dials.",
+      desc_fr: "Cadran gradué de précision, médaillon Tao sombre à midi, heure numérique Outfit ExtraBold et deux sous-cadrans BPM & Pas."
     },
     {
       id: "02-stacked-runner",
       num: "02",
-      preview: "./watchfaces/previews/02-stacked-runner.webp",
+      preview_garmin: "./watchfaces/previews/02-stacked-runner.webp",
+      preview_bip6: "./watchfaces/previews/bip6-02-stacked-runner.webp",
       badge_en: "Style 02 · Split",
       badge_fr: "Style 02 · Épuré",
       name_en: "Stacked Runner",
       name_fr: "Coureur Empilé",
-      desc_en: "Oversized stacked hours and minutes on the left, vertical Tao Blue architectural spine, live telemetry column, and outer step-goal arc.",
-      desc_fr: "Heures et minutes empilées surdimensionnées à gauche, axe vertical Bleu Tao, colonne de télémétrie en direct et anneau d'objectif de pas."
+      desc_en: "Oversized stacked hours and minutes on the left, vertical Tao Blue architectural spine, live telemetry column, and outer step-goal frame.",
+      desc_fr: "Heures et minutes empilées surdimensionnées à gauche, axe vertical Bleu Tao, colonne de télémétrie en direct et cadre d'objectif de pas."
     },
     {
       id: "03-alpine-minimal",
       num: "03",
-      preview: "./watchfaces/previews/03-alpine-minimal.webp",
+      preview_garmin: "./watchfaces/previews/03-alpine-minimal.webp",
+      preview_bip6: "./watchfaces/previews/bip6-03-alpine-minimal.webp",
       badge_en: "Style 03 · Laurentians",
       badge_fr: "Style 03 · Laurentides",
       name_en: "Alpine Minimal",
@@ -3125,46 +3148,51 @@ footer a:hover { text-decoration: underline; }
     {
       id: "04-cockpit-telemetry",
       num: "04",
-      preview: "./watchfaces/previews/04-cockpit-telemetry.webp",
+      preview_garmin: "./watchfaces/previews/04-cockpit-telemetry.webp",
+      preview_bip6: "./watchfaces/previews/bip6-04-cockpit-telemetry.webp",
       badge_en: "Style 04 · Instrument",
       badge_fr: "Style 04 · Instrument",
       name_en: "Cockpit Telemetry",
       name_fr: "Télémétrie Cockpit",
-      desc_en: "Dual curved side-gauges (Battery left · Steps right), top date pill, hairline-framed digital time, and 6 o'clock Dark Tao hallmark.",
-      desc_fr: "Doubles jauges latérales courbées (Batterie à gauche · Pas à droite), capsule de date en haut, heure encadrée et médaillon Tao à 6 h."
+      desc_en: "Dual side-gauges (Battery left · Steps right), top date pill, hairline-framed digital time, and 6 o'clock Dark Tao hallmark.",
+      desc_fr: "Doubles jauges latérales (Batterie à gauche · Pas à droite), capsule de date en haut, heure encadrée et médaillon Tao à 6 h."
     }
   ];
 
   function renderWatchfaces() {
     const tr = t();
+    const isBip = state.wfDevice === "bip6";
     const grid = document.getElementById("wf-grid");
     if (!grid) return;
-    grid.innerHTML = WATCHFACES.map((wf) => `
+    grid.innerHTML = WATCHFACES.map((wf) => {
+      const previewUrl = isBip ? wf.preview_bip6 : wf.preview_garmin;
+      return `
       <article class="wf-card">
         <div class="wf-stage" data-open-watchface="${escapeHtml(wf.id)}" role="button" tabindex="0" aria-label="${escapeHtml(pickLang(wf, "name"))} — ${escapeHtml(tr.wfInspect)}">
           <span class="wf-badge">${escapeHtml(pickLang(wf, "badge"))}</span>
-          <img src="${escapeHtml(wf.preview)}" alt="${escapeHtml(pickLang(wf, "name"))}" loading="lazy">
+          <img src="${escapeHtml(previewUrl)}" alt="${escapeHtml(pickLang(wf, "name"))}" loading="lazy">
         </div>
         <div class="wf-body">
           <h3>${escapeHtml(pickLang(wf, "name"))}</h3>
           <p>${escapeHtml(pickLang(wf, "desc"))}</p>
         </div>
-      </article>`).join("");
+      </article>`;
+    }).join("");
 
     const install = document.getElementById("wf-install");
     if (install) {
       install.innerHTML = `
         <div class="wf-step">
           <span class="wf-step-num">1</span>
-          <div><strong>${escapeHtml(tr.wfStep1Title)}</strong><span>${escapeHtml(tr.wfStep1Desc)}</span></div>
+          <div><strong>${escapeHtml(isBip ? tr.wfBipStep1Title : tr.wfStep1Title)}</strong><span>${escapeHtml(isBip ? tr.wfBipStep1Desc : tr.wfStep1Desc)}</span></div>
         </div>
         <div class="wf-step">
           <span class="wf-step-num">2</span>
-          <div><strong>${escapeHtml(tr.wfStep2Title)}</strong><span>${escapeHtml(tr.wfStep2Desc)}</span></div>
+          <div><strong>${escapeHtml(isBip ? tr.wfBipStep2Title : tr.wfStep2Title)}</strong><span>${escapeHtml(isBip ? tr.wfBipStep2Desc : tr.wfStep2Desc)}</span></div>
         </div>
         <div class="wf-step">
           <span class="wf-step-num">3</span>
-          <div><strong>${escapeHtml(tr.wfStep3Title)}</strong><span>${escapeHtml(tr.wfStep3Desc)}</span></div>
+          <div><strong>${escapeHtml(isBip ? tr.wfBipStep3Title : tr.wfStep3Title)}</strong><span>${escapeHtml(isBip ? tr.wfBipStep3Desc : tr.wfStep3Desc)}</span></div>
         </div>`;
     }
   }
@@ -3224,13 +3252,16 @@ footer a:hover { text-decoration: underline; }
     if (state.lightbox.kind === "watchface") {
       const wf = WATCHFACES.find((x) => x.id === state.lightbox.id);
       if (!wf) return;
+      const isBip = state.wfDevice === "bip6";
+      const previewUrl = isBip ? wf.preview_bip6 : wf.preview_garmin;
       controls.style.display = "none";
       eyebrow.textContent = tr.wfEyebrow;
-      title.textContent = pickLang(wf, "name");
-      body.innerHTML = `<div class="lb-desktop-box"><img src="${escapeHtml(wf.preview)}" alt="${escapeHtml(pickLang(wf, "name"))}" style="max-height:68vh;background:#05080F;border-radius:14px"><div class="lb-caption">${escapeHtml(pickLang(wf, "desc"))}</div></div>`;
+      title.textContent = `${pickLang(wf, "name")} — ${isBip ? "Amazfit Bip 6" : "Garmin 965 / 955"}`;
+      body.innerHTML = `<div class="lb-desktop-box"><img src="${escapeHtml(previewUrl)}" alt="${escapeHtml(pickLang(wf, "name"))}" style="max-height:68vh;background:#05080F;border-radius:14px"><div class="lb-caption">${escapeHtml(pickLang(wf, "desc"))}</div></div>`;
       dls.innerHTML = `
         <a class="lb-dl primary" href="./watchfaces/BoostaoWatch-fr965.prg" download>${escapeHtml(tr.wfDl965)}</a>
         <a class="lb-dl primary" href="./watchfaces/BoostaoWatch-fr955.prg" download>${escapeHtml(tr.wfDl955)}</a>
+        <a class="lb-dl primary" href="./watchfaces/BoostaoWatch-bip6.zab" download>${escapeHtml(tr.wfDlBip6)}</a>
         <a class="lb-dl" href="./watchfaces/README.md" target="_blank" rel="noopener">${escapeHtml(tr.devInstallGuide)}</a>`;
       return;
     }
@@ -3387,6 +3418,14 @@ footer a:hover { text-decoration: underline; }
     const openPoster = e.target.closest("[data-open-poster]");
     if (openPoster) {
       openPosterLightbox(openPoster.dataset.openPoster);
+      return;
+    }
+
+    const wfDevBtn = e.target.closest("#wf-device-toggle button[data-wf-device]");
+    if (wfDevBtn) {
+      state.wfDevice = wfDevBtn.dataset.wfDevice;
+      document.querySelectorAll("#wf-device-toggle button").forEach((b) => b.classList.toggle("active", b === wfDevBtn));
+      renderWatchfaces();
       return;
     }
 

@@ -14,7 +14,7 @@ Built strictly on Boostao's visual identity (`assets/brand/brand-guide.html`): *
 4. **Reaction & Sticker Pack (`#stickers`)** — 12 crisp transparent 512×512 PNG + SVG stickers ready for Slack, Teams, and Discord (tracked directly in git under `studio/stickers/`).
 5. **Developer Theme Pack (`#themes`)** — WCAG AA+ themes for **VS Code**, **Ghostty**, **Warp**, **Alacritty**, and **Kitty** in Boostao Midnight, Blueprint, and Daylight Cream (tracked directly in git under `studio/themes/`).
 6. **Printable Studio Posters (`#posters`)** — 4 gallery-grade art posters in 18×24″ (`5400×7200` @ 300 DPI) & A3 (`3508×4961` @ 300 DPI) PNG + outlined 0-font print-ready PDFs.
-7. **Garmin Connect IQ Watchfaces (`#watchfaces`)** — 4 native watchface styles (**Dark Tao Chrono**, **Stacked Runner**, **Alpine Minimal**, **Cockpit Telemetry**) compiled for **Forerunner 965** (454×454 AMOLED + burn-in-safe AOD) and **Forerunner 955 / Solar** (260×260 MIP) with an on-watch style switcher (tracked directly in git under `studio/watchfaces/`).
+7. **Smart Watchfaces (`#watchfaces`)** — 4 native Boostao styles (**Dark Tao Chrono**, **Stacked Runner**, **Alpine Minimal**, **Cockpit Telemetry**) compiled for **Garmin Forerunner 965** (454×454 AMOLED + burn-in-safe AOD), **Garmin Forerunner 955 / Solar** (260×260 MIP), and **Amazfit Bip 6** (390×450 Squircle AMOLED, Zepp OS `.zab`) with on-watch style switching (tracked directly in git under `studio/watchfaces/`).
 
 ---
 
