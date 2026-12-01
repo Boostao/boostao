@@ -1,0 +1,53 @@
+name: OKF Hygiene
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-okf:
+    name: OKF v0.3 Hygiene & Blueprint Viewer Parity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # Full history required so covers: diff checks can compare against the PR base branch
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run OKF v0.3 hygiene gate
+        run: python3 scripts/check-okf.py --github-annotations
+
+      - name: Verify blueprint/index.html builds cleanly and stays in sync
+        run: |
+          python3 scripts/build-okf-viewer.py --output /tmp/blueprint-ci-check
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          committed_path = pathlib.Path("blueprint/index.html")
+          fresh_path = pathlib.Path("/tmp/blueprint-ci-check/index.html")
+          if not committed_path.is_file():
+              sys.stderr.write("ERROR: blueprint/index.html is missing. Run `python3 scripts/build-okf-viewer.py`.\n")
+              sys.exit(1)
+
+          ts_re = re.compile(r'"generated_at"\s*:\s*"[^"]+"')
+          committed = ts_re.sub('"generated_at":"<ts>"', committed_path.read_text(encoding="utf-8"))
+          fresh = ts_re.sub('"generated_at":"<ts>"', fresh_path.read_text(encoding="utf-8"))
+          if committed != fresh:
+              sys.stderr.write(
+                  "ERROR: blueprint/index.html is out of sync with okf/ or okf.toml.\n"
+                  "Run `python3 scripts/build-okf-viewer.py` and commit the updated blueprint/index.html.\n"
+              )
+              sys.exit(1)
+          print("OK: blueprint/index.html is in sync with okf/ and okf.toml.")
+          PY

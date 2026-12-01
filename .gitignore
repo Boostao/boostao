@@ -24,3 +24,20 @@ studio/proofs/
 studio/dist/
 studio/.cache/
 
+
+# Boostao Blueprint
+.agents.local.md
+CLAUDE.local.md
+.blueprint-harvest/
+*.blueprint.new
+site/okf/
+*.FCBak
+*.FCStd1
+*.stl
+*.step
+*.stp
+*.3mf
+*.gcode
+*.pdf.bak
+proofs/scratch/
+exports/
