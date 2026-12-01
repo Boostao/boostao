@@ -1,0 +1,26 @@
+# Boostao Blueprint — OKF v0.3 configuration (overrides only; defaults live in check-okf.py)
+# Docs: https://github.com/Boostao/blueprint
+
+[blueprint]
+version = "1.0.0"
+
+[project]
+name = "boostao"
+title = "Boostao — Brand & Web Platform"
+repo = "Boostao/boostao"
+tier = "core"
+traits = ["cad-design"]
+
+[hygiene]
+filename_spaces_mode = "off"
+
+[paths]
+# Keep unlisted `merch/` workspace and generated `blueprint/` output excluded from root OKF scanning.
+prune_dirs = ["exports", "proofs/scratch", "renders", "merch", "blueprint"]
+
+[viewer]
+enabled = true
+output_dir = "blueprint"
+title = "Boostao — Brand & Web Knowledge Base"
+subtitle = "Tao's Workshop · Public Website, Brand System, Asset Labs & Digital Studio"
+theme = "blueprint"
