@@ -4,11 +4,14 @@ Native Boostao watchface pack built for all 3 founders' watches — **Garmin For
 
 Every package includes **all 4 styles** — switchable directly on the watch!
 
-## Included Styles
-1. **Dark Tao Chrono** *(Default)* — Precision bezel ticks, Dark Tao medallion at 12 o'clock, monumental `Outfit ExtraBold` digital time, dual BPM & Steps chronograph sub-dials, and battery readout.
-2. **Stacked Runner** — Giant stacked hours/minutes on the left, bold vertical `Tao Blue` architectural spine, Tao + live BPM, Steps & Battery column on the right, outer step-goal frame.
-3. **Alpine Minimal** — Clean Laurentian twin peaks with boreal pine silhouettes, winter moon, origami paper glider, outer step-goal frame, and 3 bottom runner metrics.
-4. **Cockpit Telemetry** — Dual side-gauges (Battery left · Steps right), top date pill, hairline-framed digital time, 3-column telemetry strip, and 6 o'clock Dark Tao medallion hallmark.
+## Included Styles (Garmin On-Watch Switcher)
+1. **Kinetic Matrix** *(Default · Animated)* — Monumental solid Cream hours paired with reactive brute dot-matrix `Tao Blue` minutes, calm light-sweep shimmer, Dark Tao medallion, and live sweeping ECG pulse ribbon.
+2. **Orbital Horizon** *(Animated)* — Glowing 3D wireframe Laurentian contour ridge gently breathing beneath floating digital time, drifting paper glider, and recessed dark-glass telemetry pill.
+3. **Turbine Radar** *(Animated)* — 24-blade kinetic step-goal turbine bezel with a live sweeping `Tao Blue` radar beam tracking seconds and framed aviation cockpit readout.
+4. **Night Arch Portal** *(Animated)* — Boostao's Option 65 Noir Cropped Arch Window tee alive on your wrist with pulsing winter-sun corona, Laurentian peaks, boreal pines, and drifting paper glider.
+5. **Dark Tao Chrono** *(Classic)* — Precision Swiss 60-tick chapter ring, Dark Tao medallion at 12 o'clock, `Outfit ExtraBold` digital time, and dual BPM & Steps chronograph sub-dials.
+
+*(Amazfit Bip 6 `.zab` includes Dark Tao Chrono, Stacked Runner, Alpine Minimal, and Cockpit Telemetry.)*
 
 ## Compiled Binaries
 | Watch Model | Platform & Display | File |
