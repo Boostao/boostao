@@ -27,10 +27,10 @@ Factory script: [`merch/headwears/scripts/build.py`](../../headwears/scripts/bui
 
 # Supplier & Blank Specs
 
-- **Status:** **In Review** (`50` concepts across Batch 1 `01`–`25` + Batch 2 · Team Feedback `26`–`50` — Track 4 of the 2026 Merch Drop, alongside Approved Tee `#65`, Approved Crewneck `#152`, and Ordered Mug `#19`)
+- **Status:** **RFQ Submitted / Candidate Locked (`#29 · Signal Dark Tao Tab Solo` on pure `Noir`)** (`50` concepts across Batch 1 `01`–`25` + Batch 2 · Team Feedback `26`–`50` — Track 4 of the 2026 Merch Drop, alongside Approved Tee `#65`, Approved Crewneck `#152`, and Ordered Mug `#19`)
 - **Supplier:** **C'est Beau Corpo 2026** (Catalog p. 22 — Tuques / Headwears)[^cestbeau-catalog-2026]
 - **Blank Garment:** **Ribbed Cuffed Tuque** (`1×1` rib knit cuff, local Québec decoration)
-- **50-Unit Colour Split:** `25 Noir` (`#161719`) + `25 Charbon` (`#42464B`) — both stocked dark blanks → **`100% Identical Setup`** across all 50 units (zero thread/patch/label changeover fees!)
+- **RFQ Colour & Spec Update (2026-12-04):** Converged on **50× pure `Noir`** (`#161719`) with **Option `#29` (`Woven Clip Tab · Cuff Edge`)** — high-density soft damask woven fold-over tab (`Signal Tao Blue #11AEED` ground + `Dark Charcoal #121110` Tao + matching Tao Blue top-stitching), preferred over square merrow-edge patches for its integrated retail feel and maximum contrast on Noir. *(Original `25 Noir + 25 Charbon` identical-setup split remains available if desired.)*
 - **Quote Request Form:** <https://cestbeau.co/pages/soumission-merch> (`custom@cestbeau.co`)
 
 ---
