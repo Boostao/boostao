@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# blueprint:managed source=viewer.py version=1.0.0 sha256=556787477a754dc45c288736e7e04024ebc4097c4d612f2ff7a417b458d61da4
+# blueprint:managed source=viewer.py version=1.0.1 sha256=a2c5d4631abaaf172112916dac6e8a63b30308b00582b84eff43d1e4e0775ca7
 """Boostao Blueprint — Zero-dependency static HTML OKF v0.3 Knowledge Base Viewer generator.
 
 Standalone Python 3.11+ stdlib module (zero imports from ``blueprint.*``).
@@ -13,6 +13,8 @@ import argparse
 import base64
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+import fnmatch
+import hashlib
 import html
 import json
 import os
@@ -35,6 +37,10 @@ DEFAULT_DARK_BG = "#05080F"
 DEFAULT_THEME = "blueprint"
 VALID_THEMES = ("midnight", "blueprint", "daylight")
 
+MERMAID_CDN_VERSION = "11.17.2"
+MERMAID_CDN_ORIGIN = f"https://cdn.jsdelivr.net/npm/mermaid@{MERMAID_CDN_VERSION}/dist/"
+MERMAID_CDN_URL = f"{MERMAID_CDN_ORIGIN}mermaid.esm.min.mjs"
+
 _MAX_INLINE_IMAGE_BYTES = 2 * 1024 * 1024
 _INLINE_IMAGE_MIMES: dict[str, str] = {
     ".png": "image/png",
@@ -45,7 +51,7 @@ _INLINE_IMAGE_MIMES: dict[str, str] = {
     ".svg": "image/svg+xml",
 }
 
-# Canonical 24x24 Boostao Tao mark path (verbatim from studio/stickers/tao-blueprint.svg)
+# Canonical 24x24 Boostao Tao mark path (synced with Boostao brand tokens)
 _TAO_BODY_PATH = (
     "M5.4 2.4c-1.38.02-2.48 1.14-2.48 2.52 0 1.12.74 2.11 1.81 2.42"
     "C3.37 8.91 2.62 10.91 2.62 12.99c0 4.73 3.83 8.56 8.56 8.56h1.64"
@@ -76,11 +82,13 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "ink": DEFAULT_INK,
         "dark_bg": DEFAULT_DARK_BG,
         "attribution": True,
+        "mermaid_cdn": True,
     },
 }
 
 _SAFE_CSS_COLOR_RE = re.compile(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]{3,24}|(?:rgb|rgba|hsl|hsla)\(\s*[0-9.,%\s/]+\s*\))$")
 _SAFE_LANG_RE = re.compile(r"[^A-Za-z0-9_+-]+")
+_YAML_MAP_ITEM_RE = re.compile(r"^[A-Za-z0-9_.-]+\s*:(?:\s|$)")
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 _DECISION_ID_RE = re.compile(r"^(D-\d+)\b(.*)$")
 _HR_RE = re.compile(r"^[ ]{0,3}(?:([-*_])\s*){3,}$")
@@ -90,7 +98,7 @@ _TASK_RE = re.compile(r"^\[([ xX])\]\s+(.*)$")
 _TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
 _CALLOUT_RE = re.compile(r"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$", re.IGNORECASE)
 _FENCE_OPEN_RE = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})(.*)$")
-_AUTOLINK_RE = re.compile(r"<(https?://[^\s<>]+)>")
+_AUTOLINK_RE = re.compile(r"<(https?://[^\s<>\x00]+)>")
 _TITLE_SUFFIX_RE = re.compile(r"""^(.*?)\s+(?:"([^"]*)"|'([^']*)')\s*$""")
 
 # Decision register field & canonical bucket matchers
@@ -138,8 +146,6 @@ class DocRecord:
     okf_version: str
     tags: list[str] = field(default_factory=list)
     covers: list[str] = field(default_factory=list)
-    sources: list[Any] = field(default_factory=list)
-    frontmatter: dict[str, Any] = field(default_factory=dict)
     raw_body: str = ""
     html_body: str = ""
     plain_text: str = ""
@@ -149,19 +155,45 @@ class DocRecord:
 
 
 def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
-    out = dict(base)
+    out: dict[str, Any] = {
+        k: (list(v) if isinstance(v, list) else (dict(v) if isinstance(v, dict) else v))
+        for k, v in base.items()
+    }
     for key, val in override.items():
-        out[key] = _deep_merge(out[key], val) if isinstance(val, dict) and isinstance(out.get(key), dict) else val
+        if isinstance(val, dict) and isinstance(out.get(key), dict):
+            out[key] = _deep_merge(out[key], val)
+        elif isinstance(val, list):
+            out[key] = list(val)
+        else:
+            out[key] = val
+    return out
+
+
+def _merge_unique_list(base_items: list[Any], extra_items: list[Any]) -> list[Any]:
+    seen: set[Any] = set()
+    out: list[Any] = []
+    for item in (*base_items, *extra_items):
+        if item not in seen:
+            seen.add(item)
+            out.append(item)
     return out
 
 
 def load_config(repo_root: Path, config_path: Path | None = None) -> dict[str, Any]:
-    """Load okf.toml via stdlib tomllib, falling back gracefully to defaults if missing."""
+    """Load okf.toml via stdlib tomllib, unioning [paths].prune_dirs onto defaults (consistent with check_okf.py)."""
     cfg_file = Path(config_path) if config_path is not None else (Path(repo_root) / "okf.toml")
     if not cfg_file.is_file():
         return _deep_merge(DEFAULT_CONFIG, {})
     with cfg_file.open("rb") as fh:
-        return _deep_merge(DEFAULT_CONFIG, tomllib.load(fh))
+        raw = tomllib.load(fh)
+    merged = _deep_merge(DEFAULT_CONFIG, raw)
+    raw_paths = raw.get("paths")
+    if isinstance(raw_paths, dict) and not bool(raw_paths.get("replace_defaults", False)):
+        if isinstance(raw_paths.get("prune_dirs"), list):
+            merged["paths"]["prune_dirs"] = _merge_unique_list(
+                DEFAULT_CONFIG["paths"]["prune_dirs"], raw_paths["prune_dirs"]
+            )
+    return merged
 
 
 def _sanitize_css_color(value: Any, fallback: str) -> str:
@@ -361,20 +393,26 @@ def parse_yaml_frontmatter(text: str) -> tuple[dict[str, Any] | None, str, str |
 
         i += 1
         nested: list[str] = []
+        zero_indent_list = False
         while i < len(fm_lines):
             nxt = fm_lines[i]
             nxt_s = nxt.strip()
             if not nxt_s or nxt_s.startswith("#"):
                 i += 1
                 continue
-            if not nxt.startswith((" ", "\t")):
+            if nxt.startswith((" ", "\t")):
+                nested.append(nxt)
+                i += 1
+            elif (not nested or zero_indent_list) and (nxt.startswith("- ") or nxt_s == "-"):
+                zero_indent_list = True
+                nested.append(nxt)
+                i += 1
+            else:
                 break
-            nested.append(nxt)
-            i += 1
 
         if not nested:
             data[key] = []
-        elif nested[0].strip().startswith("-"):
+        elif nested[0].strip().startswith("- ") or nested[0].strip() == "-":
             items: list[Any] = []
             j = 0
             while j < len(nested):
@@ -382,7 +420,7 @@ def parse_yaml_frontmatter(text: str) -> tuple[dict[str, Any] | None, str, str |
                 nl_indent, nl_s = len(nl) - len(nl.lstrip(" ")), nl.strip()
                 if nl_s.startswith("- "):
                     after = nl_s[2:].strip()
-                    if ":" in after and not after.startswith(('"', "'")):
+                    if not after.startswith(('"', "'")) and _YAML_MAP_ITEM_RE.match(after):
                         k2, v2 = after.split(":", 1)
                         entry: dict[str, Any] = {_strip_quotes(k2): _parse_yaml_scalar(v2)}
                         j += 1
@@ -639,11 +677,20 @@ def _render_inline(
 ) -> str:
     """Convert inline Markdown to strictly XSS-safe HTML."""
     clean = text.replace("\x00", "")
-    tokens: list[str] = []
+    tokens: list[tuple[str, str]] = []
+    tok_re = re.compile(r"\x00TOK(\d+)\x00")
 
-    def stash(fragment: str) -> str:
-        tokens.append(fragment)
+    def stash(fragment: str, raw: str = "") -> str:
+        tokens.append((fragment, raw))
         return f"\x00TOK{len(tokens) - 1}\x00"
+
+    def restore_raw(seg: str) -> str:
+        out = seg
+        for _ in range(5):
+            if "\x00TOK" not in out:
+                break
+            out = tok_re.sub(lambda m: tokens[int(m.group(1))][1], out)
+        return out.replace("\x00", "")
 
     # 1. Extract inline code spans first
     out_chars: list[str] = []
@@ -655,10 +702,11 @@ def _render_inline(
                 run += 1
             close = clean.find("`" * run, i + run)
             if close != -1:
+                raw_span = clean[i : close + run]
                 inner = clean[i + run : close]
                 if len(inner) >= 2 and inner.startswith(" ") and inner.endswith(" ") and inner.strip():
                     inner = inner[1:-1]
-                out_chars.append(stash(f"<code>{html.escape(inner, quote=True)}</code>"))
+                out_chars.append(stash(f"<code>{html.escape(inner, quote=True)}</code>", raw_span))
                 i = close + run
                 continue
         out_chars.append(clean[i])
@@ -675,11 +723,11 @@ def _render_inline(
         return re.sub(r"~~((?:(?!~~).)+?)~~", r"<del>\1</del>", e)
 
     def build_link_or_image(is_image: bool, label_raw: str, dest_raw: str) -> str:
-        dest, title = _parse_link_target(dest_raw)
+        dest, title = _parse_link_target(restore_raw(dest_raw))
         title_attr = f' title="{html.escape(title, quote=True)}"' if title else ""
 
         if is_image:
-            alt_text = html.escape(_strip_markdown_inline(label_raw), quote=True)
+            alt_text = html.escape(_strip_markdown_inline(restore_raw(label_raw)), quote=True)
             if not dest or _has_unsafe_scheme(dest):
                 return f'<span class="unsafe-img">{alt_text}</span>'
             src_val = _inline_local_image(dest, doc_dir, repo_root) or dest
@@ -732,7 +780,12 @@ def _render_inline(
             if b_end != -1 and b_end + 1 < m_len and s[b_end + 1] == "(":
                 p_end = _find_matching_bracket(s, b_end + 1, "(", ")")
                 if p_end != -1:
-                    parsed.append(stash(build_link_or_image(is_img, s[b_start + 1 : b_end], s[b_end + 2 : p_end])))
+                    parsed.append(
+                        stash(
+                            build_link_or_image(is_img, s[b_start + 1 : b_end], s[b_end + 2 : p_end]),
+                            s[i : p_end + 1],
+                        )
+                    )
                     i = p_end + 1
                     continue
         parsed.append(s[i])
@@ -741,15 +794,17 @@ def _render_inline(
 
     # 3. Autolinks, emphasis, token restoration
     s = _AUTOLINK_RE.sub(
-        lambda m: stash(f'<a href="{html.escape(m.group(1), quote=True)}" class="ext-link" target="_blank" rel="noopener noreferrer">{html.escape(m.group(1), quote=True)}</a>'),
+        lambda m: stash(
+            f'<a href="{html.escape(m.group(1), quote=True)}" class="ext-link" target="_blank" rel="noopener noreferrer">{html.escape(m.group(1), quote=True)}</a>',
+            m.group(0),
+        ),
         s,
     )
     rendered = _emphasis(s)
-    tok_re = re.compile(r"\x00TOK(\d+)\x00")
     for _ in range(5):
         if "\x00TOK" not in rendered:
             break
-        rendered = tok_re.sub(lambda m: tokens[int(m.group(1))], rendered)
+        rendered = tok_re.sub(lambda m: tokens[int(m.group(1))][0], rendered)
     return rendered
 
 
@@ -1385,22 +1440,53 @@ def _coerce_str_list(value: Any) -> list[str]:
     return [p.strip() for p in value.split(",") if p.strip()] if isinstance(value, str) and value.strip() else []
 
 
-def _collect_okf_markdown_files(okf_dir: Path, prune_dirs: list[str]) -> list[Path]:
-    """Collect OKF markdown docs, excluding any AGENTS.md agent-protocol files from client view."""
+def _should_prune_dir(rel_posix: str, dir_name: str, prune_entries: list[str]) -> bool:
+    norm = rel_posix.strip("/")
+    for raw in prune_entries:
+        pat = raw.strip("/")
+        if not pat:
+            continue
+        if dir_name == pat or norm == pat:
+            return True
+        if any(ch in pat for ch in "*?[") and fnmatch.fnmatchcase(norm if "/" in pat else dir_name, pat):
+            return True
+    return False
+
+
+def _collect_okf_markdown_files(
+    okf_dir: Path,
+    prune_dirs: list[str],
+    *,
+    repo_root: Path | None = None,
+) -> list[Path]:
+    """Collect OKF markdown docs inside repo_root, rejecting escaping symlinks and AGENTS.md."""
     if not okf_dir.is_dir():
         return []
-    prune_set = {p.strip("/") for p in prune_dirs}
+    boundary = (repo_root if repo_root is not None else okf_dir).resolve()
+    prune_entries = [p.strip("/") for p in prune_dirs if p.strip("/")]
     found: list[Path] = []
-    for dirpath, dirnames, filenames in os.walk(okf_dir):
-        rel_dir = Path(dirpath).relative_to(okf_dir)
-        dirnames[:] = [
-            d for d in sorted(dirnames)
-            if d not in prune_set and ((rel_dir / d).as_posix() if rel_dir != Path(".") else d) not in prune_set
-        ]
-        found.extend(
-            Path(dirpath) / f for f in sorted(filenames)
-            if f.endswith(".md") and f.lower() != "agents.md"
-        )
+    for dirpath, dirnames, filenames in os.walk(okf_dir, followlinks=False):
+        cur_dir = Path(dirpath)
+        rel_dir = cur_dir.relative_to(okf_dir)
+        kept: list[str] = []
+        for d in sorted(dirnames):
+            cand_rel = (rel_dir / d).as_posix() if rel_dir != Path(".") else d
+            repo_rel = (cur_dir / d).relative_to(boundary).as_posix() if (cur_dir / d).is_relative_to(boundary) else cand_rel
+            if _should_prune_dir(cand_rel, d, prune_entries) or _should_prune_dir(repo_rel, d, prune_entries):
+                continue
+            kept.append(d)
+        dirnames[:] = kept
+        for f in sorted(filenames):
+            if not f.endswith(".md") or f.lower() == "agents.md":
+                continue
+            cand = cur_dir / f
+            try:
+                resolved = cand.resolve()
+            except OSError:
+                continue
+            if not resolved.is_relative_to(boundary) or not resolved.is_file():
+                continue
+            found.append(cand)
     return sorted(found)
 
 
@@ -1848,7 +1934,7 @@ _JS_TEMPLATE = r"""
     }
   }
 
-  function normalizeTheme(v) { return v === "dark" ? "midnight" : (v === "light" ? "daylight" : (VALID_THEMES[v] ? v : DEFAULT_THEME)); }
+  function normalizeTheme(v) { return VALID_THEMES[v] ? v : DEFAULT_THEME; }
   function getPreferredTheme() { var s = storageGet(THEME_KEY); return s ? normalizeTheme(s) : DEFAULT_THEME; }
 
   function applyTheme(theme, skipMermaid) {
@@ -1870,11 +1956,11 @@ _JS_TEMPLATE = r"""
   function loadMermaidOnce() {
     if (mermaidPromise && typeof mermaidPromise.then === "function") return mermaidPromise;
     try {
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      if (META.mermaid_cdn === false || (typeof navigator !== "undefined" && navigator.onLine === false)) {
         mermaidPromise = Promise.resolve(null);
         return mermaidPromise;
       }
-      var cdnUrl = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+      var cdnUrl = "__MERMAID_CDN_URL__";
       var imp = Promise.resolve()
         .then(function () { return import(cdnUrl); })
         .then(function (m) { return (m && m.default) ? m.default : m; })
@@ -2592,6 +2678,7 @@ def _render_html_document(
     dark_bg: str,
     attribution: bool,
     tier: str,
+    mermaid_cdn: bool = True,
 ) -> str:
     css = (
         _CSS_TEMPLATE.replace("__ACCENT__", accent)
@@ -2599,6 +2686,32 @@ def _render_html_document(
         .replace("__INK__", ink)
         .replace("__DARK_BG__", dark_bg)
     )
+    js_body = "\n" + _JS_TEMPLATE.replace("__MERMAID_CDN_URL__", MERMAID_CDN_URL) + "\n"
+    script_sha256 = base64.b64encode(hashlib.sha256(js_body.encode("utf-8")).digest()).decode("ascii")
+    if mermaid_cdn:
+        csp_policy = (
+            f"default-src 'none'; "
+            f"script-src 'sha256-{script_sha256}' {MERMAID_CDN_ORIGIN}; "
+            f"style-src 'unsafe-inline'; "
+            f"img-src data: blob: https: http:; "
+            f"font-src data:; "
+            f"connect-src 'none'; "
+            f"object-src 'none'; "
+            f"base-uri 'none'; "
+            f"form-action 'none'"
+        )
+    else:
+        csp_policy = (
+            f"default-src 'none'; "
+            f"script-src 'sha256-{script_sha256}'; "
+            f"style-src 'unsafe-inline'; "
+            f"img-src data: blob:; "
+            f"font-src data:; "
+            f"connect-src 'none'; "
+            f"object-src 'none'; "
+            f"base-uri 'none'; "
+            f"form-action 'none'"
+        )
 
     docs_map: dict[str, dict[str, Any]] = {}
     doc_by_path: dict[str, DocRecord] = {}
@@ -2617,6 +2730,7 @@ def _render_html_document(
         "meta": {
             "title": site_title, "subtitle": subtitle, "tier": tier,
             "default_doc": default_doc, "default_theme": default_theme,
+            "mermaid_cdn": mermaid_cdn,
             "doc_count": len(docs), "decision_count": len(decisions),
             "pending_signoff_count": pending_signoff,
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -2665,6 +2779,7 @@ def _render_html_document(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{html.escape(csp_policy, quote=True)}">
 <link rel="icon" type="image/svg+xml" href="{favicon_uri}">
 <title>{page_title}</title>
 <style>
@@ -2755,9 +2870,7 @@ def _render_html_document(
 {template_blocks}
 
 <script id="okf-data" type="application/json">{safe_json}</script>
-<script>
-{_JS_TEMPLATE}
-</script>
+<script>{js_body}</script>
 </body>
 </html>
 """
@@ -2774,6 +2887,7 @@ def build_viewer(
     *,
     config_path: Path | None = None,
     title: str | None = None,
+    offline_only: bool = False,
 ) -> Path:
     """Build a self-contained static HTML OKF v0.3 viewer and return path to index.html."""
     root = Path(repo_root)
@@ -2786,9 +2900,13 @@ def build_viewer(
 
     okf_dir_rel = str(paths_cfg.get("okf_dir", "okf")).strip("/") or "okf"
     okf_dir = root_resolved / okf_dir_rel
+    if not okf_dir.resolve().is_relative_to(root_resolved):
+        raise ValueError(f"Configured paths.okf_dir escapes repository root: {okf_dir_rel}")
     repo_url = _normalize_repo_url(project_cfg.get("repo"))
 
-    md_files = _collect_okf_markdown_files(okf_dir, list(paths_cfg.get("prune_dirs", [])))
+    md_files = _collect_okf_markdown_files(
+        okf_dir, list(paths_cfg.get("prune_dirs", [])), repo_root=root_resolved
+    )
     known_docs = {p.relative_to(okf_dir).as_posix() for p in md_files}
 
     docs: list[DocRecord] = []
@@ -2834,8 +2952,7 @@ def build_viewer(
                 okf_version=str(fm_dict.get("okf_version", "")).strip(),
                 tags=_coerce_str_list(fm_dict.get("tags")),
                 covers=_coerce_str_list(fm_dict.get("covers")),
-                sources=fm_dict.get("sources") if isinstance(fm_dict.get("sources"), list) else [],
-                frontmatter=fm_dict, raw_body=body, html_body=rendered_html,
+                raw_body=body, html_body=rendered_html,
                 plain_text=_extract_plain_text(rendered_html), headings=headings,
             )
         )
@@ -2890,21 +3007,28 @@ def build_viewer(
     default_theme = raw_theme if raw_theme in VALID_THEMES else DEFAULT_THEME
 
     accent = _sanitize_css_color(viewer_cfg.get("accent"), DEFAULT_ACCENT)
-    raw_bg = _sanitize_css_color(viewer_cfg.get("bg"), DEFAULT_BG)
-    bg = DEFAULT_BG if raw_bg.upper() == "#F8FAFC" else raw_bg
+    bg = _sanitize_css_color(viewer_cfg.get("bg"), DEFAULT_BG)
     ink = _sanitize_css_color(viewer_cfg.get("ink"), DEFAULT_INK)
     dark_bg = _sanitize_css_color(viewer_cfg.get("dark_bg"), DEFAULT_DARK_BG)
     attribution = bool(viewer_cfg.get("attribution", True))
+    mermaid_cdn = False if offline_only else bool(viewer_cfg.get("mermaid_cdn", True))
     tier = str(project_cfg.get("tier", "core")).strip() or "core"
 
     html_output = _render_html_document(
         site_title=resolved_title, subtitle=subtitle, docs=docs, groups=ordered_groups,
         decisions=decisions, starter_prompt=starter_prompt, default_doc=default_doc,
         default_theme=default_theme, accent=accent, bg=bg, ink=ink, dark_bg=dark_bg,
-        attribution=attribution, tier=tier,
+        attribution=attribution, tier=tier, mermaid_cdn=mermaid_cdn,
     )
 
-    out_dir = Path(output_dir) if output_dir is not None else (root / (str(viewer_cfg.get("output_dir", "site/okf")).strip() or "site/okf"))
+    if output_dir is not None:
+        out_dir = Path(output_dir)
+    else:
+        cfg_out_raw = str(viewer_cfg.get("output_dir", "site/okf")).strip() or "site/okf"
+        cand_out = (root_resolved / cfg_out_raw).resolve()
+        if not cand_out.is_relative_to(root_resolved):
+            raise ValueError(f"Configured viewer.output_dir escapes repository root: {cfg_out_raw}")
+        out_dir = root / cfg_out_raw
     out_dir.mkdir(parents=True, exist_ok=True)
     index_path = out_dir / "index.html"
     index_path.write_text(html_output, encoding="utf-8")
@@ -2913,20 +3037,30 @@ def build_viewer(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build a self-contained static HTML OKF v0.3 Knowledge Base Viewer.")
-    parser.add_argument("--root", type=Path, default=None, help="Repository root directory")
+    parser.add_argument("path", nargs="?", type=Path, default=None, help="Repository root directory (defaults to parent of scripts/ or cwd)")
+    parser.add_argument("--root", type=Path, default=None, help="Repository root directory alias")
     parser.add_argument("--output", type=Path, default=None, help="Output directory for index.html")
     parser.add_argument("--config", type=Path, default=None, help="Explicit path to okf.toml")
     parser.add_argument("--title", type=str, default=None, help="Override viewer site title")
+    parser.add_argument("--offline-only", action="store_true", help="Disable external Mermaid CDN loading and enforce zero-network CSP")
     args = parser.parse_args(argv)
 
     if args.root is not None:
         repo_root = args.root
+    elif args.path is not None:
+        repo_root = args.path
     else:
         sp = Path(__file__).resolve()
         repo_root = sp.parents[1] if sp.parent.name == "scripts" and ((sp.parents[1] / "okf.toml").is_file() or (sp.parents[1] / "okf").is_dir()) else Path.cwd()
 
     try:
-        out_file = build_viewer(repo_root, output_dir=args.output, config_path=args.config, title=args.title)
+        out_file = build_viewer(
+            repo_root,
+            output_dir=args.output,
+            config_path=args.config,
+            title=args.title,
+            offline_only=args.offline_only,
+        )
     except Exception as exc:
         sys.stderr.write(f"ERROR: Failed to build OKF viewer: {exc}\n")
         return 1

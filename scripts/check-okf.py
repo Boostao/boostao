@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# blueprint:managed source=check_okf.py version=1.0.0 sha256=ad7c3b5e5b63057e938f9b8aee5c3b04d926df7cf1ab218c947eabe6d4922d61
+# blueprint:managed source=check_okf.py version=1.0.1 sha256=c420bbe91f13028e9e9edebf5ce575b8f2300e0522f04c99f0fb6ca382d21f8d
 """Boostao Blueprint — Zero-dependency OKF v0.3 hygiene, anti-drift, and staleness checker.
 
 Standalone Python 3.11+ stdlib module. Used directly via `blueprint check` and vendored
@@ -68,6 +68,7 @@ TEMPLATE_PLACEHOLDER_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 DEFAULT_CONFIG: dict[str, Any] = {
+    "schema_version": 1,
     "project": {"name": "", "title": "", "tier": "core", "traits": []},
     "hygiene": {
         "max_rule_bytes": 24000,
@@ -98,7 +99,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
             ".venv", "venv", ".svelte-kit", ".blueprint-harvest", "site/okf",
         ],
         "historical_prefixes": [
-            "archive/", "okf/history/", "okf/01_history/", "okf/01_history_and_evolution/",
+            "archive/", "okf/history/", "okf/01_history/",
         ],
     },
 }
@@ -125,9 +126,18 @@ class Finding:
         return f"[{self.code}] {loc}{self.message}"
 
     def format_github(self) -> str:
+        def _esc_prop(val: str) -> str:
+            return (
+                val.replace("%", "%25")
+                .replace("\r", "%0D")
+                .replace("\n", "%0A")
+                .replace(":", "%3A")
+                .replace(",", "%2C")
+            )
+
         level = "error" if self.severity == "error" else "warning"
-        meta = ([f"file={self.path}"] if self.path else []) + ([f"line={self.line}"] if self.line is not None else [])
-        meta.append(f"title=OKF {self.code}")
+        meta = ([f"file={_esc_prop(self.path)}"] if self.path else []) + ([f"line={self.line}"] if self.line is not None else [])
+        meta.append(f"title={_esc_prop(f'OKF {self.code}')}")
         msg = self.message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
         return f"::{level} {','.join(meta)}::{msg}"
 
@@ -194,10 +204,6 @@ def load_config(repo_root: Path, config_path: Path | None = None) -> dict[str, A
         for list_key in ADDITIVE_PATH_LIST_KEYS:
             if isinstance(raw_paths.get(list_key), list):
                 merged["paths"][list_key] = _merge_unique_list(DEFAULT_CONFIG["paths"][list_key], raw_paths[list_key])
-    # Backward compat: honor legacy `forbid_filename_spaces = false` when `filename_spaces_mode` is unset.
-    raw_hyg = raw.get("hygiene")
-    if isinstance(raw_hyg, dict) and "filename_spaces_mode" not in raw_hyg and raw_hyg.get("forbid_filename_spaces") is False:
-        merged["hygiene"]["filename_spaces_mode"] = "off"
     return merged
 
 
@@ -534,14 +540,6 @@ def collect_repo_relative_files(
     return _walk_repo_files(repo_root, prune_entries)
 
 
-def collect_markdown_files(repo_root: Path, prune_dirs: list[str]) -> list[Path]:
-    return [
-        repo_root / rel_posix
-        for rel_posix in collect_repo_relative_files(repo_root, prune_dirs, include_untracked=True)
-        if rel_posix.endswith(".md") and PurePosixPath(rel_posix).name not in ALWAYS_IGNORED_MD_NAMES
-    ]
-
-
 def is_allowed_markdown_path(
     rel_posix: str,
     allowed_exact: set[str],
@@ -613,10 +611,13 @@ def _glob_matches(rel_posix: str, pattern: str) -> bool:
 def get_changed_files(repo_root: Path, diff_base: str | None) -> list[str]:
     if not diff_base or not (repo_root / ".git").exists():
         return []
-    for ref_arg in (f"{diff_base}...HEAD", diff_base):
+    clean_base = diff_base.strip()
+    if not clean_base or clean_base.startswith("-") or any(ch.isspace() or ord(ch) < 32 for ch in clean_base):
+        return []
+    for ref_arg in (f"{clean_base}...HEAD", clean_base):
         try:
             proc = subprocess.run(
-                ["git", "-C", str(repo_root), "diff", "--name-only", ref_arg],
+                ["git", "-C", str(repo_root), "diff", "--name-only", ref_arg, "--"],
                 capture_output=True, text=True, check=False,
             )
         except OSError:
@@ -628,6 +629,21 @@ def get_changed_files(repo_root: Path, diff_base: str | None) -> list[str]:
 
 def run_plugins(repo_root: Path, plugins_dir: Path, context: dict[str, Any]) -> list[Finding]:
     findings: list[Finding] = []
+    root_resolved = repo_root.resolve()
+    try:
+        plugins_resolved = plugins_dir.resolve()
+    except OSError:
+        return findings
+    if not plugins_resolved.is_relative_to(root_resolved):
+        findings.append(
+            Finding(
+                "error",
+                "plugin-path-escape",
+                f"Configured plugins_dir escapes repository root: {plugins_dir}",
+                path=str(plugins_dir),
+            )
+        )
+        return findings
     if not plugins_dir.is_dir():
         return findings
 
@@ -636,7 +652,22 @@ def run_plugins(repo_root: Path, plugins_dir: Path, context: dict[str, Any]) -> 
             continue
         rel_plugin = plugin_path.relative_to(repo_root).as_posix()
         try:
-            spec = importlib.util.spec_from_file_location(f"okf_plugin_{plugin_path.stem}", plugin_path)
+            resolved_plugin = plugin_path.resolve()
+        except OSError:
+            findings.append(Finding("error", "plugin-load", f"Cannot resolve plugin {plugin_path.name}", path=rel_plugin))
+            continue
+        if not resolved_plugin.is_relative_to(root_resolved):
+            findings.append(
+                Finding(
+                    "error",
+                    "plugin-path-escape",
+                    f"Plugin {rel_plugin} resolves outside repository root; refusing to execute",
+                    path=rel_plugin,
+                )
+            )
+            continue
+        try:
+            spec = importlib.util.spec_from_file_location(f"okf_plugin_{plugin_path.stem}", resolved_plugin)
             if spec is None or spec.loader is None:
                 findings.append(Finding("error", "plugin-load", f"Cannot load plugin {plugin_path.name}", path=rel_plugin))
                 continue
@@ -742,6 +773,7 @@ def check_hygiene(
     diff_base: str | None = None,
     strict_freshness: bool = False,
     today: date | None = None,
+    allow_plugins: bool = True,
 ) -> CheckResult:
     """Execute all OKF v0.3 structural, anti-drift, freshness, security, and plugin checks."""
     repo_root = repo_root.resolve()
@@ -777,8 +809,17 @@ def check_hygiene(
         repo_root / r for r in repo_files
         if r.endswith(".md") and PurePosixPath(r).name not in ALWAYS_IGNORED_MD_NAMES
     ]
-    okf_rel = str(paths_cfg.get("okf_dir", "okf")).strip("/")
+    okf_rel = str(paths_cfg.get("okf_dir", "okf")).strip("/") or "okf"
     okf_dir = repo_root / okf_rel
+    if not okf_dir.resolve().is_relative_to(repo_root):
+        add("error", "okf-dir-escape", f"Configured paths.okf_dir escapes repository root: {okf_rel}", okf_rel)
+        result.stats = {
+            "markdown_files": len(all_md_files),
+            "okf_docs": 0,
+            "errors": len(result.errors),
+            "warnings": len(result.warnings),
+        }
+        return result
 
     # 1. Markdown allowlist
     for md_path in all_md_files:
@@ -871,11 +912,14 @@ def check_hygiene(
         if not is_historical_path(rel_posix, historical_prefixes):
             active_md_files[rel_posix] = md_path.read_text(encoding="utf-8")
 
-    # 6a. Broken relative links
+    # 6a. Broken relative links (must exist AND remain inside repo_root)
     for rel_posix, text in active_md_files.items():
         md_parent = (repo_root / rel_posix).parent
         for lineno, target in extract_relative_link_targets(text):
-            if not (md_parent / target).resolve().exists():
+            resolved_target = (md_parent / target).resolve()
+            if not resolved_target.is_relative_to(repo_root):
+                add("error", "broken-link", f"Relative link target escapes repository root: {target}", rel_posix, lineno)
+            elif not resolved_target.exists():
                 add("error", "broken-link", f"Broken relative link target: {target}", rel_posix, lineno)
 
     # 6b. Personal machine path leak check
@@ -979,7 +1023,9 @@ def check_hygiene(
                 add(sev, "stale-doc", f"Document verified_at={verified_dt.isoformat()} is {age}d old (exceeds stale_after={stale_raw}); re-verify against HEAD", rel_posix, 1)
 
     # 10. Code-to-doc staleness (`covers:` vs git diff)
-    effective_base = diff_base or (f"origin/{os.environ['GITHUB_BASE_REF']}" if os.environ.get("GITHUB_BASE_REF") else None)
+    raw_gh_base = os.environ.get("GITHUB_BASE_REF", "").strip()
+    gh_base = f"origin/{raw_gh_base}" if (raw_gh_base and not raw_gh_base.startswith("-")) else None
+    effective_base = diff_base or gh_base
     changed_files = get_changed_files(repo_root, effective_base)
     covers_mode = "error" if strict_freshness else str(hyg.get("covers_mode", "warn")).lower()
     if covers_mode in ("warn", "error") and changed_files:
@@ -997,17 +1043,18 @@ def check_hygiene(
                 add(sev, "covers-drift", f"Covered paths changed ({sample}{more}) without updating or re-verifying this OKF doc", rel_posix, 1)
 
     # 11. Custom repo-specific plugins (`scripts/okf_checks.d/*.py`)
-    plugins_rel = str(paths_cfg.get("plugins_dir", "scripts/okf_checks.d"))
-    findings.extend(run_plugins(repo_root, repo_root / plugins_rel, {
-        "repo_root": repo_root,
-        "config": cfg,
-        "okf_dir": okf_dir,
-        "all_md_files": all_md_files,
-        "active_md_files": active_md_files,
-        "okf_docs": okf_docs,
-        "changed_files": changed_files,
-        "repo_files": repo_files,
-    }))
+    if allow_plugins:
+        plugins_rel = str(paths_cfg.get("plugins_dir", "scripts/okf_checks.d"))
+        findings.extend(run_plugins(repo_root, repo_root / plugins_rel, {
+            "repo_root": repo_root,
+            "config": cfg,
+            "okf_dir": okf_dir,
+            "all_md_files": all_md_files,
+            "active_md_files": active_md_files,
+            "okf_docs": okf_docs,
+            "changed_files": changed_files,
+            "repo_files": repo_files,
+        }))
 
     result.stats = {
         "markdown_files": len(all_md_files),
@@ -1022,21 +1069,31 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Verify Boostao Blueprint OKF v0.3 hygiene, allowlist, frontmatter, links, budgets, and staleness."
     )
-    parser.add_argument("--root", type=Path, default=None, help="Repository root directory (defaults to parent of scripts/ or cwd)")
+    parser.add_argument("path", nargs="?", type=Path, default=None, help="Repository root directory (defaults to parent of scripts/ or cwd)")
+    parser.add_argument("--root", type=Path, default=None, help="Repository root directory alias")
     parser.add_argument("--config", type=Path, default=None, help="Explicit path to okf.toml")
     parser.add_argument("--diff-base", type=str, default=None, help="Git ref for covers: PR-diff staleness checks (e.g. origin/main)")
     parser.add_argument("--strict-freshness", action="store_true", help="Promote covers: and stale_after warnings to hard errors")
+    parser.add_argument("--no-plugins", action="store_true", help="Skip executing custom plugins under paths.plugins_dir")
     parser.add_argument("--json", dest="as_json", action="store_true", help="Emit JSON output")
     parser.add_argument("--github-annotations", action="store_true", help="Emit GitHub Actions ::error/::warning annotations")
     args = parser.parse_args(argv)
 
     if args.root is not None:
         repo_root = args.root
+    elif args.path is not None:
+        repo_root = args.path
     else:
         script_path = Path(__file__).resolve()
         repo_root = script_path.parents[1] if script_path.parent.name == "scripts" and (script_path.parents[1] / "okf.toml").is_file() else Path.cwd()
 
-    res = check_hygiene(repo_root, config_path=args.config, diff_base=args.diff_base, strict_freshness=args.strict_freshness)
+    res = check_hygiene(
+        repo_root,
+        config_path=args.config,
+        diff_base=args.diff_base,
+        strict_freshness=args.strict_freshness,
+        allow_plugins=not args.no_plugins,
+    )
 
     if args.as_json:
         print(json.dumps({
