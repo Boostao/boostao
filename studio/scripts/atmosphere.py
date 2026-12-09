@@ -7,7 +7,7 @@ Combines:
   2. Shader-inspired procedural atmospheric layers:
        - Radial luminous sun / moon / horizon glow halos
        - Volumetric layered river-valley mist & elevation fog
-       - Aurora light curtains (ported from assets/effects/aurora-curtains spirit)
+       - Aurora light curtains (procedural luminous ribbons)
        - Sculptural fluted-glass vertical refraction bars & volumetric light shafts
        - Optical water/light caustics field (smooth trigonometric domain warping)
        - Subtle architectural radial vignette + fine 35mm photographic grain

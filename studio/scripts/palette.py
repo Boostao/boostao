@@ -2,16 +2,14 @@
 """
 Boostao Digital Studio — Official 5-Theme Colour System & Brand Invariants.
 
-Grounded 100% in assets/brand/brand-guide.html and merch/okf/concepts/brand-and-preferences.md.
+Grounded 100% in assets/brand/tokens.json and assets/brand/brand-guide.html.
 Enforces every non-negotiable Tao mark and typography invariant across all digital outputs.
 """
 from __future__ import annotations
 
 import math
 import os
-import shutil
 import sys
-import urllib.request
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -30,18 +28,19 @@ CACHE_DIR = STUDIO_DIR / ".cache"
 FONTS_DIR = CACHE_DIR / "fonts"
 FONTS_CONF = CACHE_DIR / "fonts.conf"
 
-MERCH_FONTS_DIR = REPO_ROOT / "merch" / "apparels" / ".cache" / "fonts"
-
-# Import canonical Boostao primitives from merch/apparels/scripts/primitives.py
-if str(REPO_ROOT / "merch" / "apparels" / "scripts") not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT / "merch" / "apparels" / "scripts"))
+# Import canonical Boostao primitives from assets/brand/primitives.py
+if str(REPO_ROOT / "assets" / "brand") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "assets" / "brand"))
 
 from primitives import (  # noqa: E402
+    BRAND_TOKENS,
     TAO_BODY,
     TAO_GLASSES_KNOCKOUT,
     MOOSE_STANDING,
     MOOSE_LOOKING_UP,
     FONT_URLS,
+    FONT_SHA256,
+    download_verified_font,
     tao_filled,
     tao_outline,
     tao_visual_bounds,
@@ -60,43 +59,45 @@ from primitives import (  # noqa: E402
 )
 
 # ---------------------------------------------------------------------------
-# Official Boostao Hex Tokens (100% parity with assets/brand/brand-guide.html)
+# Official Boostao Hex Tokens (loaded from assets/brand/tokens.json)
 # ---------------------------------------------------------------------------
 
-TAO_BLUE = "#11AEED"
-TAO_HOVER = "#38BFF3"
-TAO_PALE = "#5ED0FA"
-TAO_DEEP = "#0B82B5"
-TAO_INK = "#0974A3"
-GLOW = "#7CE3FF"
-GLOW_ICE = "#E8FAFF"
+_PAL = BRAND_TOKENS["palette"]
 
-VAULT = "#05080F"
-CHARCOAL = "#121110"
-LOUNGE = "#141517"
-BLUEPRINT = "#092338"
-BLUEPRINT_HEAD = "#081C2B"
-BLUEPRINT_MID = "#0E3250"
+TAO_BLUE = _PAL["tao_blue"]
+TAO_HOVER = _PAL["tao_hover"]
+TAO_PALE = _PAL["tao_pale"]
+TAO_DEEP = _PAL["tao_deep"]
+TAO_INK = _PAL["tao_ink"]
+GLOW = _PAL["glow"]
+GLOW_ICE = _PAL["glow_ice"]
 
-CREAM = "#F2EFE9"
-CREAM_DEEP = "#EAE4D8"
-CREAM_WARM = "#E4DDD0"
-SKY = "#E2F2FD"
-CRT = "#DFEAF3"
-SKY_DEEP = "#C7E3F8"
-WHITE = "#FFFFFF"
+VAULT = _PAL["vault"]
+CHARCOAL = _PAL["charcoal"]
+LOUNGE = _PAL["lounge"]
+BLUEPRINT = _PAL["blueprint"]
+BLUEPRINT_HEAD = _PAL["blueprint_head"]
+BLUEPRINT_MID = _PAL["blueprint_mid"]
 
-SLATE_900 = "#181A1D"
-SLATE_800 = "#22252A"
-SLATE_700 = "#2E333A"
-SLATE_500 = "#68727D"
-SLATE_300 = "#CBD4DC"
-MUTED_DARK = "#A3ABB3"
-MUTED_LIGHT = "#434C56"
+CREAM = _PAL["cream"]
+CREAM_DEEP = _PAL["cream_deep"]
+CREAM_WARM = _PAL["cream_warm"]
+SKY = _PAL["sky"]
+CRT = _PAL["crt"]
+SKY_DEEP = _PAL["sky_deep"]
+WHITE = _PAL["white"]
 
-WOOD_LIT = "#9A7150"
-WOOD_SHADOW = "#78553A"
-LAMP = "#F5DFB0"
+SLATE_900 = _PAL["slate_900"]
+SLATE_800 = _PAL["slate_800"]
+SLATE_700 = _PAL["slate_700"]
+SLATE_500 = _PAL["slate_500"]
+SLATE_300 = _PAL["slate_300"]
+MUTED_DARK = _PAL["muted_dark"]
+MUTED_LIGHT = _PAL["muted_light"]
+
+WOOD_LIT = _PAL["wood_lit"]
+WOOD_SHADOW = _PAL["wood_shadow"]
+LAMP = _PAL["lamp"]
 
 
 def hex_to_rgb(h: str) -> tuple[int, int, int]:
@@ -383,16 +384,10 @@ FORMAT_ORDER = ["desktop-4k", "ultrawide-5k", "laptop-16x10", "tablet-ipad", "mo
 
 
 def ensure_fonts() -> None:
-    """Ensure Outfit + DM Mono TTFs and a FontConfig lock file exist for rsvg-convert."""
+    """Ensure SHA-256 verified Outfit + DM Mono TTFs and a FontConfig lock file exist for rsvg-convert."""
     FONTS_DIR.mkdir(parents=True, exist_ok=True)
     for fname, url in FONT_URLS.items():
-        dst = FONTS_DIR / fname
-        if not dst.exists() or dst.stat().st_size < 10_000:
-            sibling = MERCH_FONTS_DIR / fname
-            if sibling.exists() and sibling.stat().st_size > 10_000:
-                shutil.copy2(sibling, dst)
-            else:
-                urllib.request.urlretrieve(url, dst)
+        download_verified_font(fname, url, FONTS_DIR / fname)
     FONTS_CONF.write_text(
         '<?xml version="1.0"?>\n'
         '<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n'

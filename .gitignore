@@ -1,29 +1,18 @@
-.Rproj.user
-.Rhistory
-.RData
-.Ruserdata
-
-# Generated merch print & high-res assets (regenerate locally via build.py)
-merch/mugs/art/
-merch/mugs/mockups/
-merch/mugs/proofs/
-merch/mugs/.cache/
-merch/apparels/art/
-merch/apparels/mockups/
-merch/apparels/proofs/
-merch/apparels/.cache/
-merch/headwears/art/
-merch/headwears/mockups/
-merch/headwears/proofs/
-merch/headwears/.cache/
+# Python caches
 __pycache__/
+*.py[cod]
 
-# Generated Digital Studio 4K/5K masters, HEIC, print PDFs & release archives (hosted via GitHub Releases)
+# Generated Digital Studio 4K/5K masters, HEIC, print PDFs, intermediate manifests & release archives
+# (Heavy bundles & compiled watchface binaries are hosted via GitHub Releases: studio-v1, studio-watchfaces-v1)
 studio/out/
 studio/proofs/
 studio/dist/
 studio/.cache/
-
+studio/web/studio-manifest.json
+studio/web/wallpapers-manifest.json
+studio/web/companions-manifest.json
+studio/watchfaces/*.prg
+studio/watchfaces/*.zab
 
 # Boostao Blueprint
 .agents.local.md

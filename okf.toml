@@ -15,12 +15,12 @@ traits = ["cad-design"]
 filename_spaces_mode = "off"
 
 [paths]
-# Keep unlisted `merch/` workspace and generated `blueprint/` output excluded from root OKF scanning.
-prune_dirs = ["exports", "proofs/scratch", "renders", "merch", "blueprint"]
+# Keep generated `blueprint/` output excluded from root OKF scanning.
+prune_dirs = ["exports", "proofs/scratch", "renders", "blueprint"]
 
 [viewer]
 enabled = true
 output_dir = "blueprint"
 title = "Boostao — Brand & Web Knowledge Base"
-subtitle = "Tao's Workshop · Public Website, Brand System, Asset Labs & Digital Studio"
+subtitle = "Tao's Workshop · Public Website, Brand System & Digital Studio"
 theme = "blueprint"

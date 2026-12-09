@@ -4,10 +4,9 @@
 
 `Boostao/boostao` hosts the public **Boostao** web presence (`https://boostao.ca/`), deployed directly from `main:/` on GitHub Pages. It contains:
 
-- **Public Website (`index.html`, `privacy.html`, `terms.html`)** — Zero-framework interactive 5-room *Tao's Workshop* scrollytelling experience (`Sky Overture` -> Stops `01`–`05` -> `Signal` Briefing Coda).
-- **Official Visual Identity (`assets/brand/`)** — Canonical `24×24` Tao SVG mark (`tao.svg`), interactive brand guide (`brand-guide.html`), and team Outlook email signature kit (`outlook-signature.html`).
-- **Reusable Asset & Interaction Labs (`assets/`)** — Self-contained UI fragments (`assets/ui/`), interactive print scenes (`assets/scenes/`), procedural canvas/CSS effects (`assets/effects/`), 3D/print object kits (`assets/objects/`), layout, motion, diagrams, and components.
-- **Boostao Digital Studio · Series 01 (`studio/`, `wallpapers/`)** — Public bilingual (EN/FR) hub (`https://boostao.ca/studio/`) distributing wallpapers, video call backdrops, social profile kits, 12 Slack/Teams/Discord stickers, WCAG AA+ developer themes (VS Code, Ghostty, Warp, Alacritty, Kitty), 300-DPI gallery posters, and native Garmin/Amazfit watchfaces.
+- **Public Website (`index.html`, `privacy.html`, `terms.html`)** — Zero-framework interactive 5-room *Tao's Workshop* scrollytelling experience (`Sky Overture` -> Stops `01`–`05` -> `Signal` Briefing Coda) plus brand-styled legal pages.
+- **Official Visual Identity (`assets/brand/`)** — Canonical `24×24` Tao SVG mark (`tao.svg`), machine-readable tokens (`tokens.json`), shared vector primitives (`primitives.py`), interactive brand guide (`brand-guide.html`), and team Outlook email signature kit (`outlook-signature.html`).
+- **Boostao Digital Studio · Series 01 (`studio/`, `wallpapers/`)** — Public bilingual (EN/FR) hub (`https://boostao.ca/studio/`) distributing wallpapers, video call backdrops, social profile kits, 12 Slack/Teams/Discord stickers, WCAG AA+ developer themes (VS Code, Ghostty, Warp, Alacritty, Kitty), 300-DPI gallery posters, and native Garmin/Amazfit watchface previews (compiled binaries hosted on GitHub Releases).
 - **Public Knowledge Base Viewer (`blueprint/index.html`)** — Self-contained static HTML viewer generated from `okf/` and served at `https://boostao.ca/blueprint/`.
 
 Keep this file crisp (`< 24 KB`); push deep specifications into `okf/`.
@@ -20,7 +19,8 @@ Read [okf/index.md](okf/index.md) first, then follow the relevant document below
 | Need | Canonical Document |
 | --- | --- |
 | Knowledge map & starter prompt | [okf/index.md](okf/index.md) |
-| Brand system, site routes, asset labs & Digital Studio | [okf/present/brand_and_architecture.md](okf/present/brand_and_architecture.md) |
+| Brand system, site routes & Digital Studio | [okf/present/brand_and_architecture.md](okf/present/brand_and_architecture.md) |
+| Design ethos, craft mentality & anti-patterns | [okf/concepts/design-ethos.md](okf/concepts/design-ethos.md) |
 | Hard brand/asset invariants vs. creative freedom | [okf/invariants_and_taste.md](okf/invariants_and_taste.md) |
 | Decisions (`D-XX`) & sign-offs | [okf/decisions.md](okf/decisions.md) |
 | Local preview, studio builds, QA & deployment | [okf/playbook.md](okf/playbook.md) |
@@ -31,13 +31,13 @@ Read [okf/index.md](okf/index.md) first, then follow the relevant document below
 
 ## Hard Invariants
 
-- **Strict Unlisted `merch/` Privacy Boundary:** The `merch/` directory is strictly unlisted (`noindex, nofollow`) and self-governed internally. NEVER link `merch/` from public navigation (`index.html`, `studio/index.html`, `README.md`, `okf/`, or `blueprint/index.html`), and NEVER surface internal `merch/` operational notes, proofs, or unpublished material in root `okf/` or `blueprint/`.
-- **Canonical Tao Mark & Brand Range:** Use the exact `24×24` SVG geometry in [assets/brand/tao.svg](assets/brand/tao.svg) (solid body strictly `#11AEED` Tao Blue or `#121110` Charcoal — never Cream or White), lock `Outfit` + `DM Mono`, and commit to one of the four equal pairings (**Midnight**, **Daylight**, **Blueprint**, **Signal**) per surface. See [okf/invariants_and_taste.md](okf/invariants_and_taste.md).
-- **Zero Heavy Masters in Git:** Keep generated 4K/5K wallpaper PNGs, macOS `.heic` bundles, 300-DPI posters, and ZIP archives out of git (`studio/out/`, `studio/dist/`, `studio/proofs/`, `studio/.cache/`); publish heavy release bundles via GitHub Releases (`studio-v1`).
+- **Strict Public-Only Repository Scope:** `Boostao/boostao` is a public GitHub repository deployed straight to `https://boostao.ca/`. NEVER commit internal vendor quotes, client invoices, personal phone numbers/addresses, or private operational workspaces into this repository — host internal/private workspaces in dedicated private repositories.
+- **Canonical Tao Mark & Brand Range:** Use the exact `24×24` SVG geometry in [assets/brand/tao.svg](assets/brand/tao.svg) and [assets/brand/tokens.json](assets/brand/tokens.json) (solid body strictly `#11AEED` Tao Blue or `#121110` Charcoal — never Cream or White), lock `Outfit` + `DM Mono`, and commit to one of the four equal pairings (**Midnight**, **Daylight**, **Blueprint**, **Signal**) per surface. See [okf/invariants_and_taste.md](okf/invariants_and_taste.md).
+- **Zero Heavy Masters or Compiled Binaries in Git:** Keep generated 4K/5K wallpaper PNGs, macOS `.heic` bundles, 300-DPI posters, release ZIPs, intermediate JSON manifests, and compiled watchface binaries (`.prg`, `.zab`) out of git; publish release bundles via GitHub Releases (`studio-v1`, `studio-watchfaces-v1`) with `SHA256SUMS.txt`.
 - **Keep `/blueprint/` in Sync:** Whenever `okf/*.md` or `okf.toml` changes, regenerate `blueprint/index.html` (`python3 scripts/build-okf-viewer.py`) and commit it alongside the doc edits.
 - **In-place truth:** Update living docs under `okf/` in place when contracts or architecture change; use wave-boundary curation during parallel agent worktree runs.
-- **Zero stray markdown:** Keep active docs inside `okf/` and historical snapshots under `archive/` (or `okf/history/`). Root `okf.toml` prunes `merch/` and `blueprint/`.
-- **Zero secrets or personal paths:** Never commit `.env` files, private keys, or workstation home paths.
+- **Zero stray markdown:** Keep active docs inside `okf/` and historical snapshots under `archive/` (or `okf/history/`). Root `okf.toml` prunes `blueprint/`.
+- **Zero secrets or personal paths:** Never commit `.env` files, private keys, personal phone defaults, or workstation home paths.
 - **Single agent source of truth:** Keep `CLAUDE.md` (`@AGENTS.md`) and `.github/copilot-instructions.md` as thin pointers to this file.
 
 ## Stack Guardrails
