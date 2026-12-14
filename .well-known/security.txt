@@ -1,0 +1,4 @@
+Contact: mailto:info@boostao.ca
+Expires: 2027-12-14T00:00:00Z
+Preferred-Languages: en, fr
+Canonical: https://boostao.ca/.well-known/security.txt
